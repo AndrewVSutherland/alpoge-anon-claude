@@ -1,0 +1,13 @@
+module
+public import P.VarietiesOverNumberFields.LocalHeightSums.ErrFormHeight
+public import P.VarietiesOverNumberFields.LocalHeightSums.FormHeight
+
+@[expose] public section
+
+namespace Arithmetic.CompleteVarieties
+
+theorem formHeightInProof_3 : ArithmeticCondition_9 := fun hL isIntegralInProof_181 containsSpecialLinearLog finrankInProof_22 hRankEqDim formHeightImpl finrankInProof_27 finrankInProof_25 finrankInProof_26 _ finrankInProof_28 _ ↦
+  ⟨ArithmeticCondition_9.errFormHeight hL isIntegralInProof_181 containsSpecialLinearLog finrankInProof_22 hRankEqDim formHeightImpl finrankInProof_27 finrankInProof_25 finrankInProof_26 finrankInProof_28,
+    ArithmeticCondition_9.formHeightInProof_8 hL isIntegralInProof_181 containsSpecialLinearLog finrankInProof_22 hRankEqDim formHeightImpl finrankInProof_27 finrankInProof_25 finrankInProof_26 finrankInProof_28⟩
+
+end Arithmetic.CompleteVarieties

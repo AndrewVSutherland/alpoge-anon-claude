@@ -1,0 +1,24 @@
+module
+public import P.VarietiesOverNumberFields.ProjBasicOpens.HpropHsmooth2
+public import P.VarietiesOverNumberFields.ProjBasicOpens.IrreducibleSpaceAlgebraicGeometry
+public import P.VarietiesOverNumberFields.ProjBasicOpens.FiniteTypeMvPolynomial
+public import P.VarietiesOverNumberFields.ProjBasicOpens.UnfoldIsZariskiLocalAtSource
+public import P.VarietiesOverNumberFields.ProjBasicOpens.SpecCommRingCat
+public import P.VarietiesOverNumberFields.ProjBasicOpens.ProjMemBasicOpen
+public import P.VarietiesOverNumberFields.ProjBasicOpens.UnfoldFunctionField
+public import P.VarietiesOverNumberFields.ProjBasicOpens.AlgebraMapPresheaf
+public import P.VarietiesOverNumberFields.ProjBasicOpens.ArithmeticSchemeSetting2
+public import P.VarietiesOverNumberFields.ProjBasicOpens.FunctionFieldToAlgebra
+public import P.VarietiesOverNumberFields.ProjBasicOpens.SchemeSpecToEquivOfField
+
+@[expose] public section
+
+namespace Arithmetic.V.SchemeSetting
+
+theorem hpropHsmooth_2 : DimPointCondition :=
+  hpropHsmooth irreducibleSpaceAlgebraicGeometry finiteTypeMvPolynomial_2 unfoldIsZariskiLocalAtSource
+    specCommRingCat_3 projMemBasicOpen unfoldFunctionField
+    algebraMapPresheaf arithmeticSchemeSetting_5 functionFieldToAlgebra
+    schemeSpecToEquivOfField
+
+end Arithmetic.V.SchemeSetting

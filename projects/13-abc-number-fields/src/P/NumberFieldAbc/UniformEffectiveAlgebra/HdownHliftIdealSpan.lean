@@ -1,0 +1,14 @@
+import P.NumberFieldAbc.UniformEffectiveAlgebra.ArithmeticVariantsCondition
+import P.NumberFieldAbc.UniformEffectiveAlgebra.Equations
+import P.NumberFieldAbc.UniformEffectiveAlgebra.PointFractionRing
+
+section
+
+noncomputable section
+namespace Arithmetic.V.EffectiveLogDerivatives.TopologicalSpaceENNRealCondition
+open Arithmetic.Variants.LogDerivativeLemmas.RenameSubfieldTheory
+
+theorem hdownHliftIdealSpan : CharZeroPointCondition :=
+  hdownHlift matrixAeval_3 idealSpan_8 injectiveFractionRing
+
+end Arithmetic.V.EffectiveLogDerivatives.TopologicalSpaceENNRealCondition

@@ -1,0 +1,11 @@
+import P.DiophantineApplications.WronskianRatioBounds.Term
+import P.DiophantineApplications.WronskianRatioBounds.HaveICharZero
+import P.DiophantineApplications.WronskianRatioBounds.MvPolynomialHaveI2
+import P.DiophantineApplications.WronskianRatioBounds.BinaryPolynomial
+
+namespace Arithmetic.TwoAdicEighthPowers
+
+theorem interCondition_3 : InterCondition :=
+  interCondition_2 arithmeticInProof_196 binaryPolynomial_12 mvPolynomialHaveI_3 haveICharZero_11 hfHg mvPolynomialMax mvPolynomialAlgebraMap_10
+
+end Arithmetic.TwoAdicEighthPowers

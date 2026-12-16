@@ -1,0 +1,20 @@
+import P.DiophantineApplications.CrossRatioHeights.FinrankMinpoly
+import P.ArithmeticVariants.ExplicitTowerBounds.FinrankLinearMap
+import P.ArithmeticVariants.ExplicitTowerBounds.FinitePlaceMaximalIdeal
+import P.ArithmeticVariants.ExplicitTowerBounds.EmbeddingToAlgebra
+import P.ArithmeticVariants.ExplicitTowerBounds.EuclideanSpace
+import P.ArithmeticVariants.ExplicitTowerBounds.Submodule
+import P.ArithmeticVariants.ExplicitTowerBounds.AlgebraMap
+import P.ArithmeticVariants.ExplicitTowerBounds.SubmoduleZModAlgebraMap
+import P.ArithmeticVariants.ExplicitTowerBounds.TraceAlgebraMap
+import P.ArithmeticVariants.ExplicitTowerBounds.HspanAdjoin
+import P.ArithmeticVariants.ExplicitTowerBounds.BGtMerge
+
+namespace Arithmetic.PointsImpl
+open Arithmetic.Variants.PointsImpl.HeightTransferCondition_3
+
+theorem finrankMinpolySubmodule : HeightTransferCondition_3 := fun H =>
+  bGtMerge (finrankLinearMap H finrankMinpoly) finrankMinpoly submoduleInProof_200 (hspanAdjoin hspanLinearMap)
+    (traceAlgebraMap algebraMapInProof_48 submoduleZModAlgebraMap finitePlaceMaximalIdeal_2 embeddingToAlgebra)
+
+end Arithmetic.PointsImpl

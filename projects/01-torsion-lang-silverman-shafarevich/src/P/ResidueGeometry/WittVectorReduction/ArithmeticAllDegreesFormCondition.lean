@@ -1,0 +1,9 @@
+import P.ResidueGeometry.WittVectorReduction.PrimeSubfieldCondition
+import P.ResidueGeometry.WittVectorReduction.PrimeSubmoduleSubfieldCondition
+
+noncomputable section
+namespace Arithmetic.AllDegreesForm.ModFibreTransportBotData.IsAlgClosedCharZeroCondition
+
+def ArithmeticAllDegreesFormCondition_16 : Prop := PrimeSubfieldCondition_4 → PrimeSubmoduleSubfieldCondition_2
+
+end Arithmetic.AllDegreesForm.ModFibreTransportBotData.IsAlgClosedCharZeroCondition

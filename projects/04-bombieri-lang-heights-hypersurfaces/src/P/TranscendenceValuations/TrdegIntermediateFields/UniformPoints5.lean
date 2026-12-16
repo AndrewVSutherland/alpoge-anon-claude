@@ -1,0 +1,7 @@
+import P.TranscendenceValuations.TrdegIntermediateFields.RatFuncTrdeg
+import P.TranscendenceValuations.TrdegIntermediateFields.UpCommutatorApply
+set_option autoImplicit false
+
+namespace UniformPoints.EigenvectorsLinearIndependentUnionTheory.C
+theorem uniformPoints (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) : UniformPoints.C.TrdegAdjoinCondition := uniformBoundsDistinct vEqZero
+end UniformPoints.EigenvectorsLinearIndependentUnionTheory.C

@@ -1,0 +1,25 @@
+import P.EffectiveFaltingsCosets.IntegralSpecialisations.ArithmeticEffectiveForm
+import P.EffectiveFaltingsCosets.GroupSchemeLogForms.AbelianSetting2
+import P.EffectiveFaltingsCosets.GroupSchemeLogForms.CorollariesLogCotangent2
+import P.EffectiveFaltingsCosets.GroupSchemeLogForms.ToPointImpl2
+import P.EffectiveFaltingsCosets.GroupSchemeLogForms.Forms
+import P.EffectiveFaltingsCosets.GroupSchemeLogForms.ToMulAdditive
+import P.EffectiveFaltingsCosets.GroupSchemeLogForms.ValuationConditionIff
+import P.EffectiveFaltingsCosets.GroupSchemeLogForms.EmbedsHchart
+import P.EffectiveFaltingsCosets.GroupSchemeLogForms.CutPresentation
+import P.EffectiveFaltingsCosets.GroupSchemeLogForms.MatrixIdentitySpan
+import P.EffectiveFaltingsCosets.GroupSchemeLogForms.InfinitePlaceEqZero
+
+namespace AbelianSetting.GrpOverSpecDomainData
+
+open Corollaries.LogCotangent
+
+theorem embedsHchartIff : GroundNumberFieldCondition_16 :=
+  embedsHchart (baseExistsEqAddOneOfNeZero listsSoundGood) (corollariesLogCotangent_4 originRedHringSecond)
+    (mvPolynomialCast_2 originRedHringSecond derivationRelativeInequalityAt equivFinCard) iffInProof
+
+theorem abelianSetting_4 : GrpOverSpecDomainData.GroundNumberFieldCondition_12 := cutPresentation embedsHchartIff Arithmetic.AckermannBounds.LogCotangentImpl.effectiveFaltingsIffRoot
+
+theorem abelianSetting_3 : GrpOverSpecDomainData.GroundNumberFieldCondition_8 := matrixIdentitySpan embedsHchartIff Arithmetic.AckermannBounds.LogCotangentImpl.abelianSetting_3
+
+end AbelianSetting.GrpOverSpecDomainData

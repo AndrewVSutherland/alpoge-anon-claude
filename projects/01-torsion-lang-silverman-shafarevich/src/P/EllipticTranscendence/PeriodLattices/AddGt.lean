@@ -1,0 +1,14 @@
+import Mathlib
+import P.EllipticTranscendence.PeriodLattices.AlgebraicNumbersHcomap
+import P.EllipticTranscendence.PeriodLattices.AddGt4
+import P.EllipticTranscendence.PeriodLattices.RangeStepCondition
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace JInvariantUnlikelyIntersections.C
+
+theorem addGt_8 : JInvariantUnlikelyIntersections.C.fEqFinrank :=
+  JInvariantUnlikelyIntersections.C.algebraicNumbersHcomap JInvariantUnlikelyIntersections.G.addGt_6 JInvariantUnlikelyIntersections.C.finBasisUniv
+
+end JInvariantUnlikelyIntersections.C

@@ -1,0 +1,13 @@
+import Mathlib
+import P.EllipticTranscendence.IsogenyEstimates.SubmoduleFoldr
+import P.EllipticTranscendence.IsogenyEstimates.SubmoduleSubfield
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace IsogenyEstimates.L
+
+theorem maxSynthPendingDepthInProof_8 : IsogenyEstimates.L.CharZeroAnalyticAtCondition := IsogenyEstimates.L.analyticAtX1Membership IsogenyEstimates.C.submoduleFoldr IsogenyEstimates.C.submoduleFoldr_5 IsogenyEstimates.C.submoduleFoldr_3
+theorem maxSynthPendingDepthInProof_4 : IsogenyEstimates.L.CharZeroAnalyticAtCondition_2 := IsogenyEstimates.L.analyticAtHdiff IsogenyEstimates.C.submoduleFoldr_5 IsogenyEstimates.C.submoduleFoldr_3
+
+end IsogenyEstimates.L

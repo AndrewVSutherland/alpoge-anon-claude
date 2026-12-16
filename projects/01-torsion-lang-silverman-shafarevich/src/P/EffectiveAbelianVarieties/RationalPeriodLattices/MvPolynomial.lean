@@ -1,0 +1,16 @@
+import P.EffectiveAbelianVarieties.RationalPeriodLattices.MvPolynomial2
+import P.EffectiveAbelianVarieties.RationalPeriodLattices.Factorial
+import P.EffectiveAbelianVarieties.RationalPeriodLattices.AddSubgroup
+import P.EffectiveAbelianVarieties.RationalPeriodLattices.MatrixAlgConditionRight
+import P.EffectiveAbelianVarieties.RationalPeriodLattices.DenseExistsComputable
+import P.EffectiveAbelianVarieties.RationalPeriodLattices.LinearIntegral
+import P.EffectiveAbelianVarieties.RationalPeriodLattices.FactorialFunProp
+import P.EffectiveAbelianVarieties.RationalPeriodLattices.AddSubgroup2
+
+namespace ExplicitAbelianVarieties
+
+theorem mvPolynomialInProof_649 : ValuationComputableCondition :=
+  denseExistsComputable factorialFunProp pairingConjugate (unfoldFunProp_2 castNeZeroClosed) linearIntegral
+    (mvPolynomialMatrix_6 mvPolynomialInProof_4)
+
+end ExplicitAbelianVarieties

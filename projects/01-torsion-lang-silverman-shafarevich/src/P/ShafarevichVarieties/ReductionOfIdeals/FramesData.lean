@@ -1,0 +1,15 @@
+import P.ShafarevichVarieties.GeneralTypeCase.CharZeroAdjoinCondition
+import P.ArithmeticHyperbolicity.SpecializationHeights.ArithmeticCondition
+
+open Arithmetic ProjectiveVarieties.B
+
+namespace ProjectiveVarieties.D
+
+structure FramesData : Prop where
+  hMap_262 : CramerGeneratesSolutionsGlobalData → BombieriLang.ValuationSubringValuationCondition_2 → CharZeroValuationSubringCondition_11 → CharZeroAlgebraicIndependent_6 → DerivationAdjoinCondition → DerivationAdjoinCondition_2
+  hMap_255 : CramerGeneratesSolutionsGlobalData → BombieriLang.ValuationSubringValuationCondition_2 → BombieriLang.IsLocalRingValuationSubringCondition → primeAlgebraicNumbers → DerivationMatrixCondition_3
+  framesInProof_8 : CramerGeneratesSolutionsGlobalData → BombieriLang.FramesImpl → CharZeroAdjoinCondition_5 → DerivationMatrixCondition_3 → ProjectiveVarietiesCondition_18
+  arithmeticInProof_163 : BombieriLang.CharZeroIsAlgebraicCondition_2 → CharZeroNumberFieldCondition
+  affineHeightBound_3 : CramerGeneratesSolutionsGlobalData → BombieriLang.CharZeroPolynomialCondition → BombieriLang.MvPolynomialFractionRingCondition → CharZeroIntermediateFieldCondition_18
+
+end ProjectiveVarieties.D

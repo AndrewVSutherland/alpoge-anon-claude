@@ -1,0 +1,8 @@
+import P.SpecialClosureComplexity.AlgebraicDependenceBounds.EvalElimBound
+import P.SpecialClosureComplexity.AlgebraicDependenceBounds.AlgebraicIndependentAlgebraic
+import P.SpecialClosureComplexity.AlgebraicDependenceBounds.SaHomX
+import P.SpecialClosureComplexity.AlgebraicDependenceBounds.OptionEquivLeftOptionEquivLeftCoeffCoeff
+
+set_option autoImplicit false
+
+theorem PureShimura.AlgebraicCoordinates.H.X.conclusionInProof_10 : PureShimura.AlgebraicCoordinates.T2SpaceCondition := PureShimura.AlgebraicCoordinates.H.X.evalElimBound PureShimura.AlgebraicCoordinates.H.F.mvPolynomialEqEval PureShimura.AlgebraicCoordinates.H.F.singleMembershipValuationSubring PureShimura.AlgebraicCoordinates.H.ValuationMapSumLtTheory.algebraicIndependentAlgebraic

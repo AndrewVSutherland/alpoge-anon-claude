@@ -1,0 +1,34 @@
+import P.FixedDegreeWittMethod.InfinitePlaceShapes.HbalancedNeZero
+import P.FixedDegreeWittMethod.InfinitePlaceShapes.ArithmeticFixedDegree
+import P.FixedDegreeWittMethod.InfinitePlaceShapes.MvPolynomial
+import P.FixedDegreeWittMethod.InfinitePlaceShapes.Matrix
+import P.FixedDegreeWittMethod.InfinitePlaceShapes.HmonoMatrix
+import P.FixedDegreeWittMethod.InfinitePlaceShapes.FilterIdentity
+import P.FixedDegreeWittMethod.InfinitePlaceShapes.PowBoundValueNonneg
+import P.FixedDegreeWittMethod.InfinitePlaceShapes.KeyMatrix
+import P.FixedDegreeWittMethod.InfinitePlaceShapes.NotExistsNotLe
+import P.FixedDegreeWittMethod.InfinitePlaceShapes.MulNonnegCastNonneg
+import P.FixedDegreeWittMethod.InfinitePlaceShapes.KeyFieldIdentity
+import P.FixedDegreeWittMethod.InfinitePlaceShapes.HbalancedHmono
+import P.FixedDegreeWittMethod.InfinitePlaceShapes.NeZeroUnfold
+import P.FixedDegreeWittMethod.InfinitePlaceShapes.NeZero
+import P.FixedDegreeWittMethod.InfinitePlaceShapes.HbalancedSubmodule
+import P.FixedDegreeWittMethod.InfinitePlaceShapes.ElimEval
+import P.FixedDegreeWittMethod.InfinitePlaceShapes.BGtHbalanced
+import P.FixedDegreeWittMethod.InfinitePlaceShapes.HshapeHorder
+import P.FixedDegreeWittMethod.InfinitePlaceShapes.NeZeroFinrank
+import P.FixedDegreeWittMethod.InfinitePlaceShapes.Infinit
+import P.FixedDegreeWittMethod.InfinitePlaceShapes.HbalancedHmono2
+import P.FixedDegreeWittMethod.InfinitePlaceShapes.InfinitePlaceFilter
+import P.FixedDegreeWittMethod.InfinitePlaceShapes.FinrankCondition
+import P.FixedDegreeWittMethod.InfinitePlaceShapes.InfinitePlaceKey
+
+namespace Arithmetic.FixedDegree
+
+theorem hcardAevalElimEval : CardConditionLenConditionCondition :=
+  hbalancedNeZero hcardAeval_2 infinitePlaceKind hmonoMatrix filterIdentity_11 powBoundValueNonneg
+    (arithmeticFixedDegree_15 keyMatrix_2 notExistsNotLe mulNonnegCastNonneg keyFieldIdentity hbalancedHmono_2 neZeroUnfold
+      neZeroInProof_8 hbalancedSubmodule elimEval bGtHbalanced hshapeHorder
+      (fun _ => neZeroFinrank) (fun _ => infinit) hbalancedHmono infinitePlaceFilter finrankCondition_2 infinitePlaceKey)
+
+end Arithmetic.FixedDegree

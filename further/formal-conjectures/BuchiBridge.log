@@ -1,0 +1,3 @@
+def FC.Buchi.buchi_problem_statement : Prop :=
+∃ M, 1 ≤ M ∧ FC.Buchi.IsBuchi M
+'BuchiBridge.fc_buchi_problem_of_alpoge' depends on axioms: [propext, Classical.choice, Quot.sound]

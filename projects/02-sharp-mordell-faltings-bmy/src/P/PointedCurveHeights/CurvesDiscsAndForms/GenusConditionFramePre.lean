@@ -1,0 +1,15 @@
+import P.PointedCurveHeights.CurvesDiscsAndForms.GenusCondition3
+import P.PointedCurveHeights.CurvesDiscsAndForms.FinitePlaceCofinite
+import P.PointedCurveHeights.CurvesDiscsAndForms.IsReducedIdeal
+import P.PointedCurveHeights.CurvesDiscsAndForms.AlgebraMapXSubCNeZero
+import P.PointedCurveHeights.SmoothPlaneCurves.HdiscCoprime
+import P.PointedCurveHeights.PointedCurveNormalForms.FramePre
+
+namespace Arithmetic.MilnorWood
+open MarkedCurves.CharZeroIsHomogeneousCondition GenusImpl.NormalForms
+
+theorem genusConditionFramePre : NumberFieldSubalgebraCondition_16 :=
+  posEventuallyCofinite (genusCondition_3 framePre (PlaneCurves.hdiscCoprime framePre)) finitePlaceCofinite
+    isReducedIdeal_3 (MarkedCurves.EqnLocallyOpensToBaseData.algebraMapXSubCNeZero framePre)
+
+end Arithmetic.MilnorWood

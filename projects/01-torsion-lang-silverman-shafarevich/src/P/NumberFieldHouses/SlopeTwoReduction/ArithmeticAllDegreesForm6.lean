@@ -1,0 +1,29 @@
+import P.NumberFieldHouses.SlopeTwoReduction.TransLeHB
+import P.NumberFieldHouses.SlopeTwoReduction.FractionalIdealSpanSingleton
+import P.NumberFieldHouses.SlopeTwoReduction.HconjInfinitePlace
+import P.NumberFieldHouses.SlopeTwoReduction.ExpOneLeExp
+import P.NumberFieldHouses.SlopeTwoReduction.HmonoFinrank
+import P.NumberFieldHouses.SlopeTwoReduction.KeyNull
+import P.NumberFieldHouses.SlopeTwoReduction.MemRestrictSupportIffFinsupp
+import P.NumberFieldHouses.SlopeTwoReduction.AevalRename
+import P.NumberFieldHouses.SlopeTwoReduction.GrpOverAevalX
+import P.NumberFieldHouses.SlopeTwoReduction.MvPolynomialInductionOn
+import P.NumberFieldHouses.SlopeTwoReduction.ZeroLeOneOneMul
+import P.NumberFieldHouses.SlopeTwoReduction.Bottom
+import P.NumberFieldHouses.SlopeTwoReduction.SubfieldInl
+import P.NumberFieldHouses.SlopeTwoReduction.ArithmeticAllDegreesForm
+import P.NumberFieldHouses.SlopeTwoReduction.RenameInlMvPolynomial
+import P.NumberFieldHouses.SlopeTwoReduction.MulNeZeroProdNeZeroIff
+import P.AbcPolynomialMethod.AllDegreesAbc.NumberFieldLogFinrankCondition
+
+namespace Arithmetic.AllDegreesForm.WeightedHomogenization.SizeCondition
+
+theorem hmonoFinrankSubfieldInl (hE : NumberFieldFractionalIdealCondition_5) (hT : NumberFieldLogCondition) : ArithmeticAllDegreesFormCondition_63 :=
+  transLeHB (expOneLeExp (fractionalIdealSpanSingleton hE) hconjInfinitePlace) (hmonoFinrank hT) arithmeticAllDegreesForm_19 renameInlMvPolynomial
+    mulNeZeroProdNeZeroIff_2 (subfieldInl keyNull memRestrictSupportIffFinsupp (zeroLeOneOneMul memRestrictSupportIffFinsupp aevalRename) depIdentityCoeff aevalRename
+      grpOverAevalX mvPolynomialInductionOn_2)
+
+theorem arithmeticAllDegreesForm_68 (hE : NumberFieldFractionalIdealCondition) (hT : NumberFieldLogCondition) : ArithmeticAllDegreesFormCondition_63 :=
+  hmonoFinrankSubfieldInl hE hT
+
+end Arithmetic.AllDegreesForm.WeightedHomogenization.SizeCondition

@@ -1,0 +1,33 @@
+import P.ArithmeticDynamics.UniformPreperiodicity.ProjectiveLine
+import P.ArithmeticDynamics.UniformPreperiodicity.ProjectiveSpace
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.TorsionConjecture
+import P.EllipticTranscendence.UnlikelyIntersections.RamanujanTrdegSum
+import P.TranscendenceValuations.AckermannDegreeBounds.AckMonoRightAck
+import R.BlowupsOfSchemes.EmbeddedResolution.HironakaTheorem
+
+#check @ProjectiveLineBounds.ellipticTorsionPolyBound
+#print axioms ProjectiveLineBounds.ellipticTorsionPolyBound
+#check @ProjectiveLineBounds.heightGapPolyBound
+#print axioms ProjectiveLineBounds.heightGapPolyBound
+#check @ProjectiveLineBounds.preperiodicPolyBound
+#print axioms ProjectiveLineBounds.preperiodicPolyBound
+#check @ProjectiveLineBounds.smallPointsPolyBound
+#print axioms ProjectiveLineBounds.smallPointsPolyBound
+#check @SmallPointsDescent.heightGap
+#print axioms SmallPointsDescent.heightGap
+#check @SmallPointsDescent.small
+#print axioms SmallPointsDescent.small
+#check @SmallPointsDescent.uniform
+#print axioms SmallPointsDescent.uniform
+#check @TorsionPoints.uniformEndRings
+#print axioms TorsionPoints.uniformEndRings
+#check @TorsionPoints.uniformPeriodData
+#print axioms TorsionPoints.uniformPeriodData
+#check @UnlikelyIntersections.ArithmeticCondition_6.ramanujanTrdegSum
+#print axioms UnlikelyIntersections.ArithmeticCondition_6.ramanujanTrdegSum
+#check @SmallPointsDescent.Z.heightGap
+#print axioms SmallPointsDescent.Z.heightGap
+#check @SmallPointsDescent.Z.uniform
+#print axioms SmallPointsDescent.Z.uniform
+#check @FunctorialResolution.strongResolutionOfSingularitiesCharZero
+#print axioms FunctorialResolution.strongResolutionOfSingularitiesCharZero

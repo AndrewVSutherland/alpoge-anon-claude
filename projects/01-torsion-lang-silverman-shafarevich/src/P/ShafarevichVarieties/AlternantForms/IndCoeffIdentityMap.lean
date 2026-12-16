@@ -1,0 +1,9 @@
+import P.ShafarevichVarieties.AlternantForms.DeriveConstantRatioFlowData
+import P.ShafarevichVarieties.NonIsotrivialFamilies.AIdentity
+
+set_option autoImplicit false
+namespace ProjectiveVarieties
+
+theorem indCoeffIdentityMap : SmoothHypersurfaces.NormedAddCommGroupInnerProduct_6 → IsOpenAnalyticOnNhdCondition_2 → MvPolynomialIsHomogeneousCondition_10 := ModelSequenceOfBlowupsCondition.aIdentity
+
+end ProjectiveVarieties

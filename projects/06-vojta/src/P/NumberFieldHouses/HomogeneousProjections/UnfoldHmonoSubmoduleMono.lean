@@ -1,0 +1,15 @@
+import P.NumberFieldHouses.HomogeneousProjections.SubmoduleInProof3Add
+import P.NumberFieldHouses.HomogeneousProjections.CardBound
+import P.NumberFieldHouses.HomogeneousProjections.OutPrime2
+import P.NumberFieldHouses.HomogeneousProjections.MapPowDerivative2
+import P.NumberFieldHouses.HomogeneousProjections.HRPrime2
+import P.NumberFieldHouses.HomogeneousProjections.HmonoHR2
+import P.NumberFieldHouses.HomogeneousProjections.UnfoldHmono2
+
+namespace Arithmetic.IntegralPoints
+
+theorem hmonoHRSubmoduleMono : IsAlgClosedPrimeCondition_2 := hmonoHR D.submoduleMono_3 (outPrime_7 cardBound_35) mapPowDerivative hRPrime
+
+theorem unfoldHmonoSubmoduleMono : IsAlgClosedPrimeCondition_7 := unfoldHmono_2 D.submoduleMono_3
+
+end Arithmetic.IntegralPoints

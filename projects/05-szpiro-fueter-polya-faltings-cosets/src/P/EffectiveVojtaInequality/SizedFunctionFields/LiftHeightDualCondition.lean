@@ -1,0 +1,50 @@
+module
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.GateEtale
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.Arithmetic2
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.SumSmulDerivationApply
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.DualLoc
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.HunitNotLt
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.FiniteDimensionalIffFg
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.Derivation
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.MatrixElim
+public import P.EffectiveVojtaInequality.UltrafilterFrames.IntermediateField
+public import P.EffectiveVojtaInequality.UltrafilterFrames.MvPolynomialAeval
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.Matrix
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.MvPolynomial
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.PolynomialMvPolynomialCondition
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.MvPolynomialAeval
+public import P.EffectiveVojtaInequality.UltrafilterFrames.LogMax
+public import P.EffectiveVojtaInequality.SizedFunctionFields.RingHomKer
+public import P.EffectiveVojtaInequality.SizedFunctionFields.AevalIff
+public import P.EffectiveVojtaInequality.SizedFunctionFields.HGGHcard
+public import P.EffectiveVojtaInequality.SizedFunctionFields.HzeroDerivation
+public import P.EffectiveVojtaInequality.SizedFunctionFields.LiftCondition
+public import P.EffectiveVojtaInequality.SizedFunctionFields.LiftCondition9
+public import P.EffectiveVojtaInequality.SizedFunctionFields.LiftCondition4
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.LiftCondition
+public import P.EffectiveVojtaInequality.SizedFunctionFields.LiftCondition7
+public import P.EffectiveVojtaInequality.SizedFunctionFields.LiftCondition8
+public import P.EffectiveVojtaInequality.SizedFunctionFields.LiftCondition5
+public import P.EffectiveVojtaInequality.SizedFunctionFields.HGGBGt
+public import P.EffectiveVojtaInequality.SizedFunctionFields.LiftCondition6
+public import P.EffectiveVojtaInequality.SizedFunctionFields.LiftCondition3
+public import P.EffectiveVojtaInequality.SizedFunctionFields.LiftCondition2
+public import P.EffectiveVojtaInequality.SizedFunctionFields.CompareBGt
+public import P.EffectiveVojtaInequality.SizedFunctionFields.BasisBGt
+
+@[expose] public section
+
+namespace Arithmetic.Variants.LogDerivativeLemmas.Field
+open Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveForm.Field
+
+theorem liftHeightDualCondition (height : LiftCardConditionCondition_2) (tangent : LiftCardConditionCondition_3) : ModelConditionCondition_6 :=
+  liftHeight_2 DerivationCharZeroTheory.dualCondition DerivationCharZeroTheory.mvPolynomialAeval DerivationCharZeroTheory.intermediateFieldAdjoin
+    (DerivationCharZeroTheory.placeMatrix (DerivationCharZeroTheory.dualLoc DerivationCharZeroTheory.mvPolynomialAeval DerivationCharZeroTheory.hunitNotLt
+      DerivationCharZeroTheory.finiteDimensionalIffFg DerivationCharZeroTheory.injectiveAeval))
+    DerivationCharZeroTheory.matrixElim_2 MvPolynomialPolynomialRootClsData.leRflMatrix MvPolynomialPolynomialRootClsData.unfoldMvPolynomial MvPolynomialPolynomialRootClsData.unfoldHunit
+    MvPolynomialPolynomialRootClsData.mvPolynomialAeval_6 CharZeroCondition.absoluteValueLogMax height tangent ringHomKer aevalIff_11 hGGHcard
+    hzeroDerivation liftCondition_2 liftCondition liftCondition_10 liftCondition_3 liftCondition_8
+    liftCondition_12 liftCondition_11 hGGBGt liftCondition_6 liftCondition_5 liftCondition_7
+    compareBGt basisBGt
+
+end Arithmetic.Variants.LogDerivativeLemmas.Field

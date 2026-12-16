@@ -1,0 +1,14 @@
+import P.ResidueGeometry.FibreBounds.Matrix2
+import P.ResidueGeometry.FibreBounds.ExtIff
+import P.ResidueGeometry.FibreBounds.DistDistTriangle
+import P.ResidueGeometry.FibreBounds.InjInjective
+import P.ResidueGeometry.FibreBounds.InjectiveZMod
+import P.ResidueGeometry.FibreBounds.HunitDist
+
+namespace Arithmetic.AllDegreesForm
+
+theorem hunitDistKeyMatrix : PrimeNeZeroCondition_50 :=
+  ModFibreTransportBotData.InnerProductAndFibreBounds.hunitDist ModFibreTransportBotData.InnerProductAndFibreBounds.isUnitNeg ModFibreTransportBotData.InnerProductAndFibreBounds.keyMatrix ModFibreTransportBotData.InnerProductAndFibreBounds.distDistTriangle
+    ModFibreTransportBotData.InnerProductAndFibreBounds.injInjective_3 ModFibreTransportBotData.InnerProductAndFibreBounds.injectiveZMod_4
+
+end Arithmetic.AllDegreesForm

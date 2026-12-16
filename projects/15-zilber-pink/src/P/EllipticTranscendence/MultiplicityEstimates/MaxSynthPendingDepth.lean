@@ -1,0 +1,12 @@
+import Mathlib
+import P.EllipticTranscendence.MultiplicityEstimates.IsAdmissible
+import P.EllipticTranscendence.MultiplicityEstimates.MvPolynomialAeval
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace IsogenyEstimates.TranscendenceMethod
+
+theorem maxSynthPendingDepthInProof_20 : Z.MvPolynomialIdealCondition_8 := eqZeroOrPosSig latticeConditionZeroSmul
+
+end IsogenyEstimates.TranscendenceMethod

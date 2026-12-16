@@ -1,0 +1,121 @@
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.TsubToGrp
+import P.EffectiveAbelianVarieties.CoordinateChartHeights.NumberFieldDimCondition
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.MapDomainEqDegree
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.AdjugateSmulMul
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.LinearIndependentMemSubmodule
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.CenterInvariant3
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.CenterInvariant
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.CharpolyToMatrix
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.PullbackEqWhisker
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.ToGrpOfAdd
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.StarStarStar
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.RankLeMinpoly
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.Box
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.CoreNum
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.TorsionPoints3
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.LieSubalgebraLieDef
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.BlockDiagonalBlockDiagonalApply
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.SqComm
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.DetEqFromCols
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.OneDivPosFactorialPos
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.Comp2
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.AdjInlInr
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.NatDegreeNeEval
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.Filter
+import P.PureShimuraVarieties.SymplecticEmbeddings.BlockDiagonalSubmatrixMulEquiv
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.DimEqDim
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.RootMultiplicityEqD
+import P.SiegelSubdomainBounds.SiegelReductionTheory.ToRTrace
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.OfAddTorsion
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.CenterInvariant2
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.SubringMatrix
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.MapsToIdentity
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.MNePolynomial
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.Submodule
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.AvgFromBlocks
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.TransposeMulMatrix
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.Rel
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.FinrankBound
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.Low
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.Comp
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.TorsionPoints
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.FromBlocksMultiplyFromBlocks
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.CenterInvariant4
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.FHf
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.TorsionPoints4
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.FromBlocksIntCastSurjective
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.Pre
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.TorsionPoints2
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.DegreeOfEqMinpoly2
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.ToGrp
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.AMemSubmodule
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.DegreeOfEqMinpoly
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.MulCoePNat
+
+set_option autoImplicit false
+namespace TorsionPoints
+
+theorem torsionPointsHImageDisjoint_5 : EvalDetLogCondition := P.torsionPoints_4
+theorem torsionPointsHImageDisjoint_2 : IsSaturatedAddSubmonoidCondition := P.torsionPoints_11 torsionPointsHImageDisjoint_5
+theorem torsionPointsHImageDisjoint_3 : AddSubmonoidOneCondition_2 := P.torsionPoints_14 torsionPointsHImageDisjoint_5 torsionPointsHImageDisjoint_2
+theorem torsionPointsHImageDisjoint : OneTraceCondition := P.countableLeIntermediateField torsionPointsHImageDisjoint_5
+theorem torsionPointsHImageDisjoint_6 : LamSurjectiveCondition := P.affineHeightLeAdd torsionPointsHImageDisjoint_5 torsionPointsHImageDisjoint_2 torsionPointsHImageDisjoint
+theorem torsionPointsHImageDisjoint_4 : OneStabCondition := P.torsionPoints_9 torsionPointsHImageDisjoint_5
+theorem hImageDisjoint_3 : hImageDisjoint := P.centerInvariant torsionPointsHImageDisjoint_4
+theorem adjoinMembershipTor_2 : AddSubmonoidOneCondition := P.tendstoLeSub torsionPointsHImageDisjoint_5 torsionPointsHImageDisjoint_2 torsionPointsHImageDisjoint
+theorem adjoinMembershipTor : MvPolynomialCardCondition_6 := P.adjoinMembership_2 torsionPointsHImageDisjoint_2 torsionPointsHImageDisjoint
+theorem torEvalDistinct : TorsionPointsIsOfFinAddOrder := P.tor
+theorem evalDistinctTorsionPoints : GeneralTypeIsAlgebraicCondition := P.intermediateFieldGt torsionPointsHImageDisjoint_4
+theorem evalDistinctTorsionPoints_2 : OneSubCondition := P.evalDistinct
+theorem torsionPointsPolynomialIdentity : MatrixPosDefCondition_10 := P.torsionPoints_2
+theorem polynomialIdentityCardDistinct : MatrixAddSubgroupCondition_2 := P.adjInlInr
+theorem polynomialIdentityCardDistinct_2 : SubmoduleIsHomogeneousCondition := P.polynomialIdentity torsionPointsPolynomialIdentity
+theorem cardDistinctGen : PlaceGenusCondition := P.cardDistinct torsionPointsHImageDisjoint_2 torsionPointsHImageDisjoint polynomialIdentityCardDistinct
+theorem genAckBound : SubfieldSubringCondition := P.gen
+theorem ackBoundValuationIdentity : PrimrecPrimrecRelCondition_2 := P.ackBound
+theorem valuationIdentity_63 : ContainsSpecialLinearCardCondition_2 := P.topEqAlg torsionPointsHImageDisjoint_2 polynomialIdentityCardDistinct_2 cardDistinctGen genAckBound ackBoundValuationIdentity
+theorem valuationIdentityRel : SubsemiringDepCondition := P.metricStrictBound
+theorem valuationIdentityRel_2 : BasisIntermediateFieldCondition := P.valuationIdentity torsionPointsHImageDisjoint_2 torsionPointsHImageDisjoint polynomialIdentityCardDistinct_2 polynomialIdentityCardDistinct valuationIdentityRel ackBoundValuationIdentity
+theorem relSpanIdentity_3 : BinaryPolynomialTopCondition := P.logLeFinrank
+theorem relSpanIdentity_4 : NumberFieldMulVecCondition := P.linearIndependentMemSubmodule
+theorem relSpanIdentity_2 : MatrixSubgroupCondition := P.leRflSubMembership ackBoundValuationIdentity
+theorem relSpanIdentity : MvPolynomialCardCondition := P.rel
+theorem spanIdentityIsHomogeneous : ContainsSpecialLinearMinpoly := P.spanIdentity_17 relSpanIdentity ackBoundValuationIdentity
+theorem isHomogeneousTorsionPoints : MatrixContainsSpecialLinearCondition := P.continuousLinearMapProj torsionPointsHImageDisjoint ackBoundValuationIdentity
+theorem isHomogeneousTorsionPoints_2 : MatrixCondition_40 := P.isHomogeneousInProof_18
+theorem torsionPointsMatrixIdentity_2 : MatrixCoreCondition := P.torsionPoints polynomialIdentityCardDistinct_2 isHomogeneousTorsionPoints cardDistinctGen genAckBound isHomogeneousTorsionPoints_2 ackBoundValuationIdentity
+theorem torsionPointsMatrixIdentity_3 : SnocLastCondition := P.rootMultiplicityEqD
+theorem torsionPointsMatrixIdentity : GrpOverCondition_3 := P.torsionPoints_23
+theorem torsionPointsMatrixIdentity_4 : SnocLastCondition_2 := P.torsionPoints_20 torsionPointsHImageDisjoint_5
+theorem matrixIdentityCoefficientNorm : ElimInrGroundCondition := P.matrixIdentity_63 torsionPointsHImageDisjoint_5 (SiegelZilberPink.coefficientNormInProof_7 ⟨⟩)
+theorem detIdentityFinrankBound : ContainsSpecialLinearNcardCondition := P.detIdentity_2
+theorem finrankBoundCMFieldProperties_2 : LieFinrankCondition := P.up
+theorem finrankBoundCMFieldProperties : MvPolynomialExpCondition := P.finrankBound
+theorem cMFieldProperties_12 : AlgebraicMatrixCondition_2 := P.tendstoGtHyperfilter
+theorem cMFieldProperties_13 : AlgebraicMatrixCondition := P.torsionPoints_24
+theorem cMFieldPropertiesCardCondition : ElimInrFrameCondition_2 := P.torsionPoints_17
+theorem cMFieldPropertiesCardCondition_2 : ElimInrFrameCondition_7 := P.logbPrime
+theorem cMFieldPropertiesCardCondition_3 : ElimInrFrameCondition_5 := P.torsionPoints_25
+theorem cmFieldProperties : CMFieldProperties := P.aMemSubmodule
+theorem cardCondition_59 : ElimInrFrameCondition_3 := P.torsionPoints_21 cmFieldProperties
+theorem cardCondition_57 : MatrixIsHomogeneousCondition := P.vEqZero torsionPointsHImageDisjoint_5
+theorem cardConditionCardMembership : MvPolynomialTotalDegreeCondition_3 := P.mNePolynomial torsionPointsHImageDisjoint_5
+theorem cardCondition_26 : CardCondition_2 := P.natDegreeNeEval
+theorem cardConditionCardMembership_2 : ValuationSubringIdealCondition_5 := P.inlEqMvPolynomial torsionPointsHImageDisjoint_5 cardCondition_26
+theorem cardConditionCardMembership_4 : ElimInrFrameCondition_6 := P.torsionPoints_18 torsionPointsHImageDisjoint_5 cardCondition_26
+theorem cardConditionCardMembership_3 : ElimInrFrameCondition_4 := P.torsionPoints_22 cardCondition_26
+theorem cardMembershipValuationIdentity : ElimInrFrameCondition_8 := P.dimEqDim torsionPointsHImageDisjoint_5
+theorem cardMembershipValuationIdentity_2 : AnalyticOnNhdMapsToCondition := P.mapsToIdentity
+theorem cardMembership : SubmoduleMatrixFrameData := ⟨torsionPointsHImageDisjoint_2, torsionPointsHImageDisjoint_3, torsionPointsHImageDisjoint_6, hImageDisjoint_3, adjoinMembershipTor_2, adjoinMembershipTor, torEvalDistinct, evalDistinctTorsionPoints, evalDistinctTorsionPoints_2, valuationIdentity_63,
+  valuationIdentityRel_2, ackBoundValuationIdentity, relSpanIdentity_2, spanIdentityIsHomogeneous, isHomogeneousTorsionPoints, torsionPointsMatrixIdentity_2, torsionPointsMatrixIdentity_3, torsionPointsMatrixIdentity, torsionPointsMatrixIdentity_4, matrixIdentityCoefficientNorm⟩
+theorem sumMemSubmodule_2 : TopGoodCutEqnData := ⟨submoduleCondition_24 cardMembership, ackBoundValuationIdentity, relSpanIdentity_3, relSpanIdentity_4, detIdentityFinrankBound, cardCondition_57, cardConditionCardMembership, cardConditionCardMembership_2, cardConditionCardMembership_4, finrankBoundCMFieldProperties_2, cardConditionCardMembership_3,
+  cardMembershipValuationIdentity, finrankBoundCMFieldProperties, cardMembershipValuationIdentity_2, cMFieldProperties_12, cMFieldProperties_13, cMFieldPropertiesCardCondition, cMFieldPropertiesCardCondition_2, cMFieldPropertiesCardCondition_3, cardCondition_59⟩
+
+theorem uniformEndRings : UniformEndRings := eqZeroOrPosZeroLe sumMemSubmodule_2
+theorem uniformPeriodData : UniformPeriodData := eqZeroOrPosZeroLe_2 sumMemSubmodule_2
+theorem uniformGaloisIsogenyBounds : UniformGaloisIsogenyBounds := goodFactorialBound sumMemSubmodule_2
+theorem abelianSettingGtTrue (g : ℕ) : AbelianSetting.GroundNumberFieldCondition_6 g fun _ => True :=
+  let ⟨K, n, X, _, _, _, _, _, _, d, _⟩ := ExplicitAbelianVarieties.keyFiniteEmpty g
+  ⟨K, n, ⟨@CategoryTheory.Grp.mk _ _ _ X.X X.grp, X.proper, X.integral⟩, d, trivial⟩
+
+end TorsionPoints

@@ -1,0 +1,18 @@
+import P.EffectiveAbelianVarieties.EtaleCoordinates.FoundationsLemmas
+import P.EffectiveAbelianVarieties.EtaleCoordinates.AlgSmulPointsData
+import P.EffectiveAbelianVarieties.EtaleCoordinates.ProductMapOfId
+import P.EffectiveAbelianVarieties.EtaleCoordinates.RangeIdentity
+import P.EffectiveAbelianVarieties.EtaleCoordinates.MvPolynomialEqAeval
+import P.EffectiveAbelianVarieties.EtaleCoordinates.OpensDimCondition
+import P.EffectiveAbelianVarieties.ComplexTori.AllData
+import P.EffectiveAbelianVarieties.EtaleCoordinates.ToMulProductMap
+import P.EffectiveAbelianVarieties.EtaleCoordinates.EtaleCoordinates
+
+namespace AllData
+
+open AlgebraicNumberSetting Filter Topology CategoryTheory AlgebraicGeometry Limits MulLeProductMapTheory OpenPartialHomeomorphClosedPointTheory Matrix TensorProduct hSubmoduleZModEqLeAddLeft
+open Algebra.TensorProduct (productMap includeLeft includeRight)
+
+theorem allData_3 : OpensDimCondition_2 := fun _ _ _ _ _ τ _ h => (hSubmoduleZModEqLeAddLeft.rangeEqIdeal h).2.1 τ
+
+end AllData

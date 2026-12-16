@@ -1,0 +1,29 @@
+import P.CurvesOverFunctionFields.CurveUltraproducts.ValDual
+import P.CurvesOverFunctionFields.CurveUltraproducts.IntermediateField
+import P.CurvesOverFunctionFields.CurveUltraproducts.Frame
+import P.CurvesOverFunctionFields.CurveUltraproducts.UnfoldIndep
+import P.CurvesOverFunctionFields.CurveUltraproducts.ValuationSubring
+import P.CurvesOverFunctionFields.CurveUltraproducts.SubfieldToSubfield
+import P.CurvesOverFunctionFields.CurveUltraproducts.MapRangeMax
+import P.CurvesOverFunctionFields.CurveUltraproducts.RootSharpMordellConjecture2
+import P.CurvesOverFunctionFields.CurveUltraproducts.HSingHcoverAdm
+import P.CurvesOverFunctionFields.CurveUltraproducts.IsDivisorialValuationCondition
+import P.CurvesOverFunctionFields.CurveUltraproducts.FilterUpwardsOrd
+import P.CurvesOverFunctionFields.CurveUltraproducts.DegGenus
+import P.CurvesOverFunctionFields.CurveUltraproducts.Place
+import P.CurvesOverFunctionFields.CurveUltraproducts.Injective
+import P.CurvesOverFunctionFields.CurveUltraproducts.OneLeValuation
+import P.CurvesOverFunctionFields.CurveUltraproducts.HbasisInrConst
+import P.CurvesOverFunctionFields.CurveUltraproducts.IdealMvPolynomial
+import P.CurvesOverFunctionFields.CurveUltraproducts.RootSharpMordellConjecture
+import P.CurvesOverFunctionFields.CurveUltraproducts.ToAlgebraAlgebraMap
+
+namespace Arithmetic.Parshin.UnivFilterCondition
+
+open FunctionFieldCurves
+
+theorem bGt : CardInjectiveSupportMonomialPrimes → NodalReduction.FramePlaceCondition → Val.ModelCondition → ModelCondition :=
+  valDual elimHchain logHcard unfoldIndep placeFilterUpwards subfieldToSubfield placeInfinite rootSharpMordellConjecture_6 hSingHcoverAdm hspanAlgebraMap
+    filterUpwardsOrd degGenus placeInProof_6 injectiveInProof_131 arithmeticInProof_116 hbasisInrConst mvPolynomialInProof_283 rootSharpMordellConjecture_7 toAlgebraAlgebraMap
+
+end Arithmetic.Parshin.UnivFilterCondition

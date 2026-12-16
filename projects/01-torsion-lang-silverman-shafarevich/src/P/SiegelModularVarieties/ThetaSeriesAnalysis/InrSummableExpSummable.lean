@@ -1,0 +1,27 @@
+import P.SiegelModularVarieties.AnalyticGerms.SubmonoidValuePos
+import P.EllipticTranscendence.PfaffianZeroCounting.IdealIffMono
+import P.SiegelModularVarieties.SiegelSpaceAction.MulIdentityOfReal
+import P.SiegelModularVarieties.SiegelSpaceAction.SymOfApply
+import P.SiegelModularVarieties.SiegelSpaceAction.SymPosDef
+import P.SiegelModularVarieties.ThetaSeriesAnalysis.ExpSummable
+import P.SiegelModularVarieties.ThetaSeriesAnalysis.SymGtSymDistinct
+import P.SiegelModularVarieties.EtaleCoordinates.InrSummable
+import P.EllipticTranscendence.UnlikelyIntersections.OutMvPolynomialMap
+import P.EllipticTranscendence.UnlikelyIntersections.Split
+import P.EllipticTranscendence.UnlikelyIntersections.AwayLeadingCoeff
+import P.EllipticTranscendence.UnlikelyIntersections.HpOut
+import P.EllipticTranscendence.UnlikelyIntersections.InrSummableExpSummable
+
+set_option autoImplicit false
+namespace SiegelOptimalBounds.C
+
+theorem cardMembershipAlg : ModularOptimalSubvarieties.SubmoduleCardCondition_6 :=
+  have h := MaxSynthPendingDepthDifferentiableTheory.ArithmeticCondition_6.cardMembership
+  ModularOptimalSubvarieties.inrSummableExpSummable h.alg (ModularOptimalSubvarieties.hpOut h.alg h.reg) (ModularOptimalSubvarieties.outMvPolynomialMap h.alg
+    (h.hyp h.alg (h.degreeEqPow h.alg (h.step h.alg h.exit h.lan)) h.det h.reg) (ModularOptimalSubvarieties.relLiftMap ModularOptimalSubvarieties.genSubmodule ModularOptimalSubvarieties.liftInProof_9))
+
+theorem inrSummableExpSummable : BinaryPolynomialTopCondition :=
+  submonoidValuePos BallEvalCondition_2.idealIffMono cardMembershipAlg (SiegelModularVarieties.SequenceOfBlowupsCondition.inrSummable (SiegelModularVarieties.SequenceOfBlowupsCondition.symGtSymDistinct SiegelModularVarieties.SequenceOfBlowupsCondition.expSummable))
+    (SiegelModularVarieties.SequenceOfBlowupsCondition.symPosDef SiegelModularVarieties.SequenceOfBlowupsCondition.hfInProof SiegelModularVarieties.SequenceOfBlowupsCondition.mulIdentityOfReal SiegelModularVarieties.SequenceOfBlowupsCondition.symOfApply)
+
+end SiegelOptimalBounds.C

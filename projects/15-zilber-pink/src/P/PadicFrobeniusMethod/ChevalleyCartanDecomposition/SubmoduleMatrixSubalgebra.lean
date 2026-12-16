@@ -1,0 +1,13 @@
+import P.PadicFrobeniusMethod.ChevalleyCartanDecomposition.TwoToSubring
+import P.PadicFrobeniusMethod.ChevalleyCartanDecomposition.Subring
+import P.PadicFrobeniusMethod.ChevalleyCartanDecomposition.UnitStd
+import P.PadicFrobeniusMethod.ChevalleyCartanDecomposition.Nonnegative
+import P.PadicFrobeniusMethod.ChevalleyCartanDecomposition.ScalarColumnImage
+import P.PadicFrobeniusMethod.ChevalleyCartanDecomposition.SubalgebraSubmoduleMatrix
+namespace PureShimura.ChevalleyGroups
+theorem submoduleMatrixSubalgebra_2 : SSImpl := endIsSemisimpleOfSquarefreeAevalEq topCastZero
+theorem submoduleMatrixSubalgebra : IdealValuationSubringCondition := subsemiringDepEqMul topCastZero
+theorem smoothHypersurfacesLam : ForAllDataIsLocalRingCondition := lamGtAdd_3 topCastZero
+theorem submoduleMatrixSubalgebra_3 : ToMonoidHomUnderTheory.DifferentiableAnalyticAtCondition := aevalIffLeSelfAdd Decompositions.aevalIffImp
+theorem submoduleMatrixSubalgebra_4 : ToMonoidHomUnderTheory.SubalgebraForAllDataCondition := subgroupLeSelfAdd Decompositions.subalgebraSubmoduleMatrix_2
+end PureShimura.ChevalleyGroups

@@ -1,0 +1,9 @@
+import P.PointedCurveHeights.CurvesDiscsAndForms.HeightConjectureIffRoot2
+import P.PointedCurveHeights.CurvesDiscsAndForms.DivisorForms
+import P.PointedCurveHeights.FamilyHeightBounds.SubmoduleSubfield
+
+namespace Arithmetic.SmoothCurve
+
+theorem divisorForms : DivisorForms := twoLines submoduleSubfield_17 submoduleSubfield_26 rootInProof
+
+end Arithmetic.SmoothCurve

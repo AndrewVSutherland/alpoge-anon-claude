@@ -1,0 +1,13 @@
+module
+
+public import P.WittLinearExtension.ModuleRealization.PrimeSubfieldCondition
+public import P.WittLinearExtension.ModuleRealization.PrimeSubmoduleSubfieldCondition
+
+@[expose] public section
+
+noncomputable section
+namespace ArtinLSeries.WittLinearExtension.ModuleRealization.IsAlgClosedCharZeroCondition
+
+def ArithmeticAllDegreesFormCondition_16 : Prop := PrimeSubfieldCondition_4 → PrimeSubmoduleSubfieldCondition_2
+
+end ArtinLSeries.WittLinearExtension.ModuleRealization.IsAlgClosedCharZeroCondition

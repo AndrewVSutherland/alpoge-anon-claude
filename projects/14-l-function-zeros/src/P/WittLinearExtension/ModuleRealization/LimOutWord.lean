@@ -1,0 +1,27 @@
+module
+
+public import P.WittLinearExtension.ModuleRealization.LimUniq
+public import P.WittLinearExtension.ModuleRealization.SuccWittVector
+public import P.WittLinearExtension.ModuleRealization.SubZeroLeAntisymm
+public import P.WittLinearExtension.ModuleRealization.AevalIdentityTop
+public import P.WittLinearExtension.ModuleRealization.LimOut
+public import P.WittLinearExtension.ModuleRealization.SubmoduleSubfieldSubfield
+public import P.WittLinearExtension.ModuleRealization.WordSubAddSubCancel
+public import P.WittLinearExtension.ModuleRealization.ZModSubmoduleSubfield
+public import P.WittLinearExtension.ModuleRealization.OverLineLaw
+public import P.WittLinearExtension.ModuleRealization.LimCancel
+public import P.WittLinearExtension.ModuleRealization.SumSingleMapFinsuppSum
+public import P.WittLinearExtension.ModuleRealization.SubtypeLinearEquiv
+public import P.WittLinearExtension.ModuleRealization.CommSubgroupSub
+public import P.WittLinearExtension.ModuleRealization.DifferentiableOnIccCondition
+
+@[expose] public section
+
+namespace ArtinLSeries.WittLinearExtension
+open ModuleRealization ModuleRealization.IsAlgClosedCharZeroCondition
+
+theorem limOutWord : ArithmeticAllDegreesFormCondition_17 :=
+  limUniq succWittVector subZeroLeAntisymm aevalIdentityTop limOut supportToList_2 wordInProof_3 zModSubmoduleSubfield overLineLaw limCancel
+    inlInProof_23 subtypeLinearEquiv commSubgroupSub hclosureHcong
+
+end ArtinLSeries.WittLinearExtension

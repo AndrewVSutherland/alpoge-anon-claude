@@ -1,0 +1,4 @@
+import P.EffectiveAbelianVarieties.QExpansionSystems.FoundationsLemmas
+import P.FaltingsHeightBounds.ThetaMapInjectivity.ArithmeticAbelianHeightsCondition3
+import P.FaltingsHeightBounds.UniformThetaLevel.ArithmeticAbelianHeightsCondition2
+import P.FaltingsHeightBounds.UniformThetaLevel.LcmCondition

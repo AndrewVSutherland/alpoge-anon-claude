@@ -1,0 +1,53 @@
+module
+public import P.AbcRelativeForms.EtaleCharts.HyPowerSeries
+public import P.AbcRelativeForms.EtaleCharts.FactorialBoundFactorial
+public import P.AbcRelativeForms.TaylorHenselLifting.Multiset
+public import P.AbcRelativeForms.TaylorHenselLifting.MatrixIsLowerTriangular
+public import P.AbcRelativeForms.TaylorHenselLifting.ExistsLift
+public import P.AbcRelativeForms.TaylorHenselLifting.PowerSeriesCoeff
+public import P.AbcRelativeForms.TaylorHenselLifting.HunitOrder
+public import P.AbcRelativeForms.TaylorHenselLifting.SubNeZeroPos
+public import P.AbcRelativeForms.TaylorHenselLifting.HasseDerivEval
+public import P.AbcRelativeForms.TaylorHenselLifting.MaxLeMaxLeRfl
+public import P.AbcRelativeForms.TaylorHenselLifting.PosMulNeZero
+public import P.AbcRelativeForms.TaylorHenselLifting.RangeHGdef
+public import P.AbcRelativeForms.TaylorHenselLifting.MaxFactorial
+public import P.AbcRelativeForms.TaylorHenselLifting.HunitPowerSeries
+public import P.AbcRelativeForms.TaylorHenselLifting.PosPowerSeries
+public import P.AbcRelativeForms.TowerExponentBounds.PowerSeriesDualNumber
+public import P.AbcRelativeForms.PlaceDeformations.AbsoluteValue
+public import P.AbcRelativeForms.PlaceDeformations.FIdentity
+public import P.AbcRelativeForms.PlaceDeformations.PowerSeriesDualNumber
+public import P.AbcRelativeForms.PlaceDeformations.HrowsMatrix
+public import P.AbcRelativeForms.PlaceDeformations.ArithmeticOne
+public import P.AbcRelativeForms.PlaceDeformations.MatrixDetMul
+public import P.AbcRelativeForms.PlaceDeformations.ValuationIdentityEquiv
+public import P.AbcRelativeForms.FinitePlaceNorms.HtermEquiv
+public import P.AbcRelativeForms.PadicValuations.AbsoluteValue
+public import P.AbcRelativeForms.PlaceDeformations.HrowsValuationIdentity
+public import P.AbcRelativeForms.PlaceDeformations.PrimePadicValNat
+public import P.AbcRelativeForms.PlaceDeformations.MapNeZeroSubNeZero
+public import P.AbcRelativeForms.PlaceDeformations.MapNeZeroSubNeZero2
+public import P.AbcRelativeForms.PlaceDeformations.AlgebraicClosureIsAlgClosed
+public import P.AbcRelativeForms.PlaceDeformations.FinrankPosFintypeCardLeFinran
+public import P.AbcRelativeForms.PlaceDeformations.MvPolynomialFactorial
+public import P.AbcRelativeForms.PadicValuations.NormNormNeZeroIff
+public import P.AbcRelativeForms.PadicValuations.HeightOneSpectrum
+public import P.AbcRelativeForms.PadicValuations.FinrankFinrankPos
+public import P.AbcRelativeForms.PadicValuations.ValuationValuationIdentity
+
+@[expose] public section
+
+namespace Arithmetic.Variants.Toolkit.SymbolBound
+open Arithmetic.One Arithmetic.WittVectorMethod.NumberFieldSide
+
+theorem rangeCoeff_2 : MvPolynomialEffectiveFormCondition :=
+  rootsInProof_3 hyPowerSeries factorialBoundFactorial hcritDerivative matrixIsLowerTriangular powerSeries_10
+    (boundMax powerSeriesCoeff_2 hunitOrder subNeZeroPos hasseDerivEval maxLeMaxLeRfl posMulNeZero rangeHGdef maxFactorial_4
+      hunitPowerSeries posPowerSeries)
+    lmulCharpolyPowerSeries (fIdentityArithmetic isNontrivialInProof fIdentity_16) algebraicClosureArithmetic hrowsMatrix
+    (linearPlace ⟨arithmeticOne_5, matrixDetMul, valuationIdentityEquiv, htermEquiv, oneLtFinrankPos, hrowsValuationIdentity, primePadicValNat, mapNeZeroSubNeZero_2,
+      mapNeZeroSubNeZero, algebraicClosureIsAlgClosed, finrankPosFintypeCardLeFinran⟩ normNormNeZeroIff_2 toRingHomToAlgebra finrankFinrankPos_19 finrankCastPos_4)
+    mvPolynomialFactorial
+
+end Arithmetic.Variants.Toolkit.SymbolBound

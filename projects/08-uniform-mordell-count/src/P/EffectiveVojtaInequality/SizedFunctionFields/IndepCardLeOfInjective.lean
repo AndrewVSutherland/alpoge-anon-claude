@@ -1,0 +1,2 @@
+module
+public import P.EffectiveVojtaInequality.SizeArithmetic.AlgebraMapIdentity

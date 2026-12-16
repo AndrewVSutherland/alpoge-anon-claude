@@ -1,0 +1,17 @@
+module
+public import P.ArithmeticVariants.EtaleCoordinateSystems.Subst
+public import P.ArithmeticVariants.EtaleCoordinateSystems.MatrixAeval
+public import P.ArithmeticVariants.EtaleCoordinateSystems.Equations
+public import P.ArithmeticVariants.EtaleCoordinateSystems.PointFractionRing
+public import P.ArithmeticVariants.EtaleCoordinateSystems.HdownHlift
+
+@[expose] public section
+
+noncomputable section
+namespace Arithmetic.V.EffectiveLogDerivatives.TopologicalSpaceENNRealCondition
+open Arithmetic.Variants.LogDerivativeLemmas.RenameSubfieldTheory
+
+theorem hdownHliftIdealSpan : CharZeroPointCondition :=
+  hdownHlift matrixAeval_3 idealSpan_8 injectiveFractionRing
+
+end Arithmetic.V.EffectiveLogDerivatives.TopologicalSpaceENNRealCondition

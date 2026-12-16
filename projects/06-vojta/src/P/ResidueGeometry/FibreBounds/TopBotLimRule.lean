@@ -1,0 +1,18 @@
+import P.ResidueGeometry.FibreBounds.TopBot2
+import P.ResidueGeometry.FibreBounds.TopBot5
+import P.ResidueGeometry.FibreBounds.TopBot3
+import P.ResidueGeometry.FibreBounds.Matrix
+import P.ResidueGeometry.FibreBounds.HframeBot
+import P.ResidueGeometry.FibreBounds.LimRule
+import P.ResidueGeometry.FibreBounds.SubmoduleZModCondition
+import P.ResidueGeometry.FibreBounds.AddEqMin
+import P.ResidueGeometry.WittVectorReduction.Subfield
+
+namespace Arithmetic.AllDegreesForm
+
+theorem topBotLimRule : PrimeNeZeroCondition_28 :=
+  ModFibreTransportBotData.InnerProductAndFibreBounds.topBot_15 ModFibreTransportBotData.InnerProductAndFibreBounds.topBot_12 ModFibreTransportBotData.InnerProductAndFibreBounds.topBot_16
+    ModFibreTransportBotData.InnerProductAndFibreBounds.topBot_14 ModFibreTransportBotData.InnerProductAndFibreBounds.topBot_13 ModFibreTransportBotData.InnerProductAndFibreBounds.topBot_10 ModFibreTransportBotData.InnerProductAndFibreBounds.limRule_4
+    ModFibreTransportBotData.InnerProductAndFibreBounds.limInProof_2 ModFibreTransportBotData.huToFinset
+
+end Arithmetic.AllDegreesForm

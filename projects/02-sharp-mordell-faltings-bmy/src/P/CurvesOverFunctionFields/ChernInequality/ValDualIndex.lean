@@ -1,0 +1,15 @@
+import P.CurvesOverFunctionFields.ChernInequality.ValDual
+import P.CurvesOverFunctionFields.ChernInequality.FinHcone
+import P.CurvesOverFunctionFields.ChernInequality.First
+import P.CurvesOverFunctionFields.ChernInequality.IndexCastDiv
+import P.CurvesOverFunctionFields.ChernInequality.FinsuppEqAdd
+import P.CurvesOverFunctionFields.ChernInequality.ValuationIdentity
+import P.CurvesOverFunctionFields.ChernInequality.CardBound
+import P.CurvesOverFunctionFields.ChernInequality.DivNat
+
+namespace Arithmetic.Parshin.PowBoundAddBoundLamSqLeData
+
+theorem valDualIndex : ModelConditionCondition_5 :=
+  valDual index divNatInProof first valuationIdentity_5 cardBound finsuppEqAdd finHcone
+
+end Arithmetic.Parshin.PowBoundAddBoundLamSqLeData

@@ -1,0 +1,12 @@
+import Statements.ExtendedRiemannHypothesis
+import P.ArtinLFunctions.ArtinHolomorphy.ExtendedRiemannHypothesis
+
+set_option autoImplicit false
+
+namespace ExtendedRiemannHypothesisProofB
+
+theorem statement_eq_proof_type : ExtendedRiemannHypothesis.Statement = ArtinLSeries.NumberFieldDifferentiableCondition_3 := rfl
+
+theorem theoremProved : ExtendedRiemannHypothesis.Statement := ArtinLSeries.RepresentationGalTheory.extendedRiemannHypothesis
+
+end ExtendedRiemannHypothesisProofB

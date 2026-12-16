@@ -1,0 +1,12 @@
+import Mathlib
+import P.EllipticTranscendence.ModularGroupAction.NotInPrime
+import P.EllipticTranscendence.ModularGroupAction.HHolPeriodic
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace JInvariantUnlikelyIntersections.I
+
+theorem maxSynthPendingDepthInProof_24 : JInvariantUnlikelyIntersections.I.IndepConditionColIdentityCondition := MaxSynthPendingDepthPiPosTheory.monoValuationCondition periodicOnePos
+
+end JInvariantUnlikelyIntersections.I

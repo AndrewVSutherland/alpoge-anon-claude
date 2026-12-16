@@ -1,0 +1,4 @@
+import P.EllipticTranscendence.UnlikelyIntersections.RamanujanTrdegSum
+
+#check @UnlikelyIntersections.ArithmeticCondition_6.ramanujanTrdegSum
+#print axioms UnlikelyIntersections.ArithmeticCondition_6.ramanujanTrdegSum

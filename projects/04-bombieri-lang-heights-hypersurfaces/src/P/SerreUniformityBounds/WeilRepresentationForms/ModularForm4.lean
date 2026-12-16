@@ -1,0 +1,23 @@
+import P.EllipticGaloisImages.SerreUniformityAndFreyMazur.NumberFieldTheorem
+import P.EllipticGaloisImages.AuxiliaryFunctionBounds.PrimeIsAlgebraic
+import P.SerreUniformityBounds.WeilRepresentationForms.ResidualByPow
+import P.SerreUniformityBounds.WeilRepresentationForms.ArithmeticVariants2
+import P.SerreUniformityBounds.WeilRepresentationForms.ArithmeticVariants
+import P.SerreUniformityBounds.WeilRepresentationForms.Corollaries
+import P.SerreUniformityBounds.WeilRepresentationForms.ResidueFieldValuationSubring
+import P.SerreUniformityBounds.WeilRepresentationForms.MulApply
+import P.SerreUniformityBounds.WeilRepresentationForms.ModularGroupExistsSmulMemFd
+
+namespace Arithmetic.SubTranscendentalCondition.ToBlocksCondition
+
+open Corollaries Arithmetic.Variants.ModularFormHeights
+
+theorem evenZModArithmeticVariants : NumberFieldWeierstrassCurveCondition_13 :=
+  primeIsAlgebraic
+    (evenZMod arithmeticVariants_7 arithmeticVariants_8 corollariesInProof_68 corollariesInProof_67 hevenLatticeHsurjLattice)
+    zMod_82 mapOne modularGroupExistsSmulMemFd
+
+theorem modularFormInProof_16 : NumberFieldWeierstrassCurveCondition_4 arithmeticInProof_184 :=
+  finrankNonnegArbitrary modularFormInProof_8 evenZModArithmeticVariants
+
+end Arithmetic.SubTranscendentalCondition.ToBlocksCondition

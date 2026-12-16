@@ -1,0 +1,8 @@
+import P.FaltingsHeightBounds.SmoothModels.IteratedPreimage
+import P.FaltingsHeightBounds.SmoothModels.Points2
+
+namespace Arithmetic.AbelianHeights.SmoothPlaces
+
+theorem neronPoints : MvPolynomialIdealCondition_5 := MvPolynomialIdealCondition_5.neron MvPolynomialIdealCondition_5.pointsImpl MvPolynomialIdealCondition_5.algebraMapIdentity_18
+
+end Arithmetic.AbelianHeights.SmoothPlaces

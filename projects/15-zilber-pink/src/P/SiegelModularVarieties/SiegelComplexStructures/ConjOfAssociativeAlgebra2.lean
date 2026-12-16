@@ -1,0 +1,332 @@
+import P.SiegelModularVarieties.SiegelComplexStructures.SliceLie
+
+set_option autoImplicit false
+noncomputable section
+namespace SiegelModularVarieties
+open Matrix Complex MvPolynomial
+attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+variable {g : ℕ}
+
+structure FaceProveClosedDistanceConstraints : Prop where
+  coefficientNormInProof_57 : SiegelModularVarieties.coefficientNormImpl
+  coefficientNormInProof_37 : SiegelModularVarieties.coefficientNormImpl → SiegelModularVarieties.TendstoFilterCondition
+  conjInProof_126 : SiegelModularVarieties.SubmoduleFinrankCondition
+  coefficientNormInProof_45 : SiegelModularVarieties.coefficientNormImpl → SiegelModularVarieties.SubmoduleFinrankCondition → SiegelModularVarieties.ModelSequenceOfBlowupsCondition
+  coefficientNormInProof_46 : SiegelModularVarieties.coefficientNormImpl → SiegelModularVarieties.SubmoduleFinrankCondition → SiegelModularVarieties.LieSubmoduleCondition
+  conjInProof_82 : SiegelModularVarieties.GrpOverDetCondition
+  coefficientNormInProof_52 : SiegelModularVarieties.coefficientNormImpl → SiegelModularVarieties.SubmoduleFinrankCondition → SiegelModularVarieties.LieSubmoduleCondition → SiegelModularVarieties.GrpOverDetCondition → SiegelModularVarieties.IsSymmMatrixCondition
+  conjInProof_91 : SiegelModularVarieties.MatrixPosDefCondition_11
+  coefficientNormInProof_47 : SiegelModularVarieties.coefficientNormImpl → SiegelModularVarieties.SubmoduleFinrankCondition → SiegelModularVarieties.LieSubmoduleCondition → SiegelModularVarieties.GrpOverDetCondition → SiegelModularVarieties.IsSymmMatrixCondition → SiegelModularVarieties.MatrixPosDefCondition_11 → SiegelModularVarieties.LieSubmoduleSubmoduleCondition_5
+  coefficientNormInProof_48 : SiegelModularVarieties.coefficientNormImpl → SiegelModularVarieties.SubmoduleFinrankCondition → SiegelModularVarieties.LieSubmoduleCondition → SiegelModularVarieties.GrpOverDetCondition → SiegelModularVarieties.IsSymmMatrixCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition_5 → SiegelModularVarieties.LieSubmoduleSubmoduleCondition
+  coefficientNormInProof_38 : SiegelModularVarieties.coefficientNormImpl → SiegelModularVarieties.SubmoduleFinrankCondition → SiegelModularVarieties.ModelSequenceOfBlowupsCondition → SiegelModularVarieties.LieSubmoduleCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition → SiegelModularVarieties.LieValuationPrimesCondition
+  coefficientNormInProof_39 : SiegelModularVarieties.coefficientNormImpl → SiegelModularVarieties.SubmoduleFinrankCondition → SiegelModularVarieties.ModelSequenceOfBlowupsCondition → SiegelModularVarieties.LieSubmoduleCondition → SiegelModularVarieties.IsSymmMatrixCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition_3
+  coefficientNormInProof_53 : SiegelModularVarieties.coefficientNormImpl → SiegelModularVarieties.TendstoFilterCondition → SiegelModularVarieties.SubmoduleFinrankCondition → SiegelModularVarieties.ModelSequenceOfBlowupsCondition → SiegelModularVarieties.SymplecticGroupSubDepCondition
+  coefficientNormInProof_54 : SiegelModularVarieties.coefficientNormImpl → SiegelModularVarieties.SubmoduleFinrankCondition → SiegelModularVarieties.LieSubmoduleCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition_3 → SiegelModularVarieties.LieCastCondition_2
+  coefficientNormInProof_40 : SiegelModularVarieties.coefficientNormImpl → SiegelModularVarieties.TendstoFilterCondition → SiegelModularVarieties.SubmoduleFinrankCondition → SiegelModularVarieties.GrpOverDetCondition → SiegelModularVarieties.IsSymmMatrixCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition_5 → SiegelModularVarieties.LieSubmoduleSubmoduleCondition → SiegelModularVarieties.LieMatrixCondition
+  coefficientNormInProof_36 : SiegelModularVarieties.coefficientNormImpl → SiegelModularVarieties.SubmoduleFinrankCondition → SiegelModularVarieties.ModelSequenceOfBlowupsCondition → SiegelModularVarieties.LieSubmoduleCondition → SiegelModularVarieties.GrpOverDetCondition → SiegelModularVarieties.IsSymmMatrixCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition_5 → SiegelModularVarieties.LieSubmoduleSubmoduleCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition_3 → SiegelModularVarieties.LieClosureCondition
+  coefficientNormCountableCondition : SiegelModularVarieties.coefficientNormImpl → SiegelModularVarieties.SubmoduleFinrankCondition → SiegelModularVarieties.ModelSequenceOfBlowupsCondition → SiegelModularVarieties.IsSymmMatrixCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition_3 → SiegelModularVarieties.CountableCondition
+  matrixInProof_779 : SiegelModularVarieties.matrixInProof_59
+  matrixInProof_796 : SiegelModularVarieties.matrixInProof_59 → SiegelModularVarieties.S2Impl
+  conjInProof_125 : SiegelModularVarieties.NumberFieldIndepConditionCondition
+  matrixMvPolynomial_33 : SiegelModularVarieties.matrixInProof_59 → SiegelModularVarieties.mvPolynomialInProof_18
+  matrixInProof_939 : SiegelModularVarieties.matrixInProof_59 → SiegelModularVarieties.S2Impl → SiegelModularVarieties.NumberFieldIndepConditionCondition → SiegelModularVarieties.NumberFieldFinrankCondition_7
+  coefficientNormMatrix : SiegelModularVarieties.coefficientNormImpl → SiegelModularVarieties.SubmoduleFinrankCondition → SiegelModularVarieties.LieSubmoduleCondition → SiegelModularVarieties.matrixInProof_59 → SiegelModularVarieties.NumberFieldIndepConditionCondition → SiegelModularVarieties.mvPolynomialInProof_18 → SiegelModularVarieties.NumberFieldFinrankCondition_7 → SiegelModularVarieties.LieDerivationCondition
+  coefficientNormMvPolynomial_8 : SiegelModularVarieties.coefficientNormImpl → SiegelModularVarieties.TendstoFilterCondition → SiegelModularVarieties.NumberFieldIndepConditionCondition → SiegelModularVarieties.mvPolynomialInProof_18 → SiegelModularVarieties.NumberFieldFinrankCondition_7 → SiegelModularVarieties.CharZeroSubmoduleCondition
+  submoduleCondition_48 : SiegelModularVarieties.SubmoduleCondition_9
+  hMap_258 : SiegelModularVarieties.SubmoduleFinrankCondition → SiegelModularVarieties.LieSubmoduleCondition → SiegelModularVarieties.LieDerivationCondition → SiegelModularVarieties.RelBoundSubmoduleSubmoduleCondition_2
+  coefficientNormInProof_49 : SiegelModularVarieties.coefficientNormImpl → SiegelModularVarieties.SubmoduleFinrankCondition → SiegelModularVarieties.LieToRCondition
+  coefficientNormMvPolynomial_7 : SiegelModularVarieties.coefficientNormImpl → SiegelModularVarieties.TendstoFilterCondition → SiegelModularVarieties.SubmoduleFinrankCondition → SiegelModularVarieties.ModelSequenceOfBlowupsCondition → SiegelModularVarieties.LieSubmoduleCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition → SiegelModularVarieties.SymplecticGroupSubDepCondition → SiegelModularVarieties.mvPolynomialInProof_18 → SiegelModularVarieties.NumberFieldFinrankCondition_7 → SiegelModularVarieties.LieToRCondition → SiegelModularVarieties.RelBoundSubmoduleSubmoduleCondition_2 → SiegelModularVarieties.RelBoundSubmoduleSubmoduleCondition
+  submoduleCondition_49 : SiegelModularVarieties.TendstoFilterCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition → SiegelModularVarieties.SymplecticGroupSubDepCondition → SiegelModularVarieties.SubmoduleCondition_9 → SiegelModularVarieties.RelBoundSubmoduleSubmoduleCondition → SiegelModularVarieties.IsCompactRelBoundCondition
+  submoduleCondition_51 : SiegelModularVarieties.TendstoFilterCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition → SiegelModularVarieties.SymplecticGroupSubDepCondition → SiegelModularVarieties.SubmoduleCondition_9 → SiegelModularVarieties.IsCompactRelBoundCondition → SiegelModularVarieties.IsOpenSubmoduleSubmoduleCondition
+  conjInProof_66 : SiegelModularVarieties.IsOpenDifferentiableOnCondition_3
+  hMap_266 : SiegelModularVarieties.IsOpenDifferentiableOnCondition_3 → SiegelModularVarieties.IdealMvPolynomialCondition_4
+  mvPolynomialSubmoduleMatrix_4 : SiegelModularVarieties.mvPolynomialInProof_18 → SiegelModularVarieties.submoduleMatrix_10
+  submoduleMatrix_209 : SiegelModularVarieties.SubringBaseCondition → SiegelModularVarieties.SubmoduleIsHomogeneousCondition → SiegelModularVarieties.submoduleMatrix_10 → SiegelModularVarieties.EtaleCoordinatesIsOpenCondition
+  submoduleMatrix_201 : SiegelModularVarieties.TendstoFilterCondition → SiegelModularVarieties.submoduleMatrix_4
+  hMap_285 : SiegelModularVarieties.GrpOverDetCondition → SiegelModularVarieties.IsSymmMatrixCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition_5 → SiegelModularVarieties.BallEncardCondition
+  conjInProof_122 : SiegelModularVarieties.BallSigCondition
+  submoduleMatrix_176 : SiegelModularVarieties.TendstoFilterCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition → SiegelModularVarieties.SymplecticGroupSubDepCondition → SiegelModularVarieties.LieMatrixCondition → SiegelModularVarieties.SubmoduleCondition_9 → SiegelModularVarieties.RelBoundSubmoduleSubmoduleCondition → SiegelModularVarieties.submoduleMatrix_4 → SiegelModularVarieties.BallDifferentiableOnCondition
+  conjInProof_79 : SiegelModularVarieties.DifferentiableOnMetricCondition_4
+  hMap_288 : SiegelModularVarieties.DifferentiableOnMetricCondition_4 → SiegelModularVarieties.CardBallCondition
+  submoduleMatrix_184 : SiegelModularVarieties.submoduleMatrix_4 → SiegelModularVarieties.EtaleCoordinatesDifferentiableOn
+  submoduleMatrix_161 : SiegelModularVarieties.TendstoFilterCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition → SiegelModularVarieties.submoduleMatrix_4 → SiegelModularVarieties.BallEncardCondition → SiegelModularVarieties.BallSigCondition → SiegelModularVarieties.BallDifferentiableOnCondition → SiegelModularVarieties.CardBallCondition → SiegelModularVarieties.EtaleCoordinatesDifferentiableOn → SiegelModularVarieties.LieCardCondition
+  hMap_282 : SiegelModularVarieties.BallEncardCondition → SiegelModularVarieties.BallSigCondition → SiegelModularVarieties.EtaleCoordinatesDifferentiableOn → SiegelModularVarieties.LieCardCondition → SiegelModularVarieties.LieVanishingIdealCondition
+  submoduleMatrix_163 : SiegelModularVarieties.TendstoFilterCondition → SiegelModularVarieties.SubmoduleCondition_9 → SiegelModularVarieties.submoduleMatrix_4 → SiegelModularVarieties.IsCompactSpanBoundCondition
+  submoduleMatrix_166 : SiegelModularVarieties.IdealMvPolynomialCondition_4 → SiegelModularVarieties.TendstoFilterCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition → SiegelModularVarieties.IsCompactRelBoundCondition → SiegelModularVarieties.submoduleMatrix_4 → SiegelModularVarieties.BallEncardCondition → SiegelModularVarieties.LieVanishingIdealCondition → SiegelModularVarieties.EtaleCoordinatesDifferentiableOn → SiegelModularVarieties.IsCompactSpanBoundCondition → SiegelModularVarieties.BasisAevalIdentityCondition
+  hMap_260 : SiegelModularVarieties.IsOpenDifferentiableOnCondition_3 → SiegelModularVarieties.DifferentiableOnMetricCondition
+  conjInProof_74 : SiegelModularVarieties.F.IsDomainFiniteTypeCondition
+  submoduleMatrix_170 : SiegelModularVarieties.F.IsDomainFiniteTypeCondition → SiegelModularVarieties.F.submoduleMatrix_9
+  conjInProof_63 : SiegelModularVarieties.F.colIdentityMemValuationSubring
+  conjInProof_81 : SiegelModularVarieties.F.SubfieldCountableCondition
+  hMap_253 : SiegelModularVarieties.F.SubfieldCountableCondition → SiegelModularVarieties.F.SubfieldCountableCondition_2
+  hMap_267 : SiegelModularVarieties.F.SubfieldCountableCondition → SiegelModularVarieties.F.IdealMvPolynomialCondition_11
+  hMap_256 : SiegelModularVarieties.F.IsDomainFiniteTypeCondition → SiegelModularVarieties.F.MvPolynomialSubfieldCondition
+  submoduleMatrix_211 : SiegelModularVarieties.F.submoduleMatrix
+  submoduleMatrix_173 : SiegelModularVarieties.F.submoduleMatrix → SiegelModularVarieties.F.submoduleMatrix_16
+  conjInProof_84 : SiegelModularVarieties.F.FlipClosedCondition
+  submoduleMatrix_194 : SiegelModularVarieties.F.submoduleMatrix → SiegelModularVarieties.F.SubgroupClosedCondition
+  conjInProof_110 : SiegelModularVarieties.F.ModelClosedConditionCondition_2
+  submoduleMatrix_199 : SiegelModularVarieties.F.submoduleMatrix_9 → SiegelModularVarieties.F.ModelClosedConditionCondition_2 → SiegelModularVarieties.F.ModelClosedConditionCondition
+  subgroupInProof_88 : SiegelModularVarieties.F.subgroupInProof_7
+  submoduleMatrixBinaryPolynomial_5 : SiegelModularVarieties.F.submoduleMatrix_9 → SiegelModularVarieties.F.ModelClosedConditionCondition_2 → SiegelModularVarieties.F.ModelClosedConditionCondition → SiegelModularVarieties.F.colIdentityMemValuationSubring → SiegelModularVarieties.F.IdealMvPolynomialCondition_11 → SiegelModularVarieties.F.BinaryPolynomialImpl
+  submoduleMatrixSubgroup_9 : SiegelModularVarieties.F.submoduleMatrix → SiegelModularVarieties.F.FlipClosedCondition → SiegelModularVarieties.F.ModelClosedConditionCondition → SiegelModularVarieties.F.subgroupInProof_7 → SiegelModularVarieties.F.BinaryPolynomialImpl → SiegelModularVarieties.F.subIff
+  subgroupBinaryPolynomial_3 : SiegelModularVarieties.F.MvPolynomialSubfieldCondition → SiegelModularVarieties.F.ModelClosedConditionCondition_2 → SiegelModularVarieties.F.subgroupInProof_7 → SiegelModularVarieties.F.colIdentityMemValuationSubring → SiegelModularVarieties.F.BinaryPolynomialImpl → SiegelModularVarieties.F.subIff → SiegelModularVarieties.F.ModelSpecCondition
+  subIff_81 : SiegelModularVarieties.F.SubfieldCountableCondition_2 → SiegelModularVarieties.F.subIff → SiegelModularVarieties.F.ModelSpecCondition_2
+  submoduleMatrixBinaryPolynomial_6 : SiegelModularVarieties.F.submoduleMatrix → SiegelModularVarieties.F.submoduleMatrix_9 → SiegelModularVarieties.F.ModelClosedConditionCondition_2 → SiegelModularVarieties.F.ModelClosedConditionCondition → SiegelModularVarieties.F.BinaryPolynomialImpl → SiegelModularVarieties.F.subIff → SiegelModularVarieties.F.AlgebraicNumbersSubgroupCondition
+  submoduleMatrixSubgroup_11 : SiegelModularVarieties.F.SubfieldCountableCondition → SiegelModularVarieties.F.SubfieldCountableCondition_2 → SiegelModularVarieties.F.submoduleMatrix → SiegelModularVarieties.F.submoduleMatrix_9 → SiegelModularVarieties.F.ModelClosedConditionCondition_2 → SiegelModularVarieties.F.ModelClosedConditionCondition → SiegelModularVarieties.F.subgroupInProof_7 → SiegelModularVarieties.F.BinaryPolynomialImpl → SiegelModularVarieties.F.subIff → SiegelModularVarieties.F.ModelSpecCondition → SiegelModularVarieties.F.ModelSpecCondition_2 → SiegelModularVarieties.F.AlgebraicNumbersSubgroupCondition → SiegelModularVarieties.F.ModelSpecCondition_4
+  submoduleMatrixMap : SiegelModularVarieties.TendstoFilterCondition → SiegelModularVarieties.InlInrCondition_2
+  submoduleMatrix_138 : SiegelModularVarieties.submoduleMatrix_4 → SiegelModularVarieties.CharZeroCardCondition
+  submoduleMatrix_152 : SiegelModularVarieties.TendstoFilterCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition → SiegelModularVarieties.submoduleMatrix_4 → SiegelModularVarieties.BallEncardCondition → SiegelModularVarieties.BallSigCondition → SiegelModularVarieties.LieVanishingIdealCondition → SiegelModularVarieties.EtaleCoordinatesDifferentiableOn → SiegelModularVarieties.DifferentiableOnMetricCondition → SiegelModularVarieties.BasisAevalIdentityCondition → SiegelModularVarieties.CharZeroCardCondition → SiegelModularVarieties.F.submoduleMatrix_9 → SiegelModularVarieties.F.ModelClosedConditionCondition_2 → SiegelModularVarieties.F.ModelClosedConditionCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition_6
+  submoduleMatrixMap_4 : SiegelModularVarieties.TendstoFilterCondition → SiegelModularVarieties.USymplecticGroupCondition → SiegelModularVarieties.CoreConditionToRCondition → SiegelModularVarieties.addSubgroupToAffine
+  submoduleMatrixMap_2 : SiegelModularVarieties.InlInrCondition_2 → SiegelModularVarieties.InlInrCondition_3 → SiegelModularVarieties.addSubgroupToAffine → SiegelModularVarieties.MvPolynomialAlgebraicNumbers
+  conjInProof_127 : SiegelModularVarieties.MatrixIntermediateFieldCondition
+  coefficientNormInProof_51 : SiegelModularVarieties.coefficientNormImpl → SiegelModularVarieties.TendstoFilterCondition → SiegelModularVarieties.SubmoduleFinrankCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition → SiegelModularVarieties.LieValuationPrimesCondition → SiegelModularVarieties.SymplecticGroupSubDepCondition → SiegelModularVarieties.LieToRCondition → SiegelModularVarieties.MatrixIntermediateFieldCondition → SiegelModularVarieties.C2Impl
+  submoduleMatrix_81 : SiegelModularVarieties.MatrixCoreConditionCondition_2
+  submoduleMatrixMap_3 : SiegelModularVarieties.SubmoduleFinrankCondition → SiegelModularVarieties.MatrixCoreConditionCondition_2 → SiegelModularVarieties.fEqFinrank
+  submoduleMatrix_134 : SiegelModularVarieties.TendstoFilterCondition → SiegelModularVarieties.SymplecticGroupSubDepCondition → SiegelModularVarieties.IsCompactRelBoundCondition → SiegelModularVarieties.submoduleMatrix_4 → SiegelModularVarieties.CoreConditionRingEquivCondition → SiegelModularVarieties.InlInrCondition_2 → SiegelModularVarieties.LieSubmoduleSubmoduleCondition_6 → SiegelModularVarieties.MvPolynomialAlgebraicNumbers → SiegelModularVarieties.F.FlipClosedCondition → SiegelModularVarieties.logHeightDistinct
+  submoduleMatrixMap_6 : SiegelModularVarieties.TendstoFilterCondition → SiegelModularVarieties.SubmoduleFinrankCondition → SiegelModularVarieties.ModelSequenceOfBlowupsCondition → SiegelModularVarieties.LieSubmoduleCondition → SiegelModularVarieties.LieValuationPrimesCondition → SiegelModularVarieties.addSubgroupToAffine → SiegelModularVarieties.C2Impl → SiegelModularVarieties.MatrixCoreConditionCondition_2 → SiegelModularVarieties.fEqFinrank → SiegelModularVarieties.matrixLeSubmodule
+  submoduleMatrix_114 : SiegelModularVarieties.TendstoFilterCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition → SiegelModularVarieties.LieValuationPrimesCondition → SiegelModularVarieties.IsOpenSubmoduleSubmoduleCondition → SiegelModularVarieties.submoduleMatrix_4 → SiegelModularVarieties.CoreConditionRingEquivCondition → SiegelModularVarieties.CharZeroCardCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition_6 → SiegelModularVarieties.MvPolynomialAlgebraicNumbers → SiegelModularVarieties.logHeightDistinct → SiegelModularVarieties.matrixLeSubmodule → SiegelModularVarieties.F.FlipClosedCondition → SiegelModularVarieties.evalNeEvalEval
+  submoduleMatrix_125 : SiegelModularVarieties.TendstoFilterCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition → SiegelModularVarieties.LieValuationPrimesCondition → SiegelModularVarieties.SymplecticGroupSubDepCondition → SiegelModularVarieties.IsCompactRelBoundCondition → SiegelModularVarieties.submoduleMatrix_4 → SiegelModularVarieties.LieSubmoduleSubmoduleCondition_6 → SiegelModularVarieties.addSubgroupToAffine → SiegelModularVarieties.MvPolynomialAlgebraicNumbers → SiegelModularVarieties.fEqFinrank → SiegelModularVarieties.logHeightDistinct → SiegelModularVarieties.evalNeEvalEval → SiegelModularVarieties.F.FlipClosedCondition → SiegelModularVarieties.xMemCard
+  conjAllMap_3 : SiegelModularVarieties.TendstoFilterCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition → SiegelModularVarieties.LieValuationPrimesCondition → SiegelModularVarieties.SymplecticGroupSubDepCondition → SiegelModularVarieties.IsCompactRelBoundCondition → SiegelModularVarieties.addSubgroupToAffine → SiegelModularVarieties.C2Impl → SiegelModularVarieties.fEqFinrank → SiegelModularVarieties.evalNeEvalEval → SiegelModularVarieties.derivativeEqSubmodule
+  conjAllMap : SiegelModularVarieties.SubmoduleFinrankCondition → SiegelModularVarieties.ModelSequenceOfBlowupsCondition → SiegelModularVarieties.CoreConditionToRCondition → SiegelModularVarieties.addSubgroupToAffine → SiegelModularVarieties.MatrixCoreConditionCondition_2 → SiegelModularVarieties.CardMvPolynomialCondition
+  conjAllMap_2 : SiegelModularVarieties.EtaleCoordinatesIsOpenCondition → SiegelModularVarieties.TorCondition → SiegelModularVarieties.ModelSequenceOfBlowupsCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition → SiegelModularVarieties.LieValuationPrimesCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition_3 → SiegelModularVarieties.LieClosureCondition → SiegelModularVarieties.CountableCondition → SiegelModularVarieties.addSubgroupToAffine → SiegelModularVarieties.fEqFinrank → SiegelModularVarieties.xMemCard → SiegelModularVarieties.derivativeEqSubmodule → SiegelModularVarieties.CardMvPolynomialCondition → SiegelModularVarieties.LieValuationPrimesCondition_2
+  countableConditionPowerSeries_2 : SiegelModularVarieties.CountableCondition → SiegelModularVarieties.InlInrCondition_2 → SiegelModularVarieties.CardMvPolynomialCondition → SiegelModularVarieties.F.SubfieldCountableCondition_2 → SiegelModularVarieties.powerSeries
+  submoduleMatrix_208 : SiegelModularVarieties.TendstoFilterCondition → SiegelModularVarieties.ModelSequenceOfBlowupsCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition_3 → SiegelModularVarieties.SymplecticGroupSubDepCondition → SiegelModularVarieties.submoduleMatrix_4 → SiegelModularVarieties.LieSubmoduleSubmoduleCondition_6 → SiegelModularVarieties.LieArithmeticActionCondition
+  coefficientNormSubmoduleMatrix_9 : SiegelModularVarieties.coefficientNormImpl → SiegelModularVarieties.TendstoFilterCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition_3 → SiegelModularVarieties.SymplecticGroupSubDepCondition → SiegelModularVarieties.LieClosureCondition → SiegelModularVarieties.RelBoundSubmoduleSubmoduleCondition_2 → SiegelModularVarieties.submoduleMatrix_4 → SiegelModularVarieties.LieSubmoduleSubmoduleCondition_6 → SiegelModularVarieties.F.subgroupInProof_7 → SiegelModularVarieties.LieValuationPrimesCondition_2 → SiegelModularVarieties.powerSeries → SiegelModularVarieties.LieArithmeticActionCondition → SiegelModularVarieties.subalgebraPowerSeries
+  conjInProof_75 : SiegelModularVarieties.CharZeroMvPolynomialCondition_3
+  conjInProof_113 : SiegelModularVarieties.ElimPolynomialCondition
+  hMap_270 : SiegelModularVarieties.CharZeroMvPolynomialCondition_3 → SiegelModularVarieties.ElimPolynomialCondition → SiegelModularVarieties.MvPolynomialSubmoduleCondition
+  coefficientNormInProof_44 : SiegelModularVarieties.coefficientNormImpl → SiegelModularVarieties.SubmoduleFinrankCondition → SiegelModularVarieties.LieSubmoduleCondition → SiegelModularVarieties.GrpOverDetCondition → SiegelModularVarieties.IsSymmMatrixCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition_3 → SiegelModularVarieties.comapIdentityEqU
+  hMap_281 : SiegelModularVarieties.GrpOverDetCondition → SiegelModularVarieties.IsSymmMatrixCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition_5 → SiegelModularVarieties.MvPolynomialSubmoduleCondition → SiegelModularVarieties.ElimPolynomialCondition → SiegelModularVarieties.comapIdentityEqU → SiegelModularVarieties.LieCastCondition
+  submoduleMatrix_167 : SiegelModularVarieties.TendstoFilterCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition_3 → SiegelModularVarieties.submoduleMatrix_4 → SiegelModularVarieties.CharZeroCardCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition_6 → SiegelModularVarieties.F.submoduleMatrix_9 → SiegelModularVarieties.F.ModelClosedConditionCondition_2 → SiegelModularVarieties.F.ModelClosedConditionCondition → SiegelModularVarieties.F.submoduleMatrix → SiegelModularVarieties.LieArithmeticActionCondition → SiegelModularVarieties.LieCastCondition → SiegelModularVarieties.T2Impl
+  submoduleMatrix_185 : SiegelModularVarieties.TendstoFilterCondition → SiegelModularVarieties.SymplecticGroupSubDepCondition → SiegelModularVarieties.submoduleMatrix_4 → SiegelModularVarieties.F.FlipClosedCondition → SiegelModularVarieties.LieArithmeticActionCondition → SiegelModularVarieties.SpanBoundArithmeticActionCondition
+  submoduleMatrix_169 : SiegelModularVarieties.TendstoFilterCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition_3 → SiegelModularVarieties.SymplecticGroupSubDepCondition → SiegelModularVarieties.LieCastCondition_2 → SiegelModularVarieties.LieDerivationCondition → SiegelModularVarieties.submoduleMatrix_4 → SiegelModularVarieties.LieArithmeticActionCondition → SiegelModularVarieties.T2Impl → SiegelModularVarieties.SpanBoundArithmeticActionCondition → SiegelModularVarieties.ArithmeticActionSpanBoundCondition
+  conjInProof_86 : SiegelModularVarieties.MatrixPosSemidefCondition
+  submoduleMatrix_157 : SiegelModularVarieties.TendstoFilterCondition → SiegelModularVarieties.SubmoduleCondition_9 → SiegelModularVarieties.submoduleMatrix_4 → SiegelModularVarieties.MatrixPosSemidefCondition → SiegelModularVarieties.SubgroupOverCondition
+  coefficientNormSubmoduleMatrix_8 : SiegelModularVarieties.coefficientNormImpl → SiegelModularVarieties.LieSubmoduleSubmoduleCondition_3 → SiegelModularVarieties.submoduleMatrix_4 → SiegelModularVarieties.BasisAevalIdentityCondition → SiegelModularVarieties.ClosedSubgroupCondition
+  hMap_286 : SiegelModularVarieties.TendstoFilterCondition → SiegelModularVarieties.SubgroupFiniteIndexCondition
+  submoduleMatrixSubgroup_8 : SiegelModularVarieties.TendstoFilterCondition → SiegelModularVarieties.submoduleMatrix_4 → SiegelModularVarieties.F.subgroupInProof_7 → SiegelModularVarieties.SubgroupOverCondition → SiegelModularVarieties.ClosedSubgroupCondition → SiegelModularVarieties.SubgroupFiniteIndexCondition → SiegelModularVarieties.SubgroupOverCondition_2
+  coefficientNormSubmoduleMatrix_10 : SiegelModularVarieties.coefficientNormImpl → SiegelModularVarieties.TendstoFilterCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition_3 → SiegelModularVarieties.submoduleMatrix_4 → SiegelModularVarieties.CharZeroCardCondition → SiegelModularVarieties.LieSubmoduleSubmoduleCondition_6 → SiegelModularVarieties.F.ModelClosedConditionCondition → SiegelModularVarieties.F.submoduleMatrix → SiegelModularVarieties.F.submoduleMatrix_16 → SiegelModularVarieties.F.SubgroupClosedCondition → SiegelModularVarieties.LieArithmeticActionCondition → SiegelModularVarieties.SubgroupOverCondition_2 → SiegelModularVarieties.SubgroupOverCondition_3
+
+structure CoefficientNormConjData : Prop where
+  coefficientNormInProof_4 : SiegelModularVarieties.coefficientNormImpl
+  coeffX : SiegelModularVarieties.TendstoFilterCondition
+  conjInProof_48 : SiegelModularVarieties.SubmoduleFinrankCondition
+  conjInProof_18 : SiegelModularVarieties.ModelSequenceOfBlowupsCondition
+  coeffX_14 : SiegelModularVarieties.LieSubmoduleCondition
+  conjInProof_57 : SiegelModularVarieties.GrpOverDetCondition
+  conjInProof_67 : SiegelModularVarieties.IsSymmMatrixCondition
+  conjInProof_99 : SiegelModularVarieties.MatrixPosDefCondition_11
+  conjInProof_94 : SiegelModularVarieties.LieSubmoduleSubmoduleCondition_5
+  coeffX_10 : SiegelModularVarieties.LieSubmoduleSubmoduleCondition
+  conjInProof_53 : SiegelModularVarieties.LieValuationPrimesCondition
+  coeffX_8 : SiegelModularVarieties.LieSubmoduleSubmoduleCondition_3
+  coeffX_6 : SiegelModularVarieties.SymplecticGroupSubDepCondition
+  coeffX_19 : SiegelModularVarieties.LieCastCondition_2
+  conjInProof_105 : SiegelModularVarieties.LieMatrixCondition
+  conjInProof_50 : SiegelModularVarieties.LieClosureCondition
+  countableCondition_4 : SiegelModularVarieties.CountableCondition
+  matrixInProof_909 : SiegelModularVarieties.matrixInProof_59
+  conjInProof_115 : SiegelModularVarieties.S2Impl
+  conjInProof_19 : SiegelModularVarieties.NumberFieldIndepConditionCondition
+  mvPolynomialInProof_589 : SiegelModularVarieties.mvPolynomialInProof_18
+  conjInProof_108 : SiegelModularVarieties.NumberFieldFinrankCondition_7
+  coeffX_20 : SiegelModularVarieties.LieDerivationCondition
+  conjInProof_124 : SiegelModularVarieties.CharZeroSubmoduleCondition
+  submoduleCondition_5 : SiegelModularVarieties.SubmoduleCondition_9
+  conjInProof_121 : SiegelModularVarieties.RelBoundSubmoduleSubmoduleCondition_2
+  conjInProof_71 : SiegelModularVarieties.LieToRCondition
+  conjInProof_103 : SiegelModularVarieties.RelBoundSubmoduleSubmoduleCondition
+  conjInProof_117 : SiegelModularVarieties.IsCompactRelBoundCondition
+  conjInProof_83 : SiegelModularVarieties.IsOpenSubmoduleSubmoduleCondition
+  conjInProof_62 : SiegelModularVarieties.IsOpenDifferentiableOnCondition_3
+  conjInProof_12 : SiegelModularVarieties.IdealMvPolynomialCondition_4
+  submoduleMatrix_206 : SiegelModularVarieties.submoduleMatrix_10
+  coeffX_16 : SiegelModularVarieties.EtaleCoordinatesIsOpenCondition
+  submoduleMatrix_17 : SiegelModularVarieties.submoduleMatrix_4
+  conjInProof_98 : SiegelModularVarieties.BallEncardCondition
+  conjInProof_35 : SiegelModularVarieties.BallSigCondition
+  conjInProof_61 : SiegelModularVarieties.BallDifferentiableOnCondition
+  conjInProof_78 : SiegelModularVarieties.DifferentiableOnMetricCondition_4
+  conjInProof_128 : SiegelModularVarieties.CardBallCondition
+  conjInProof_69 : SiegelModularVarieties.EtaleCoordinatesDifferentiableOn
+  conjInProof_114 : SiegelModularVarieties.LieCardCondition
+  conjInProof_64 : SiegelModularVarieties.LieVanishingIdealCondition
+  conjInProof_40 : SiegelModularVarieties.IsCompactSpanBoundCondition
+  conjInProof_109 : SiegelModularVarieties.BasisAevalIdentityCondition
+  conjInProof_39 : SiegelModularVarieties.DifferentiableOnMetricCondition
+  coeffX_11 : SiegelModularVarieties.F.IsDomainFiniteTypeCondition
+  submoduleMatrix_25 : SiegelModularVarieties.F.submoduleMatrix_9
+  conjInProof_42 : SiegelModularVarieties.F.colIdentityMemValuationSubring
+  coeffX_5 : SiegelModularVarieties.F.SubfieldCountableCondition
+  coeffX_4 : SiegelModularVarieties.F.SubfieldCountableCondition_2
+  conjInProof_31 : SiegelModularVarieties.F.IdealMvPolynomialCondition_11
+  conjInProof_58 : SiegelModularVarieties.F.MvPolynomialSubfieldCondition
+  submoduleMatrix_13 : SiegelModularVarieties.F.submoduleMatrix
+  submoduleMatrix_71 : SiegelModularVarieties.F.submoduleMatrix_16
+  conjInProof_25 : SiegelModularVarieties.F.FlipClosedCondition
+  conjInProof_32 : SiegelModularVarieties.F.SubgroupClosedCondition
+  coeffX_3 : SiegelModularVarieties.F.ModelClosedConditionCondition_2
+  coeffX_2 : SiegelModularVarieties.F.ModelClosedConditionCondition
+  subgroupInProof_21 : SiegelModularVarieties.F.subgroupInProof_7
+  binaryPolynomial : SiegelModularVarieties.F.BinaryPolynomialImpl
+  subIff_5 : SiegelModularVarieties.F.subIff
+  conjInProof_129 : SiegelModularVarieties.F.ModelSpecCondition
+  conjInProof_89 : SiegelModularVarieties.F.ModelSpecCondition_2
+  coeffX_15 : SiegelModularVarieties.F.AlgebraicNumbersSubgroupCondition
+  conjInProof_107 : SiegelModularVarieties.F.ModelSpecCondition_4
+  conjInProof_54 : SiegelModularVarieties.InlInrCondition_2
+  coeffX_7 : SiegelModularVarieties.CharZeroCardCondition
+  conjInProof_119 : SiegelModularVarieties.LieSubmoduleSubmoduleCondition_6
+  conjInProof_93 : SiegelModularVarieties.addSubgroupToAffine
+  conjInProof_70 : SiegelModularVarieties.MvPolynomialAlgebraicNumbers
+  conjInProof_56 : SiegelModularVarieties.MatrixIntermediateFieldCondition
+  conjInProof_47 : SiegelModularVarieties.C2Impl
+  conjInProof_77 : SiegelModularVarieties.MatrixCoreConditionCondition_2
+  conjInProof_72 : SiegelModularVarieties.fEqFinrank
+  conjInProof_118 : SiegelModularVarieties.logHeightDistinct
+  conjInProof_92 : SiegelModularVarieties.matrixLeSubmodule
+  conjInProof_102 : SiegelModularVarieties.evalNeEvalEval
+  conjInProof_111 : SiegelModularVarieties.xMemCard
+  conjInProof_80 : SiegelModularVarieties.derivativeEqSubmodule
+  conjInProof_73 : SiegelModularVarieties.CardMvPolynomialCondition
+  powerSeries_23 : SiegelModularVarieties.powerSeries
+  coeffX_9 : SiegelModularVarieties.LieArithmeticActionCondition
+  conjInProof_104 : SiegelModularVarieties.CharZeroMvPolynomialCondition_3
+  conjInProof_17 : SiegelModularVarieties.ElimPolynomialCondition
+  conjInProof_34 : SiegelModularVarieties.MvPolynomialSubmoduleCondition
+  conjInProof_106 : SiegelModularVarieties.comapIdentityEqU
+  conjInProof_87 : SiegelModularVarieties.LieCastCondition
+  coeffX_18 : SiegelModularVarieties.T2Impl
+  coeffX_17 : SiegelModularVarieties.SpanBoundArithmeticActionCondition
+  conjInProof_116 : SiegelModularVarieties.ArithmeticActionSpanBoundCondition
+  conjInProof_27 : SiegelModularVarieties.MatrixPosSemidefCondition
+  conjInProof_15 : SiegelModularVarieties.SubgroupOverCondition
+  conjInProof_131 : SiegelModularVarieties.ClosedSubgroupCondition
+  conjInProof_76 : SiegelModularVarieties.SubgroupFiniteIndexCondition
+  coeffX_13 : SiegelModularVarieties.SubgroupOverCondition_2
+  conjInProof_68 : SiegelModularVarieties.SubgroupOverCondition_3
+
+theorem coefficientNormInProof_58 (o : FaceProveClosedDistanceConstraints) (frameInProof_26 : SubringBaseCondition) (frameInProof_46 : SubmoduleIsHomogeneousCondition) (conjInProof_132 : USymplecticGroupCondition) (frameInProof_31 : CoreConditionToRCondition) (frameInProof_37 : CoreConditionRingEquivCondition) (conjInProof_133 : InlInrCondition_3) :
+    CoefficientNormConjData :=
+  have hL1Impl : SiegelModularVarieties.coefficientNormImpl := o.coefficientNormInProof_57
+  have hL2 : SiegelModularVarieties.TendstoFilterCondition := o.coefficientNormInProof_37 hL1Impl
+  have hL3 : SiegelModularVarieties.SubmoduleFinrankCondition := o.conjInProof_126
+  have frameInProof_5 : SiegelModularVarieties.ModelSequenceOfBlowupsCondition := o.coefficientNormInProof_45 hL1Impl hL3
+  have frameInProof_10 : SiegelModularVarieties.LieSubmoduleCondition := o.coefficientNormInProof_46 hL1Impl hL3
+  have frameInProof_14 : SiegelModularVarieties.GrpOverDetCondition := o.conjInProof_82
+  have frameInProof_24 : SiegelModularVarieties.IsSymmMatrixCondition := o.coefficientNormInProof_52 hL1Impl hL3 frameInProof_10 frameInProof_14
+  have hConjIdentity_4 : SiegelModularVarieties.MatrixPosDefCondition_11 := o.conjInProof_91
+  have frameInProof_29 : SiegelModularVarieties.LieSubmoduleSubmoduleCondition_5 := o.coefficientNormInProof_47 hL1Impl hL3 frameInProof_10 frameInProof_14 frameInProof_24 hConjIdentity_4
+  have frameInProof_13 : SiegelModularVarieties.LieSubmoduleSubmoduleCondition := o.coefficientNormInProof_48 hL1Impl hL3 frameInProof_10 frameInProof_14 frameInProof_24 frameInProof_29
+  have frameInProof_19 : SiegelModularVarieties.LieValuationPrimesCondition := o.coefficientNormInProof_38 hL1Impl hL3 frameInProof_5 frameInProof_10 frameInProof_13
+  have frameInProof_16 : SiegelModularVarieties.LieSubmoduleSubmoduleCondition_3 := o.coefficientNormInProof_39 hL1Impl hL3 frameInProof_5 frameInProof_10 frameInProof_24 frameInProof_13
+  have frameInProof_20 : SiegelModularVarieties.SymplecticGroupSubDepCondition := o.coefficientNormInProof_53 hL1Impl hL2 hL3 frameInProof_5
+  have clsInProof_11 : SiegelModularVarieties.LieCastCondition_2 := o.coefficientNormInProof_54 hL1Impl hL3 frameInProof_10 frameInProof_16
+  have hPowNePowNeZero_7 : SiegelModularVarieties.LieMatrixCondition := o.coefficientNormInProof_40 hL1Impl hL2 hL3 frameInProof_14 frameInProof_24 frameInProof_29 frameInProof_13
+  have hCoefficientNormIdentity_2 : SiegelModularVarieties.LieClosureCondition := o.coefficientNormInProof_36 hL1Impl hL3 frameInProof_5 frameInProof_10 frameInProof_14 frameInProof_24 frameInProof_29 frameInProof_13 frameInProof_16
+  have hLogEqLogPos_5 : SiegelModularVarieties.CountableCondition := o.coefficientNormCountableCondition hL1Impl hL3 frameInProof_5 frameInProof_24 frameInProof_13 frameInProof_16
+  have hS1 : SiegelModularVarieties.matrixInProof_59 := o.matrixInProof_779
+  have hS2 : SiegelModularVarieties.S2Impl := o.matrixInProof_796 hS1
+  have frameInProof_2 : SiegelModularVarieties.NumberFieldIndepConditionCondition := o.conjInProof_125
+  have mvPolynomialInProof_11 : SiegelModularVarieties.mvPolynomialInProof_18 := o.matrixMvPolynomial_33 hS1
+  have frameInProof_12 : SiegelModularVarieties.NumberFieldFinrankCondition_7 := o.matrixInProof_939 hS1 hS2 frameInProof_2
+  have frameInProof_52 : SiegelModularVarieties.LieDerivationCondition := o.coefficientNormMatrix hL1Impl hL3 frameInProof_10 hS1 frameInProof_2 mvPolynomialInProof_11 frameInProof_12
+  have hPowBound_77 : SiegelModularVarieties.CharZeroSubmoduleCondition := o.coefficientNormMvPolynomial_8 hL1Impl hL2 frameInProof_2 mvPolynomialInProof_11 frameInProof_12
+  have hsnInProof : SiegelModularVarieties.SubmoduleCondition_9 := o.submoduleCondition_48
+  have hFrameIdentity_20 : SiegelModularVarieties.RelBoundSubmoduleSubmoduleCondition_2 := o.hMap_258 hL3 frameInProof_10 frameInProof_52
+  have frameInProof_11 : SiegelModularVarieties.LieToRCondition := o.coefficientNormInProof_49 hL1Impl hL3
+  have hFrameIdentity_19 : SiegelModularVarieties.RelBoundSubmoduleSubmoduleCondition := o.coefficientNormMvPolynomial_7 hL1Impl hL2 hL3 frameInProof_5 frameInProof_10 frameInProof_13 frameInProof_20 mvPolynomialInProof_11 frameInProof_12 frameInProof_11 hFrameIdentity_20
+  have hSubmoduleConditionIdentity_12 : SiegelModularVarieties.IsCompactRelBoundCondition := o.submoduleCondition_49 hL2 frameInProof_13 frameInProof_20 hsnInProof hFrameIdentity_19
+  have hSubmoduleConditionIdentity_13 : SiegelModularVarieties.IsOpenSubmoduleSubmoduleCondition := o.submoduleCondition_51 hL2 frameInProof_13 frameInProof_20 hsnInProof hSubmoduleConditionIdentity_12
+  have extInProof_51 : SiegelModularVarieties.IsOpenDifferentiableOnCondition_3 := o.conjInProof_66
+  have extInProof_30 : SiegelModularVarieties.IdealMvPolynomialCondition_4 := o.hMap_266 extInProof_51
+  have hA1 : SiegelModularVarieties.submoduleMatrix_10 := o.mvPolynomialSubmoduleMatrix_4 mvPolynomialInProof_11
+  have hSubmoduleMatrixIdentity_79 : SiegelModularVarieties.EtaleCoordinatesIsOpenCondition := o.submoduleMatrix_209 frameInProof_26 frameInProof_46 hA1
+  have hA2 : SiegelModularVarieties.submoduleMatrix_4 := o.submoduleMatrix_201 hL2
+  have hA3 : SiegelModularVarieties.BallEncardCondition := o.hMap_285 frameInProof_14 frameInProof_24 frameInProof_29
+  have frameInProof_4 : SiegelModularVarieties.BallSigCondition := o.conjInProof_122
+  have hMap_10 : SiegelModularVarieties.BallDifferentiableOnCondition := o.submoduleMatrix_176 hL2 frameInProof_13 frameInProof_20 hPowNePowNeZero_7 hsnInProof hFrameIdentity_19 hA2
+  have ballInProof_14 : SiegelModularVarieties.DifferentiableOnMetricCondition_4 := o.conjInProof_79
+  have hPowLeA_2 : SiegelModularVarieties.CardBallCondition := o.hMap_288 ballInProof_14
+  have tailInProof_5 : SiegelModularVarieties.EtaleCoordinatesDifferentiableOn := o.submoduleMatrix_184 hA2
+  have hSubmoduleMatrixIdentity_113 : SiegelModularVarieties.LieCardCondition := o.submoduleMatrix_161 hL2 frameInProof_13 hA2 hA3 frameInProof_4 hMap_10 hPowLeA_2 tailInProof_5
+  have tailInProof_6 : SiegelModularVarieties.LieVanishingIdealCondition := o.hMap_282 hA3 frameInProof_4 tailInProof_5 hSubmoduleMatrixIdentity_113
+  have modInProof_13 : SiegelModularVarieties.IsCompactSpanBoundCondition := o.submoduleMatrix_163 hL2 hsnInProof hA2
+  have tailInProof_8 : SiegelModularVarieties.BasisAevalIdentityCondition := o.submoduleMatrix_166 extInProof_30 hL2 frameInProof_13 hSubmoduleConditionIdentity_12 hA2 hA3 tailInProof_6 tailInProof_5 modInProof_13
+  have tailInProof_7 : SiegelModularVarieties.DifferentiableOnMetricCondition := o.hMap_260 extInProof_51
+  have enumInProof_2 : SiegelModularVarieties.F.IsDomainFiniteTypeCondition := o.conjInProof_74
+  have hK1 : SiegelModularVarieties.F.submoduleMatrix_9 := o.submoduleMatrix_170 enumInProof_2
+  have hP1 : SiegelModularVarieties.F.colIdentityMemValuationSubring := o.conjInProof_63
+  have aevalEquivInProof : SiegelModularVarieties.F.SubfieldCountableCondition := o.conjInProof_81
+  have hConj : SiegelModularVarieties.F.SubfieldCountableCondition_2 := o.hMap_253 aevalEquivInProof
+  have hConj_13 : SiegelModularVarieties.F.IdealMvPolynomialCondition_11 := o.hMap_267 aevalEquivInProof
+  have hConj_14 : SiegelModularVarieties.F.MvPolynomialSubfieldCondition := o.hMap_256 enumInProof_2
+  have hN1 : SiegelModularVarieties.F.submoduleMatrix := o.submoduleMatrix_211
+  have hN2 : SiegelModularVarieties.F.submoduleMatrix_16 := o.submoduleMatrix_173 hN1
+  have hTR : SiegelModularVarieties.F.FlipClosedCondition := o.conjInProof_84
+  have hSubmoduleMatrixIdentity_63 : SiegelModularVarieties.F.SubgroupClosedCondition := o.submoduleMatrix_194 hN1
+  have hK2 : SiegelModularVarieties.F.ModelClosedConditionCondition_2 := o.conjInProof_110
+  have hMulDistinct_2 : SiegelModularVarieties.F.ModelClosedConditionCondition := o.submoduleMatrix_199 hK1 hK2
+  have subgroupInProof_124 : SiegelModularVarieties.F.subgroupInProof_7 := o.subgroupInProof_88
+  have hP2 : SiegelModularVarieties.F.BinaryPolynomialImpl := o.submoduleMatrixBinaryPolynomial_5 hK1 hK2 hMulDistinct_2 hP1 hConj_13
+  have hdimLe : SiegelModularVarieties.F.subIff := o.submoduleMatrixSubgroup_9 hN1 hTR hMulDistinct_2 subgroupInProof_124 hP2
+  have modularGroup : SiegelModularVarieties.F.ModelSpecCondition := o.subgroupBinaryPolynomial_3 hConj_14 hK2 subgroupInProof_124 hP1 hP2 hdimLe
+  have ncardInProof_6 : SiegelModularVarieties.F.ModelSpecCondition_2 := o.subIff_81 hConj hdimLe
+  have xleInProof_2 : SiegelModularVarieties.F.AlgebraicNumbersSubgroupCondition := o.submoduleMatrixBinaryPolynomial_6 hN1 hK1 hK2 hMulDistinct_2 hP2 hdimLe
+  have hHdimLeIdentity_2 : SiegelModularVarieties.F.ModelSpecCondition_4 := o.submoduleMatrixSubgroup_11 aevalEquivInProof hConj hN1 hK1 hK2 hMulDistinct_2 subgroupInProof_124 hP2 hdimLe modularGroup ncardInProof_6 xleInProof_2
+  have hConj_4 : SiegelModularVarieties.InlInrCondition_2 := o.submoduleMatrixMap hL2
+  have conjInProof_5 : SiegelModularVarieties.CharZeroCardCondition := o.submoduleMatrix_138 hA2
+  have hSubmoduleMatrixIdentity_46 : SiegelModularVarieties.LieSubmoduleSubmoduleCondition_6 := o.submoduleMatrix_152 hL2 frameInProof_13 hA2 hA3 frameInProof_4 tailInProof_6 tailInProof_5 tailInProof_7 tailInProof_8 conjInProof_5 hK1 hK2 hMulDistinct_2
+  have hC0Impl : SiegelModularVarieties.addSubgroupToAffine := o.submoduleMatrixMap_4 hL2 conjInProof_132 frameInProof_31
+  have hcomapImpl : SiegelModularVarieties.MvPolynomialAlgebraicNumbers := o.submoduleMatrixMap_2 hConj_4 conjInProof_133 hC0Impl
+  have submoduleMatrix_60 : SiegelModularVarieties.MatrixIntermediateFieldCondition := o.conjInProof_127
+  have submoduleMatrix_8 : SiegelModularVarieties.C2Impl := o.coefficientNormInProof_51 hL1Impl hL2 hL3 frameInProof_13 frameInProof_19 frameInProof_20 frameInProof_11 submoduleMatrix_60
+  have hSubmoduleMatrixIdentity_127 : SiegelModularVarieties.MatrixCoreConditionCondition_2 := o.submoduleMatrix_81
+  have hC3 : SiegelModularVarieties.fEqFinrank := o.submoduleMatrixMap_3 hL3 hSubmoduleMatrixIdentity_127
+  have submoduleMatrix_21 : SiegelModularVarieties.logHeightDistinct := o.submoduleMatrix_134 hL2 frameInProof_20 hSubmoduleConditionIdentity_12 hA2 frameInProof_37 hConj_4 hSubmoduleMatrixIdentity_46 hcomapImpl hTR
+  have submoduleMatrix_28 : SiegelModularVarieties.matrixLeSubmodule := o.submoduleMatrixMap_6 hL2 hL3 frameInProof_5 frameInProof_10 frameInProof_19 hC0Impl submoduleMatrix_8 hSubmoduleMatrixIdentity_127 hC3
+  have toAffineInProof_5 : SiegelModularVarieties.evalNeEvalEval := o.submoduleMatrix_114 hL2 frameInProof_13 frameInProof_19 hSubmoduleConditionIdentity_13 hA2 frameInProof_37 conjInProof_5 hSubmoduleMatrixIdentity_46 hcomapImpl submoduleMatrix_21 submoduleMatrix_28 hTR
+  have hHcomm : SiegelModularVarieties.xMemCard := o.submoduleMatrix_125 hL2 frameInProof_13 frameInProof_19 frameInProof_20 hSubmoduleConditionIdentity_12 hA2 hSubmoduleMatrixIdentity_46 hC0Impl hcomapImpl hC3 submoduleMatrix_21 toAffineInProof_5 hTR
+  have hMaxEqLeMaxRight_3 : SiegelModularVarieties.derivativeEqSubmodule := o.conjAllMap_3 hL2 frameInProof_13 frameInProof_19 frameInProof_20 hSubmoduleConditionIdentity_12 hC0Impl submoduleMatrix_8 hC3 toAffineInProof_5
+  have hFrameIdentity_12 : SiegelModularVarieties.CardMvPolynomialCondition := o.conjAllMap hL3 frameInProof_5 frameInProof_31 hC0Impl hSubmoduleMatrixIdentity_127
+  have hT0Impl : SiegelModularVarieties.powerSeries := o.countableConditionPowerSeries_2 hLogEqLogPos_5 hConj_4 hFrameIdentity_12 hConj
+  have hCls : SiegelModularVarieties.LieArithmeticActionCondition := o.submoduleMatrix_208 hL2 frameInProof_5 frameInProof_13 frameInProof_16 frameInProof_20 hA2 hSubmoduleMatrixIdentity_46
+  have hConjIdentity_3 : SiegelModularVarieties.CharZeroMvPolynomialCondition_3 := o.conjInProof_75
+  have hConjIdentity : SiegelModularVarieties.ElimPolynomialCondition := o.conjInProof_113
+  have hConj_5 : SiegelModularVarieties.MvPolynomialSubmoduleCondition := o.hMap_270 hConjIdentity_3 hConjIdentity
+  have hPowEqOneLePow_21 : SiegelModularVarieties.comapIdentityEqU := o.coefficientNormInProof_44 hL1Impl hL3 frameInProof_10 frameInProof_14 frameInProof_24 frameInProof_16
+  have coefficientNormInProof : SiegelModularVarieties.LieCastCondition := o.hMap_281 frameInProof_14 frameInProof_24 frameInProof_29 hConj_5 hConjIdentity hPowEqOneLePow_21
+  have hT2Impl : SiegelModularVarieties.T2Impl := o.submoduleMatrix_167 hL2 frameInProof_13 frameInProof_16 hA2 conjInProof_5 hSubmoduleMatrixIdentity_46 hK1 hK2 hMulDistinct_2 hN1 hCls coefficientNormInProof
+  have coefficientNormMvPolynomial : SiegelModularVarieties.SpanBoundArithmeticActionCondition := o.submoduleMatrix_185 hL2 frameInProof_20 hA2 hTR hCls
+  have hcoordEach_2 : SiegelModularVarieties.ArithmeticActionSpanBoundCondition := o.submoduleMatrix_169 hL2 frameInProof_13 frameInProof_16 frameInProof_20 clsInProof_11 frameInProof_52 hA2 hCls hT2Impl coefficientNormMvPolynomial
+  have hsnInProof_2 : SiegelModularVarieties.MatrixPosSemidefCondition := o.conjInProof_86
+  have hSubmoduleMatrixIdentity_32 : SiegelModularVarieties.SubgroupOverCondition := o.submoduleMatrix_157 hL2 hsnInProof hA2 hsnInProof_2
+  have hST2 : SiegelModularVarieties.ClosedSubgroupCondition := o.coefficientNormSubmoduleMatrix_8 hL1Impl frameInProof_16 hA2 tailInProof_8
+  have hConj_2 : SiegelModularVarieties.SubgroupFiniteIndexCondition := o.hMap_286 hL2
+  have hConj_3 : SiegelModularVarieties.SubgroupOverCondition_2 := o.submoduleMatrixSubgroup_8 hL2 hA2 subgroupInProof_124 hSubmoduleMatrixIdentity_32 hST2 hConj_2
+  have hFrameIdentity_30 : SiegelModularVarieties.SubgroupOverCondition_3 := o.coefficientNormSubmoduleMatrix_10 hL1Impl hL2 frameInProof_16 hA2 conjInProof_5 hSubmoduleMatrixIdentity_46 hMulDistinct_2 hN1 hN2 hSubmoduleMatrixIdentity_63 hCls hConj_3
+  ⟨hL1Impl, hL2, hL3, frameInProof_5, frameInProof_10, frameInProof_14, frameInProof_24, hConjIdentity_4, frameInProof_29, frameInProof_13, frameInProof_19, frameInProof_16,
+   frameInProof_20, clsInProof_11, hPowNePowNeZero_7, hCoefficientNormIdentity_2, hLogEqLogPos_5, hS1, hS2, frameInProof_2, mvPolynomialInProof_11, frameInProof_12, frameInProof_52, hPowBound_77,
+   hsnInProof, hFrameIdentity_20, frameInProof_11, hFrameIdentity_19, hSubmoduleConditionIdentity_12, hSubmoduleConditionIdentity_13, extInProof_51, extInProof_30, hA1, hSubmoduleMatrixIdentity_79, hA2, hA3,
+   frameInProof_4, hMap_10, ballInProof_14, hPowLeA_2, tailInProof_5, hSubmoduleMatrixIdentity_113, tailInProof_6, modInProof_13, tailInProof_8, tailInProof_7, enumInProof_2, hK1,
+   hP1, aevalEquivInProof, hConj, hConj_13, hConj_14, hN1, hN2, hTR, hSubmoduleMatrixIdentity_63, hK2, hMulDistinct_2, subgroupInProof_124,
+   hP2, hdimLe, modularGroup, ncardInProof_6, xleInProof_2, hHdimLeIdentity_2, hConj_4, conjInProof_5, hSubmoduleMatrixIdentity_46, hC0Impl, hcomapImpl, submoduleMatrix_60,
+   submoduleMatrix_8, hSubmoduleMatrixIdentity_127, hC3, submoduleMatrix_21, submoduleMatrix_28, toAffineInProof_5, hHcomm, hMaxEqLeMaxRight_3, hFrameIdentity_12, hT0Impl, hCls, hConjIdentity_3,
+   hConjIdentity, hConj_5, hPowEqOneLePow_21, coefficientNormInProof, hT2Impl, coefficientNormMvPolynomial, hcoordEach_2, hsnInProof_2, hSubmoduleMatrixIdentity_32, hST2, hConj_2, hConj_3,
+   hFrameIdentity_30⟩
+
+theorem CoefficientNormConjData.vanishingIdealIff (f : CoefficientNormConjData) : CharZeroFamCondition := coreCondition_5 f.coeffX_16 f.conjInProof_119
+theorem CoefficientNormConjData.conj (f : CoefficientNormConjData) (o : FaceProveClosedDistanceConstraints) (hFPImpl : TorCondition) : LieValuationPrimesCondition_2 :=
+  o.conjAllMap_2 f.coeffX_16 hFPImpl f.conjInProof_18 f.coeffX_10 f.conjInProof_53 f.coeffX_8 f.conjInProof_50 f.countableCondition_4 f.conjInProof_93 f.conjInProof_72 f.conjInProof_111 f.conjInProof_80 f.conjInProof_73
+
+theorem fieldIdentity (o : FaceProveClosedDistanceConstraints) (frameInProof_26 : SubringBaseCondition) (frameInProof_46 : SubmoduleIsHomogeneousCondition) (h1 : FromBlocksUCondition) (h2 : USymplecticGroupCondition) (h3 : CoreConditionToRCondition) (h4 : CoreConditionRingEquivCondition)
+    (h5 : InlInrCondition_3) (hFPImpl : CoefficientNormConjData → TorCondition) (hASImpl : CoefficientNormConjData → SequenceOfBlowupsCondition) (hC : CoefficientNormConjData → LieSubDepCondition) (hX : CoefficientNormConjData → LieValuationPrimesCondition_2 → ToRCondition) :
+    SubgroupFormsCondition :=
+  have f := coefficientNormInProof_58 o frameInProof_26 frameInProof_46 h2 h3 h4 h5
+  have hc := f.conj o (hFPImpl f)
+  adjoinEqTop_3 frameInProof_46 f.coeffX_16 h1 (hASImpl f) (hC f) (hX f hc) f.coeffX_7 f.coeffX_9
+    (o.coefficientNormSubmoduleMatrix_9 f.coefficientNormInProof_4 f.coeffX f.coeffX_10 f.coeffX_8 f.coeffX_6 f.conjInProof_50 f.conjInProof_121 f.submoduleMatrix_17 f.conjInProof_119 f.subgroupInProof_21 hc f.powerSeries_23 f.coeffX_9)
+    f.conjInProof_116 f.subIff_5 f.conjInProof_107 f.conjInProof_68
+
+end SiegelModularVarieties

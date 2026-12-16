@@ -1,0 +1,28 @@
+import P.CanonicalClassInequality.WeightedNodeInequality.ValDual
+import P.CanonicalClassInequality.NodeLengthInequality.ToLexIdentity
+import P.CanonicalClassInequality.WeightedNodeInequality.StarIdentityTri
+import P.CanonicalClassInequality.WeightedNodeInequality.LetIToRingHom
+import P.CanonicalClassInequality.WeightedNodeInequality.SubsetInsertImageInsertEq
+import P.CanonicalClassInequality.WeightedNodeInequality.LamPre2
+import P.CanonicalClassInequality.WeightedNodeInequality.LamPre
+import P.CanonicalClassInequality.WeightedNodeInequality.LamModel2
+import P.CanonicalClassInequality.WeightedNodeInequality.LamModel4
+import P.CanonicalClassInequality.WeightedNodeInequality.LamModel
+import P.CanonicalClassInequality.WeightedNodeInequality.LamModel5
+import P.CanonicalClassInequality.WeightedNodeInequality.FillAdm
+import P.CanonicalClassInequality.WeightedNodeInequality.InlInrMean
+import P.CanonicalClassInequality.WeightedNodeInequality.MeanAdm
+import P.CanonicalClassInequality.WeightedNodeInequality.ClosedOver
+import P.CanonicalClassInequality.WeightedNodeInequality.PreImp
+import P.CanonicalClassInequality.WeightedNodeInequality.PreZpowNatCast
+
+namespace Arithmetic.Parshin.CanonicalClassInequality.SubringOrderExponentTestData
+
+theorem valDualKeyTopMap : CramerGeneratesSolutionsGlobalData → ArithmeticConditionCondition_7 → BasisSubmoduleCondition → BasisBoundConditionCondition → GenusConditionDerivationCondition_2 :=
+  valDual keyTop preModel preZpowNatCast preImp lamModel_4 lamModel_2 lamModel_7 lamPre lamPre_2 lamModel_3 lamModel_6 algebraMapVecMulLinear
+    formInProof_6 hsHd hcAlgebraMap meanAdm adjoinSimpleGen twistRepIdentity inlInrMean repIdentityIdealIdentity letIToRingHom matrixConditionImage imageLamSubmodule finFinrankPos closedOver starIdentityTri
+
+theorem done : SchemeBranchSmoothCurveIntegralData → UnderRingsCentreRedData → SubElimCondition.CharZeroIntermediateFieldCondition_10 → ArithmeticConditionCondition_7 → BasisSubmoduleCondition → BasisBoundConditionCondition → GenusConditionDerivationCondition_2 :=
+  fun k prodEqZero mvPolynomialInProof_9 => valDualKeyTopMap (toLexIdentity k prodEqZero mvPolynomialInProof_9)
+
+end Arithmetic.Parshin.CanonicalClassInequality.SubringOrderExponentTestData

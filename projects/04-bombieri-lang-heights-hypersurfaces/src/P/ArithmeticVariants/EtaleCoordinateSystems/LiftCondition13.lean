@@ -1,0 +1,17 @@
+module
+public import P.ArithmeticVariants.EtaleCoordinateSystems.HsizeSize
+public import P.ArithmeticVariants.EtaleCoordinateSystems.HliftHbound
+public import P.ArithmeticVariants.EtaleCoordinateSystems.HentryAlgOfSize
+public import P.ArithmeticVariants.EtaleCoordinateSystems.CardGen
+public import P.ArithmeticVariants.EtaleCoordinateSystems.HbestAlgOfSize
+public import P.ArithmeticVariants.EtaleCoordinateSystems.UniformPointsValuationCondition
+
+@[expose] public section
+
+namespace Arithmetic.V.EffectiveLogDerivatives.HeightTransferImpl
+open Arithmetic.Variants.LogDerivativeLemmas.StrictDerivationTheory
+
+theorem liftCondition_58 : LiftCondition_90 :=
+  uniformPointsValuationCondition hsizeSize hliftHbound hentryAlgOfSize cardGen hbestAlgOfSize
+
+end Arithmetic.V.EffectiveLogDerivatives.HeightTransferImpl

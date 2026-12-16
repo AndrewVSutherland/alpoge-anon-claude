@@ -1,0 +1,14 @@
+import Mathlib
+import P.EllipticTranscendence.PeriodLattices.HyNPos
+import P.EllipticTranscendence.PeriodLattices.Count
+import P.EllipticTranscendence.PeriodLattices.MaxSynthPendingDepth
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace JInvariantUnlikelyIntersections.Top
+
+theorem hyNPosCount : JInvariantUnlikelyIntersections.subringMvPolynomial_4 :=
+  JInvariantUnlikelyIntersections.C.hyNPos_11 JInvariantUnlikelyIntersections.E.countInProof_9 JInvariantUnlikelyIntersections.C.maxSynthPendingDepthInProof_23
+
+end JInvariantUnlikelyIntersections.Top

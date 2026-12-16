@@ -1,0 +1,83 @@
+import P.EffectiveFaltingsCosets.GroupSchemeLogForms.SubgroupOfCondition
+import P.EffectiveFaltingsCosets.GroupSchemeLogForms.SubgroupOfCondition2
+import P.EffectiveFaltingsCosets.GenericPointSpecialisation.CorollariesLogCotangentCondition
+import P.EffectiveFaltingsCosets.GroupSchemeLogForms.Preimage
+import P.EffectiveFaltingsCosets.GroupSchemeLogForms.Hqhom
+import P.EffectiveFaltingsCosets.AdditionLawLogForms.GeneratesEqUniv
+
+namespace AbelianSetting.GrpOverSpecDomainData.ProofCondition_2
+
+open CategoryTheory AlgebraicGeometry MonObj Corollaries.LogCotangent MvPolynomial
+
+private theorem isHomogeneousNeZero_4 (S : UltrafilterTendstoTendstoCharZero) {K : Type} [Field K] [Algebra S.k K] [Algebra S.E K]
+    [IsScalarTower S.k S.E K] {P : S.G.Point K} {p : S.G.Point S.E} (hp : p ∉ S.supportMatrix P) :
+    ∃ (q : MvPolynomial (Fin (S.r + 1)) S.E) (e : ℕ), q.IsHomogeneous e ∧
+      (∀ p' ∈ S.supportMatrix P, aeval p'.1.rep q = 0) ∧ aeval p.1.rep q ≠ 0 := by
+  have h : ¬ S.MvPolynomialIsHomogeneousCondition_8 (S.supportMatrix P) p := fun h => hp ((S.supportMatrixIffSpecialises P p).1 h)
+  unfold UltrafilterTendstoTendstoCharZero.MvPolynomialIsHomogeneousCondition_8 at h
+  push Not at h
+  exact h
+
+theorem topIdentity_91 (S : UltrafilterTendstoTendstoCharZero) {K₀ : Type} [Field K₀] [Algebra S.k K₀] [Algebra S.E K₀]
+    [IsScalarTower S.k S.E K₀] {Z : S.G.Point K₀} (hZImpl : S.supportMatrix Z = Set.univ) {H₀ : AddSubgroup (S.G.Point S.E)}
+    (memSpanPair : S.AddSubgroupOfFiniteIndexCondition H₀ ⊤) : H₀ = ⊤ := by
+  classical
+  obtain ⟨-, hfi, -, K₁, _, _, _, _, Z₀, -, dependsOnInProof_13⟩ := memSpanPair
+  have hrel : H₀.relIndex ⊤ ≠ 0 := hfi.index_ne_zero
+  rw [AddSubgroup.relIndex_top_right] at hrel
+  have : H₀.FiniteIndex := ⟨hrel⟩
+  let : Fintype (S.G.Point S.E ⧸ H₀) := Fintype.ofFinite _
+  have memFieldRange_3 : ∀ c p : S.G.Point S.E, p ∈ S.supportMatrix (Z₀ + S.const K₁ c) ↔ -c + p ∈ H₀ := by
+    intro c p
+    rw [UltrafilterTendstoTendstoCharZero.MemVaddSetIffNegVaddMemVaddMemVaddTheory.supportMatrixIdentity_2, dependsOnInProof_13]
+    constructor
+    · rintro ⟨x, hx, rfl⟩
+      simpa using hx
+    · intro h
+      exact ⟨-c + p, h, by simp⟩
+  have honeImpl : ∃ c : S.G.Point S.E, ∀ y, -c + y ∈ H₀ := by
+    by_contra hno
+    push Not at hno
+    choose y hyc using hno
+    choose q e hq hqc hqyImpl using fun c => isHomogeneousNeZero_4 S ((memFieldRange_3 c (y c)).not.2 (hyc c))
+    let T := (Finset.univ : Finset (S.G.Point S.E ⧸ H₀)).image Quotient.out
+    have hZT : aeval Z.1.rep (∏ c ∈ T, q c) = 0 := by
+      refine (S.supportMatrixIffSpecialises Z Z).2 (fun _ _ _ h0 => h0) _ _
+        (IsHomogeneous.prod T q e fun c _ => hq c) fun p _ => ?_
+      rw [map_prod]
+      refine Finset.prod_eq_zero (Finset.mem_image_of_mem _ (Finset.mem_univ (p : S.G.Point S.E ⧸ H₀)))
+        (hqc _ p ((memFieldRange_3 _ p).2 ?_))
+      exact QuotientAddGroup.eq.1 (QuotientAddGroup.out_eq' _)
+    rw [map_prod, Finset.prod_eq_zero_iff] at hZT
+    obtain ⟨c, -, hc⟩ := hZT
+    have hmem : y c ∈ S.supportMatrix Z := hZImpl ▸ Set.mem_univ _
+    exact hqyImpl c (hmem (q c) (e c) (hq c) hc)
+  obtain ⟨c, hc⟩ := honeImpl
+  have hc0 : -c ∈ H₀ := by simpa using hc 0
+  exact eq_top_iff.2 fun y _ => by simpa using H₀.add_mem (H₀.neg_mem hc0) (hc y)
+
+theorem powEqP (listsSoundGood : GroundNumberFieldCondition_10) (aevalAevalInProof : GroundAbelianVarietyCondition) (presentation : DependentEqnMvPolynomialDependent)
+    (abelianSetting : SpaceIsOpenCondition_5) (pointZeroMem : AddSubgroupPointCondition) (K : Ground) [NumberField K] (A : AbelianVariety K)
+    (m : ℕ) (hm : m ≠ 0) (P : A.Point (algebraMap K Algebraic)) : ∃ Q, Q ^ m = P := by
+  obtain ⟨_, ⟨c⟩⟩ := listsSoundGood K A
+  obtain ⟨r, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero (SubgroupOfCondition_2.lamNeZero c)
+  obtain ⟨n, ρ, ω, G', f, hρ, span, closed, hΛ, hf⟩ := SubgroupOfCondition_2.mvPolynomialIffEtaleCoordinates aevalAevalInProof presentation c
+  have hirr := SubgroupOfCondition.algebraicInProof abelianSetting hρ hΛ hf
+  obtain ⟨FractionRingMvPolynomialCarrier, _, _, o, ξ, applyNonneg_2, aevalInProof_92, hadj, hξ⟩ := SubgroupOfCondition.ncardEqAlgebraMap (E := Algebraic) hρ hirr
+  have hgen := SubgroupOfCondition.formsInProof_4 (ω := ω) hρ hΛ applyNonneg_2 aevalInProof_92 hadj
+    fun q e hq => SubgroupOfCondition.aevalEqZero_10 hρ hirr applyNonneg_2 hξ hq
+  have : IsAlgClosure K Algebraic := ⟨inferInstance, Algebra.IsAlgebraic.tower_top (K := ℚ) K⟩
+  let S : UltrafilterTendstoTendstoCharZero :=
+    { k := K, r := r, «ι» := Fin n, ρ := ρ, homogeneous := hρ, ω := ω, G := G', spanning := span
+      closed := closed, E := Algebraic }
+  obtain ⟨K₀, _, _, _, _, Z, -, hZImpl⟩ := S.generatesEqUniv pointZeroMem (K := FractionRingMvPolynomialCarrier) hgen
+  obtain ⟨H₀, memSpanPair⟩ := pointZeroMem S ⊤ fun p _ => AddSubgroup.mem_top p
+  have htop := topIdentity_91 S hZImpl memSpanPair
+  obtain ⟨-, -, hdivImpl, -⟩ := memSpanPair
+  obtain ⟨s, -, hs⟩ := hdivImpl m hm (f (.ofMul P)) (htop ▸ AddSubgroup.mem_top _)
+  refine ⟨(f.symm s).toMul, Additive.ofMul.injective ?_⟩
+  rw [ofMul_pow, ofMul_toMul, ← map_nsmul]
+  change f.symm (m • s) = _
+  rw [hs, f.symm_apply_apply]
+
+end AbelianSetting.GrpOverSpecDomainData.ProofCondition_2

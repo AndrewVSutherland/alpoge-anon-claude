@@ -1,0 +1,3 @@
+import P.FaltingsHeightBounds.HeightConjectureDefs.FoundationsLemmas
+import P.FaltingsHeightBounds.HeightConjectureDefs.FoundationsLemmas2
+import P.FaltingsHeightBounds.HeightConjectureDefs.NumberFieldHeightCondition

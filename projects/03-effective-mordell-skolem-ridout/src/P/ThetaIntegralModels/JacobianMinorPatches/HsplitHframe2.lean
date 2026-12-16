@@ -1,0 +1,22 @@
+module
+public import P.ThetaIntegralModels.JacobianMinorPatches.CardMvPolynomial
+public import P.ThetaIntegralModels.JacobianMinorPatches.MvPolynomialIsHomogeneous
+public import P.ThetaIntegralModels.JacobianMinorPatches.IdealQuotient
+public import P.ThetaIntegralModels.JacobianMinorPatches.ArithmeticAbelianHeights2
+public import P.ThetaIntegralModels.JacobianMinorPatches.IsPushoutOut
+public import P.ThetaIntegralModels.JacobianMinorPatches.HspanCoord
+public import P.ThetaIntegralModels.JacobianMinorPatches.CoordCompDer
+public import P.ThetaIntegralModels.JacobianMinorPatches.HsplitHframe
+public import P.ThetaIntegralModels.JacobianMinorPatches.SubalgebraAdjoinLe
+public import P.ThetaIntegralModels.JacobianMinorPatches.HrankMatrix
+public import P.ThetaIntegralModels.JacobianMinorPatches.HrankOneMem
+
+@[expose] public section
+
+namespace Arithmetic.AbelianHeights.PDerivationLifts
+
+theorem hsplitHframe_2 : IsPushoutLinearOrderCondition :=
+  hsplitHframe cardMvPolynomial_3 arithmeticAbelianHeights_235
+    isPushoutOut coordCompDer
+
+end Arithmetic.AbelianHeights.PDerivationLifts

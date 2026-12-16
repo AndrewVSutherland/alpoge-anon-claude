@@ -1,0 +1,30 @@
+ProjectiveLineBounds.ellipticTorsionPolyBound : ProjectiveLineBounds.EllipticTorsionPolyBound
+'ProjectiveLineBounds.ellipticTorsionPolyBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ProjectiveLineBounds.heightGapPolyBound : ProjectiveLineBounds.HeightGapPolyBound
+'ProjectiveLineBounds.heightGapPolyBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ProjectiveLineBounds.preperiodicPolyBound : ProjectiveLineBounds.PreperiodicPolyBound
+'ProjectiveLineBounds.preperiodicPolyBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ProjectiveLineBounds.smallPointsPolyBound : ProjectiveLineBounds.SmallPointsPolyBound
+'ProjectiveLineBounds.smallPointsPolyBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmallPointsDescent.heightGap : SmallPointsDescent.HeightGap
+'SmallPointsDescent.heightGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmallPointsDescent.small : SmallPointsDescent.Small
+'SmallPointsDescent.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmallPointsDescent.uniform : SmallPointsDescent.Uniform
+'SmallPointsDescent.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+TorsionPoints.uniformEndRings : TorsionPoints.UniformEndRings
+'TorsionPoints.uniformEndRings' depends on axioms: [propext, Classical.choice, Quot.sound]
+TorsionPoints.uniformPeriodData : TorsionPoints.UniformPeriodData
+'TorsionPoints.uniformPeriodData' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnlikelyIntersections.ArithmeticCondition_6.ramanujanTrdegSum : UnlikelyIntersections.RamanujanTrdegSum
+'UnlikelyIntersections.ArithmeticCondition_6.ramanujanTrdegSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SmallPointsDescent.Z.heightGap : SmallPointsDescent.Small → SmallPointsDescent.HeightGap
+'SmallPointsDescent.Z.heightGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmallPointsDescent.Z.uniform : SmallPointsDescent.Small → SmallPointsDescent.Uniform
+'SmallPointsDescent.Z.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctorialResolution.strongResolutionOfSingularitiesCharZero : FunctorialResolution.StrongResolutionOfSingularitiesCharZero
+'FunctorialResolution.strongResolutionOfSingularitiesCharZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

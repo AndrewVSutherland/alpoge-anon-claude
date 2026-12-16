@@ -1,0 +1,18 @@
+import P.EffectiveVojtaInequality.TangentFormHeights.HsuppCard
+import P.EffectiveVojtaInequality.TangentFormHeights.AevalIdentitySumSumType
+import P.EffectiveVojtaInequality.TangentFormHeights.IsLeft
+import P.EffectiveVojtaInequality.TangentFormHeights.LogHeightIsLeft
+import P.EffectiveVojtaInequality.TangentFormHeights.MaxCandidateOrderUnfold
+import P.EffectiveVojtaInequality.TangentFormHeights.MvPolynomialCardCondition51Empty
+import P.EffectiveVojtaInequality.TangentFormHeights.HxHbase
+import P.EffectiveVojtaInequality.TangentFormHeights.HcardHzero
+import P.EffectiveVojtaInequality.TangentFormHeights.HzeroIsLeft
+
+namespace Arithmetic.TangentFormHeights
+open PrimeCharPCondition
+
+theorem dualVertical : DualConditionOrderOneCenters := fun dual vertical relation simple algebraicIndependentIdentity fibre framesInProof_3 =>
+  hzeroIsLeft dual vertical algebraicIndependentIdentity fibre framesInProof_3 hsuppCard aevalIdentitySumSumType logHeightLogHeightCompEquiv (logHeightIsLeft logHeightLogHeightCompEquiv)
+    maxCandidateOrderUnfold mvPolynomialCard_10 (hcardHzero relation (hxHbase relation simple))
+
+end Arithmetic.TangentFormHeights

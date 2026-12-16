@@ -1,0 +1,12 @@
+import Mathlib
+import P.EllipticTranscendence.IsogenyEstimates.ToAffinePoint
+import P.EllipticTranscendence.PeriodLattices.ToAffinePoint
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace IsogenyEstimates.TranscendenceMethod
+
+theorem maxSynthPendingDepthInProof_2 : IsogenyEstimates.TranscendenceMethod.AbsLogHeightAbsMulHeightTheory.NumberFieldPolynomialCondition_16 := hlengthLatticeBound memIsAlgebraic
+
+end IsogenyEstimates.TranscendenceMethod

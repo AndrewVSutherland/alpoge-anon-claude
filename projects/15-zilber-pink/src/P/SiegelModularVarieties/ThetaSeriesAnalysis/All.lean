@@ -1,0 +1,4 @@
+import P.SiegelModularVarieties.ThetaSeriesAnalysis.MvPolynomialEqAeval
+
+theorem SiegelOptimalBounds.BallEvalCondition_2.all : SiegelOptimalBounds.SubmoduleSubmoduleExtCondition_2 ∧ SiegelOptimalBounds.OneTraceCondition ∧ SiegelOptimalBounds.CardCondition_2 ∧ SiegelOptimalBounds.SubringNumberFieldCondition ∧ SiegelOptimalBounds.SubmoduleSubmoduleExtCondition :=
+  ⟨SiegelOptimalBounds.BallEvalCondition_2.flatMapPull, SiegelOptimalBounds.BallEvalCondition_2.smoothIdealSubring, SiegelOptimalBounds.BallEvalCondition_2.cardCondition_17, SiegelOptimalBounds.BallEvalCondition_2.cardEquiv, SiegelOptimalBounds.BallEvalCondition_2.idealIffMono⟩

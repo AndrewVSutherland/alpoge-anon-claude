@@ -1,0 +1,10 @@
+'FermatCatalanBridge.fc_fermatCatalan_large_exponents_le_of_alpoge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FermatCatalanBridge.fc_fermatCatalan_large_exponents_finite_of_alpoge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FermatCatalanBridge.fc_darmon_granville_large_exponents_of_alpoge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FermatCatalanBridge.fc_beal_large_exponents_of_alpoge' depends on axioms: [propext, Classical.choice, Quot.sound]

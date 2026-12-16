@@ -1,0 +1,34 @@
+module
+
+public import P.EffectiveVojtaInequality.UltrafilterFrames.LiftHeight
+public import P.EffectiveFunctionFields.DivisorialForms.IterateIterateSuccApply
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.LiftCondition5
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.LiftCondition11
+public import P.EffectiveVojtaInequality.HeightBounds.LiftCondition6
+public import P.EffectiveVojtaInequality.HeightBounds.LiftCondition4
+public import P.EffectiveVojtaInequality.HeightBounds.LeadGcongr
+public import P.EffectiveVojtaInequality.HeightBounds.MvPolynomialPolynomial
+public import P.EffectiveVojtaInequality.HeightBounds.LeadEuler
+public import P.EffectiveVojtaInequality.HeightBounds.IsEmptyInr2
+public import P.EffectiveVojtaInequality.HeightBounds.SystemHomogeneous2
+public import P.EffectiveVojtaInequality.HeightBounds.LiftCondition7
+public import P.EffectiveVojtaInequality.HeightBounds.MvPolynomial
+public import P.EffectiveVojtaInequality.HeightBounds.LiftCondition3
+public import P.EffectiveVojtaInequality.HeightBounds.LiftCondition5
+public import P.EffectiveVojtaInequality.DegreeOneCharPStep.PderivLogHeight
+public import P.EffectiveVojtaInequality.SizeArithmetic.AlgebraMapIdentity
+public import P.EffectiveVojtaInequality.HeightBounds.Indep
+public import P.EffectiveVojtaInequality.HeightBounds.AddBoundInr
+public import P.EffectiveVojtaInequality.HeightBounds.ArithmeticEffectiveForm
+
+@[expose] public section
+
+namespace Arithmetic.Variants.LogDerivativeLemmas.EffectiveCaseTorsionCondition
+open Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveForm.HeightBounds Arithmetic.V.EffectiveForm.Field
+
+theorem liftHeightDualCondition_2 (framesInProof_9 : LiftCardConditionCondition_2) (framesInProof_10 : LiftCardConditionCondition_3) : ModelConditionCondition_4 :=
+  liftHeight iterateSuccPos framesInProof_9 framesInProof_10 liftCondition_2 liftCondition liftCondition_9 liftCondition_15
+    leadGcongr hGGLead eulerQuot isEmptyInr systemHomogeneous liftCondition_21 liftCondition_42
+    liftCondition_13 liftCondition_17 liftCondition_18 indepCardLeOfInjective algOfSizePowBound addBoundInr arithmeticEffectiveForm_4
+
+end Arithmetic.Variants.LogDerivativeLemmas.EffectiveCaseTorsionCondition

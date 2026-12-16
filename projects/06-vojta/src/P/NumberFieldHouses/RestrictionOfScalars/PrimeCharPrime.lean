@@ -1,0 +1,23 @@
+import P.NumberFieldHouses.RestrictionOfScalars.ResRed
+import P.NumberFieldHouses.RestrictionOfScalars.Closed
+import P.NumberFieldHouses.RestrictionOfScalars.CardCardNeZero
+import P.NumberFieldHouses.RestrictionOfScalars.ToFunMapSup
+import P.NumberFieldHouses.RestrictionOfScalars.BasisBoundedLatticeHomSubActDataLift
+import P.NumberFieldHouses.RestrictionOfScalars.SubmoduleSystem
+import P.NumberFieldHouses.RestrictionOfScalars.NormNormNeZeroIff
+import P.NumberFieldHouses.RestrictionOfScalars.CharPrime
+import P.MetricUltralimits.UltraproductsAndIdempotents.NormNatAbs
+import P.NumberFieldHouses.RestrictionOfScalars.HprimePrime
+import P.NumberFieldHouses.RestrictionOfScalars.PolynomialIdentityAct
+import P.NumberFieldHouses.RestrictionOfScalars.PrimeMatrix
+import P.NumberFieldHouses.RestrictionOfScalars.PowerAct2
+import P.NumberFieldHouses.RestrictionOfScalars.DegFinrank2
+import P.NumberFieldHouses.RestrictionOfScalars.FinrankFinrankPos
+
+namespace Arithmetic.AllDegreesForm
+
+theorem primeCharPrime (prime : NumberFieldPrimesCondition_2) : NumberFieldCondition_33 :=
+  frobGood finrankFinrankPos_4 closedClosed cardCardNeZero basisCondition basisFinrank_3 normNormNeZeroIff prime
+    submoduleSystem_10 charPrime normNatAbs hprimePrime polynomialIdentityAct primeMatrix powerAct_2 goodDegFinrank
+
+end Arithmetic.AllDegreesForm

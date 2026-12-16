@@ -1,0 +1,15 @@
+import P.SerreUniformityBounds.PeriodLatticeEstimates.Bound
+import P.SerreUniformityBounds.WeilRepresentationForms.ArithmeticVariants6
+
+namespace Arithmetic.SubTranscendentalCondition.GroundNumberFieldCondition_7
+
+open Corollaries Corollaries.WeierstrassCurveBaseChangeTheory Arithmetic.Variants.ModularFormHeights
+
+theorem arithmeticInProof_76 : NumberFieldWeierstrassCurveCondition_7 ∧ RelativeInequalityAtNumberField_2 ∧ RelativeInequalityAtNumberField :=
+  zModMapOne corollariesInProof_86 corollariesInProof_110 hevenLatticeHdescHbasis hderivHP_3
+    addEquivOfBijective
+
+theorem evenZModArithmeticVariants_2 : NumberFieldWeierstrassCurveCondition_3 :=
+  evenZMod arithmeticVariants_7 arithmeticVariants_8 corollariesInProof_68 hderivHP_3 hevenLatticeHdescHbasis
+
+end Arithmetic.SubTranscendentalCondition.GroundNumberFieldCondition_7

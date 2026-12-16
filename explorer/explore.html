@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="source-base" content="../">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Alpöge–Anonymous–Claude proof explorer</title>
+<link rel="stylesheet" href="style.css?v=20261216b">
+</head>
+<body>
+<header id="bar">
+  <div id="brand"><a href="index.html" id="home" title="All projects and the published statements"><b>Alpöge–Anonymous–Claude</b></a> <span class="long">proof explorer</span> <select id="edSel" title="Published statement"></select><span id="edition"></span></div>
+  <div id="searchwrap">
+    <input id="search" type="search" placeholder="Search declarations, files, folders  ( / )" autocomplete="off" spellcheck="false">
+    <div id="results" hidden></div>
+  </div>
+  <div id="views"><button id="vMap" class="on" title="The source as a map (m)">Map</button><button id="vGraph" title="Dependency graph, nested by what is used only through what (g)">Graph</button></div>
+  <div id="tools">
+    <button id="btnHome" title="Show the whole proof (0)">Whole proof</button>
+    <a id="btnAtlas" class="btn" href="atlas.html" title="Atlas: all the proofs on one map, and where each file and declaration is used">Atlas</a>
+    <button id="btnTheme" title="Light / dark">◐</button>
+  </div>
+</header>
+<main id="main">
+  <section id="mapwrap">
+    <canvas id="map"></canvas>
+    <div id="crumbs"></div>
+    <div id="mapctl">
+      <label title="Shade everything the selection depends on, and everything that depends on it"><input type="checkbox" id="optCone" checked> transitive</label>
+      <label id="optEdgesL" title="Draw lines to direct dependencies and direct users"><input type="checkbox" id="optEdges" checked> lines</label>
+      <span class="sep"></span>
+      <button id="zoomOut" title="Zoom out (−)">−</button><button id="zoomIn" title="Zoom in (+)">+</button>
+    </div>
+    <div id="legend"></div>
+    <div id="tip" hidden></div>
+    <div id="loading">Loading…</div>
+  </section>
+  <div id="split" title="Drag to resize"></div>
+  <aside id="side"><div id="insp"></div></aside>
+</main>
+<script src="app.js?v=20261216b"></script>
+</body>
+</html>

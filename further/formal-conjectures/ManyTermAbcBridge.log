@@ -1,0 +1,10 @@
+def FC.ABC.lt_constant_mul_statement : Prop :=
+∀ (ε : ℝ),
+  0 < ε →
+    ∃ K,
+      ∀ (a b c : ℕ),
+        0 < a →
+          0 < b → 0 < c → {a, b, c}.Pairwise Nat.Coprime → a + b = c → ↑c < K * ↑(FC.ABC.radical (a * b * c)) ^ (1 + ε)
+'ManyTermAbcBridge.fc_lt_constant_mul_of_alpoge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyTermAbcBridge.fc_abc_of_alpoge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyTermAbcBridge.fc_quality_of_alpoge' depends on axioms: [propext, Classical.choice, Quot.sound]

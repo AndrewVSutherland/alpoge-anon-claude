@@ -1,0 +1,20 @@
+import P.EffectiveAbelianVarieties.ThetaCharacteristics.FoundationsLemmas
+import P.EffectiveAbelianVarieties.ThetaCharacteristics.IsPrimitiveRootCondition
+import P.EffectiveAbelianVarieties.ThetaCharacteristics.FinFunctionFinEquivPiFinset
+import P.EffectiveAbelianVarieties.ThetaCharacteristics.Submodule
+import P.EffectiveAbelianVarieties.ThetaCharacteristics.PadicAlgClCondition2
+import P.EffectiveAbelianVarieties.ThetaCharacteristics.ExistsPrime
+import P.EffectiveAbelianVarieties.ThetaCharacteristics.XMemRange
+import P.EffectiveAbelianVarieties.ThetaCharacteristics.SurjectiveIffValuation2
+import P.EffectiveAbelianVarieties.ThetaCharacteristics.RingAut
+import P.EffectiveAbelianVarieties.ThetaCharacteristics.InlIdentity
+import P.EffectiveAbelianVarieties.AlgebraicNumberEmbeddings.AlgebraicNumbers3
+
+namespace ToFiniteDimensionalCoeffRenameNeTheory
+
+open AlgebraicNumberSetting (AlgebraicNumbers)
+open scoped BigOperators
+
+instance : Algebra.IsAlgebraic ℚ AlgebraicNumbers := AlgebraicClosure.isAlgebraic ℚ
+
+end ToFiniteDimensionalCoeffRenameNeTheory

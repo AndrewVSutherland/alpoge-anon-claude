@@ -1,0 +1,11 @@
+import P.AbcPolynomialMethod.TangentProximityBounds.CountsFiveExponentials
+import P.AbcPolynomialMethod.TangentProximityBounds.AbcStatementSharpInequalityAll
+
+namespace ExplicitBounds.CountingFieldsBounds.TowerConstants
+
+theorem countsSixExponentials : CountingFieldsBounds.AllCountsWith towerConst := countingFieldsBoundsAllCountsWith_3
+    NumberFieldAbc.FinalStage.integerSimpleLeRfl
+
+theorem countsFiveExponentials_unconditional : CountsFiveExponentials := countsFiveExponentials_2 NumberFieldAbc.FinalStage.integerSimpleLeRfl
+
+end ExplicitBounds.CountingFieldsBounds.TowerConstants

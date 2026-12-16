@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Atlas of all the proofs · Alpöge–Anonymous–Claude proof explorer</title>
+<link rel="stylesheet" href="style.css?v=20261216b">
+<style>
+  .sw { display: inline-block; width: 11px; height: 11px; border-radius: 2px; vertical-align: -1px; margin-right: 3px; border: 1px solid var(--line); }
+  #legend { position: absolute; left: 8px; bottom: 8px; font-size: 11.5px; background: color-mix(in srgb, var(--surface) 88%, transparent); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; max-width: calc(100% - 16px); }
+  #ramp { display: inline-block; width: 120px; height: 10px; border-radius: 2px; vertical-align: -1px; }
+  .pick { font: 12px var(--sans); color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 2px 4px; max-width: 220px; }
+  #pickA { border-left: 5px solid var(--prop); } #pickB { border-left: 5px solid var(--def); }
+  .dl .row { cursor: pointer; } .dl .row.open { background: var(--surface-3); }
+  .dl .sub { margin: 2px 0 6px 18px; }
+  .bar2 { display: inline-block; width: 46px; height: 5px; background: var(--surface-3); border-radius: 3px; overflow: hidden; vertical-align: 1px; }
+  .bar2 i { display: block; height: 100%; background: var(--prop); }
+  #tip { position: absolute; pointer-events: none; z-index: 20; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 3px 7px; font-size: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.2); max-width: 420px; }
+  #tip .nm { font-family: var(--mono); font-size: 11.5px; overflow-wrap: anywhere; }
+  .hl { background: color-mix(in srgb, var(--sel) 35%, transparent); }
+  h1 { font-size: 16px; margin: 4px 0 6px; overflow-wrap: anywhere; } h2 { font-size: 13.5px; margin: 16px 0 6px; } h2 .n { color: var(--text-2); font-weight: 400; font-size: 12px; }
+  .meta { color: var(--text-2); font-size: 12px; overflow-wrap: anywhere; }
+  .stats { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; } .stat { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 4px 9px; } .stat b { display: block; font-size: 15px; } .stat span { color: var(--text-2); font-size: 11.5px; }
+  #insp a { color: var(--link); }
+  .path a { cursor: pointer; }
+</style>
+</head>
+<body>
+<header id="bar">
+  <div id="brand"><a href="index.html" id="home" title="All the published statements"><b>Alpöge–Anonymous–Claude</b></a> <span class="long">· atlas of all the proofs</span></div>
+  <div id="searchwrap">
+    <input id="search" type="search" placeholder="Search every declaration used by some proof  ( / )" autocomplete="off" spellcheck="false">
+    <div id="results" hidden></div>
+  </div>
+  <div id="tools">
+    <select id="pickA" class="pick" title="Highlight what one statement's proof uses"></select>
+    <select id="pickB" class="pick" title="… and compare with another"></select>
+    <button id="btnHome" title="Show everything (0)">Everything</button>
+    <button id="btnTheme" title="Light / dark">◐</button>
+  </div>
+</header>
+<main id="main">
+  <section id="mapwrap">
+    <canvas id="map"></canvas>
+    <div id="crumbs"></div>
+    <div id="mapctl"><button id="zoomOut" title="Zoom out (−)">−</button><button id="zoomIn" title="Zoom in (+)">+</button></div>
+    <div id="legend"></div>
+    <div id="tip" hidden></div>
+    <div id="loading">Loading…</div>
+  </section>
+  <div id="split" title="Drag to resize"></div>
+  <aside id="side"><div id="insp"></div></aside>
+</main>
+<script src="atlas.js?v=20261216b"></script>
+</body>
+</html>

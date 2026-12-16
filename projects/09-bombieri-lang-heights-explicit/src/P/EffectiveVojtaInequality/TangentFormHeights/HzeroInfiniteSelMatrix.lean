@@ -1,0 +1,16 @@
+import P.EffectiveVojtaInequality.TangentFormHeights.OrderOneCentersIsolated
+import P.EffectiveVojtaInequality.TangentFormHeights.UnivImageCardMap
+import P.EffectiveVojtaInequality.TangentFormHeights.HzeroInfinite
+import P.EffectiveVojtaInequality.TangentFormHeights.MvPolynomial
+import P.EffectiveVojtaInequality.TangentFormHeights.SelMatrix
+import P.EffectiveVojtaInequality.TangentFormHeights.EqZeroOrPosCard
+import P.EffectiveVojtaInequality.TangentFormHeights.UnivImageMonomial
+import P.EffectiveVojtaInequality.TangentFormHeights.CoeffHeightLogHeightNonneg
+
+namespace Arithmetic.TangentFormHeights
+
+theorem hzeroInfiniteSelMatrix : NumberFieldMvPolynomialCondition_111 := fun hN =>
+  IdealMvPolynomialBaseDenData.coeffHeightLogHeightNonneg hN IdealMvPolynomialBaseDenData.univImageCardMap IdealMvPolynomialBaseDenData.hzeroInfinite IdealMvPolynomialBaseDenData.hspanExistsLinearIndependent_3 IdealMvPolynomialBaseDenData.selMatrix
+    IdealMvPolynomialBaseDenData.eqZeroOrPosCard_3 IdealMvPolynomialBaseDenData.univImageMonomial
+
+end Arithmetic.TangentFormHeights

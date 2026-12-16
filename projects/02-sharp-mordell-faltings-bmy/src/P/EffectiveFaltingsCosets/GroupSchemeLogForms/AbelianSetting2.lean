@@ -1,0 +1,24 @@
+import P.EffectiveFaltingsCosets.IntegralSpecialisations.TraceArithmetic
+import P.EffectiveFaltingsCosets.GroupSchemeLogForms.OriginRedHringSecond
+import P.EffectiveFaltingsCosets.GroupSchemeLogForms.DualNumber2
+import P.EffectiveFaltingsCosets.GroupSchemeLogForms.EquivFinCard
+import P.EffectiveFaltingsCosets.GroupSchemeLogForms.HgoodMono
+import P.EffectiveFaltingsCosets.GroupSchemeLogForms.ListsSoundGood
+import P.EffectiveFaltingsCosets.GroupSchemeLogForms.SpecOver
+import P.EffectiveFaltingsCosets.GroupSchemeLogForms.MvPolynomialAevalIdentity
+import P.EffectiveFaltingsCosets.GroupSchemeLogForms.MatrixIdentitySpan2
+import P.EffectiveFaltingsCosets.GroupSchemeLogForms.Preimage
+
+namespace AbelianSetting
+
+open Corollaries.LogCotangent
+
+theorem abelianSetting_3 : AbelianSetting.GroundNumberFieldCondition_8 :=
+  matrixIdentitySpan listsSoundGood additivePointAddEquiv mvPolynomialAevalIdentity (hgoodMono originRedHringSecond derivationRelativeInequalityAt equivFinCard)
+    Arithmetic.AckermannBounds.LogCotangentImpl.traceArithmetic
+
+theorem abelianSetting_4 : AbelianSetting.GroundNumberFieldCondition_12 :=
+  cutPresentation additivePointAddEquiv mvPolynomialAevalIdentity (hgoodMono originRedHringSecond derivationRelativeInequalityAt equivFinCard)
+    Arithmetic.AckermannBounds.LogCotangentImpl.effectiveFaltingsIffRoot
+
+end AbelianSetting

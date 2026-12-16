@@ -1,0 +1,24 @@
+import P.PointedCurveHeights.RootDifferenceHeights.AlgebraMapLogHeightZero
+import P.PointedCurveHeights.FamilyHeightBounds.ArithmeticSmoothCurve
+import P.PointedCurveHeights.NodalFamilyLemmas.Count
+import P.PointedCurveHeights.FamilyHeightBounds.BirationalData
+import P.PointedCurveHeights.FamilyHeightBounds.TwoPosTransLeMap
+import P.PointedCurveHeights.CurvesDiscsAndForms.Lift
+
+namespace Arithmetic.SmoothCurve
+
+theorem compactnessRegSpecialise : DomIntegralIdentityFinFaceData := mapZeroBeforeSingle.compactnessRegSpecialise (filterInProof_2.before filterGenus)
+
+theorem submoduleSubfield_10 : NodalFamilyLemmas.PowersChainRestrictData := NodalFamilyLemmas.submoduleSubfield_10 submoduleSubfield_12 compactnessRegSpecialise MilnorWood.CoversAndRothBounds.algebraMapLogHeightZero
+
+theorem splittingProperties : SplittingProperties :=
+  FamilyHeightBounds.cellsInProof_13 submoduleSubfield_10 (hahnSeries compactnessRegSpecialise (isPushoutLeAntisymm compactnessRegSpecialise))
+
+theorem submoduleSubfield_17 : NumberFieldSubalgebraCondition_11 :=
+  FamilyHeightBounds.topFilterCells submoduleSubfield_10 (hahnSeries compactnessRegSpecialise (isPushoutLeAntisymm compactnessRegSpecialise))
+
+theorem submoduleSubfield_26 : FunctionFieldCondition_4 := FamilyHeightBounds.twoPosTransLeMap submoduleSubfield_10
+
+theorem submoduleSubfield_40 : FunctionFieldCondition_2 := FamilyHeightBounds.goodDeg submoduleSubfield_10 splittingProperties
+
+end Arithmetic.SmoothCurve

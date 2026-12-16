@@ -1,0 +1,24 @@
+module
+public import P.EffectiveVojtaInequality.UltrafilterFrames.MvPolynomialAeval
+public import P.EffectiveVojtaInequality.UltrafilterFrames.IntermediateField
+public import P.EffectiveVojtaInequality.UltrafilterFrames.StrictValuation
+public import P.EffectiveVojtaInequality.UltrafilterFrames.ValuationMapMul
+public import P.EffectiveVojtaInequality.UltrafilterFrames.DerivationEqn
+public import P.EffectiveVojtaInequality.UltrafilterFrames.SimpleMatrix
+public import P.EffectiveVojtaInequality.UltrafilterFrames.Valuation
+public import P.EffectiveVojtaInequality.UltrafilterFrames.Trans
+public import P.EffectiveVojtaInequality.UltrafilterFrames.ValuationSubring
+public import P.EffectiveVojtaInequality.UltrafilterFrames.FormallyEtaleAlgebraicClosure
+public import P.EffectiveVojtaInequality.UltrafilterFrames.FinsetSumDerivationApply2
+public import P.EffectiveVojtaInequality.UltrafilterFrames.DualLift
+public import P.EffectiveVojtaInequality.UltrafilterFrames.LiftLimit
+
+@[expose] public section
+
+namespace Arithmetic.V.SpaceAnalyticAtCondition
+
+theorem dualLiftStrictValuation : CharZeroIntermediateFieldCondition_49 ∧ CharZeroIntermediateFieldCondition_38 :=
+  dualLiftInProof_3 DerivationCharZeroTheory.mvPolynomialAeval DerivationCharZeroTheory.intermediateFieldAdjoin strictValuation valuationMapMul derivationEqn
+    valuationSubringEqOrNe formallyEtaleAlgebraicClosure existsMaxImageUniv_2 simpleMatrix dualIntermediateField algSimple dualLiftInProof_4 liftLimitInProof
+
+end Arithmetic.V.SpaceAnalyticAtCondition

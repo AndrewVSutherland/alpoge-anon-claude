@@ -1,0 +1,15 @@
+Arithmetic.CurveBounds.rationalDistance_generalPosition : Corollaries.IsSquareCosphericalTheory.RationalDistanceGeneralPosition
+  (Arithmetic.CurveBounds.degreeBound 0)
+'Arithmetic.CurveBounds.rationalDistance_generalPosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Arithmetic.CurveBounds.rationalDistance_lineOrCircle : Corollaries.RationalDistanceSets.RationalDistanceLineOrCircle
+  (Arithmetic.CurveBounds.degreeBound 0)
+'Arithmetic.CurveBounds.rationalDistance_lineOrCircle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Arithmetic.CurveBounds.rationalDistance_nearLineOrCircle : Corollaries.IsSquareCosphericalTheory.RationalDistanceNearLineOrCircle
+  (Arithmetic.CurveBounds.degreeBound 0)
+'Arithmetic.CurveBounds.rationalDistance_nearLineOrCircle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Arithmetic.ComputableAckLeAckTheory.integralPoints_card_le : Corollaries.EncardCoprimeTwoLeftTheory.IntegralPointsBound
+  (Arithmetic.ComputableAckLeAckTheory.ackBound14 0)
+'Arithmetic.ComputableAckLeAckTheory.integralPoints_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Arithmetic.ComputableAckLeAckTheory.sIntegralPoints_card_le : Corollaries.Integral.SIntegralPointsBound
+  (Arithmetic.ComputableAckLeAckTheory.ackBound14 0)
+'Arithmetic.ComputableAckLeAckTheory.sIntegralPoints_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]

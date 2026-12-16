@@ -1,0 +1,20 @@
+import P.PureShimuraBounds.CanonicalModels.MidElim
+import P.MixedShimuraVarieties.ThetaFormComparison.PolynomialAlgebraLemmas
+import P.PureShimuraVarieties.ChebotarevInputs.CardEqGenus
+import P.PureShimuraVarieties.ChebotarevInputs.RootElimCondition
+import P.PureShimuraVarieties.ChebotarevInputs.OneHalfPosBoth
+
+theorem Unconditional.PureShimuraBoundsProof.effectiveBound : _root_.PureShimuraBounds.EffectiveBound := _root_.TopTheory.rootAckCondition _root_.ContinuousOnLogInductionOnPrimesTheory.both
+theorem Unconditional.PureShimuraBoundsProof.rootInProof_2 : _root_.PureShimuraBounds.ComputableNumberFieldCondition := _root_.TopTheory.rootInProof_2 _root_.ContinuousOnLogInductionOnPrimesTheory.both
+theorem Unconditional.PureShimuraBoundsProof.existsSubalgebraDistCondition : _root_.PureShimuraBounds.ForAllDataFrameCondition_3 := _root_.TopTheory.existsSubalgebraDistCondition _root_.ContinuousOnLogInductionOnPrimesTheory.both
+theorem Unconditional.PureShimuraBoundsProof.rootIff_3 : _root_.PureShimuraBounds.ExplicitConstantsFormImpl := _root_.TopTheory.rootIff_3 _root_.ContinuousOnLogInductionOnPrimesTheory.both
+theorem Unconditional.PureShimuraBoundsProof.detIdentityLeM : _root_.PureShimuraBounds.GroundNumberFieldCondition := _root_.TopTheory.detIdentityLeM _root_.ContinuousOnLogInductionOnPrimesTheory.both
+theorem Unconditional.PureShimuraBoundsProof.cardEqGenus : _root_.PureShimuraBounds.GeneratorsCondition := _root_.TopTheory.cardEqGenus _root_.ContinuousOnLogInductionOnPrimesTheory.both
+theorem Unconditional.PureShimuraBoundsProof.rootRelativeForm : _root_.PureShimuraBounds.RelativeFormImpl := _root_.TopTheory.rootRelativeForm _root_.ContinuousOnLogInductionOnPrimesTheory.both
+theorem Unconditional.PureShimuraBoundsProof.maxLeIoi : _root_.PureShimuraBounds.AckCondition := _root_.TopTheory.maxLeIoi _root_.ContinuousOnLogInductionOnPrimesTheory.both
+theorem Unconditional.PureShimuraBoundsProof.rootInProof : _root_.PureShimuraBounds.HyperbolicUniformPointsCondition := _root_.TopTheory.rootInProof _root_.ContinuousOnLogInductionOnPrimesTheory.both
+theorem Unconditional.PureShimuraBoundsProof.subgroupIffMatrix : _root_.PureShimuraBounds.CoeffCondition := _root_.TopTheory.subgroupIffMatrix _root_.ContinuousOnLogInductionOnPrimesTheory.both
+theorem Unconditional.PureShimuraBoundsProof.rootInProof_8 : _root_.PureShimuraBounds.ForAllDataFrameCondition_4 := _root_.TopTheory.rootInProof_8 _root_.ContinuousOnLogInductionOnPrimesTheory.both
+theorem Unconditional.PureShimuraBoundsProof.rootElimCondition : _root_.PureShimuraBounds.ElimCondition_2 := _root_.TopTheory.rootElimCondition _root_.ContinuousOnLogInductionOnPrimesTheory.both
+theorem Unconditional.MixedShimuraBounds.J.effectiveBound : _root_.MixedShimuraBounds.EffectiveBound := _root_.MixedShimuraBounds.J.rootInProof_2 _root_.ContinuousOnLogInductionOnPrimesTheory.both
+theorem Unconditional.MixedShimuraBounds.J.rootInProof_10 : _root_.MixedShimuraBounds.SubgroupPtsCondition_3 := _root_.MixedShimuraBounds.J.rootInProof_10

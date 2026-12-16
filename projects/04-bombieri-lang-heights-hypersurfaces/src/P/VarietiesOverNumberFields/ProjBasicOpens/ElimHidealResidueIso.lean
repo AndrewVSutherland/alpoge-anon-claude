@@ -1,0 +1,30 @@
+module
+public import P.VarietiesOverNumberFields.ProjBasicOpens.ArithmeticSchemeSetting
+public import P.VarietiesOverNumberFields.ProjBasicOpens.IsoProj
+public import P.VarietiesOverNumberFields.ProjBasicOpens.AffineOpens
+public import P.VarietiesOverNumberFields.ProjBasicOpens.ForallFinTwoPolynomial
+public import P.VarietiesOverNumberFields.ProjBasicOpens.HgermScheme
+public import P.VarietiesOverNumberFields.ProjBasicOpens.ElimHideal
+public import P.VarietiesOverNumberFields.ProjBasicOpens.CoordRegAt
+public import P.VarietiesOverNumberFields.ProjBasicOpens.HspanIdeal
+public import P.VarietiesOverNumberFields.ProjBasicOpens.Hx1SubNeZero
+public import P.VarietiesOverNumberFields.ProjBasicOpens.IntermediateFieldAdjoin
+public import P.VarietiesOverNumberFields.ProjBasicOpens.CoordKaehlerDifferential
+public import P.VarietiesOverNumberFields.ProjBasicOpens.ResidueIso
+public import P.VarietiesOverNumberFields.ProjBasicOpens.MapNeZeroIffInjective
+public import P.VarietiesOverNumberFields.ProjBasicOpens.HeightLogHeight
+public import P.VarietiesOverNumberFields.ProjBasicOpens.AlgebraMapMapNeZero
+
+@[expose] public section
+
+namespace Arithmetic.V.SchemeSetting
+
+theorem elimHidealResidueIso : AbcStatementCondition_2 :=
+  arithmeticSchemeSetting_12 isoProj affineOpensInProof_2
+    forallFinTwoPolynomial hgermScheme
+    elimHideal coordRegAt
+    hspanIdeal_3 hx1SubNeZero intermediateFieldAdjoin_17
+    coordKaehlerDifferential residueIso mapNeZeroIffInjective
+    heightLogHeight_8 algebraMapMapNeZero
+
+end Arithmetic.V.SchemeSetting

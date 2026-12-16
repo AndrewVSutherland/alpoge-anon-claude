@@ -1,0 +1,73 @@
+import P.BombieriLangHeights.GeneralTypeModels.BirationalData
+import P.VarietiesOverNumberFields.KaehlerDifferentials.AckBound
+import P.VarietiesOverNumberFields.PlacesAndVarieties.FiniteDimensionalLeDegree
+import P.BombieriLangHeights.IdealSheafHeights.HOGermToFunctionField
+import P.BombieriLangHeights.IdealSheafHeights.CharZeroValuationSubringCondition24Inclusion
+import P.BombieriLangHeights.IdealSheafHeights.AlgebraMapResidueField
+import P.BombieriLangHeights.IdealSheafHeights.GCondition
+import P.BombieriLangHeights.IdealSheafHeights.HmultHi
+import P.BombieriLangHeights.IdealSheafHeights.AffineBasicOpen
+import P.BombieriLangHeights.IdealSheafHeights.SwapAbsurd
+import P.BombieriLangHeights.IdealSheafHeights.DualPole
+import P.BombieriLangHeights.IdealSheafHeights.HPdimTIndep
+import P.BombieriLangHeights.IdealSheafHeights.EvalCexp
+import P.BombieriLangHeights.IdealSheafHeights.FormHeight
+import P.BombieriLangHeights.IdealSheafHeights.ExistsSubsetOfMemOpen
+import P.BombieriLangHeights.ExplicitHeights.AbcStatementPairCondition
+import P.BombieriLangHeights.IdealSheafHeights.LocalResolutionDataNeZero
+import P.BombieriLangHeights.GeneralTypeModels.OfAlgebraMapEqSubsingleton
+import P.BombieriLangHeights.GeneralTypeModels.BasisDualBasis
+import P.BombieriLangHeights.GeneralTypeModels.LinearEquivOfBijective
+import P.BombieriLangHeights.DivisorialModels.SchemeSetting
+import P.BombieriLangHeights.DivisorialModels.SupportCoeff
+import P.BombieriLangHeights.DivisorialModels.EvalIdentityAeval
+import P.BombieriLangHeights.DivisorialModels.HcompHdense
+import P.BombieriLangHeights.DivisorialModels.Sublattice
+import P.BombieriLangHeights.DivisorialModels.EqRatCastIsUnit
+import P.BombieriLangHeights.DivisorialModels.LtIffLeAndNeOneLeValIff
+import P.BombieriLangHeights.DivisorialModels.MvPolynomial
+import P.BombieriLangHeights.DivisorialModels.NeZeroEqOrNe
+import P.BombieriLangHeights.DivisorialModels.OptionEquivLeftAeval
+import P.BombieriLangHeights.DivisorialModels.UpdateIdentity
+import P.BombieriLangHeights.DivisorialModels.HspanHz
+import P.BombieriLangHeights.DivisorialModels.EmptySumEmpty
+import P.BombieriLangHeights.DivisorialModels.ModMonomialCoeffModMonomialOfLe
+import P.BombieriLangHeights.DivisorialModels.TrailingCoeffUpdateApply
+import P.BombieriLangHeights.DivisorialModels.LiftCondition
+import P.BombieriLangHeights.DivisorialModels.HPdimTHcard
+import P.BombieriLangHeights.DivisorialModels.AlgOfSize
+import P.BombieriLangHeights.DivisorialModels.KeyMatrixDet
+import P.BombieriLangHeights.DivisorialModels.HgoodProper
+import P.BombieriLangHeights.DivisorialModels.LiftCondition2
+import P.BombieriLangHeights.DivisorialModels.IndepCardLeOfInjective
+import P.BombieriLangHeights.DivisorialModels.PowBoundHg
+import P.BombieriLangHeights.DivisorialModels.IteEqRightOfEqFalseEqFalse
+import P.BombieriLangHeights.DivisorialModels.ErrLogNonneg
+import P.BombieriLangHeights.DivisorialModels.ErrDual
+import P.BombieriLangHeights.DivisorialModels.GenHasTrdeg
+
+namespace Arithmetic.TwoTopTheory
+open V V.SchemeSetting Variants.LogDerivativeLemmas.HGIterateSuccApplyTheory
+
+open CompleteVarieties CompleteVarieties.IdealSheafHeights in
+theorem comapBase : ComapBaseGConditionAtlasData :=
+  ⟨hOGermToFunctionField, comapAlgebraMap_4, algebraMapResidueField, gCondition, hmultHi,
+    schemeIdealSheafData_2, swapAbsurd, dualPole, hPdimTIndep, liftCondition_48,
+    formHeightInProof_2, hmainSubmoduleSubfield⟩
+
+open DivisorialModels in
+theorem schemeSettingFactorialVars : DivisorialModels.BirationalData :=
+  ⟨schemeSetting_4, factorialVars, evalIdentityAeval, hcompHdense, sizeBoundDownMap,
+    eqRatCastIsUnit, hliftHO, topInjMap, neZeroEqOrNe, optionEquivLeftAeval,
+    updateIdentity_6, hspanHz, dualHmonic, hspanHstar, hcomapEqHspan,
+    liftCondition_43, hPdimTHcard, algOfSize_17, keyMatrixDet, hgoodProper,
+    liftCondition_50, indepCardLeOfInjective_2, powBoundHg, errInProof_5, errLogNonneg,
+    errDual, genHasTrdeg⟩
+
+theorem explicitInequalities_2 : DivisorialModels.ExplicitInequalitiesImpl :=
+  DivisorialModels.explicitInequalities CompleteVarieties.locInProof_2 AddAddOneLeAckFactorTheory.locInProof_2 CharZeroIntermediateFieldCondition_4.filterInProof_2 CompleteVarieties.finiteDimensionalLeDegree comapBase
+    ⟨SpaceAnalyticAtCondition.simpleMatrix SpaceAnalyticAtCondition.strictValuation SpaceAnalyticAtCondition.valuationMapMul SpaceAnalyticAtCondition.derivationEqn, SpaceAnalyticAtCondition.formallyEtaleAlgebraicClosure,
+      DerivationCharZeroTheory.dualCondition, EffectiveForm.Field.liftCondition_3, PairForm.finrankIdentityFinitePlace, ofAlgebraMapEqSubsingleton,
+      basisDualBasis, linearEquivOfBijective⟩ schemeSettingFactorialVars goodHGArithmeticVariants hconstJumpBaseHG
+
+end Arithmetic.TwoTopTheory

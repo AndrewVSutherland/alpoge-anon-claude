@@ -1,0 +1,32 @@
+import P.AbcPolynomialMethod.AllDegreesAbc.HmonoHn
+import P.AbcPolynomialMethod.AllDegreesAbc.ConstantHAbcStatementConditionLemmas
+import P.AbcPolynomialMethod.AllDegreesAbc.HPdimT
+import P.AbcPolynomialMethod.AllDegreesAbc.WittVectorIsUnitOfCoeffZeroNeZero
+import P.AbcPolynomialMethod.AllDegreesAbc.HsuppSupport
+import P.AbcPolynomialMethod.AllDegreesAbc.SupportMonomial
+import P.AbcPolynomialMethod.AllDegreesAbc.SubfieldAevalIdentity
+import P.AbcPolynomialMethod.AllDegreesAbc.TeichmullerWittVector
+import P.AbcPolynomialMethod.AllDegreesAbc.HkillKey
+import P.AbcPolynomialMethod.AllDegreesAbc.UnfoldMulNonneg
+import P.AbcPolynomialMethod.AllDegreesAbc.PowNeZeroCastNeZero2
+import P.AbcPolynomialMethod.AllDegreesAbc.ElimInr
+import P.AbcPolynomialMethod.AllDegreesAbc.OneLePowUnfold
+import P.AbcPolynomialMethod.AllDegreesAbc.WittVectorSubfield2
+import P.AbcPolynomialMethod.AllDegreesAbc.KeyRelativeLogHeight
+import P.AbcPolynomialMethod.AllDegreesAbc.PowPosCastPos
+import P.AbcPolynomialMethod.AllDegreesAbc.ToFunSupportMonomial
+import P.AbcPolynomialMethod.AllDegreesAbc.InductionLinearWeight
+import P.AbcPolynomialMethod.AllDegreesAbc.RestrictSupportToAddSubgroup
+import P.AbcPolynomialMethod.AllDegreesAbc.Arithmetic
+
+noncomputable section
+namespace Arithmetic.AllDegreesForm.WeightedHomogenization
+
+theorem hzeroZMODHkillKeyDep : CardMvPolynomialCondition_4 :=
+  hPdimT_2 Arithmetic.E.ConstantHAbcStatementCondition.exa Arithmetic.E.ConstantHAbcStatementCondition.castPosOut Arithmetic.E.ConstantHAbcStatementCondition.leRflSupportIff Arithmetic.E.ConstantHAbcStatementCondition.hsuppWittVector_2 wittVectorSubfield_5 keyRelativeLogHeight
+    powPosCastPos leTransArithmetic oneLePowUnfold unfoldMulNonneg powNeZeroCastNeZero hsuppSupport_2 supportMonomial_20 subfieldAevalIdentity subInProof_92 hkillKey
+
+theorem hmonoHnTag (hT : NumberFieldLogCondition) (hR : NumberFieldInfinitePlaceCondition) : ConstantHArithmeticCondition :=
+  hmonoHn hT hR logNonneg_4 hVal arithmeticAllDegreesForm tagInProof_3 hzeroZMODHkillKeyDep wittVectorIsUnitOfCoeffZeroNeZero_2
+
+end Arithmetic.AllDegreesForm.WeightedHomogenization

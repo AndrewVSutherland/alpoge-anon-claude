@@ -1,0 +1,11 @@
+import P.ShafarevichVarieties.NonIsotrivialFamilies.Finiteness
+import P.ShafarevichVarieties.EffectiveSzpiroAndCount.Count
+
+namespace parameterInProof_3
+theorem szpiroCountSzpiroConjectureSharp : SmoothHypersurfaces.EffectiveCase.ComputableNumberFieldCondition_2 := SmoothHypersurfaces.EffectiveCase.szpiroCountSzpiroConjectureSharp
+theorem szpiroCountSzpiroConjectureSharp_2 : SmoothHypersurfaces.EffectiveCase.ComputableMvPolynomialCondition := SmoothHypersurfaces.EffectiveCase.szpiroCountSzpiroConjectureSharp_2
+theorem szpiroConjectureSharpOverField : SmoothHypersurfaces.EffectiveCase.Szpiro := SmoothHypersurfaces.EffectiveCase.szpiroConjectureSharpOverField
+theorem countImpl : SmoothHypersurfaces.EffectiveCase.Count := SmoothHypersurfaces.EffectiveCase.countImpl
+theorem mapsToMemRep : SmoothHypersurfaces.EffectiveCase.ComputableNumberFieldCondition_3 := SmoothHypersurfaces.EffectiveCase.mapsToMemRep
+theorem compactnessRegSpecialise : SmoothHypersurfaces.EffectiveCase.DomIntegralIdentityFinFaceData := SmoothHypersurfaces.EffectiveCase.compactnessRegSpecialise
+end parameterInProof_3

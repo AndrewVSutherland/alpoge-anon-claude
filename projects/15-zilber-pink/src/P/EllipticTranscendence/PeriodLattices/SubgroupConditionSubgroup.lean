@@ -1,0 +1,14 @@
+import Mathlib
+import P.EllipticTranscendence.PeriodLattices.RpowNatCastPowMul
+import P.EllipticTranscendence.PeriodLattices.Lattice
+import P.EllipticTranscendence.PeriodLattices.Subgroup2
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace JInvariantUnlikelyIntersections.G
+
+theorem subgroupConditionSubgroup : JInvariantUnlikelyIntersections.IntermediateFieldFiniteDimensional_2 :=
+  JInvariantUnlikelyIntersections.G.subgroupCondition_4 JInvariantUnlikelyIntersections.G.latticeInProof_4 JInvariantUnlikelyIntersections.G.subgroupInProof_38
+
+end JInvariantUnlikelyIntersections.G

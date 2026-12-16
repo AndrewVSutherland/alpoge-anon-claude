@@ -1,0 +1,15 @@
+import P.ArithmeticMiyaokaYau.GaloisStablePoints.Arithmetic
+import P.ArithmeticMiyaokaYau.GaloisStablePoints.PosLog
+import P.ArithmeticMiyaokaYau.GaloisStablePoints.First
+import P.ArithmeticMiyaokaYau.GaloisStablePoints.ArithmeticCondition
+import P.ArithmeticMiyaokaYau.GaloisStablePoints.MatrixMvPolynomial
+import P.ArithmeticMiyaokaYau.GaloisStablePoints.Split
+import P.ArithmeticMiyaokaYau.GaloisStablePoints.ValuationCondition
+import P.ArithmeticMiyaokaYau.GaloisStablePoints.TotalDegreeLtSuccSelf
+
+namespace Arithmetic.Parshin.PluricanonicalDegree
+
+theorem cardMap : NumberFieldPlaceCondition → CoordsPoleUnitAbsoluteValueData :=
+  arithmeticInProof_189 splitInProof totalDegreeLtSuccSelf cardInProof_69 matrixMvPolynomial_29 hunitCastNeZero posLogInProof_2 arithmeticCondition_133
+
+end Arithmetic.Parshin.PluricanonicalDegree

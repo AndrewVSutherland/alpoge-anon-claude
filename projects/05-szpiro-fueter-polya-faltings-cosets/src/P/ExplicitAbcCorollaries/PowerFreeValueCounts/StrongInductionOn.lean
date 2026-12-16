@@ -1,0 +1,62 @@
+module
+public import P.ExplicitAbcCorollaries.PowerFreeValueCounts.ArithmeticExplicitInequalities2
+public import P.ExplicitAbcCorollaries.SquarefreeValueDensities.StrongInductionOnEqZeroOrPos
+
+@[expose] public section
+
+noncomputable section
+namespace Arithmetic.PolynomialAbcCorollaries.ExplicitInequalitiesImpl
+
+open Arithmetic.PolynomialAbcCorollaries.IccCardCondition
+
+theorem strongInductionOnInProof : IccCardCondition_2 := by
+  intro P η l₀ M hη hLe_52 hP X
+  classical
+  set K := 2 * (l₀ + 1) with hLogIdentity_4
+  set X₀ := 2 * M + 2 with hFderivCondition
+  have hCeq : (arithmeticExplicitInequalities_37 l₀ M : ℝ) = 20 * (K : ℝ) + 2 * X₀ := by
+    simp only [hLogIdentity_4, hFderivCondition, arithmeticExplicitInequalities_37]; push_cast; ring
+  rw [hCeq]
+  induction X using Nat.strong_induction_on with
+  | _ X ih =>
+    have hC : (0 : ℝ) ≤ 20 * (K : ℝ) + 2 * X₀ := by positivity
+    rcases Nat.eq_zero_or_pos X with rfl | hpos
+    · have h0 : (1 - η) ≠ 0 := by linarith
+      simp [Real.zero_rpow h0]
+    have honeImpl : (1 : ℝ) ≤ (X : ℝ) ^ (1 - η) :=
+      Real.one_le_rpow (by exact_mod_cast hpos) (by linarith)
+    by_cases hX : X < X₀
+    · have h1 : ({m ∈ Finset.Icc 1 X | P m}.card : ℝ) ≤ X := by
+        have : {m ∈ Finset.Icc 1 X | P m}.card ≤ X :=
+          (Finset.card_filter_le _ _).trans (by simp)
+        exact_mod_cast this
+      have h2 : (X : ℝ) ≤ X₀ := by exact_mod_cast hX.le
+      have hK : (0 : ℝ) ≤ K := Nat.cast_nonneg _
+      have hClosedBallMembership : (0 : ℝ) ≤ X₀ := Nat.cast_nonneg _
+      nlinarith
+    · replace hX := not_lt.1 hX
+      have hY : X / 2 < X := Nat.div_lt_self hpos (by norm_num)
+      have hsplit : {m ∈ Finset.Icc 1 X | P m} ⊆
+          {m ∈ Finset.Icc 1 (X / 2) | P m} ∪ {m ∈ Finset.Icc (X / 2 + 1) X | P m} := by
+        intro m hm
+        have hm' := Finset.mem_filter.1 hm
+        have hmI := Finset.mem_Icc.1 hm'.1
+        simp only [Finset.mem_union, Finset.mem_filter, Finset.mem_Icc]
+        by_cases h : m ≤ X / 2
+        · exact Or.inl ⟨⟨hmI.1, h⟩, hm'.2⟩
+        · exact Or.inr ⟨⟨by omega, hmI.2⟩, hm'.2⟩
+      have hlowImpl := ih (X / 2) hY
+      have hupImpl := iccLePow_4 P η l₀ M hη hLe_52 hP (X := X) hX
+      have hExpBound_9 := powBoundInProof_721 hLe_52 X
+      have hcard : ({m ∈ Finset.Icc 1 X | P m}.card : ℝ) ≤
+          {m ∈ Finset.Icc 1 (X / 2) | P m}.card + {m ∈ Finset.Icc (X / 2 + 1) X | P m}.card := by
+        exact_mod_cast (Finset.card_le_card hsplit).trans (Finset.card_union_le _ _)
+      have hpowImpl : (0 : ℝ) ≤ (X : ℝ) ^ (1 - η) := by positivity
+      calc ({m ∈ Finset.Icc 1 X | P m}.card : ℝ)
+          ≤ (20 * (K : ℝ) + 2 * X₀) * ((X / 2 : ℕ) : ℝ) ^ (1 - η) + 5 * (K : ℝ) * (X : ℝ) ^ (1 - η) := by
+            linarith
+        _ ≤ (20 * (K : ℝ) + 2 * X₀) * (3 / 4 * (X : ℝ) ^ (1 - η)) + 5 * (K : ℝ) * (X : ℝ) ^ (1 - η) := by
+            gcongr
+        _ ≤ (20 * (K : ℝ) + 2 * X₀) * (X : ℝ) ^ (1 - η) := by nlinarith
+
+end Arithmetic.PolynomialAbcCorollaries.ExplicitInequalitiesImpl

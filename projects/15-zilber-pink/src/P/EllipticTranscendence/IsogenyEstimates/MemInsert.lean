@@ -1,0 +1,14 @@
+import Mathlib
+import P.EllipticTranscendence.IsogenyEstimates.AddValuationWithTop2
+import P.EllipticTranscendence.IsogenyEstimates.TermSubfieldInProof
+import P.EllipticTranscendence.IsogenyEstimates.TwoTorsionPolynomial
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace IsogenyEstimates.F
+
+theorem addGtFilter : IsogenyEstimates.F.TendstoFilterCondition_3 := IsogenyEstimates.F.frInProof IsogenyEstimates.F.numberFieldIsGalois IsogenyEstimates.F.submoduleSubmoduleAbsurd
+theorem memInsert : IsogenyEstimates.F.NumberFieldWeierstrassCurveCondition_25 := IsogenyEstimates.F.memInsert_2 IsogenyEstimates.F.numberFieldIsGalois IsogenyEstimates.F.submoduleSubmoduleAbsurd
+
+end IsogenyEstimates.F

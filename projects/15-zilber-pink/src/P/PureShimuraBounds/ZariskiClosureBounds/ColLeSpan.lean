@@ -1,0 +1,7 @@
+import P.PureShimuraBounds.ZariskiClosureBounds.Flat
+import P.PureShimuraBounds.ZariskiClosureBounds.Small
+
+set_option autoImplicit false
+namespace PureShimuraBounds.K.ForAllDataInProof
+theorem colLeSpan : ContainsSpecialLinearCardCondition := IsComplToBilinCondition.colLeSpan wIdentity_2 detIdentity_2 algebraicIndependentAlgebraic_2 intermediateFieldInProof_11 intermediateFieldInProof_10
+end PureShimuraBounds.K.ForAllDataInProof

@@ -1,0 +1,116 @@
+module
+public import P.RationalPointApproximation.RationalPointSteps.NeZeroSubmoduleZModDigitsData
+
+@[expose] public section
+
+open scoped NNReal BigOperators NumberField
+noncomputable section
+namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
+
+variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
+
+namespace HouseAddLeHouseMulLeTheory
+
+theorem numberFieldBound (a b : L) : NumberField.house (a - b) ≤ NumberField.house a + NumberField.house b := by
+  rw [sub_eq_add_neg]
+  refine (NumberField.house_add_le _ _).trans ?_
+  have h2 := NumberField.house_mul_le ((-1 : ℤ) : L) b
+  rw [NumberField.house_intCast] at h2
+  norm_num at h2
+  linarith
+
+theorem numberFieldLePow_4 {g g' : Matrix (Fin 2) (Fin 2) (𝓞 L)} {H : ℝ}
+    (hg : ∀ i j, NumberField.house ((g i j : 𝓞 L) : L) ≤ H) (hg' : ∀ i j, NumberField.house ((g' i j : 𝓞 L) : L) ≤ H) :
+    NumberField.house (((g 0 0 * g' 0 1 - g 0 1 * g' 0 0 : 𝓞 L)) : L) ≤ 2 * H ^ 2 := by
+  have e : (((g 0 0 * g' 0 1 - g 0 1 * g' 0 0 : 𝓞 L)) : L) =
+      ((g 0 0 : 𝓞 L) : L) * ((g' 0 1 : 𝓞 L) : L) - ((g 0 1 : 𝓞 L) : L) * ((g' 0 0 : 𝓞 L) : L) := by
+    push_cast; ring
+  rw [e]
+  refine (numberFieldBound _ _).trans ?_
+  have m1 := NumberField.house_mul_le ((g 0 0 : 𝓞 L) : L) ((g' 0 1 : 𝓞 L) : L)
+  have prodEqMul := NumberField.house_mul_le ((g 0 1 : 𝓞 L) : L) ((g' 0 0 : 𝓞 L) : L)
+  have n1 := NumberField.house_nonneg ((g 0 0 : 𝓞 L) : L)
+  have n2Impl := NumberField.house_nonneg ((g 0 1 : 𝓞 L) : L)
+  have p1 : NumberField.house ((g 0 0 : 𝓞 L) : L) * NumberField.house ((g' 0 1 : 𝓞 L) : L) ≤ H * H :=
+    mul_le_mul (hg 0 0) (hg' 0 1) (NumberField.house_nonneg _) (n1.trans (hg 0 0))
+  have p2 : NumberField.house ((g 0 1 : 𝓞 L) : L) * NumberField.house ((g' 0 0 : 𝓞 L) : L) ≤ H * H :=
+    mul_le_mul (hg 0 1) (hg' 0 0) (NumberField.house_nonneg _) (n2Impl.trans (hg 0 1))
+  nlinarith
+
+theorem logBound_190 {c k t ρ₀ carrierInProof_21 Hn : ℝ} {realInProof_121 : ℕ} (hc : 0 ≤ c) (hk : 1 ≤ k) (ht : 1 ≤ t) (hOneBound_25 : 1 ≤ ρ₀)
+    (aevalInProof_82 : 0 ≤ carrierInProof_21) (hHn : 1 ≤ Hn) (hlo : t * ρ₀ + 2 ≤ realInProof_121) (hhi : (realInProof_121 : ℝ) ≤ 2 * t * (ρ₀ + 1)) :
+    c * (k * realInProof_121) ^ 2 * Real.log (2 * Hn) + c * k * (t * carrierInProof_21 + 4 * realInProof_121) * Real.log (24 * k * realInProof_121) ≤
+      4 * c * (k * t * (ρ₀ + 1)) ^ 2 * Real.log (2 * Hn) +
+        c * (k * t) * (carrierInProof_21 + 8 * (ρ₀ + 1)) * Real.log (48 * (k * t) * (ρ₀ + 1)) := by
+  have hk0Impl : (0 : ℝ) < k := by linarith
+  have hNormEqHt : 1 ≤ t * ρ₀ := one_le_mul_of_one_le_of_one_le ht hOneBound_25
+  have hMulPosIdentity_4 : (1 : ℝ) ≤ realInProof_121 := by linarith
+  have sqrtInProof_22 : k * (realInProof_121 : ℝ) ≤ 2 * (k * t * (ρ₀ + 1)) := by
+    have := mul_le_mul_of_nonneg_left hhi hk0Impl.le
+    linarith
+  have hL : 0 ≤ Real.log (2 * Hn) := Real.log_nonneg (by linarith)
+  have hsq : (k * (realInProof_121 : ℝ)) ^ 2 ≤ 4 * (k * t * (ρ₀ + 1)) ^ 2 := by
+    have h0 : 0 ≤ k * (realInProof_121 : ℝ) := by positivity
+    calc (k * (realInProof_121 : ℝ)) ^ 2 ≤ (2 * (k * t * (ρ₀ + 1))) ^ 2 := pow_le_pow_left₀ h0 sqrtInProof_22 2
+      _ = 4 * (k * t * (ρ₀ + 1)) ^ 2 := by ring
+  have h2 : c * (k * realInProof_121) ^ 2 * Real.log (2 * Hn) ≤ 4 * c * (k * t * (ρ₀ + 1)) ^ 2 * Real.log (2 * Hn) := by
+    have := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hsq hc) hL
+    linarith
+  have hpos : (0 : ℝ) < 24 * k * realInProof_121 := by positivity
+  have logInProof_152 : Real.log (24 * k * realInProof_121) ≤ Real.log (48 * (k * t) * (ρ₀ + 1)) :=
+    Real.log_le_log hpos (by linarith)
+  have hLogNonneg : 0 ≤ Real.log (24 * k * realInProof_121) := Real.log_nonneg (by nlinarith)
+  have hb : k * (t * carrierInProof_21 + 4 * realInProof_121) ≤ k * t * (carrierInProof_21 + 8 * (ρ₀ + 1)) := by linarith
+  have h3 : c * k * (t * carrierInProof_21 + 4 * realInProof_121) * Real.log (24 * k * realInProof_121) ≤
+      c * (k * t) * (carrierInProof_21 + 8 * (ρ₀ + 1)) * Real.log (48 * (k * t) * (ρ₀ + 1)) := by
+    have ha : 0 ≤ k * (t * carrierInProof_21 + 4 * realInProof_121) := by positivity
+    calc c * k * (t * carrierInProof_21 + 4 * realInProof_121) * Real.log (24 * k * realInProof_121)
+        = c * ((k * (t * carrierInProof_21 + 4 * realInProof_121)) * Real.log (24 * k * realInProof_121)) := by ring
+      _ ≤ c * ((k * t * (carrierInProof_21 + 8 * (ρ₀ + 1))) * Real.log (48 * (k * t) * (ρ₀ + 1))) :=
+          mul_le_mul_of_nonneg_left (mul_le_mul hb logInProof_152 hLogNonneg (by positivity)) hc
+      _ = _ := by ring
+  linarith
+
+theorem powBoundInProof_90 {S δ Λ a X d : ℝ} (hS : 100 ≤ S) (hδ : 1 / S ≤ δ) (hΛ : S ^ 20 ≤ Λ)
+    (ha0 : 0 < a) (ha : a ≤ S) (hd0Impl : 0 ≤ d) (hd : d ≤ S) (hX : X ≤ 5 * S ^ 4) :
+    d * (2 * a * X) / (δ ^ 2 / (4 * a) * Λ) ≤ δ / 3 := by
+  have hS0 : 0 < S := by linarith
+  have hValueNonneg : 0 < δ := lt_of_lt_of_le (by positivity) hδ
+  have hValueNonneg_23 : 0 < Λ := lt_of_lt_of_le (by positivity) hΛ
+  have hSBound_5 : 1 ≤ δ * S := by
+    rw [div_le_iff₀ hS0] at hδ
+    linarith
+  have h1 : d * (2 * a * X) * (12 * a) ≤ 120 * S ^ 7 := by
+    have e : d * (2 * a * X) * (12 * a) = 24 * (d * a ^ 2) * X := by ring
+    rw [e]
+    have hda : d * a ^ 2 ≤ S * S ^ 2 := mul_le_mul hd (pow_le_pow_left₀ ha0.le ha 2) (by positivity) hS0.le
+    have hPowIdentity_154 : 0 ≤ d * a ^ 2 := by positivity
+    calc 24 * (d * a ^ 2) * X ≤ 24 * (d * a ^ 2) * (5 * S ^ 4) :=
+          mul_le_mul_of_nonneg_left hX (by positivity)
+      _ ≤ 24 * (S * S ^ 2) * (5 * S ^ 4) := by gcongr
+      _ = 120 * S ^ 7 := by ring
+  have h2 : 120 * S ^ 7 ≤ δ ^ 3 * Λ := by
+    have h3 : 1 ≤ (δ * S) ^ 3 := one_le_pow₀ hSBound_5
+    have h10Impl : S ^ 2 ≤ S ^ 10 := pow_le_pow_right₀ (by linarith) (by norm_num)
+    have h4 : 120 * S ^ 7 ≤ S ^ 17 := by
+      have e : S ^ 17 = S ^ 10 * S ^ 7 := by ring
+      have h7 : 0 < S ^ 7 := pow_pos hS0 7
+      have : 120 ≤ S ^ 10 := by nlinarith
+      rw [e]
+      nlinarith
+    calc 120 * S ^ 7 ≤ S ^ 17 := h4
+      _ ≤ (δ * S) ^ 3 * S ^ 17 := le_mul_of_one_le_left (by positivity) h3
+      _ = δ ^ 3 * S ^ 20 := by ring
+      _ ≤ δ ^ 3 * Λ := by gcongr
+  have key : d * (2 * a * X) / (δ ^ 2 / (4 * a) * Λ) = d * (2 * a * X) * (12 * a) / (3 * (δ ^ 2 * Λ)) := by
+    field_simp
+    ring
+  rw [key, div_le_div_iff₀ (by positivity) (by norm_num)]
+  have e : δ * (3 * (δ ^ 2 * Λ)) = 3 * (δ ^ 3 * Λ) := by ring
+  rw [e]
+  linarith
+
+end HouseAddLeHouseMulLeTheory
+
+end ZeroFreeHalfPlane.Field.QuantitativeImpl

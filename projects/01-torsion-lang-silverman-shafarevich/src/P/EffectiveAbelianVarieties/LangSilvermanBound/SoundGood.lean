@@ -1,0 +1,24 @@
+import P.EffectiveAbelianVarieties.LangSilvermanBound.RetractReflect
+import P.EffectiveAbelianVarieties.LangSilvermanBound.AddSubgroup2
+import P.EffectiveAbelianVarieties.LangSilvermanBound.FormLattice
+import P.EffectiveAbelianVarieties.LangSilvermanBound.Kernel
+import P.EffectiveAbelianVarieties.LangSilvermanBound.FinInfImp
+import P.EffectiveAbelianVarieties.LangSilvermanBound.AddSubgroup
+import P.EffectiveAbelianVarieties.LangSilvermanBound.Clear
+import P.EffectiveAbelianVarieties.LangSilvermanBound.Dependent
+import P.EffectiveAbelianVarieties.LangSilvermanBound.MvPolynomialIsHomogeneousCondition
+import P.EffectiveAbelianVarieties.LangSilvermanBound.AvoidsCenters2
+import P.EffectiveAbelianVarieties.LangSilvermanBound.PolynomialMvPolynomial2
+import P.EffectiveAbelianVarieties.LangSilvermanBound.MvPolynomial
+import P.EffectiveAbelianVarieties.LangSilvermanBound.Bound
+
+namespace ExplicitAbelianVarieties.RelativeFormImpl
+
+theorem evalEqUniv_2 : ClsPrimesCondition :=
+  ⟨retractReflect, realInProof_27, formLattice, intermediateFieldInProof_31, finInfImp, fourNeZeroFwd, clear, dependentValuationIdentity,
+    elimValuationIdentity, avoidsCenters_2, polynomialMvPolynomial_5, baseChangeToAffine, logInProof_28⟩
+
+theorem soundGood : ArithmeticAbelianHeightsCondition_5 :=
+  evalEqUniv_2.soundGood
+
+end ExplicitAbelianVarieties.RelativeFormImpl

@@ -1,0 +1,4 @@
+UnlikelyIntersections.ArithmeticCondition_6.ramanujanTrdegSum : UnlikelyIntersections.RamanujanTrdegSum
+'UnlikelyIntersections.ArithmeticCondition_6.ramanujanTrdegSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

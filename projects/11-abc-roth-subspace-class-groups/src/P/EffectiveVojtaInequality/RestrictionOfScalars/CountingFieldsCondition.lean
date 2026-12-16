@@ -1,0 +1,7 @@
+import P.AbcPolynomialMethod.FieldCountingCorollaries.CountingFieldsCondition
+
+namespace CountingFields.EvalDistinctExpSymCondition
+
+export ExplicitBounds.CycleTypeRingOfIntegersTheory.CycleTypeUnderTheory (HeightOneSpectrumAsIdealCondition_2)
+
+end CountingFields.EvalDistinctExpSymCondition

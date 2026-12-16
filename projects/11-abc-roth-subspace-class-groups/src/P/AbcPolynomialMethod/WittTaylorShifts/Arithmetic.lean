@@ -1,0 +1,16 @@
+import P.AbcPolynomialMethod.WittTaylorShifts.HTsubCTotalDegree
+import P.AbcPolynomialMethod.WittTaylorShifts.ElimInrFinsupp
+import P.AbcPolynomialMethod.WittTaylorShifts.NeZeroIffMvPolynomial
+import P.AbcPolynomialMethod.WittTaylorShifts.AevalIdentityCard
+import P.AbcPolynomialMethod.WittTaylorShifts.HchartNatAbs
+import P.AbcPolynomialMethod.WittTaylorShifts.HcountEquivFin
+
+section
+
+namespace ExplicitBounds.NumberFieldAbc.GrowthSteps
+
+theorem arithmeticInProof_81 : PrimeCharPCondition_40 :=
+  hcountEquivFin hTsubCTotalDegree elimInrFinsupp neZeroIffMvPolynomial
+    aevalIdentityCard hchartNatAbs
+
+end ExplicitBounds.NumberFieldAbc.GrowthSteps

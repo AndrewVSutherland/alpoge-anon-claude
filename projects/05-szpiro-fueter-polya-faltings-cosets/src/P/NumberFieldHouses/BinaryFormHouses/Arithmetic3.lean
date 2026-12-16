@@ -1,0 +1,37 @@
+import P.NumberFieldHouses.BinaryFormHouses.HySumAddDistrib
+import P.NumberFieldHouses.BinaryFormHouses.UnfoldInfinitePlace
+import P.NumberFieldHouses.BinaryFormHouses.AbcStatementInfinitePlace
+import P.NumberFieldHouses.BinaryFormHouses.Polynomial
+import P.NumberFieldHouses.BinaryFormHouses.Arithmetic2
+import P.NumberFieldHouses.BinaryFormHouses.HbackMulIdentity
+import P.NumberFieldHouses.BinaryFormHouses.CastNonnegCoefficientNorm
+import P.NumberFieldHouses.BinaryFormHouses.PolynomialIdentitySupport
+import P.NumberFieldHouses.BinaryFormHouses.PolynomialCoeff
+import P.NumberFieldHouses.BinaryFormHouses.HcoefAlgebraMap
+import P.NumberFieldHouses.BinaryFormHouses.FinrankFinrankPos4
+import P.NumberFieldHouses.BinaryFormHouses.ExpBound
+import P.NumberFieldHouses.BinaryFormHouses.UnfoldFinsumCongr
+import P.NumberFieldHouses.BinaryFormHouses.UnfoldMaxIdentity
+import P.NumberFieldHouses.BinaryFormHouses.MaxHouse
+import P.NumberFieldHouses.BinaryFormHouses.ProCondition
+import P.NumberFieldHouses.BinaryFormHouses.HBHcoef
+import P.NumberFieldHouses.BinaryFormHouses.HcoeffRangeCoeff
+import P.NumberFieldHouses.BinaryFormHouses.FinCasesExacts
+import P.NumberFieldHouses.BinaryFormHouses.PowIdentityFinrank
+import P.NumberFieldHouses.BinaryFormHouses.FinrankFinrankPos2
+import P.NumberFieldHouses.BinaryFormHouses.FinrankFinrankPos3
+import P.NumberFieldHouses.BinaryFormHouses.FinrankAbcStatement
+import P.NumberFieldHouses.IdealNormBounds.Hunit2
+import P.NumberFieldHouses.IdealNormBounds.FinrankCastPos
+
+namespace Arithmetic.BinaryForms
+open Arithmetic.F
+
+theorem arithmeticInProof_48 : NumberFieldLmulCharpolyCondition arithmeticInProof_8 :=
+  hunitInProof (unfoldInfinitePlace finrankFinrankPos_7 (hySumAddDistrib finrankCastPos_2))
+    (abcStatementInfinitePlace (hySumAddDistrib finrankCastPos_2)) finrankSmall arithmeticInProof_47 (hbackMulIdentity arithmeticInProof_47) castNonnegCoefficientNorm
+    (hBHcoef polynomialIdentitySupport polynomialCoeff_2 hcoefAlgebraMap) unfoldFinsumCongr (unfoldMaxIdentity arithmeticInProof_47)
+    (finrankFinrankPos_36 finrankFinrankPos_7 finrankBoundFinrankNonneg) idealSpan_10 maxHouse_2 proCondition_3 hcoeffRangeCoeff
+    finCasesExacts_3 powIdentityFinrank finrankFinrankPos_24 finrankFinrankPos_38 finrankAbcStatement
+
+end Arithmetic.BinaryForms

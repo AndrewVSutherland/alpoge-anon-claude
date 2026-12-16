@@ -1,0 +1,17 @@
+import P.AbcPolynomialMethod.RankDimensionComparison.ArithmeticComparisonConstant
+import P.AbcPolynomialMethod.RankDimensionComparison.CardBoundDep
+import P.AbcPolynomialMethod.RankDimensionComparison.TotDep
+import P.AbcPolynomialMethod.RankDimensionComparison.DepMax
+import P.AbcPolynomialMethod.RankDimensionComparison.CardMulNonneg
+import P.AbcPolynomialMethod.RankDimensionComparison.DepCondition
+import P.AbcPolynomialMethod.RankDimensionComparison.ComputablePrimrec
+import P.AbcPolynomialMethod.RankDimensionComparison.OneLeMulOfOneLeOfOneLe
+import P.AbcPolynomialMethod.GeneralPosition.DepDepIdentity
+
+namespace Arithmetic.E.ConstantFamily
+
+theorem arithmeticComparisonConstant : Arithmetic.E.DepCardCondition_2 comparisonConstantDiagonal :=
+  arithmeticComparisonConstant_2 G.depDepIdentity unfoldAddMul depGeneralPosition evalBoundDep evalBoundDep_2 evalBoundDep_3 cardBoundDep depCount_2 depCount totDep depWide depSubmodule_3 depMax cardMulNonneg
+    depCondition_3 maxNonneg oneLeMulOfOneLeOfOneLe_4 leAddLeftPosOfNeZero
+
+end Arithmetic.E.ConstantFamily

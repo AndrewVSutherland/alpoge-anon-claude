@@ -1,0 +1,25 @@
+import P.NumberFieldHouses.HomogeneousProjections.SubmoduleInProof3Add
+import P.NumberFieldHouses.HomogeneousProjections.SubmoduleCastMul
+import P.NumberFieldHouses.HomogeneousProjections.AdjoinRootSmithCoeffs
+import P.NumberFieldHouses.HomogeneousProjections.AdjoinRoot
+import P.NumberFieldHouses.HomogeneousProjections.MapPowDerivative
+import P.NumberFieldHouses.HomogeneousProjections.HRPrime
+import P.NumberFieldHouses.HomogeneousProjections.HmonoHR
+import P.NumberFieldHouses.HomogeneousProjections.UnfoldHmono
+import P.NumberFieldHouses.HomogeneousProjections.WittStructureIntWittAdd
+import P.NumberFieldHouses.EffectiveCurveHeights.RangeNatDegree
+import P.NumberFieldHouses.HomogeneousProjections.UnfoldProjIdentity
+import P.NumberFieldHouses.HomogeneousProjections.OutPrime
+import P.NumberFieldHouses.HomogeneousProjections.IdealMemSpanRangeIffExistsFun
+import P.NumberFieldHouses.HomogeneousProjections.MvPolynomialIsHomogeneous
+import P.NumberFieldHouses.HomogeneousProjections.HdiffHidealHH
+
+namespace Arithmetic.D
+
+theorem cardBoundHmonoHR (h9Impl : PrimeIsAlgClosedCondition_7) : PrimeMvPolynomialCondition_2 :=
+  h0InProof_2 submoduleMono_3 submoduleCastMul cardBound_35 (outPrime_7 cardBound_35) mapPowDerivative hRPrime
+    (hmonoHR submoduleMono_3 (outPrime_7 cardBound_35) mapPowDerivative hRPrime) (unfoldHmono submoduleMono_3) keyAsSum
+    (lamDataH0 submoduleMono_3 submoduleCastMul) h9Impl unfoldProjIdentity outPrime_34 idealMemSpanRangeIffExistsFun
+    mvPolynomialIsHomogeneous_13 hdiffHidealHH
+
+end Arithmetic.D

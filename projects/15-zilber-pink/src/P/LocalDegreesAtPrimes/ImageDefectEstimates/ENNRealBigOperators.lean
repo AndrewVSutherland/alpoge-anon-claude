@@ -1,0 +1,9 @@
+import P.LocalDegreesAtPrimes.ImageDefectEstimates.PrimesIsCoprimeCondition
+import P.LocalDegreesAtPrimes.ImageDefectEstimates.SubDegCondition
+
+open scoped NNReal ENNReal BigOperators
+noncomputable section
+namespace Arithmetic.AllDegreesForm.GaussianGeometryEstimates.PadicValIntENNRealTheory
+open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction NumberField modularFormCard Arithmetic.AllDegreesForm Arithmetic.AllDegreesForm.GaussianGeometryMethod
+
+end Arithmetic.AllDegreesForm.GaussianGeometryEstimates.PadicValIntENNRealTheory

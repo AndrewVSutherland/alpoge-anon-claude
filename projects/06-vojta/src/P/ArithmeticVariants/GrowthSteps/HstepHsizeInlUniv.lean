@@ -1,0 +1,19 @@
+import P.ArithmeticVariants.GrowthSteps.HstepHsize2
+import P.ArithmeticVariants.GrowthSteps.NumberFieldPolynomialCondition3Spec
+import P.ArithmeticVariants.GrowthSteps.HzeroDerivation
+import P.ArithmeticVariants.GrowthSteps.PolynomialDegreeModByMonicLt
+import P.ArithmeticVariants.GrowthSteps.InlUniv2
+import P.ArithmeticVariants.GrowthSteps.HquotAlgebraMap
+import P.ArithmeticVariants.GrowthSteps.ArithmeticMapZero
+import P.ArithmeticVariants.GrowthSteps.HcoordInl
+import P.ArithmeticVariants.GrowthSteps.HnormHcard
+import P.ArithmeticVariants.GrowthSteps.AlgebraMapCoord
+
+namespace Arithmetic.PointsImpl
+open Variants.PointsImpl.HeightTransferCondition_2
+
+theorem hstepHsizeInlUniv : HeightTransferCondition_2 :=
+  hstepHsize_3 polynomialDegreeModByMonicLt hzeroDerivation_2 arithmeticMapZero (algebraMapCoord_2 polynomialDegreeModByMonicLt) inlUniv
+    (hcoordInl inlUniv) specMonic_2 hquotAlgebraMap hnormHcard_2
+
+end Arithmetic.PointsImpl

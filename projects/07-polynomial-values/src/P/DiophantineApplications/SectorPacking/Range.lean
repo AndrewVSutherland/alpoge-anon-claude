@@ -1,0 +1,12 @@
+import P.EffectiveVojtaInequality.ModelProximityRelations.PrimrecNatAdd
+import P.DiophantineApplications.BoundedHeightCurvePoints.HcoeffHnorm
+import P.DiophantineApplications.BoundedHeightCurvePoints.MatrixFderivPositivityCondition2Lift
+import P.DiophantineApplications.BoundedHeightCurvePoints.MaxTotalDegree
+
+namespace Arithmetic.Deduction.BinaryValues
+
+theorem arithmeticEqMvPolynomial : matrixFderiv := binaryPolynomialPderiv _ _ Arithmetic.VojtaEffective.ClosedImpl.ackInProof_13
+
+theorem rangeInProof_3 : ArithmeticCondition_12 := maxTotalDegree _ Arithmetic.FactsAckLeAckTheory.rangeInProof_3
+
+end Arithmetic.Deduction.BinaryValues

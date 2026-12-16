@@ -1,0 +1,33 @@
+import P.ArithmeticMiyaokaYau.FrameNormalForms.ValDual
+import P.ArithmeticMiyaokaYau.FrameNormalForms.OfFiniteInsert
+import P.ArithmeticMiyaokaYau.FrameNormalForms.PullAlgGt
+import P.ArithmeticMiyaokaYau.FrameNormalForms.ValuationSupCondition
+import P.ArithmeticMiyaokaYau.FrameNormalForms.ApplyNatLeSelfIsNonarchimedean
+import P.ArithmeticMiyaokaYau.FrameNormalForms.InrGtThin
+import P.ArithmeticMiyaokaYau.FrameNormalForms.HclHmult
+import P.ArithmeticMiyaokaYau.FrameNormalForms.TopISupNonneg
+import P.ArithmeticMiyaokaYau.FrameNormalForms.IsIntegralIsAlgebraic
+import P.ArithmeticMiyaokaYau.FrameNormalForms.Valuation
+import P.ArithmeticMiyaokaYau.FrameNormalForms.Below
+import P.ArithmeticMiyaokaYau.FrameNormalForms.UnfoldFilterUpwards
+import P.ArithmeticMiyaokaYau.FrameNormalForms.Finish
+import P.ArithmeticMiyaokaYau.FrameNormalForms.ManySubmatrixManyFin
+import P.ArithmeticMiyaokaYau.FrameNormalForms.HwHU
+import P.ArithmeticMiyaokaYau.FrameNormalForms.PullAtom
+import P.ArithmeticMiyaokaYau.FrameNormalForms.SubmatrixUpdateCol
+import P.ArithmeticMiyaokaYau.FrameNormalForms.CardOrderEmbOfFin
+import P.ArithmeticMiyaokaYau.FrameNormalForms.HgoodHrank
+import P.ArithmeticMiyaokaYau.FrameNormalForms.HGGHspan
+import P.ArithmeticMiyaokaYau.FrameNormalForms.ValueNonnegSubmatrixIdentity
+import P.ArithmeticMiyaokaYau.FrameNormalForms.FilterUpwardsGenTendsto
+import P.ArithmeticMiyaokaYau.FrameNormalForms.CenterInvariant
+import P.ArithmeticMiyaokaYau.FrameNormalForms.NegFilterUpwards
+
+namespace Arithmetic.Parshin.SpecialisationHeights
+
+theorem bGt : FunctionFieldCurves.NormValuationMeanVData → FunctionFieldCurves.NodalReduction.IsAlgebraicValuationCondition_2 → Val.ModelCondition → PluricanonicalDegree.NumberFieldPlaceCondition → ModuliHeights.Dual → ModelCondition :=
+  valDual cardOrderEmbOfFin topISupNonneg hrowsSubmatrixDet hGGHspan pullAlgGt valueNonnegSubmatrixIdentity pullAtom negFilterUpwards manySubmatrixManyFin arithmeticInProof_150 isFractionRingDivSurjective_3
+    hGGHspan_2 coreCondition_16 hclHmult keyAdjoin unfoldFilterUpwards ofFiniteInsert meanInProof_3 hgoodHrank filterUpwardsGenTendsto oneBoundBoundedDegree isIntegralIsAlgebraic
+    inrGtThin
+
+end Arithmetic.Parshin.SpecialisationHeights

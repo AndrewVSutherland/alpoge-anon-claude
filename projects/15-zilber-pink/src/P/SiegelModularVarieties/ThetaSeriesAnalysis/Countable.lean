@@ -1,0 +1,17 @@
+import P.SiegelModularVarieties.ThetaSeriesAnalysis.All
+import P.SiegelModularVarieties.ThetaSeriesAnalysis.Lim
+import P.SiegelModularVarieties.ThetaSeriesAnalysis.MvPolynomialEqT
+import P.SiegelModularVarieties.ThetaSeriesAnalysis.SymAbsSubAbsLeAbsSub
+import P.SiegelModularVarieties.ThetaSeriesAnalysis.ProveClosedDistanceConstraints
+import P.SiegelModularVarieties.ThetaSeriesAnalysis.MvPolynomialIffHyperfilter
+import P.SiegelModularVarieties.ThetaSeriesAnalysis.ContDiffPiAdj
+
+set_option autoImplicit false
+namespace MixedSiegelBounds.C
+open SiegelOptimalBounds.P
+
+theorem countableInProof_7 (h : ∀ g M, subringInProof 5 g M → SiegelOptimalBounds.ValuationCondition g M (SiegelOptimalBounds.E 20 M)) : SubringMvPolynomialCondition_5 :=
+  subgroupRangeExacts CardAlgOfSizeCondition.mvPolynomialEqT EqvSymCondition.subMemSubmodule (SubmoduleDenCondition_2.rangeExacts schemeSetting (elimEqMonomial schemeSetting) castNeZeroSumUnivFour padEtaleLam subDepRep SubmoduleExpSymCondition.expSymExp) SubringCharZeroCondition_2.mvPolynomialIffHyperfilter
+    (GroundNumberFieldCondition_5.rangeExactsLim schemeSetting (elimEqMonomial schemeSetting) padEtaleLam SiegelOptimalBounds.BallEvalCondition_2.smoothIdealSubring SiegelOptimalBounds.BallEvalCondition_2.cardEquiv SiegelOptimalBounds.BallEvalCondition_2.idealIffMono) h
+
+end MixedSiegelBounds.C

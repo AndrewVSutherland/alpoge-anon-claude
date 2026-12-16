@@ -1,0 +1,150 @@
+import P.NumberFieldAbc.DenominatorBounds.EffectiveFormExplicitInequalities
+
+noncomputable section
+namespace Arithmetic.FixedDegree
+open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial NumberField Module Arithmetic.V Arithmetic.V.GrowthSteps modularFormCard
+open Arithmetic.AllDegreesForm Arithmetic.AllDegreesForm.UniformVojtaSteps
+open Fintype (card)
+
+private theorem cardLePow {k y : ℕ} (hk : 0 < k) : 4 * k * (y + k) + 2 ≤ (k + 2) ^ (2 * y + 3) := by
+  have hA : y + 1 ≤ (k + 2) ^ y :=
+    (Nat.lt_two_pow_self).trans_le (Nat.pow_le_pow_left (by omega) y)
+  have e : (k + 2) ^ (2 * y + 3) = (k + 2) ^ 3 * ((k + 2) ^ y) ^ 2 := by
+    rw [← pow_mul, ← pow_add]
+    congr 1
+    ring
+  have hyk : y + k ≤ (y + 1) * (k + 1) := by nlinarith
+  have hsq : 1 ≤ (y + 1) ^ 2 := Nat.one_le_pow _ _ (by omega)
+  have hk3 : 4 * k * (k + 1) + 2 ≤ (k + 2) ^ 3 := by
+    have e3Impl : (k + 2) ^ 3 = k ^ 3 + 6 * (k * k) + 12 * k + 8 := by ring
+    rw [e3Impl]
+    nlinarith [Nat.zero_le (k ^ 3)]
+  calc 4 * k * (y + k) + 2 ≤ 4 * k * ((y + 1) * (k + 1)) + 2 := by gcongr
+    _ ≤ (4 * k * (k + 1) + 2) * (y + 1) ^ 2 := by
+        have hy2 : y + 1 ≤ (y + 1) ^ 2 := by nlinarith
+        have h4 := Nat.mul_le_mul_left (4 * k * (k + 1)) hy2
+        have e4 : 4 * k * ((y + 1) * (k + 1)) = 4 * k * (k + 1) * (y + 1) := by ring
+        rw [e4, add_mul]
+        omega
+    _ ≤ (k + 2) ^ 3 * ((k + 2) ^ y) ^ 2 := by gcongr
+    _ = (k + 2) ^ (2 * y + 3) := e.symm
+
+private theorem finrankBound_8 {G G' : ℕ → ℕ} {k y : ℕ} (hE : (2 * y + 3) * G y + 1 ≤ G' y)
+    (hk : 0 < k) :
+    (4 * k * (y + k) + 2) ^ G y + 1 ≤ (k + 2) ^ G' y := by
+  have h1 : (4 * k * (y + k) + 2) ^ G y ≤ (k + 2) ^ ((2 * y + 3) * G y) := by
+    rw [pow_mul]
+    exact Nat.pow_le_pow_left (cardLePow hk) _
+  have h2 : (k + 2) ^ ((2 * y + 3) * G y) + 1 ≤ (k + 2) ^ ((2 * y + 3) * G y + 1) := by
+    rw [pow_succ]
+    have := Nat.one_le_pow ((2 * y + 3) * G y) (k + 2) (by omega)
+    nlinarith
+  exact (Nat.add_le_add_right h1 1).trans (h2.trans (Nat.pow_le_pow_right (by omega) hE))
+
+private theorem arithmeticFixedDegreeLe {G G' : ℕ → ℕ} {y : ℕ} (hE : (2 * y + 3) * G y + 1 ≤ G' y) :
+    G y ≤ G' y := by
+  nlinarith
+
+private theorem normFinrankEqZero (F : Type) [Field F] [NumberField F] : normFinrank (0 : 𝓞 F) = 0 := by
+  simp [normFinrank, Arithmetic.intLogHeight]
+
+private theorem relativeForm_6 (hframesInProof : NumberFieldLogFinrankCondition) {G G' : ℕ → ℕ}
+    (hG : ∀ y, (2 * y + 3) * G y + 1 ≤ G' y) (hcalc : RelativeForm.NumberFieldCardCondition_13 G) :
+    RelativeForm.CardNumberFieldCondition_2 G' := by
+  intro ι κ _ _ n s k hn hk
+  set y := card ι + card κ + n + s with cardInProof_146
+  set b := y + k with hcposInProof_3
+  set c := 4 * k with submoduleInProof_696
+  have hc : 0 < c := by omega
+  have hkbImpl : k ≤ b := by omega
+  have hKBound : k ≤ c * b := hkbImpl.trans (Nat.le_mul_of_pos_left b hc)
+  have hIsIntegralIdentity : y ≤ c * b := (by omega : y ≤ b).trans (Nat.le_mul_of_pos_left b hc)
+  have hT : (c * b + 2) ^ G y + 1 ≤ (k + 2) ^ G' y := finrankBound_8 (hG y) hk
+  set Q : ℕ := (c * b + 2) ^ G y with hcposInProof_4
+  have hAevalGtElim : (0 : ℝ) ≤ Q := Nat.cast_nonneg _
+  have hQ : (0 : ℝ) < Q + 1 := by positivity
+  refine ⟨1 / ((Q : ℝ) + 1), ?_, ?_⟩
+  · rw [mul_one_div, le_div_iff₀ hQ, one_mul]
+    exact_mod_cast hT
+  intro F _ _ J z r u g τ γ M hslImpl hz hr hg hM hMJ
+  have scale : ∀ x : ℝ, x ≤ 1 / ((Q : ℝ) + 1) * J → ((Q : ℝ) + 1) * x ≤ J := fun x hx => by
+    rwa [one_div_mul_eq_div, le_div_iff₀' hQ] at hx
+  obtain ⟨-, hPowEqMatrix⟩ := hframesInProof F
+  have hL1Impl : 1 ≤ logFinrank (G y) F := (hPowEqMatrix (G y)).1
+  have hmono : logFinrank (G y) F ≤ logFinrank (G' y) F :=
+    (hPowEqMatrix (G y)).2.2 _ (arithmeticFixedDegreeLe (hG y))
+  have hMulEqLeMulOfOneLeRight_2 := scale _ hslImpl
+  have hJ1 : (Q : ℝ) + 1 ≤ J := by nlinarith
+  have hJ0Impl : 0 < J := by linarith
+  have hk1Impl : (1 : ℝ) ≤ k := Nat.one_le_cast.2 hk
+  have hcR : (c : ℝ) = 4 * k := by rw [submoduleInProof_696]; push_cast; ring
+  have hc1 : (1 : ℝ) ≤ c := Nat.one_le_cast.2 hc
+  have hcpos : (0 : ℝ) < c := by linarith
+  have hJJ : J ≤ c * J := by nlinarith
+  have hbkImpl : (k : ℝ) ≤ b := by exact_mod_cast hkbImpl
+  have hMulDistinct_2 : ((c * b : ℕ) : ℝ) = c * b := by push_cast; ring
+  have hFieldTermLeMul : ((c * b + 2 : ℕ) : ℝ) ^ G y * logFinrank (G y) F ≤ c * J := by
+    have e : ((c * b + 2 : ℕ) : ℝ) ^ G y = Q := by rw [hcposInProof_4]; push_cast; ring
+    rw [e]
+    nlinarith
+  have hC := hcalc F ι κ n s y (c * b) (c * J) le_rfl hIsIntegralIdentity hn (by exact_mod_cast hFieldTermLeMul)
+  obtain ⟨p, hp, σ, hPDvdM, hkp, mvPolynomialInProof_1019⟩ :=
+    hC z r u g (fun l => τ l / c) (fun j => γ j / c) M
+    (fun l => by
+      refine ⟨?_, ?_⟩
+      · have e : τ l / c * (c * J) = τ l * J := by field_simp
+        rw [e]
+        exact (hz l).1
+      · rw [div_le_iff₀ hcpos, hcR]
+        nlinarith [(hz l).2])
+    (fun i => by
+      refine ⟨⟨((hr i).1).trans hKBound, fun a => ?_⟩, (hr i).2.2⟩
+      have h1 := scale _ ((hr i).2.1 a)
+      have h0 : 0 ≤ varLocalHeight ((r i).coeff a) := Arithmetic.modularFormCard.valueNonneg_7 _
+      have h2 : (Q : ℝ) * varLocalHeight ((r i).coeff a) ≤ J := by nlinarith
+      exact_mod_cast h2.trans hJJ)
+    (fun j hj => by
+      obtain ⟨hg1, hValueNonneg_24, hγ⟩ := hg j hj
+      refine ⟨hg1.trans hKBound, fun h0 => ?_, div_nonneg hValueNonneg_24 hcpos.le, ?_⟩
+      · rw [h0, normFinrankEqZero, zero_div, mul_zero] at hγ
+        have : (0 : ℝ) < 1 / k := by positivity
+        linarith
+      · have e₁ : (γ j + 1 / k) / c = γ j / c + 1 / (c * k) := by field_simp
+        have e₂ : (g j : ℝ) * (normFinrank (z (u j)) / (c * J)) =
+            (g j * (normFinrank (z (u j)) / J)) / c := by
+          field_simp
+        have h3 : 1 / ((c * b : ℕ) : ℝ) ≤ 1 / (c * k) := by
+          rw [hMulDistinct_2]
+          exact one_div_le_one_div_of_le (by positivity) (mul_le_mul_of_nonneg_left hbkImpl hcpos.le)
+        rw [e₂]
+        calc γ j / c + 1 / ((c * b : ℕ) : ℝ) ≤ (γ j + 1 / k) / c := by rw [e₁]; linarith
+          _ ≤ _ := div_le_div_of_nonneg_right hγ hcpos.le)
+    hM
+    (by
+      rw [hMulDistinct_2]
+      have : (k : ℝ) * J ≤ (c * b) * (c * J) := mul_le_mul (by nlinarith) hJJ hJ0Impl.le (by positivity)
+      linarith)
+  exact ⟨p, hp, σ, hPDvdM, lt_of_le_of_lt hKBound hkp, fun P hP =>
+    mvPolynomialInProof_1019 P (Arithmetic.WittVectorMethod.Core.nullBound_2 p _ n hKBound hcpos _ _ γ _ s hP)⟩
+
+private theorem addLePow_181 (bGt : MonotoneConditionCondition) (y : ℕ) :
+    (2 * y + 3) * existsLogCard 0 1 y + 1 ≤ (y + 2) ^ (6 * 10 ^ 18) := by
+  have h1 : existsLogCard 0 1 y ≤ (0 + y + 2) ^ (0 + 11) ^ (2 * 9) := by
+    unfold existsLogCard
+    rw [pow_one]
+    exact (bGt 0).2.1 9 y
+  rw [zero_add, zero_add] at h1
+  set E : ℕ := 11 ^ (2 * 9) with hE
+  have hE2Impl : E + 2 ≤ 6 * 10 ^ 18 := by rw [hE]; norm_num
+  set X : ℕ := (y + 2) ^ E with hX
+  have hX1 : 1 ≤ X := Nat.one_le_pow _ _ (by omega)
+  have hsq : (y + 2) ^ (E + 2) = (y + 2) ^ 2 * X := by rw [pow_add, mul_comm]
+  calc (2 * y + 3) * existsLogCard 0 1 y + 1 ≤ (2 * y + 3) * X + 1 := by gcongr
+    _ ≤ (y + 2) ^ 2 * X := by nlinarith [Nat.zero_le (y * y * X)]
+    _ = (y + 2) ^ (E + 2) := hsq.symm
+    _ ≤ (y + 2) ^ (6 * 10 ^ 18) := Nat.pow_le_pow_right (by omega)  hE2Impl
+
+theorem hcalcRelativeForm : RelativeFormEffectiveFormCondition_3 := fun hframesInProof arithmeticInProof_17 hcalc =>
+  relativeForm_6 hframesInProof (addLePow_181 arithmeticInProof_17) hcalc
+
+end Arithmetic.FixedDegree

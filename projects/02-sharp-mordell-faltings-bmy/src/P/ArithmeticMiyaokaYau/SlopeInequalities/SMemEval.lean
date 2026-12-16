@@ -1,0 +1,14 @@
+import P.ArithmeticMiyaokaYau.SlopeInequalities.Core
+import P.ArithmeticMiyaokaYau.SlopeInequalities.EvalIdentityTwo
+import P.ArithmeticMiyaokaYau.SlopeInequalities.HpreimageSubHbound
+import P.ArithmeticMiyaokaYau.SlopeInequalities.InfLog
+import P.ArithmeticMiyaokaYau.SlopeInequalities.RangeSumNonneg
+import P.ArithmeticMiyaokaYau.SlopeInequalities.FinitePlaceLog
+import P.ArithmeticMiyaokaYau.SlopeInequalities.BranchInj
+
+namespace Arithmetic.Parshin.PluricanonicalDegree
+
+theorem sMemEval : FunctionFieldCurves.CardInjectiveSupportMonomialPrimes → NumberFieldPlaceCondition → CoordsPoleUnitAbsoluteValueData → FormInfFinDimData → Core :=
+  coreInProof_82 branchInj hpreimageSubHbound infLog_2 rangeSumNonneg_2 finitePlaceLog_4 evalIdentityTwo
+
+end Arithmetic.Parshin.PluricanonicalDegree

@@ -1,0 +1,9 @@
+import P.EffectiveVojtaInequality.VojtaBoundAssembly.FoundationsLemmas2
+import P.EffectiveLogDerivatives.IteratedJumpBounds.FinrankBound
+
+namespace Arithmetic.jumpInProof_45
+
+theorem arithmeticFinrankBound : Arithmetic.V.EffectiveLogDerivatives.ArithmeticCondition_20 Arithmetic.V.EffectiveLogDerivatives.finrankBound_6 :=
+  Arithmetic.Variants.LogDerivativeLemmas.WronskianSimpleTheory.finrankBound_29 Arithmetic.VojtaEffective.ClosedImpl.jumpLiftMvPolynomial
+
+end Arithmetic.jumpInProof_45

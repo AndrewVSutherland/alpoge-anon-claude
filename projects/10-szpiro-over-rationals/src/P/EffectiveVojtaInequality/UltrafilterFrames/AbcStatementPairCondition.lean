@@ -1,0 +1,34 @@
+module
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.Arithmetic2
+public import P.EffectiveVojtaInequality.UltrafilterFrames.HcoverHboundsCountForms
+public import P.EffectiveVojtaInequality.UltrafilterFrames.DualLiftStrictValuation
+public import P.EffectiveVojtaInequality.UltrafilterFrames.FinCasesLogHeight
+public import P.EffectiveVojtaInequality.UltrafilterFrames.LogMax
+public import P.EffectiveVojtaInequality.UltrafilterFrames.FinitePlaceUniv
+public import P.EffectiveVojtaInequality.UltrafilterFrames.SumBoundUniv
+public import P.EffectiveVojtaInequality.IteratedDerivatives.ComapSubmoduleIdentity
+public import P.EffectiveFunctionFields.PlaceDeterminants.ValDual
+public import P.EffectiveVojtaInequality.UltrafilterFrames.RootValues
+public import P.EffectiveVojtaInequality.UltrafilterFrames.ExistsLift
+public import P.EffectiveVojtaInequality.UltrafilterFrames.LogHcard
+public import P.EffectiveVojtaInequality.UltrafilterFrames.FinsetSumDerivationApply
+public import P.EffectiveVojtaInequality.UltrafilterFrames.HmainToAlgHom
+public import P.EffectiveVojtaInequality.UltrafilterFrames.AmbientValues
+public import P.EffectiveVojtaInequality.UltrafilterFrames.FinitePlace
+public import P.EffectiveVojtaInequality.UltrafilterFrames.VecMulVecVecMulVecApply
+public import P.EffectiveVojtaInequality.UltrafilterFrames.HcompHspan
+public import P.EffectiveVojtaInequality.UltrafilterFrames.DualLift2
+
+@[expose] public section
+
+namespace Arithmetic.V.UltrafilterLogDerivatives.mvPolynomialMatrix
+open ContinuousDifferentiableAtCondition
+
+theorem abcStatementPairCondition_2 (free : CharZeroCondition_6) : AbcStatement.PairCondition_3 :=
+  framesAmbient DerivationCharZeroTheory.dualCondition DerivationCharZeroTheory.intermediateFieldAdjoin DerivationCharZeroTheory.arithmeticInProof_78 PairForm.hcoverHboundsCountForms comapSubmoduleIdentity_7.1 comapSubmoduleIdentity_7.2.1 free
+    finrankFinrankPos_2 dualInProof_4 (mvPolynomialAeval_14 dualInProof_4) adjoinRange_5 (PlaceDeterminants.valDual_2 comapSubmoduleIdentity_7.2.1)
+    SpaceAnalyticAtCondition.dualLiftStrictValuation.2 CharZeroCondition.absoluteValueLogMax CharZeroCondition.sumBoundUniv CharZeroCondition.finCasesLogHeight
+    CharZeroCondition.finitePlaceUniv finitePlace_2 vecMulVecVecMulVecApply rootValues hmainToAlgHom dualConstants_2
+    liftCondition_78 hcompHspan dualLiftInProof ambientValues logHcard
+
+end Arithmetic.V.UltrafilterLogDerivatives.mvPolynomialMatrix

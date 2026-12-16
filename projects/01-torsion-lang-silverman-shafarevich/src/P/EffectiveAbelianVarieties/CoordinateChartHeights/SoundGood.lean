@@ -1,0 +1,8 @@
+import P.EffectiveAbelianVarieties.ComputableUniformBounds.ComputableConditionLeSup
+import P.EffectiveAbelianVarieties.ComputableUniformBounds.SoundGood
+
+namespace ExplicitAbelianVarieties
+
+theorem soundGood_2 : DimConditionValuationCondition := computableConditionLeSup soundGood
+
+end ExplicitAbelianVarieties

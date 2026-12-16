@@ -1,0 +1,2 @@
+import P.FaltingsHeightBounds.HeightConjectureDefs.FoundationsLemmas3
+import P.FaltingsHeightBounds.HeightBaseChange.ArithmeticAbelianHeightsCondition

@@ -1,0 +1,16 @@
+import P.PadicFrobeniusMethod.ChevalleyCartanDecomposition.LocCondition
+import P.PadicFrobeniusMethod.EffectiveSizeLevels.AnalyticAtFderivCondition
+import P.PadicFrobeniusMethod.LocalFrobeniusData.MvPolynomialTopCondition7
+set_option synthInstance.maxSize 9999
+set_option exponentiation.threshold 999
+set_option linter.all false
+variable [PureShimuraBounds.EffectiveWitnesses.MvPolynomialCarrier_2]
+set_option autoImplicit false
+noncomputable section
+namespace PureShimura.PadicEtaleCharts.SplitTorusWeights
+open Matrix PureShimura.L PureShimura.ChevalleyGroups PureShimura.LT.A PadicFrobenius
+open SubgroupZModCondition (SingleSubmoduleSpanCoprimeData)
+open Decompositions (subMemSubmodule logBound_4)
+open matrixInProof_3 (idealEqFinrank algebraicIndependentEqZero)
+def ExponentiationCondition_2 : Prop := SubringCountableCondition → SubgroupTopCondition_4 → PtsTailGtCondition → MvPolynomialTopCondition_99
+end PureShimura.PadicEtaleCharts.SplitTorusWeights

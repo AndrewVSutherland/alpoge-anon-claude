@@ -1,0 +1,20 @@
+import Mathlib
+import P.EllipticTranscendence.PeriodLattices.MvPolynomial3
+import P.EllipticTranscendence.PeriodLattices.Matrix
+import P.EllipticTranscendence.PeriodLattices.AddGt
+import P.EllipticTranscendence.PeriodLattices.MvPolynomialAlgebraicNumbers
+import P.EllipticTranscendence.PeriodLattices.RangeStepCondition
+import P.EllipticTranscendence.PeriodLattices.AddGt4
+import P.EllipticTranscendence.PeriodLattices.ArithmeticAbelianHeights
+import P.EllipticTranscendence.PeriodLattices.PolynomialEvalAddGt
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace JInvariantUnlikelyIntersections.C
+
+theorem matrixMvPolynomial_30 (coeEvalRingHom : JInvariantUnlikelyIntersections.IntermediateFieldFiniteDimensional_2) : AlgebraicIndependentIsAlgebraic_3 :=
+  submoduleMatrix_126 (matrixInProof_452 coeEvalRingHom) addGt_8 mvPolynomialInProof_142 arootsInProof JInvariantUnlikelyIntersections.G.addGt_6 JInvariantUnlikelyIntersections.J.hyNPos coeEvalRingHom
+    polynomialEvalAddGt
+
+end JInvariantUnlikelyIntersections.C

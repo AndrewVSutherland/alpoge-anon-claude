@@ -1,0 +1,95 @@
+module
+public import P.DiophantineApplications.RationalDistanceSets.EvalEvalPowEvalEvalC
+public import P.DiophantineApplications.RationalDistanceSets.HspanLinearMap
+public import P.DiophantineApplications.RationalDistanceSets.CorollariesCurves2
+public import P.DiophantineApplications.CurveDerivativeSizes.IsAlgebraicZeroHcomapEq
+public import P.DiophantineApplications.CurveFunctionFields.BasisDerivation
+public import P.DiophantineApplications.RationalDistanceSets.ExistsSubsetEncardEqOrder
+public import P.DiophantineApplications.RationalDistanceSets.SubNeZeroSumBound
+public import P.DiophantineApplications.RationalDistanceSets.SupportMonomial
+public import P.DiophantineApplications.RationalDistanceSets.CharZeroCharZeroOfInjectiveAlgebra
+public import P.DiophantineApplications.RationalDistanceSets.HBEncard
+public import P.DiophantineApplications.RationalDistanceSets.LiftCondition2
+public import P.DiophantineApplications.RationalDistanceSets.ConjNormSq
+public import P.DiophantineApplications.RationalDistanceSets.HsmoothHlift
+public import P.DiophantineApplications.RationalDistanceSets.HspanUniv
+public import P.DiophantineApplications.RationalDistanceSets.AevalLeadingCoeff
+public import P.DiophantineApplications.RationalDistanceSets.TranscendentalAlgebraMapIffAlgebra
+public import P.DiophantineApplications.RationalDistanceSets.InjOnHa
+public import P.DiophantineApplications.RationalDistanceSets.LogBoundLog
+public import P.DiophantineApplications.RationalDistanceSets.NeZeroFinrank
+public import P.DiophantineApplications.RationalDistanceSets.LiftCondition
+public import P.DiophantineApplications.RationalDistanceSets.MatrixDet
+public import P.DiophantineApplications.RationalDistanceSets.HspanAlgebraMap
+public import P.DiophantineApplications.RationalDistanceSets.LiftCondition6
+public import P.DiophantineApplications.RationalDistanceSets.HswapMulLeMulRight
+public import P.DiophantineApplications.RationalDistanceSets.NatDegreeSimpRw
+public import P.DiophantineApplications.RationalDistanceSets.CorollariesCurves
+public import P.DiophantineApplications.RationalDistanceSets.IdealMemBot
+public import P.DiophantineApplications.RationalDistanceSets.HPdegNotLe
+public import P.DiophantineApplications.RationalDistanceSets.LeOrGtEncard
+public import P.DiophantineApplications.RationalDistanceSets.HspanFiniteDimensional
+public import P.DiophantineApplications.RationalDistanceSets.IdealSpan
+public import P.DiophantineApplications.RationalDistanceSets.KeyAeval
+public import P.DiophantineApplications.RationalDistanceSets.SubNeZeroMapSub
+public import P.DiophantineApplications.RationalDistanceSets.ValuationIsEquivValuationValuation
+public import P.DiophantineApplications.RationalDistanceSets.HeSubSubCancel
+public import P.DiophantineApplications.RationalDistanceSets.EncardCollinear
+public import P.DiophantineApplications.RationalDistanceSets.LiftCondition4
+public import P.DiophantineApplications.RationalDistanceSets.EncardENat
+public import P.DiophantineApplications.RationalDistanceSets.AlgebraMapRatFunc
+public import P.DiophantineApplications.RationalDistanceSets.EncardLeTrans
+public import P.DiophantineApplications.RationalDistanceSets.AlgebraMapEval
+public import P.DiophantineApplications.RationalDistanceSets.MulHeightOneLeMulHeight
+public import P.DiophantineApplications.RationalDistanceSets.IrreducibleIrreducible
+public import P.DiophantineApplications.RationalDistanceSets.IccBiUnion
+public import P.DiophantineApplications.RationalDistanceSets.HsmoothHdisc
+public import P.DiophantineApplications.RationalDistanceSets.EqZeroOrPosOneNeZero
+public import P.DiophantineApplications.RationalDistanceSets.MvPolynomialAeval
+public import P.DiophantineApplications.RationalDistanceSets.ExistsNatLeMulHeightPosOfNeZero
+public import P.DiophantineApplications.RationalDistanceSets.AevalPowerSeries
+public import P.DiophantineApplications.RationalDistanceSets.LaurentSeriesToRingHom
+public import P.DiophantineApplications.RationalDistanceSets.BivariateSwapSwapApply
+public import P.DiophantineApplications.RationalDistanceSets.NormSqNormSqEqNormSq
+
+public section
+
+namespace Corollaries.RationalDistanceSets
+
+open Corollaries.Curves Corollaries.IsSquareCosphericalTheory
+
+theorem corollariesInProof_320 : CharZeroLinearIndependentCondition := linearMapToSpanSingleton TranscendentalAlgebraAdjoinAdjoinTheory.hspanLinearMap
+
+theorem valuationIdentity_19 : AtTopPullCondition :=
+  hsmoothHdisc (isAlgebraicZeroHcomapEq TranscendentalAlgebraAdjoinAdjoinTheory.corollariesCurves TranscendentalAlgebraAdjoinAdjoinTheory.hspanLinearMap) corollariesInProof_320
+    matrixDet_25 charZeroCharZeroOfInjectiveAlgebra_37
+
+theorem corollariesCurves_31 : CharZeroDegreeLeCondition :=
+  hspanAlgebraMap_2 transcendentalAlgebraMapIffAlgebra aevalLeadingCoeff
+    (hspanFiniteDimensional TranscendentalAlgebraAdjoinAdjoinTheory.hspanLinearMap corollariesCurves_14)
+
+theorem cardBoundKeyAeval : CardBoundEvalEvalPowData where
+  cardBound := hPdegNotLe
+    (eqZeroOrPosOneNeZero existsNatLeMulHeightPosOfNeZero keyAeval)
+    mvPolynomialAeval_43 neZeroFinrank_2 (mulHeightOneLeMulHeight existsNatLeMulHeightPosOfNeZero)
+  naturalInProof_25 := encardLeTrans logBoundLog injOnHa
+    (iccBiUnion existsNatLeMulHeightPosOfNeZero)
+  naturalInProof_26 n d U h := liftCondition_98 natDegreeSimpRw n d U
+    (hsmoothHlift algebraMapRatFunc_3 (aevalPowerSeries idealSpan_22)
+      (laurentSeriesToRingHom idealSpan_22) valuationIsEquivValuationValuation transcendentalAlgebraMapIffAlgebra
+      (hspanUniv transcendentalAlgebraMapIffAlgebra algebraMapEval_2 valuationIdentity_19) corollariesCurves_31
+      n d U h)
+  cluster := liftCondition_105 injOnHa bivariateSwapSwapApply supportMonomial_33
+    (hswapMulLeMulRight bivariateSwapSwapApply)
+  evalEqMul_2 B h := hBEncard (B + 1)
+    (encardENat B (existsSubsetEncardEqOrder B h))
+  finsuppEqAdd B N h h' := liftCondition_176 _
+    (encardCollinear normSqNormSqEqNormSq irreducibleIrreducible_2
+      subNeZeroMapSub conjNormSq B N h h')
+  projectiveVarieties_2 := leOrGtEncard
+
+theorem soundGood_3 : IsSquareCosphericalTheory.CMFieldPropertiesRangeSumCondition :=
+  cardBoundKeyAeval.soundGood idealMemBot
+    (liftCondition_184 heSubSubCancel subNeZeroSumBound)
+
+end Corollaries.RationalDistanceSets

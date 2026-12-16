@@ -1,0 +1,2 @@
+ExplicitBounds.SubspaceTheorem.manyTermAbc_computable : Arithmetic.Roth.Subspace.ManyTermAbcComputable
+'ExplicitBounds.SubspaceTheorem.manyTermAbc_computable' depends on axioms: [propext, Classical.choice, Quot.sound]

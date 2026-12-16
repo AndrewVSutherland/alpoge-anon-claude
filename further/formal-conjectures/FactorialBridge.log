@@ -1,0 +1,17 @@
+def FC.Erdos393.f : ℕ → ℕ :=
+fun n => sInf {m | 1 ≤ m ∧ ∃ a, ∃ s ⊆ Finset.Icc a (a + m), a ∈ s ∧ a + m ∈ s ∧ ∏ i ∈ s, i = n.factorial}
+def FC.Erdos393.erdos_393_statement : Prop :=
+Filter.Tendsto FC.Erdos393.f Filter.atTop Filter.atTop
+def FC.Erdos393.erdos_393_infinitely_often_one_statement : Prop :=
+{n | FC.Erdos393.f n = 1}.Infinite
+def FC.Erdos977.erdos_977_factorial_statement : Prop :=
+Filter.Tendsto (fun n => ↑(FC.Nat.maxPrimeFac (n.factorial + 1)) / ↑n) Filter.atTop Filter.atTop
+def FC.Erdos398.erdos_398_statement : Prop :=
+{n | ∃ m, n.factorial + 1 = m ^ 2} = {4, 5, 7}
+'FactorialBridge.fc_erdos_393_of_alpoge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorialBridge.fc_not_erdos_393_infinitely_often_one_of_alpoge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FactorialBridge.fc_erdos_977_factorial_of_alpoge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorialBridge.fc_erdos_398_solutions_lt_of_alpoge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorialBridge.fc_erdos_398_iff_bounded_of_alpoge' depends on axioms: [propext, Classical.choice, Quot.sound]

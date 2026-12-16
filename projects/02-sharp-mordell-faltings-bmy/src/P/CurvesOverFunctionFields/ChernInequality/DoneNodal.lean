@@ -1,0 +1,289 @@
+import P.CurvesOverFunctionFields.ChernInequality.GenusNotMemGoodReduction
+import P.CurvesOverFunctionFields.ChernInequality.Done
+import P.CurvesOverFunctionFields.ChernInequality.AffineHeight
+
+namespace Arithmetic.Parshin.SectionsConesFramesSeparatesData
+
+open FunctionFieldCurves
+
+theorem ad : NormValuationMeanVData := commonInterRuleZeta arithmeticInProof_166
+theorem grImpl : GroundImpl := ⟨arithmeticInProof_166, ad, (NodalReduction.done arithmeticInProof_166 ad).2.2⟩
+theorem lo : ValuationSubringOverCondition_2 := LocalImpl.done grImpl
+theorem arrGt : SpaceContinuousOnCondition := (VertexZpowNeZeroTheory.done grImpl lo).1
+theorem algebraicIndependentEqZero : FrameDerivationCondition ∧ DerivativeCondition ∧ GenusConditionDerivationCondition ∧ GenusConditionDeltaCondition :=
+  LieDerivativeTraces.done arithmeticInProof_166 ad factorialConditionMonicCondition.model factorialConditionMonicCondition.formsImpl factorialConditionMonicCondition.heightInProof_11 factorialConditionMonicCondition.toLexInProof_2 factorialConditionMonicCondition.nodal factorialConditionMonicCondition.intermediateFieldAlgebraicNumbers
+theorem charClosedValuationCondition : NodalReduction.ArithmeticCondition_130 :=
+  NodalReduction.charClosed ad
+theorem valuationConditionUnfoldCoeff : NodalReduction.ValuationConditionValuationCondition_2 :=
+  NodalReduction.absurdInProof
+theorem valuationCondition_60 : NodalReduction.ValuationCondition_7 :=
+  NodalReduction.unfoldCoeff
+theorem valuationCondition_80 : NodalReduction.ValuationConditionValuationCondition_3 :=
+  NodalReduction.mulIdentityClosed valuationCondition_60
+theorem valuationCondition_65 : NodalReduction.ValuationConditionIsAlgebraic :=
+  NodalReduction.algebraMapAlgebraMapApply
+theorem valuationCondition_61 : NodalReduction.ValuationConditionValuationCondition_6 :=
+  NodalReduction.comapAlgebraMap_6 valuationCondition_60 valuationCondition_80 valuationCondition_65
+theorem valuationCondition_49 : NodalReduction.IsHomogeneousSubalgebraCondition :=
+  NodalReduction.fIdentityNonemptyFintype valuationCondition_60
+theorem valuationCondition_59 : NodalReduction.ValuationConditionTranscendental_2 :=
+  NodalReduction.ratFuncAlgEquivOfTranscendental valuationCondition_60
+theorem valuationCondition_47 : NodalReduction.IsAlgebraicValuationCondition_2 :=
+  NodalReduction.isLocalRingExistsFactorValuation
+theorem valuationCondition_68 : NodalReduction.ValuationConditionFiniteCondition_3 :=
+  NodalReduction.valuationAlgebraMap valuationCondition_47 valuationCondition_65 valuationCondition_49
+theorem valuationCondition_51 : NodalReduction.ValuationConditionTranscendental :=
+  NodalReduction.algebraMapAdjoinSimple valuationCondition_59 valuationCondition_47 valuationCondition_61 valuationCondition_68
+theorem valuationConditionFinComap_2 : NodalReduction.ValuationConditionValuationCondition_9 :=
+  NodalReduction.fIdentityHaveI valuationCondition_49
+theorem valuationConditionFinComap_4 : NodalReduction.ValuationConditionFiniteCondition_2 :=
+  NodalReduction.fIdentityLetI valuationConditionFinComap_2
+theorem valuationConditionFinComap_3 : NodalReduction.ValuationConditionFiniteCondition_4 :=
+  NodalReduction.keyFiniteDimensional ad valuationCondition_47 valuationCondition_65 valuationCondition_68 valuationConditionFinComap_4
+theorem valuationConditionFinComap : NodalReduction.ValuationConditionValuationCondition_8 :=
+  NodalReduction.arithmeticInProof_157 valuationCondition_61 valuationConditionFinComap_3
+theorem finComapValuationCondition : NodalReduction.ValuationConditionFiniteCondition :=
+  NodalReduction.finComap valuationCondition_80 valuationConditionFinComap valuationCondition_61
+theorem valuationConditionAlgebraMap_4 : NodalReduction.ValuationConditionValuationCondition_7 :=
+  NodalReduction.charIsEmptyOrNonempty valuationCondition_80 finComapValuationCondition valuationCondition_61
+theorem algebraMapValuationCondition : NodalReduction.ValuationConditionValuationCondition_10 :=
+  NodalReduction.algebraMapInProof_36 valuationCondition_60 valuationCondition_80
+theorem valuationConditionBoundedDegree_2 : NodalReduction.PolynomialIdentityCondition :=
+  NodalReduction.finiteDimensionalTranscendental valuationCondition_80 valuationCondition_61 valuationCondition_49 valuationCondition_51 valuationConditionFinComap valuationConditionAlgebraMap_4 algebraMapValuationCondition
+theorem valuationConditionBoundedDegree_3 : NodalReduction.ValuationConditionCondition_8 :=
+  NodalReduction.logBoundRed_2 arithmeticInProof_166 valuationCondition_60 valuationConditionUnfoldCoeff valuationCondition_61
+theorem valuationConditionBoundedDegree : NodalReduction.ValuationConditionValuationCondition_5 :=
+  NodalReduction.gamHspan ad valuationCondition_60 valuationCondition_80 valuationConditionFinComap
+theorem boundedDegree_108 : NodalReduction.BoundedDegreeImpl :=
+  NodalReduction.conRestrictScalars arithmeticInProof_166 valuationConditionUnfoldCoeff valuationConditionBoundedDegree_2
+theorem valuationConditionBoundedDegree_4 : NodalReduction.ValuationConditionValuationCondition_4 :=
+  NodalReduction.finSumMax arithmeticInProof_166 valuationConditionUnfoldCoeff valuationCondition_80 valuationCondition_61 valuationCondition_49 valuationCondition_51 valuationConditionBoundedDegree boundedDegree_108
+theorem univFilterValuationCondition : NodalReduction.ValuationConditionSubmoduleCondition_3 :=
+  NodalReduction.univFilter_31 ad valuationConditionBoundedDegree_4 valuationConditionBoundedDegree_3
+theorem valuationConditionSelfFib_2 : NodalReduction.ValuationConditionPolynomial_3 :=
+  NodalReduction.posAlgebraMap arithmeticInProof_166 valuationCondition_60 valuationConditionUnfoldCoeff valuationCondition_80 finComapValuationCondition
+theorem valuationConditionSelfFib : NodalReduction.ValuationConditionPlaceCondition :=
+  NodalReduction.arithmeticInProof_136 arithmeticInProof_166 valuationCondition_60 valuationConditionBoundedDegree_3 valuationConditionSelfFib_2
+theorem selfFibValuationCondition : NodalReduction.SubmonoidIsLocalizationCondition :=
+  NodalReduction.selfFib arithmeticInProof_166 valuationCondition_60 valuationConditionUnfoldCoeff valuationConditionBoundedDegree_3 valuationConditionSelfFib
+theorem basisFinrankValuationCondition : NodalReduction.FiniteDimensionalNormCondition :=
+  NodalReduction.basisFinrank_7
+theorem valuationCondition_84 : NodalReduction.MatrixPolynomialCondition :=
+  NodalReduction.indRatFunc basisFinrankValuationCondition
+theorem valuationCondition_41 : NodalReduction.SubmoduleSpanCondition_18 :=
+  NodalReduction.mulIdentityPos arithmeticInProof_166 valuationCondition_60 valuationConditionUnfoldCoeff valuationCondition_80 valuationCondition_49 valuationConditionFinComap valuationConditionBoundedDegree_3
+theorem valuationConditionMulIdentity_3 : NodalReduction.ValuationConditionPolynomial_2 :=
+  NodalReduction.mulIdentityInd valuationCondition_60 valuationCondition_80 valuationConditionBoundedDegree_3 valuationCondition_84 valuationCondition_41
+theorem valuationConditionMulIdentity : NodalReduction.PolynomialAlgebraMapCondition_2 :=
+  NodalReduction.transcendentalAdjoinSimpleEqBotIff arithmeticInProof_166
+theorem valuationConditionMulIdentity_2 : NodalReduction.ValuationPolynomialCondition_2 :=
+  NodalReduction.arithmeticInProof_142 valuationCondition_60
+theorem mulIdentityValuationCondition : NodalReduction.ModelValuationSubringFieldAdjoinData :=
+  NodalReduction.mulIdentity_389 arithmeticInProof_166 valuationCondition_60 valuationConditionUnfoldCoeff valuationConditionBoundedDegree_3 valuationConditionMulIdentity_3 valuationConditionMulIdentity valuationConditionMulIdentity_2
+theorem modelConditionHaveIPos_3 : NodalReduction.ValuationConditionSumMaxCondition :=
+  NodalReduction.valuationAlgebraMap_2 arithmeticInProof_166 valuationConditionUnfoldCoeff valuationConditionBoundedDegree_3 mulIdentityValuationCondition
+theorem modelConditionHaveIPos_2 : NodalReduction.SubmoduleRedCondition :=
+  NodalReduction.finrankFinrankIdentity valuationConditionBoundedDegree_3
+theorem modelConditionHaveIPos : NodalReduction.AlgebraMapSubmoduleCondition_2 :=
+  NodalReduction.imageMemUnion arithmeticInProof_166
+theorem modelCondition_10 : NodalReduction.ModelCondition_4 :=
+  NodalReduction.haveIPos arithmeticInProof_166 valuationConditionUnfoldCoeff valuationConditionBoundedDegree valuationConditionBoundedDegree_3 selfFibValuationCondition modelConditionHaveIPos_3 modelConditionHaveIPos_2 modelConditionHaveIPos
+theorem modelCondition_9 : NodalReduction.GenusRangeBoundCondition_3 :=
+  NodalReduction.fullEquivFin arithmeticInProof_166 valuationConditionBoundedDegree_3 selfFibValuationCondition modelCondition_10
+theorem arithmeticValuationCondition : NodalReduction.PlaceValuationIdentityCondition_11 :=
+  NodalReduction.placeValuationIdentity_3 arithmeticInProof_166
+theorem valuationCondition_43 : NodalReduction.RangeBoundGermCondition_2 :=
+  NodalReduction.haPowBound arithmeticInProof_166 valuationConditionBoundedDegree_3 arithmeticValuationCondition
+theorem valuationConditionKeyValuation_2 : NodalReduction.RangeBoundGermCondition :=
+  NodalReduction.valuationIdentityTop arithmeticInProof_166 valuationConditionBoundedDegree_3
+theorem valuationConditionKeyValuation : NodalReduction.RangeBoundGermCondition_3 :=
+  NodalReduction.liftRangeBound arithmeticInProof_166 valuationConditionBoundedDegree_3 valuationCondition_43 valuationConditionKeyValuation_2
+theorem valuationConditionKeyValuation_3 : NodalReduction.MvPolynomialTotalDegreeCondition_8 :=
+  NodalReduction.mulIdentityInfinite arithmeticInProof_166 valuationCondition_60 valuationCondition_80 valuationConditionBoundedDegree_3 selfFibValuationCondition mulIdentityValuationCondition valuationConditionMulIdentity_2
+theorem keyValuation_4 : NodalReduction.AlgebraMapCondition_3 :=
+  NodalReduction.keyValuation arithmeticInProof_166 valuationConditionUnfoldCoeff selfFibValuationCondition valuationConditionKeyValuation_3
+theorem keyValuation_2 : NodalReduction.ValuationConditionCondition_9 :=
+  NodalReduction.logBoundSim arithmeticInProof_166 valuationConditionUnfoldCoeff valuationConditionBoundedDegree_3 selfFibValuationCondition
+theorem keyValuationValuationCondition_2 : NodalReduction.ModelDominatesCondition :=
+  NodalReduction.filterMemFilter selfFibValuationCondition
+theorem keyValuationValuationCondition : NodalReduction.ArithmeticCondition_19 :=
+  NodalReduction.hfCh arithmeticInProof_166 valuationConditionUnfoldCoeff valuationConditionBoundedDegree_3 selfFibValuationCondition
+theorem keyValuationValuationCondition_3 : NodalReduction.RangeBoundTopCondition_3 :=
+  NodalReduction.infiniteRedIff arithmeticInProof_166 valuationConditionBoundedDegree_3 selfFibValuationCondition mulIdentityValuationCondition keyValuationValuationCondition_2 keyValuation_4 keyValuationValuationCondition
+theorem valuationConditionModelCondition : NodalReduction.LocLocalTensorTensorData :=
+  NodalReduction.valuationIdentityIdeal arithmeticInProof_166 valuationCondition_60 valuationCondition_80 valuationCondition_49 valuationConditionBoundedDegree_3 selfFibValuationCondition keyValuationValuationCondition_3
+theorem modelConditionLocCondition : NodalReduction.TopRedCondition :=
+  NodalReduction.fullUpdate arithmeticInProof_166 valuationConditionBoundedDegree_3 selfFibValuationCondition modelCondition_9
+theorem locCondition_2 : NodalReduction.LocCondition :=
+  NodalReduction.fullSubmonoid arithmeticInProof_166 valuationConditionBoundedDegree_3 selfFibValuationCondition modelConditionLocCondition
+theorem fullTopModelCondition : NodalReduction.ForAllDataCondition :=
+  NodalReduction.fullTop_2 arithmeticInProof_166 valuationConditionBoundedDegree_3 selfFibValuationCondition valuationConditionModelCondition modelCondition_9 modelConditionLocCondition locCondition_2
+theorem keyValuationLocCondition_2 : NodalReduction.ValuationConditionCondition_20 :=
+  NodalReduction.infiniteInfinite keyValuation_2
+theorem keyValuationLocCondition : NodalReduction.ValuationAlgebraMapCondition_6 :=
+  NodalReduction.fullFibre valuationConditionUnfoldCoeff selfFibValuationCondition keyValuation_4 locCondition_2
+theorem keyValuationModelCondition : NodalReduction.UniformlyEncardCondition :=
+  NodalReduction.fullHN arithmeticInProof_166 selfFibValuationCondition keyValuation_4 keyValuation_2 modelCondition_9 fullTopModelCondition keyValuationLocCondition_2 keyValuationLocCondition
+theorem modelConditionValuationCondition : NodalReduction.FrameRangeBoundCondition :=
+  NodalReduction.hgermHcount arithmeticInProof_166 valuationConditionUnfoldCoeff valuationConditionBoundedDegree_2 valuationConditionBoundedDegree_3 univFilterValuationCondition modelCondition_9 valuationConditionKeyValuation keyValuationModelCondition
+theorem valuationConditionValuation_3 : NodalReduction.DepSubalgebraEndDegreeDepData :=
+  NodalReduction.fIdentityAlgebraMap arithmeticInProof_166 valuationCondition_60 valuationConditionUnfoldCoeff valuationCondition_80
+theorem valuationCondition_78 : NodalReduction.ValuationCondition_31 :=
+  NodalReduction.offDiagMin
+theorem valuationCondition_87 : NodalReduction.ValuationOffDiagCondition :=
+  NodalReduction.memOffDiagSubNeZero valuationCondition_60 valuationConditionUnfoldCoeff valuationCondition_80
+theorem valuationCondition_74 : NodalReduction.ValuationAlgebraMapCondition_7 :=
+  NodalReduction.algebraMapSubEqZero valuationConditionUnfoldCoeff
+theorem valuationConditionHeightTransfer : NodalReduction.PlaceAlgebraMapCondition_3 :=
+  NodalReduction.offDiagSubNeZero arithmeticInProof_166
+theorem valuationConditionHeightTransfer_2 : NodalReduction.OffDiagCondition_3 :=
+  NodalReduction.hKHa arithmeticInProof_166 valuationConditionBoundedDegree_3
+theorem valuationConditionHeightTransfer_3 : NodalReduction.FrameOffDiagCondition_2 :=
+  NodalReduction.algebraMapList arithmeticInProof_166 valuationConditionUnfoldCoeff valuationCondition_80 valuationCondition_51 valuationConditionValuation_3 valuationConditionBoundedDegree_3 valuationCondition_78 valuationCondition_87 valuationCondition_74 valuationConditionHeightTransfer valuationConditionHeightTransfer_2
+theorem heightTransfer_8 : NodalReduction.HeightTransferImpl :=
+  NodalReduction.fullPole arithmeticInProof_166 valuationConditionBoundedDegree_3 selfFibValuationCondition
+theorem heightTransferHuniqFull : NodalReduction.FrameIdealCondition :=
+  NodalReduction.fullAddIdentity arithmeticInProof_166 valuationConditionUnfoldCoeff valuationConditionBoundedDegree_3 selfFibValuationCondition heightTransfer_8
+theorem huniqFullFullHuniq : NodalReduction.FramePlaceCondition :=
+  NodalReduction.charZeroAevalIff arithmeticInProof_166
+theorem huniqFullFullHuniq_2 : NodalReduction.FrameIdealCondition_2 :=
+  NodalReduction.huniqFull arithmeticInProof_166 valuationConditionBoundedDegree_3 selfFibValuationCondition valuationConditionModelCondition huniqFullFullHuniq
+theorem fullHuniqKeyValuation : NodalReduction.NumberFieldHeightOneSpectrum_5 :=
+  NodalReduction.fullHuniq arithmeticInProof_166 valuationConditionBoundedDegree_3 selfFibValuationCondition valuationConditionModelCondition heightTransferHuniqFull huniqFullFullHuniq huniqFullFullHuniq_2
+theorem keyValuationGenusCondition : NodalReduction.FrameGenusCondition_2 :=
+  NodalReduction.fullCen arithmeticInProof_166 selfFibValuationCondition keyValuation_4 huniqFullFullHuniq
+theorem genusCondition_6 : NodalReduction.GenusCondition_6 :=
+  NodalReduction.finToFinset selfFibValuationCondition modelCondition_10
+theorem genusConditionHVHrange : NodalReduction.FrameLamCondition :=
+  NodalReduction.genusSumSubDistrib selfFibValuationCondition fullHuniqKeyValuation keyValuationGenusCondition genusCondition_6
+theorem hVHrangeUniformCondition_2 : NodalReduction.FrameRangeCondition :=
+  NodalReduction.cardFactorialAlgebraMap selfFibValuationCondition genusConditionHVHrange
+theorem hVHrangeUniformCondition : NodalReduction.FrameOffDiagCondition :=
+  NodalReduction.hVHrange modelConditionValuationCondition valuationConditionHeightTransfer_3 hVHrangeUniformCondition_2
+theorem uniformConditionArrGt : SkelParTheory.IsAlgClosedCharZeroCondition :=
+  SkelParTheory.uniformCondition arithmeticInProof_166
+theorem arrGtGroundCondition : SkelParTheory.ModelDominatesCondition :=
+  SkelParTheory.charZeroAlgebraRat grImpl lo arrGt
+theorem groundCondition_32 : SkelParTheory.AlgebraMapRedCondition_2 :=
+  SkelParTheory.groundCondition grImpl lo arrGtGroundCondition
+theorem groundCondition_27 : SkelParTheory.RangeBoundCutOutInWeightCondition :=
+  SkelParTheory.meanZeroLe grImpl lo uniformConditionArrGt groundCondition_32
+theorem groundCondition_29 : SkelParTheory.CutOutInWeightCondition_2 :=
+  SkelParTheory.groundCondition_8
+theorem groundCondition_26 : SkelParTheory.CutOutInWeightEtaleCoordinates :=
+  SkelParTheory.groundCondition_7
+theorem groundCondition_25 : SkelParTheory.RangeBoundValuationCondition :=
+  SkelParTheory.groundCondition_2 grImpl lo
+theorem groundCondition_31 : SkelParTheory.RangeBoundCutOutInWeightCondition_2 :=
+  SkelParTheory.groundCondition_9 grImpl lo groundCondition_25
+theorem groundCondition_30 : SkelParTheory.ArithmeticCondition_294 :=
+  SkelParTheory.groundCondition_5 grImpl lo groundCondition_32 groundCondition_31
+theorem groundCondition_28 : SkelParTheory.RangeBoundCutOutInWeightCondition_3 :=
+  SkelParTheory.groundCondition_3 grImpl lo groundCondition_32
+theorem groundConditionNewGenus_3 : SkelParTheory.ArithmeticCondition_211 :=
+  SkelParTheory.smulZeroMapZero grImpl lo groundCondition_28
+theorem groundConditionNewGenus : SkelParTheory.ArithmeticCondition_270 :=
+  SkelParTheory.topRangeBound grImpl lo
+theorem groundConditionNewGenus_2 : SkelParTheory.EtaleCoordinatesNewCondition :=
+  SkelParTheory.groundCondition_14 groundCondition_27 groundCondition_29 groundCondition_26 groundCondition_30 groundConditionNewGenus_3 groundConditionNewGenus
+theorem newGenusSkel : SkelParTheory.EtaleCoordinatesNewCondition_2 :=
+  SkelParTheory.newGenus lo.skel
+theorem heightSubmoduleCarrier_3 : LieDerivativeTraces.PlaceValuationIdentityCondition_4 :=
+  LieDerivativeTraces.coeffCoeffIdentity arithmeticInProof_166
+theorem heightSubmoduleCarrier : LieDerivativeTraces.DerivationValuationIdentityCondition :=
+  LieDerivativeTraces.valuationIdentityAlgebraMap arithmeticInProof_166
+theorem heightSubmoduleCarrier_2 : LieDerivativeTraces.DerivationPlaceCondition :=
+  LieDerivativeTraces.unfoldVAddPlace arithmeticInProof_166 heightSubmoduleCarrier_3 heightSubmoduleCarrier
+theorem heightInProof_72 : Height.MatrixCoeffCarrier :=
+  Height.submoduleCarrier_2 arithmeticInProof_166 factorialConditionMonicCondition.model factorialConditionMonicCondition.formsImpl heightSubmoduleCarrier_3 heightSubmoduleCarrier heightSubmoduleCarrier_2
+theorem modelForms : LieDerivativeTraces.PairSubCondition_2 :=
+  LieDerivativeTraces.matrixIdentityArrGt arithmeticInProof_166 ad factorialConditionMonicCondition.model factorialConditionMonicCondition.formsImpl
+theorem heightInProof_49 : Height.ValuationIdentityGenCondition :=
+  Height.elimNodeGen arithmeticInProof_166 factorialConditionMonicCondition.model
+theorem heightInProof_94 : Height.PlaceSSupCondition :=
+  Height.matrixIdentityArrGt_5 arithmeticInProof_166 factorialConditionMonicCondition.model factorialConditionMonicCondition.formsImpl heightSubmoduleCarrier_3 modelForms heightInProof_49
+theorem heightInProof_62 : Height.EvalIdentityNeBotCondition :=
+  Height.unfoldMean_2 ad
+theorem heightInProof_79 : Height.GenusConditionCondition_4 :=
+  Height.prodGt_27 arithmeticInProof_166 ad factorialConditionMonicCondition.intermediateFieldAlgebraicNumbers factorialConditionMonicCondition.toLexInProof_2 heightSubmoduleCarrier_3 heightInProof_72 heightInProof_94 heightInProof_62
+theorem heightInProof_80 : Height.SubmoduleIntegralIdentityCondition :=
+  Height.degreeFiniteDimensional ad
+theorem heightInProof_50 : Height.GenusConditionFinsuppCondition :=
+  Height.valuationIdentityAevalIff arithmeticInProof_166 ad factorialConditionMonicCondition.toLexInProof_2 heightSubmoduleCarrier_3 heightInProof_62
+theorem heightInProof_24 : Height.GenusConditionGenusCondition_3 :=
+  Height.isSaturatedGam arithmeticInProof_166 factorialConditionMonicCondition.toLexInProof_2 factorialConditionMonicCondition.heightInProof_2 heightInProof_80 heightInProof_50
+theorem heightInProof_36 : Height.NumberFieldFinrankCondition_24 :=
+  Height.hsizePowBound arithmeticInProof_166 ad factorialConditionMonicCondition.toLexInProof_2 heightSubmoduleCarrier_3 heightInProof_62
+theorem heightMatrix : Height.MatrixInProof_2 :=
+  Height.elimInr_19 arithmeticInProof_166 ad factorialConditionMonicCondition.toLexInProof_2 heightInProof_80 heightInProof_79 heightInProof_36
+theorem heightInProof_64 : Height.GenusConditionGenusCondition_2 :=
+  Height.degreeFinsupp arithmeticInProof_166 ad factorialConditionMonicCondition.toLexInProof_2 heightInProof_80
+theorem heightInProof_69 : Height.NumberFieldFinrankCondition_17 :=
+  Height.schemeCondition factorialConditionMonicCondition.heightInProof_2 heightMatrix heightInProof_64
+theorem heightInProof_43 : Height.ElimExpCondition :=
+  Height.finrankGenus arithmeticInProof_166 ad factorialConditionMonicCondition.toLexInProof_2 factorialConditionMonicCondition.heightInProof_2
+theorem heightInProof_75 : Height.GenusConditionCondition_3 :=
+  Height.genusMvPolynomial heightInProof_24 heightInProof_69 heightInProof_43
+theorem valuationConditionValCondition_2 : NodalReduction.FrameEtaleCoordinatesCondition :=
+  NodalReduction.ncardStrongInductionOn arithmeticInProof_166 valuationConditionBoundedDegree_3
+theorem valuationConditionValCondition : NodalReduction.OffDiagCondition_2 :=
+  NodalReduction.meanOneIdentity ad valuationConditionUnfoldCoeff charClosedValuationCondition
+theorem valuationConditionValCondition_3 : NodalReduction.AlgebraMapCondition_17 :=
+  NodalReduction.meanFiniteDimensional arithmeticInProof_166 ad valuationCondition_60 valuationCondition_80 charClosedValuationCondition
+theorem valConditionGroundCondition : VertexZpowNeZeroTheory.FrameGenusCondition :=
+  VertexZpowNeZeroTheory.valCondition_2 arithmeticInProof_166
+theorem groundConditionGaussSum : VertexZpowNeZeroTheory.GenTopCondition :=
+  VertexZpowNeZeroTheory.groundCondition_10 grImpl lo
+theorem groundConditionGaussSum_3 : VertexZpowNeZeroTheory.SSupUnivCondition :=
+  VertexZpowNeZeroTheory.groundCondition_12 grImpl lo groundConditionGaussSum
+theorem groundConditionGaussSum_2 : VertexZpowNeZeroTheory.GenusConditionCondition_6 :=
+  VertexZpowNeZeroTheory.groundCondition_4 grImpl lo.gaussSum
+theorem nodalInProof : VertexZpowNeZeroTheory.GenusConditionLinearIndependent :=
+  VertexZpowNeZeroTheory.submoduleCompletionMean grImpl lo factorialConditionMonicCondition.nodal groundConditionGaussSum_3 valConditionGroundCondition groundConditionGaussSum_2
+
+theorem evalEqPow : SchemeBranchSmoothCurveIntegralData where
+  aevalEqAlgebraMap := arithmeticInProof_166
+  spanRange_3 := ad
+  model := factorialConditionMonicCondition.model
+  form := arrGt
+  algebraicIndependentIdentity := grImpl.3
+  bundleInProof := charClosedValuationCondition
+  tree := hVHrangeUniformCondition
+  conn := factorialConditionMonicCondition.connected
+  nodal := factorialConditionMonicCondition.nodal
+  intermediateFieldAlgebraicNumbers := factorialConditionMonicCondition.intermediateFieldAlgebraicNumbers
+  insert := groundConditionNewGenus_2
+  refined := newGenusSkel
+  family := (VariantsImpl.done detGtFromBlocks).1
+  toLexInProof_2 := factorialConditionMonicCondition.toLexInProof_2
+  pairing := factorialConditionMonicCondition.pairing
+  bundleInProof_2 := algebraicIndependentEqZero.2.2.1
+  derivativeCondition_2 := algebraicIndependentEqZero.2.1
+  heightInProof_2 := factorialConditionMonicCondition.heightInProof_2
+  positivity := factorialConditionMonicCondition.positivity
+  height := heightInProof_79
+  sign := heightInProof_75
+  loc := lo
+  connect := valuationConditionValCondition_2
+  approx := valuationCondition_49
+  heightInProof := huniqFullFullHuniq
+  heightInProof_14 := valuationConditionValCondition
+  heightInProof_9 := valuationConditionValCondition_3
+  heightInProof_4 := valuationConditionBoundedDegree_3
+  heightInProof_12 := valuationConditionUnfoldCoeff
+  heightInProof_6 := valuationCondition_51
+  heightInProof_13 := valuationConditionBoundedDegree_4
+  valuationCondition_5 := valuationCondition_60
+  addZeroUnfold := valConditionGroundCondition
+  bundleInProof_3 := nodalInProof
+  bundleInProof_5 := groundConditionGaussSum_2
+  heightInProof_5 := heightInProof_62
+  heightInProof_10 := heightInProof_80
+  mvPolynomialInProof_271 := heightInProof_94
+  heightInProof_7 := heightSubmoduleCarrier_3
+  heightInProof_8 := modelForms
+  bundleInProof_4 := (SkelParTheory.done grImpl lo arrGt).2.1
+  heightInProof_15 := modelConditionHaveIPos_3
+  heightInProof_3 := valuationCondition_47
+
+end Arithmetic.Parshin.SectionsConesFramesSeparatesData

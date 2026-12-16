@@ -1,0 +1,15 @@
+import P.AbcPolynomialMethod.AbcNullCertificates.ComputableCondition
+import P.AbcPolynomialMethod.AbcNullCertificates.ArithmeticBoundedDegree
+import P.AbcPolynomialMethod.AbcNullCertificates.MulLeMulRightMatrix
+import P.AbcPolynomialMethod.AbcNullCertificates.SubmoduleDistinctSupportNonempty
+import P.AbcPolynomialMethod.AbcNullCertificates.ConstantZero
+
+namespace Arithmetic.E.MonicCondition
+
+theorem arithmeticInProof_153 : Arithmetic.E.MonicConditionSubmoduleCondition :=
+  submoduleInl_2 filterInProof.arithmeticBoundedDegree filterInProof.outPrime_3 filterInProof.mulLeMulRightMatrix filterInProof.algebraicClosureCharP filterInProof.submoduleDistinctSupportNonempty_2
+
+theorem computableCondition_97 : ComputableCondition_25 :=
+  computableCondition_22 filterInProof.arithmeticBoundedDegree filterInProof.outPrime_3 filterInProof.mulLeMulRightMatrix filterInProof.algebraicClosureCharP filterInProof.submoduleDistinctSupportNonempty_2
+
+end Arithmetic.E.MonicCondition

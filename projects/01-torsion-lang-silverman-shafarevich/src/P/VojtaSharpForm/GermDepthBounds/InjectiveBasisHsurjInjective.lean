@@ -1,0 +1,24 @@
+import P.VojtaSharpForm.GermDepthBounds.FIdentityHmult
+import P.VojtaSharpForm.GermDepthBounds.InjectiveBasis
+import P.VojtaSharpForm.GermDepthBounds.LinearIndependentIffSumApply
+import P.VojtaSharpForm.GermDepthBounds.HsurjInjective
+import P.VojtaSharpForm.GermDepthBounds.GermMatrix
+import P.VojtaSharpForm.GermDepthBounds.AevalSubtype
+import P.VojtaSharpForm.GermDepthBounds.LeTransZeroLeOne
+import P.VojtaSharpForm.GermDepthBounds.DepthFinInf
+import P.VojtaSharpForm.GermDepthBounds.HliftFIdentity
+import P.VojtaSharpForm.GermDepthBounds.FIdentityLog
+import P.VojtaSharpForm.GermDepthBounds.PowBoundDim
+import P.VojtaSharpForm.GermDepthBounds.Submatrix
+import P.VojtaSharpForm.GermDepthBounds.Reindex
+import P.VojtaSharpForm.GermDepthBounds.ExpLeExp
+import P.VojtaSharpForm.GermDepthBounds.DsimpSizeBound
+
+namespace Arithmetic.V.SharpForm
+open GermDepthTheory_2.GermDepthTheory
+
+theorem injectiveBasisHsurjInjective : LangConditionCondition :=
+  fIdentityHmult injectiveBasis linearIndependentIffSumApply hsurjInjective germMatrix aevalSubtype leTransZeroLeOne_2 depthFinInf
+    hliftFIdentity fIdentityLog powBoundDim submatrixInProof_6 reindexImpl expLeExp dsimpSizeBound
+
+end Arithmetic.V.SharpForm

@@ -1,0 +1,12 @@
+import P.PureShimuraBounds.ModelsAndOptimalHeights.FoundationsLemmas
+import P.PureShimuraBounds.ModelsAndOptimalHeights.TopTheoryLemmas
+import P.MixedShimuraVarieties.CutOutByForms.AckMonoLeftOpt
+import P.PureShimuraVarieties.ChebotarevInputs.SumIffAeval
+import P.PureShimuraVarieties.ChebotarevInputs.ToLexIdentity
+import P.PureShimuraVarieties.ChebotarevInputs.OneHalfPosBoth
+
+theorem Unconditional.PureShimuraBoundsProof.rootInProof_9 : _root_.PureShimuraBounds.ForAllDataCardCarrierCondition := _root_.TopTheory.rootInProof_9 _root_.ContinuousOnLogInductionOnPrimesTheory.both
+theorem Unconditional.PureShimuraBoundsProof.modelHeightsWithEqns : _root_.PureShimuraBounds.ModelHeightsWithEqns := _root_.TopTheory.rootInProof_5 _root_.ContinuousOnLogInductionOnPrimesTheory.both
+theorem Unconditional.PureShimuraBoundsProof.anyModelBoundsWithEqns : _root_.PureShimuraBounds.AnyModelBoundsWithEqns := _root_.TopTheory.rootInProof_6 _root_.ContinuousOnLogInductionOnPrimesTheory.both
+theorem Unconditional.MixedShimuraBounds.J.heights : _root_.MixedShimuraBounds.Q.Heights := _root_.MixedShimuraBounds.J.rootInProof _root_.ContinuousOnLogInductionOnPrimesTheory.both
+theorem Unconditional.PureShimuraProof.sumIffAeval : _root_.PureShimura.ArithmeticActionToGrpCondition_2 := _root_.PureShimuraProof.sumIffAeval _root_.ContinuousOnLogInductionOnPrimesTheory.both.toLexIdentity

@@ -1,0 +1,7 @@
+import P.AbcPolynomialMethod.ArtinHasseExponentials.MulPosIffOfPosLeftPos
+
+namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.MatrixAlgCondition
+
+theorem mulPosIffOfPosLeftPos : PrimeSubfieldCondition_20 := Arithmetic.AllDegreesForm.mulPosIffOfPosLeftPos
+
+end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.MatrixAlgCondition

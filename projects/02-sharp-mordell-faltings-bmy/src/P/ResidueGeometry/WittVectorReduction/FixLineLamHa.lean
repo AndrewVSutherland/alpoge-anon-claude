@@ -1,0 +1,24 @@
+import P.ResidueGeometry.WittVectorReduction.LimLam2
+import P.ResidueGeometry.WittVectorReduction.SuccWittVector
+import P.ResidueGeometry.WittLinearExtensions.LamSubmoduleSubfield
+import P.ResidueGeometry.WittVectorReduction.FixLine
+import P.ResidueGeometry.WittVectorReduction.SubmoduleSubfieldZMod
+import P.ResidueGeometry.WittVectorReduction.Reduce
+import P.ResidueGeometry.WittVectorReduction.DisjointElimBind
+import P.ResidueGeometry.WittVectorReduction.LamAevalIdentity
+import P.ResidueGeometry.WittVectorReduction.LamHa
+import P.ResidueGeometry.WittVectorReduction.SupportToList
+import P.ResidueGeometry.WittVectorReduction.AddSubmonoidSubmoduleSubfield
+import P.ResidueGeometry.WittVectorReduction.LimLam
+import P.ResidueGeometry.WittVectorReduction.LamInlInr
+import P.ResidueGeometry.WittVectorReduction.IsAlgClosedCharZeroConditionLemmas
+import P.ResidueGeometry.WittVectorReduction.LamComapBound
+
+namespace Arithmetic.AllDegreesForm
+open ModFibreTransportBotData ModFibreTransportBotData.IsAlgClosedCharZeroCondition
+
+theorem fixLineLamHa : LamSubfieldCondition :=
+  limLam fixLine equivIdentity_8 submoduleSubfieldSubgroupZMod disjointElimBind_2 lamAevalIdentity lamHa (supportToList succWittVector)
+    lamAct limLam_2 lamSubmoduleSubfield lamInlInr topInProof_14 lamComapBound
+
+end Arithmetic.AllDegreesForm

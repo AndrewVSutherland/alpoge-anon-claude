@@ -1,0 +1,13 @@
+import P.ArithmeticMiyaokaYau.SlopeInequalities.ValDual
+import P.ArithmeticMiyaokaYau.SlopeInequalities.MvPolynomialEqAeval
+import P.ArithmeticMiyaokaYau.SlopeInequalities.HeqApplyNonneg
+import P.ArithmeticMiyaokaYau.SlopeInequalities.CoreCondition3
+import P.ArithmeticMiyaokaYau.SlopeInequalities.ZModInfFinAbsoluteValueDataComp
+import P.ArithmeticMiyaokaYau.SlopeInequalities.CoreCast
+
+namespace Arithmetic.Parshin.PluricanonicalDegree
+
+theorem addSubgroupInProof_22 : NumberFieldPlaceCondition → CoordsPoleUnitAbsoluteValueData → SpaceContinuousOnCondition → Core → IntermediateFieldAdjoinCondition_3 → (DimCondition → NumberFieldWeierstrassCurveCondition_5) ∧ (OddMvPolynomialCondition → NumberFieldFinrankCondition_44) :=
+  valDual cardImage hbInProof polynomialIdentityZeroAdd coreCondition_33 coreCast
+
+end Arithmetic.Parshin.PluricanonicalDegree

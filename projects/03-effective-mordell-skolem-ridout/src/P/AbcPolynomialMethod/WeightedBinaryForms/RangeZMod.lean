@@ -1,0 +1,57 @@
+module
+public import P.AbcPolynomialMethod.WeightedBinaryForms.SquarefreePullNeZero
+public import P.AbcPolynomialMethod.WeightedBinaryForms.AdjoinMembershipIso
+public import P.AbcPolynomialMethod.WeightedBinaryForms.PosLtOfLtOfLe
+public import P.AbcPolynomialMethod.WeightedBinaryForms.Range
+public import P.AbcPolynomialMethod.EffectiveRidoutTheorem.CastNeZeroOut
+public import P.AbcPolynomialMethod.WeightedBinaryForms.WittVectorCoeff
+public import P.AbcPolynomialMethod.WeightedBinaryForms.OfCoords
+public import P.AbcPolynomialMethod.WeightedBinaryForms.IsUnitIntermediateField
+public import P.AbcPolynomialMethod.WeightedBinaryForms.LeSelfPowHgood
+public import P.AbcPolynomialMethod.WeightedBinaryForms.HaveIDecompositionMonoid4
+public import P.AbcPolynomialMethod.WeightedBinaryForms.HaveIDecompositionMonoid5
+public import P.AbcPolynomialMethod.WeightedBinaryForms.SubmoduleDepIsWeightedHomogeneous
+public import P.AbcPolynomialMethod.WeightedBinaryForms.HaveIDecompositionMonoid3
+public import P.AbcPolynomialMethod.WeightedBinaryForms.PowDvdPow
+public import P.AbcPolynomialMethod.WeightedBinaryForms.HaveIDecompositionMonoid2
+public import P.AbcPolynomialMethod.WeightedBinaryForms.HabHw
+public import P.AbcPolynomialMethod.WeightedBinaryForms.CharPCharPOfInjectiveAlgebraMap
+public import P.AbcPolynomialMethod.WeightedBinaryForms.PrimeCondition
+public import P.AbcPolynomialMethod.WeightedBinaryForms.HgoodPos
+public import P.AbcPolynomialMethod.WeightedBinaryForms.HgoodCastNeZero
+public import P.AbcPolynomialMethod.WeightedBinaryForms.OutPrimeAddIdentity
+public import P.AbcPolynomialMethod.WeightedBinaryForms.PderivIdentityPowSucc
+public import P.AbcPolynomialMethod.WeightedBinaryForms.SumPolynomial
+public import P.AbcPolynomialMethod.WeightedBinaryForms.StrongInductionOnRangeFilter
+public import P.AbcPolynomialMethod.WeightedBinaryForms.MapAddMapMul
+public import P.AbcPolynomialMethod.WeightedBinaryForms.MulPosPosOfNeZero
+public import P.AbcPolynomialMethod.WeightedBinaryForms.RangeImage
+public import P.AbcPolynomialMethod.WeightedBinaryForms.MulMemRightIdeal
+public import P.AbcPolynomialMethod.WeightedBinaryForms.PosLtOfLtOfLe2
+public import P.AbcPolynomialMethod.WeightedBinaryForms.WfIH
+public import P.AbcPolynomialMethod.WeightedBinaryForms.WittVectorConstantCoeff
+public import P.AbcPolynomialMethod.WeightedBinaryForms.ArithmeticRoth
+public import P.AbcPolynomialMethod.WeightedBinaryForms.MatrixDetApply
+public import P.AbcPolynomialMethod.WeightedBinaryForms.AddMonoidHomMk
+public import P.AbcPolynomialMethod.WeightedBinaryForms.HaveIDecompositionMonoid
+public import P.AbcPolynomialMethod.WeightedBinaryForms.InductionOnEmpty
+
+@[expose] public section
+
+namespace Arithmetic.Roth.WittDerivationOperator
+
+theorem rangeInProof_65 : PrimeZModCondition_18 :=
+  hgoodPos adjoinMembershipIso (mulPosPosOfNeZero strongInductionOnRangeFilter) (hcaseHcount mulDivCancelConvLhs isUnitIntermediateField haveIDecompositionMonoid_2)
+    (rangeInProof_63 (haveICharP_10 polynomialInductionOn outPrimeAddIdentity) (haveIDecompositionMonoid (haveIDecompositionMonoid_3 outPrimeAddIdentity) outPrimeAddIdentity) (matrixDetApply_4 outPrimeAddIdentity) inductionOnEmpty_5)
+    primeCondition_8 (haveIDecompositionMonoid_3 outPrimeAddIdentity) powDvdPow
+    (charPCharPOfInjectiveAlgebraMap_5 wittVectorCoeff_3 (mapAddMapMul wittVectorConstantCoeff_7 (arithmeticRoth_81 wittVectorConstantCoeff_7)) wittVectorConstantCoeff_7 outPrimeAddIdentity pderivIdentityPowSucc (haveIDecompositionMonoid_3 outPrimeAddIdentity))
+    outPrimeAddIdentity (haveIDecompositionMonoid_5 pderivIdentityPowSucc) (haveIDecompositionMonoid_4 pderivIdentityPowSucc) posLtOfLtOfLe_2 wittVectorCoeff_3 wittVectorConstantCoeff_7
+
+theorem zMod_173 : PrimeMvPolynomialCondition_18 :=
+  hgoodCastNeZero adjoinMembershipIso isUnitIntermediateField haveIDecompositionMonoid_2 zMod_8 matrixIsWeightedHomogeneous (posLtOfLtOfLe adjoinMembershipIso) (mapAddMapMul wittVectorConstantCoeff_7 (arithmeticRoth_81 wittVectorConstantCoeff_7))
+    wittVectorConstantCoeff_7 (arithmeticRoth_81 wittVectorConstantCoeff_7) submoduleDepIsWeightedHomogeneous castNeZeroOut_2 (haveIDecompositionMonoid_5 pderivIdentityPowSucc)
+
+theorem rangeZMod : MvPolynomialDataCondition_14 :=
+  leSelfPowHgood (squarefreePullNeZero adjoinMembershipIso) (posLtOfLtOfLe adjoinMembershipIso) rangeInProof_65 habHw castNeZeroOut_2 zMod_173
+
+end Arithmetic.Roth.WittDerivationOperator

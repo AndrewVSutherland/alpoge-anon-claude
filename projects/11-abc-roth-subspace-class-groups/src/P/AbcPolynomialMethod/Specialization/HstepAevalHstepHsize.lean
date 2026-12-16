@@ -1,0 +1,37 @@
+import P.AbcPolynomialMethod.Specialization.MaxFieldWideLeafData
+import P.AbcPolynomialMethod.Specialization.HkArithmeticAddBound
+import P.AbcPolynomialMethod.Specialization.SizeCover
+import P.AbcPolynomialMethod.Specialization.UnfoldPass
+import P.AbcPolynomialMethod.Specialization.LiftHstep
+import P.AbcPolynomialMethod.Specialization.AddBoundNatDegree
+import P.AbcPolynomialMethod.Specialization.ClearElim
+import P.AbcPolynomialMethod.Specialization.SuccIterateSuccApply
+import P.AbcPolynomialMethod.Specialization.MonotoneLeRfl
+import P.AbcPolynomialMethod.Specialization.HstepAeval
+import P.AbcPolynomialMethod.WittRootLifting.HstepLogBound
+import P.AbcPolynomialMethod.Specialization.DenCof
+import P.AbcPolynomialMethod.Specialization.LeTransPowBound
+import P.AbcPolynomialMethod.Specialization.HstepNumBound
+import P.AbcPolynomialMethod.Specialization.HstepPowBound
+import P.AbcPolynomialMethod.Specialization.TrueGtMerge
+import P.AbcPolynomialMethod.Specialization.ZeroLeOneOneBound
+import P.AbcPolynomialMethod.Specialization.PowBoundArithmetic
+import P.AbcPolynomialMethod.Specialization.SubmoduleMatrixPowBound
+import P.AbcPolynomialMethod.Specialization.HGGAsSum
+import P.AbcPolynomialMethod.Specialization.HstepWide
+import P.AbcPolynomialMethod.Specialization.HstepHsize
+import P.AbcPolynomialMethod.Specialization.Proj
+import P.AbcPolynomialMethod.Specialization.PowBoundHnorm
+import P.AbcPolynomialMethod.Specialization.HcalcCard
+import P.AbcPolynomialMethod.AbcOverRationals.RationalAbcTheorem
+
+namespace ExplicitBounds.NumberFieldAbc.GrowthSteps
+open NumberFieldAbc.SystemValuationCondition
+
+theorem hstepAevalHstepHsize : HeightResidueShortCoversData :=
+  ⟨HeightResidueShortCoversData.hstepAeval, HeightResidueShortCoversData.hGGAsSum, HeightResidueShortCoversData.zeroLeOneOneBound,
+    HeightResidueShortCoversData.submoduleMatrixPowBound, HeightResidueShortCoversData.hkArithmeticAddBound, HeightResidueShortCoversData.leTransPowBound,
+    HeightResidueShortCoversData.hstepPowBound, HeightResidueShortCoversData.hstepHsize, HeightResidueShortCoversData.powBoundHnorm,
+    HeightResidueShortCoversData.baseInProof_3, HeightResidueShortCoversData.addBoundNatDegree, HeightResidueShortCoversData.denCof⟩
+
+end ExplicitBounds.NumberFieldAbc.GrowthSteps

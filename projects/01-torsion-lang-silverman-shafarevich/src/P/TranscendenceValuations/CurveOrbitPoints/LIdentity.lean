@@ -1,0 +1,7 @@
+import P.TranscendenceValuations.CurveOrbitPoints.OrIffNotImpLeftAddSubmonoid
+import P.TranscendenceValuations.CurveOrbitPoints.SubmoduleMatrixPrimeCondition
+
+namespace ProjectiveDynamics.CurveOrbitUltraproduct
+theorem lIdentity_14 : PullCondition_6 := fun isRelPrimeBind lIdentity => orIffNotImpLeftAddSubmonoid isRelPrimeBind (colIdentityAddSubmonoid isRelPrimeBind lIdentity)
+
+end ProjectiveDynamics.CurveOrbitUltraproduct

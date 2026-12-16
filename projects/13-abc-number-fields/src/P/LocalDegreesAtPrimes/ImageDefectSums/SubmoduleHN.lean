@@ -1,0 +1,21 @@
+import P.LocalDegreesAtPrimes.ImageDefectSums.ValuationConditionValuation
+import P.LocalDegreesAtPrimes.ImageDefectSums.GoodKey
+import P.LocalDegreesAtPrimes.ImageDefectSums.RelGrpOver
+import P.LocalDegreesAtPrimes.ImageDefectSums.HyLeRfl
+import P.LocalDegreesAtPrimes.ImageDefectSums.HyLeMaxLeft
+import P.LocalDegreesAtPrimes.ImageDefectSums.LogLogNatCastNonneg
+import P.LocalDegreesAtPrimes.ImageDefectSums.Arithmetic
+import P.LocalDegreesAtPrimes.ImageDefectSums.SubmoduleHN2
+import P.LocalDegreesAtPrimes.ImageDefectSums.HSClosed
+
+namespace Arithmetic.AllDegreesForm.GaussianGeometryEstimates.ConvIndexTheory
+open Arithmetic.AllDegreesForm.GaussianGeometryEstimates
+
+theorem goodKeyHSClosed : PrimesIntegralIdentityCondition_2 :=
+  hyLeMaxLeft (hyLeRfl valuationConditionValuation (goodKey valuationConditionValuation) hyLeRfl_2) SummableNeTopOfTsumNeTopTheory.hSClosed
+
+theorem boxInProof_18 (box : LogPrimesLogCondition) : PrimesIntegralIdentityCondition_4 := logLogNatCastNonneg box goodKeyHSClosed
+
+theorem submoduleHN : PrimesSupportMonomialCondition_2 := submoduleHN_2 goodKeyHSClosed
+
+end Arithmetic.AllDegreesForm.GaussianGeometryEstimates.ConvIndexTheory

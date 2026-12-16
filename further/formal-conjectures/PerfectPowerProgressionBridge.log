@@ -1,0 +1,5 @@
+'PerfectPowerProgressionBridge.counterexample_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PerfectPowerProgressionBridge.fc_erdos672With_of_alpoge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PerfectPowerProgressionBridge.fc_erdos_672_witness_bounded_of_alpoge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

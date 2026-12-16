@@ -1,0 +1,19 @@
+import P.ResidueGeometry.WittLinearExtensions.LimStandard
+import P.ResidueGeometry.WittLinearExtensions.LamCoeff
+import P.ResidueGeometry.WittLinearExtensions.ToNatSimpAll
+import P.ResidueGeometry.WittLinearExtensions.LamHu
+import P.ResidueGeometry.WittLinearExtensions.LamHunif
+import P.ResidueGeometry.WittLinearExtensions.LamElimBind
+import P.ResidueGeometry.WittLinearExtensions.LimLevels
+import P.ResidueGeometry.WittLinearExtensions.SubmoduleZMod
+import P.ResidueGeometry.WittLinearExtensions.ComapBoundTor
+import P.ResidueGeometry.WittLinearExtensions.LamSubmoduleSubfield
+
+namespace Arithmetic.AllDegreesForm.ModFibreTransportBotData
+open Arithmetic.AllDegreesForm
+
+theorem lamCondition_4 : LamCondition_8 :=
+  limStandard lamCoeff lamHunif lamHu lamHunif_2 lamElimBind limLevels
+    lamCondition_3 comapBoundTor lamSubmoduleSubfield
+
+end Arithmetic.AllDegreesForm.ModFibreTransportBotData

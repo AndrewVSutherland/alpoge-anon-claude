@@ -1,0 +1,34 @@
+import P.PointedCurveHeights.RootDifferenceHeights.HmUnderHspanUnder
+import P.PointedCurveHeights.RootDifferenceHeights.HrootsInjective
+import P.PointedCurveHeights.RootDifferenceHeights.AlgebraMapLogHeightZero
+import P.PointedCurveHeights.RootDifferenceHeights.HeightOneSpectrumNatGenerator
+import P.PointedCurveHeights.RootDifferenceHeights.SumsHSfin
+import P.PointedCurveHeights.RootDifferenceHeights.PointsCondition2
+import P.PointedCurveHeights.RootDifferenceHeights.HstabIsUnramifiedInIffForall
+import P.PointedCurveHeights.RootDifferenceHeights.PointsCondition
+import P.PointedCurveHeights.RootDifferenceHeights.SumsPoints
+import P.PointedCurveHeights.RootDifferenceHeights.DiscrHroots
+import P.PointedCurveHeights.RootDifferenceHeights.Bound
+import P.PointedCurveHeights.RootDifferenceHeights.MahlerMeasurePrimeFactors
+import P.PointedCurveHeights.RootDifferenceHeights.ZMemRange
+import P.PointedCurveHeights.RootDifferenceHeights.MaxHdisc
+import P.PointedCurveHeights.RootDifferenceHeights.LeadingCoeffMvPolynomial
+import P.PointedCurveHeights.RootDifferenceHeights.DenNzHomogenize
+import P.PointedCurveHeights.RootDifferenceHeights.IoiProdNonneg
+import P.PointedCurveHeights.RootDifferenceHeights.DiscrHsize
+import P.PointedCurveHeights.RootDifferenceHeights.CoeffCondition
+import P.PointedCurveHeights.RootDifferenceHeights.UniformCondition
+
+namespace Arithmetic.MilnorWood.CoversAndRothBounds
+
+theorem mvPolynomialNorm : AbelianHeights.NumberFieldIsGaloisCondition_28 :=
+  AbelianHeights.hspanUnder AbelianHeights.subgroupSubgroup AbelianHeights.differentIdealDifferentIdealNeBot AbelianHeights.algebraMapUnder
+    AbelianHeights.hmUnder
+
+theorem addSubmonoidInProof_3 (points : PointsImpl) : RothCondition :=
+  rothCondition_4 mvPolynomialNorm hrootsInjective algebraMapLogHeightZero univIdentity_4 sumsHSfin pointsCondition_2
+    hstabIsUnramifiedInIffForall pointsCondition_7 sumsPoints discrHroots rothCondition_2 smoothHypersurfaces_11
+    ltOrGeStarIdentity maxHdisc leadingCoeffMvPolynomial maxInProof_52 ioiProdNonneg discrHsize totalDegreeSum uniformCondition_4
+    points
+
+end Arithmetic.MilnorWood.CoversAndRothBounds

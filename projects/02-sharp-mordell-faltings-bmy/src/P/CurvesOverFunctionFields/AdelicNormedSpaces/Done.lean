@@ -1,0 +1,29 @@
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.ValDual
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.FiniteDimensionalSubmodule
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.FiniteOfFinrankPosSubmodule
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.AlgebraMapAdjoin
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.CharAlg
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.EvalIdentityTwo
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.UnfoldCutOutInWeight
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.MeanDegree
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.BasisFinrank
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.IsAlgClosedLeBotIff
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.WIdentity
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.OneNeZeroMapOne
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.HsHcard
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.UnfoldMean
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.Hbase
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.CharZeroAlgebraRat
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.SndApplyMapSubtypeLe
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.HomOfLE
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.IsSaturatedDegree
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.Frame2
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.HmarkedConstantH
+
+namespace Arithmetic.FunctionFieldCurves.Pair
+
+theorem done : CardInjectiveSupportMonomialPrimes → NormValuationMeanVData → GenusConditionSubmoduleCondition → FrameDerivationCondition → PositivityImpl → CountImpl → Core :=
+  valDual finiteOfFinrankPosSubmodule charZeroAlgebraRat subInProof_40 finiteDimensionalSubmodule_2 isAlgClosedLeBotIff wIdentity_31 hsInjective hsHcard hmarkedConstantH submoduleCompletionRangeBound oneNeZeroMapOne
+    algebraMapAdjoin unfoldCutOutInWeight charAlg hbaseInProof_2 unfoldMean_3 meanDegree_3 basisFinrank isSaturatedDegree evalIdentityTwo
+
+end Arithmetic.FunctionFieldCurves.Pair

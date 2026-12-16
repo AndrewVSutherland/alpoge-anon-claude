@@ -1,0 +1,92 @@
+import P.ArithmeticMiyaokaYau.NodalCharts.BirationalData
+import P.ArithmeticMiyaokaYau.SearchProcedure.ValuationBound
+import P.ArithmeticMiyaokaYau.SearchProcedure.EmbedShadow
+import P.ArithmeticMiyaokaYau.SearchProcedure.DecodeCode
+import P.ArithmeticMiyaokaYau.SearchProcedure.OutHgood
+import P.ArithmeticMiyaokaYau.SearchProcedure.HcardCard
+import P.ArithmeticMiyaokaYau.SearchProcedure.RangeAll
+import P.ArithmeticMiyaokaYau.SearchProcedure.EncodeEncodable
+import P.ArithmeticMiyaokaYau.SearchProcedure.UniformCondition
+import P.ArithmeticMiyaokaYau.SearchProcedure.ListMatrix
+import P.ArithmeticMiyaokaYau.SearchProcedure.PureSubmoduleGt
+import P.ArithmeticMiyaokaYau.SearchProcedure.BoundedGraph
+import P.ArithmeticMiyaokaYau.SearchProcedure.RangeIdentityAckBound
+import P.ArithmeticMiyaokaYau.SearchProcedure.RangeIdentityMatrix
+import P.ArithmeticMiyaokaYau.EffectiveFormEncoding.MonoUnfold
+import P.ArithmeticMiyaokaYau.EffectiveFormEncoding.HliveMean
+import P.ArithmeticMiyaokaYau.EffectiveFormEncoding.ArithmeticEffectiveForm
+import P.ArithmeticMiyaokaYau.EffectiveFormEncoding.MvPolynomialIdentity2
+import P.ArithmeticMiyaokaYau.EffectiveFormEncoding.ProjInr
+import P.ArithmeticMiyaokaYau.EffectiveFormEncoding.InlNotForall
+import P.ArithmeticMiyaokaYau.EffectiveFormEncoding.SearchProcedureProj
+import P.ArithmeticMiyaokaYau.EffectiveFormEncoding.Cases2
+import P.ArithmeticMiyaokaYau.EffectiveFormEncoding.PullAtom
+import P.ArithmeticMiyaokaYau.EffectiveFormEncoding.NegFilterUpwards
+import P.ArithmeticMiyaokaYau.UniformAlgebraicMaps.StatementEqProofType
+import P.ArithmeticMiyaokaYau.UniformAlgebraicMaps.Top
+import P.ArithmeticMiyaokaYau.UniformAlgebraicMaps.AckBound
+import P.ArithmeticMiyaokaYau.UniformAlgebraicMaps.AevalIdentity
+import P.ArithmeticMiyaokaYau.UniformAlgebraicMaps.OfFiniteInsert
+import P.ArithmeticMiyaokaYau.UniformAlgebraicMaps.InrGtThin
+import P.ArithmeticMiyaokaYau.UniformAlgebraicMaps.CenterInvariant
+import P.ArithmeticMiyaokaYau.FunctionDegrees.ConstAddBound
+import P.ArithmeticMiyaokaYau.FunctionDegrees.FormSingle
+import P.ArithmeticMiyaokaYau.FunctionDegrees.FinCasesRange
+import P.ArithmeticMiyaokaYau.FunctionDegrees.RingHomKer
+import P.ArithmeticMiyaokaYau.FunctionDegrees.TopUnfold
+import P.ArithmeticMiyaokaYau.FunctionDegrees.FwdAeval
+import P.ArithmeticMiyaokaYau.FunctionDegrees.SubmoduleIdentityConst
+import P.ArithmeticMiyaokaYau.UniformAlgebraicMaps.HcomapEqModelCondition
+import P.ArithmeticMiyaokaYau.UniformAlgebraicMaps.RepRel
+import P.ArithmeticMiyaokaYau.UniformAlgebraicMaps.SubmoduleGtHQ
+import P.ArithmeticMiyaokaYau.FunctionDegrees.StatementEqProofType
+import P.ArithmeticMiyaokaYau.UniformAlgebraicMaps.ModelCardIdentity
+import P.ArithmeticMiyaokaYau.BranchFrames.HaBasisValuationCondition
+import P.ArithmeticMiyaokaYau.BranchFrames.Choose
+import P.ArithmeticMiyaokaYau.BranchFrames.ToNatFin
+import P.ArithmeticMiyaokaYau.BranchFrames.SpecCoordBlowupChartRing
+import P.ArithmeticMiyaokaYau.UniformAlgebraicMaps.ManySubmatrixManyFin
+import P.ArithmeticMiyaokaYau.UniformAlgebraicMaps.WeightMulGt
+import P.ArithmeticMiyaokaYau.UniformAlgebraicMaps.WeightNeg
+import P.ArithmeticMiyaokaYau.BranchFrames.MatrixInr
+import P.ArithmeticMiyaokaYau.UniformAlgebraicMaps.CenterInvariant2
+import P.ArithmeticMiyaokaYau.UniformAlgebraicMaps.TropBranch
+import P.ArithmeticMiyaokaYau.GaloisStablePoints.PlainRel
+import P.ArithmeticMiyaokaYau.GaloisStablePoints.ComputableCondition
+import P.ArithmeticMiyaokaYau.GaloisStablePoints.ComputableCondition2
+import P.ArithmeticMiyaokaYau.GaloisStablePoints.FunPropHDrestrict
+import P.ArithmeticMiyaokaYau.GaloisStablePoints.UnitFunProp
+import P.ArithmeticMiyaokaYau.GaloisStablePoints.LamId
+import P.ArithmeticMiyaokaYau.GaloisStablePoints.ValCondition
+import P.ArithmeticMiyaokaYau.GaloisStablePoints.ValCondition2
+import P.ArithmeticMiyaokaYau.GaloisStablePoints.ValCondition12Comp
+import P.ArithmeticMiyaokaYau.SlopeInequalities.LamGtBound
+import P.ArithmeticMiyaokaYau.GaloisStablePoints.LamLog
+import P.ArithmeticMiyaokaYau.GaloisStablePoints.FunPropClear
+import P.ArithmeticMiyaokaYau.GaloisStablePoints.RangeFunProp
+import P.ArithmeticMiyaokaYau.GaloisStablePoints.PsumLam
+import P.ArithmeticMiyaokaYau.GaloisStablePoints.Small
+import P.ArithmeticMiyaokaYau.GaloisStablePoints.MaxMin
+import P.ArithmeticMiyaokaYau.GaloisStablePoints.PlaceMvPolynomial
+import P.ArithmeticMiyaokaYau.GaloisStablePoints.PlaceScheme
+import P.ArithmeticMiyaokaYau.PlaceIntegrality.LamNumberFieldCondition
+import P.ArithmeticMiyaokaYau.GaloisStablePoints.FactorialDim
+import P.ArithmeticMiyaokaYau.GaloisStablePoints.SubmoduleCondition
+import P.ArithmeticMiyaokaYau.PlaceIntegrality.PlaceScheme
+import P.ArithmeticMiyaokaYau.GaloisStablePoints.FunPropLoc
+import P.ArithmeticMiyaokaYau.GaloisStablePoints.DataCondition
+import P.ArithmeticMiyaokaYau.GaloisStablePoints.ToNatCoeFinsumMemEqFiniteToFinsetSum
+
+namespace Arithmetic.EffectiveFormImpl
+
+theorem filterInProof_2 : BirationalData :=
+  ⟨genSearchProcedure, embedShadow, matrixDimHx, outHgood, hcardCard_2, rangeAll, rothCondition, uniformCondition, listMatrix, pureSubmoduleGt,
+    boundedGraph, rangeIdentityAckBound, rangeIdentityMatrix, monoUnfold, hliveMean, hliveMean_2, arithmeticAllDegreesForm_17, projInr, inlNotForall, searchProcedureProj,
+    pullAlgGt, pullAtom, negFilterUpwards, orIffNotImpRightNotNot, injectiveIdentityHf, lamCard_2, hliftHquot, ofFiniteInsert, inrGtThin,
+    oneBoundBoundedDegree, constAddBound, formSingle, finCasesRange, ringHomKer_8, topUnfold, fwdAeval, submoduleIdentityConst, hcomapEqModelCondition, repRel,
+    submoduleGtHQ, matrixSubmodule_9, modelCardIdentity, haBasisValuationCondition, hcardHunitMatrixIdentity, toNatFin, specCoordBlowupChartRing, manySubmatrixManyFin, weightMulGt, weightNeg, singleMembershipWeight,
+    wloHcardHunit, primrecSuccValuationSubring, plainRel, computableCondition_19, computableCondition_17, funPropHDrestrict, unitFunProp, lamId, valCondition_15,
+    valCondition_16, logDiscrRangeIff, lamGtBound, lamLog_2, funPropClear, rangeFunProp, psumLam, coreMatrixGt, maxMin_12,
+    placeMvPolynomial, placeScheme_2, toSubmoduleSchemeCondition, factorialDim, submoduleCondition_22, placeScheme_3, funPropLoc, dataCondition_2, computableBound⟩
+
+end Arithmetic.EffectiveFormImpl

@@ -1,0 +1,95 @@
+import Mathlib
+import R.BlowupsOfSchemes.BlowupSequences.BlowupProper
+import R.ResolutionOfSingularities.MonomialPrincipalization.NoetherianBlowup
+import R.ResolutionOfSingularities.StrictTransforms.StrictTransformLiftOfClosedImmersion
+import R.BlowupsOfSchemes.AffineSpaceCharts.AffineSpaceCoordinates
+import R.BlowupsOfSchemes.BlowupSequences.EmbeddedResolutionRuleLocality
+import R.BlowupsOfSchemes.AffineSpaceCharts.EmbeddedResolutionRule
+import R.BlowupsOfSchemes.BlowupSequences.GluedBlowupSequenceExistence
+import R.BlowupsOfSchemes.EmbeddedResolution.OpensMembership
+import R.BlowupsOfSchemes.EmbeddedResolution.StrictTransformAvoidance
+import R.BlowupsOfSchemes.EmbeddedResolution.ChartIsolation
+import R.BlowupsOfSchemes.EmbeddedResolution.RestrictionToOpens
+import R.BlowupsOfSchemes.EmbeddedResolution.VanishingIdealHypotheses
+import R.BlowupsOfSchemes.EmbeddedResolution.VanishingIdealAssignment
+import R.BlowupsOfSchemes.BlowupSequences.ClosedImmersionCommutation
+import R.ResolutionOfSingularities.MarkedBlowupSequences.DimensionRecursion
+import R.ResolutionOfSingularities.MarkedBlowupSequences.CanonicalDivisorReduction
+import R.ResolutionOfSingularities.MarkedBlowupSequences.CanonicalPrincipalization
+import R.ResolutionOfSingularities.MarkedBlowupSequences.IsCorrectCanonicalAlgorithmRules
+import R.BlowupsOfSchemes.EmbeddedResolution.PrincipalizationConstruction
+import R.BlowupsOfSchemes.EmbeddedResolution.FunctorialPrincipalization
+import R.BlowupsOfSchemes.EmbeddedResolution.RadicalCenterIdeal
+import R.BlowupsOfSchemes.EmbeddedResolution.AffineResolutionConditions
+import R.BlowupsOfSchemes.EmbeddedResolution.AffineEmbeddingIntoAffineSpace
+import R.BlowupsOfSchemes.EmbeddedResolution.AffineSpaceSmooth
+import R.BlowupsOfSchemes.EmbeddedResolution.DetachedLocus
+import R.BlowupsOfSchemes.EmbeddedResolution.EmbeddedBlowupSequence
+import R.BlowupsOfSchemes.EmbeddedResolution.EmbeddedStrictTransform
+import R.BlowupsOfSchemes.EmbeddedResolution.DiscardedLocus
+import R.BlowupsOfSchemes.BlowupSequences.StrongResolution
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+noncomputable section
+
+namespace FunctorialResolution
+
+theorem canonicalAlgorithmRules_isCorrect :
+    (canonicalAlgorithmRules strictTransformIsBlowupOfClosedSubscheme.{u}).ReducesInductivelyOnDimension :=
+  isCorrect_canonicalAlgorithmRules strictTransformIsBlowupOfClosedSubscheme
+
+noncomputable abbrev principalizationWithRadicalCenters : PrincipalizationAlgorithm.{u} :=
+  canonicalPrincipalization strictTransformIsBlowupOfClosedSubscheme smoothSubschemeIdealIsRadical.{u}
+
+theorem embeddedPrincipalizationDiscardedLocusIsOpen_of_detachedLocusIsOpen (A : PrincipalizationAlgorithm.{u}) (h : DetachedLocusIsOpenForEmbeddings.{u} A) :
+    EmbeddedPrincipalizationDiscardedLocusIsOpen.{u} A affineEmbedsIntoAffineSpace
+      nilIsStrictNormalCrossingsOnAffineSpace affineSpaceIsSmooth := by
+  intro k _ _ Y pYImpl _ _ _ _ i hi
+  exact h k Y pYImpl
+    (affineSpaceEmbeddingDatum affineEmbedsIntoAffineSpace nilIsStrictNormalCrossingsOnAffineSpace
+      affineSpaceIsSmooth k Y pYImpl) i hi
+
+theorem chartIsolationHypotheses_principalizationWithRadicalCenters :
+    OpenImmersionRestriction.ChartIsolationHypotheses OpenImmersionRestriction.vanishingIdealAssignment.{u} principalizationWithRadicalCenters.{u} := by
+  have h : OpenImmersionRestriction.reducedVanishingAssignment.{u} = OpenImmersionRestriction.vanishingIdealAssignment.{u} := by
+    funext X T
+    rw [OpenImmersionRestriction.vanishingIdealAssignment_apply]
+    rfl
+  have h2 := OpenImmersionRestriction.chartIsolationHypotheses_reducedVanishingAssignment principalizationWithRadicalCenters.{u}
+  rwa [h] at h2
+
+theorem detachedLocusIsOpenForEmbeddings_principalizationWithRadicalCenters :
+    DetachedLocusIsOpenForEmbeddings.{u} principalizationWithRadicalCenters.{u} :=
+  OpenImmersionRestriction.detachedLocusIsOpenForEmbeddings_canonicalPrincipalization OpenImmersionRestriction.idealSheafGeometryHypotheses_vanishingIdealAssignment.{u}
+    strictTransformIsBlowupOfClosedSubscheme.{u} canonicalAlgorithmRules_isCorrect smoothSubschemeIdealIsRadical.{u}
+    chartIsolationHypotheses_principalizationWithRadicalCenters.{u}
+
+theorem transitionsAreBlowupsForEmbeddings_principalizationWithRadicalCenters :
+    TransitionsAreBlowupsForEmbeddings principalizationWithRadicalCenters.{u} :=
+  transitionsAreBlowupsForEmbeddings_of_detachedLocusIsOpen principalizationWithRadicalCenters.{u}
+    detachedLocusIsOpenForEmbeddings_principalizationWithRadicalCenters
+
+theorem embeddedPrincipalizationYieldsBlowups_principalizationWithRadicalCenters :
+    EmbeddedPrincipalizationYieldsBlowups principalizationWithRadicalCenters.{u} affineEmbedsIntoAffineSpace
+      nilIsStrictNormalCrossingsOnAffineSpace affineSpaceIsSmooth :=
+  embeddedPrincipalizationYieldsBlowups_of_discardedLocusIsOpen principalizationWithRadicalCenters.{u} affineEmbedsIntoAffineSpace
+    nilIsStrictNormalCrossingsOnAffineSpace affineSpaceIsSmooth
+    (embeddedPrincipalizationDiscardedLocusIsOpen_of_detachedLocusIsOpen principalizationWithRadicalCenters.{u}
+      detachedLocusIsOpenForEmbeddings_principalizationWithRadicalCenters)
+    (embeddedPrincipalizationAmbientIsNoetherian principalizationWithRadicalCenters.{u} affineEmbedsIntoAffineSpace
+      nilIsStrictNormalCrossingsOnAffineSpace affineSpaceIsSmooth)
+    strictTransformIsBlowupOfClosedSubscheme
+
+theorem isFunctorialPrincipalization_principalizationWithRadicalCenters : IsFunctorialPrincipalization principalizationWithRadicalCenters.{u} :=
+  isFunctorialPrincipalization_canonicalPrincipalization strictTransformIsBlowupOfClosedSubscheme canonicalAlgorithmRules_isCorrect
+    smoothSubschemeIdealIsRadical
+    (commutesWithClosedImmersion_of_isCorrect (canonicalAlgorithmRules strictTransformIsBlowupOfClosedSubscheme) canonicalAlgorithmRules_isCorrect)
+
+noncomputable def canonicalAffineResolutionRule : AffineResolutionRule.{u} :=
+  affineResolutionRuleOfPrincipalization principalizationWithRadicalCenters.{u} affineEmbedsIntoAffineSpace
+    nilIsStrictNormalCrossingsOnAffineSpace affineSpaceIsSmooth embeddedPrincipalizationYieldsBlowups_principalizationWithRadicalCenters
+
+end FunctorialResolution

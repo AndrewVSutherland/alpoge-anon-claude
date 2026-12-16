@@ -1,0 +1,14 @@
+import P.AbcPolynomialMethod.WittExtensionAxioms.ArithmeticAllDegreesForm
+import P.AbcPolynomialMethod.WittExtensionAxioms.MaxFilterUpwards
+import P.AbcPolynomialMethod.WittExtensionAxioms.CastNonnegConst
+import P.AbcPolynomialMethod.WittExtensionAxioms.MvPolynomialDvdAeval
+import P.AbcPolynomialMethod.WittExtensionAxioms.DepCone
+import P.AbcPolynomialMethod.WittExtensionAxioms.ConeShift
+import P.AbcPolynomialMethod.WittExtensionAxioms.DepElimInr
+
+namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFactTheory_2
+
+theorem arithmeticAllDegreesForm_49 : Arithmetic.AllDegreesForm.PrimeNeZeroCondition_57 :=
+  arithmeticAllDegreesForm_55 depElimInr_2 maxFilterUpwards castNonnegConst depKey_2 depCone coneShift
+
+end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFactTheory_2

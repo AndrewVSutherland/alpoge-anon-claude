@@ -1,0 +1,210 @@
+Arithmetic.IntegerAbcCorollaries.ExplicitInequalitiesImpl.explicitAbcConsequences : Arithmetic.IntegerAbcCorollaries.ExplicitInequalitiesImpl.SquarefreeGapMomentRate
+    (Arithmetic.IntegerAbcCorollaries.ExplicitInequalitiesImpl.factorialInProof_60
+      Arithmetic.IntegerAbcCorollaries.ExplicitInequalitiesImpl.abcStatementTower_4) ∧
+  Arithmetic.IntegerAbcCorollaries.ExplicitInequalitiesImpl.IocCondition
+      (Arithmetic.IntegerAbcCorollaries.ExplicitInequalitiesImpl.factorialInProof_71
+        Arithmetic.IntegerAbcCorollaries.ExplicitInequalitiesImpl.abcStatementTower_4) ∧
+    Arithmetic.IntegerAbcCorollaries.ExplicitInequalitiesImpl.PrimeConditionNcardCondition
+        (Arithmetic.IntegerAbcCorollaries.ExplicitInequalitiesImpl.arithmeticExplicitInequalities_14
+          Arithmetic.IntegerAbcCorollaries.ExplicitInequalitiesImpl.abcStatementTower_8) ∧
+      Arithmetic.IntegerAbcCorollaries.ExplicitInequalitiesImpl.ArithmeticExplicitInequalities
+          (Arithmetic.IntegerAbcCorollaries.ExplicitInequalitiesImpl.arithmeticExplicitInequalities_21
+            Arithmetic.IntegerAbcCorollaries.ExplicitInequalitiesImpl.abcStatementTower_8) ∧
+        Arithmetic.IntegerAbcCorollaries.ExplicitInequalitiesImpl.PrimeConditionCondition_13
+            (Arithmetic.IntegerAbcCorollaries.ExplicitInequalitiesImpl.arithmeticExplicitInequalities_29
+              Arithmetic.IntegerAbcCorollaries.ExplicitInequalitiesImpl.abcStatementTower_8) ∧
+          Arithmetic.IntegerAbcCorollaries.ExplicitInequalitiesImpl.NatAbsLogCondition
+              (Arithmetic.IntegerAbcCorollaries.ExplicitInequalitiesImpl.arithmeticExplicitInequalities_8
+                (Arithmetic.IntegerAbcCorollaries.ExplicitInequalitiesImpl.abcStatementTower_8 0)) ∧
+            Arithmetic.IntegerAbcCorollaries.ExplicitInequalitiesImpl.NatAbsCondition_3
+                (Arithmetic.IntegerAbcCorollaries.ExplicitInequalitiesImpl.arithmeticExplicitInequalities_10
+                  (Arithmetic.IntegerAbcCorollaries.ExplicitInequalitiesImpl.abcStatementTower_8 0)) ∧
+              Arithmetic.IntegerAbcCorollaries.ExplicitInequalitiesImpl.CastRingHomSeparableCondition_15
+                  (Arithmetic.IntegerAbcCorollaries.ExplicitInequalitiesImpl.arithmeticExplicitInequalities_13
+                    Arithmetic.IntegerAbcCorollaries.ExplicitInequalitiesImpl.abcStatementTower_4) ∧
+                Arithmetic.IntegerAbcCorollaries.ExplicitInequalitiesImpl.CardCondition_25
+                    (Arithmetic.IntegerAbcCorollaries.ExplicitInequalitiesImpl.rangeInProof_20
+                      Arithmetic.IntegerAbcCorollaries.ExplicitInequalitiesImpl.abcStatementTower_8) ∧
+                  Arithmetic.IntegerAbcCorollaries.ExplicitInequalitiesImpl.NonWallSunSunBound 10
+                    (Arithmetic.IntegerAbcCorollaries.ExplicitInequalitiesImpl.nonWallSunSunThreshold
+                      (Arithmetic.IntegerAbcCorollaries.ExplicitInequalitiesImpl.abcStatementTower_8 63))
+'Arithmetic.IntegerAbcCorollaries.ExplicitInequalitiesImpl.explicitAbcConsequences' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Arithmetic.AckermannBounds.SquareValuesAndRationalDistances.anchoredLineCircleExceptionHeight : Corollaries.EffectiveNumberFieldBounds.AnchoredLineCircleExceptionHeight
+  (Corollaries.EffectiveNumberFieldBounds.rangeInProof_9
+    Arithmetic.AckermannBounds.SquareValuesAndRationalDistances.arithmeticInProof_331)
+'Arithmetic.AckermannBounds.SquareValuesAndRationalDistances.anchoredLineCircleExceptionHeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Arithmetic.AckermannBounds.SquareValuesAndRationalDistances.anchoredRationalDistance : Corollaries.EffectiveNumberFieldBounds.AnchoredLineCircleOrHeight
+    (Corollaries.EffectiveNumberFieldBounds.rangeInProof_9
+      Arithmetic.AckermannBounds.SquareValuesAndRationalDistances.arithmeticInProof_331) ∧
+  Corollaries.EffectiveNumberFieldBounds.AnchoredLineCircleOrCard
+      (Corollaries.EffectiveNumberFieldBounds.rangeInProof_9
+        Arithmetic.AckermannBounds.SquareValuesAndRationalDistances.arithmeticInProof_331) ∧
+    Corollaries.EffectiveNumberFieldBounds.AnchoredOnAlgebraicCurve
+        (Corollaries.EffectiveNumberFieldBounds.rangeInProof_9
+          Arithmetic.AckermannBounds.SquareValuesAndRationalDistances.arithmeticInProof_331) ∧
+      Corollaries.EffectiveNumberFieldBounds.AnchoredPorous
+        (Corollaries.EffectiveNumberFieldBounds.rangeInProof_9
+          Arithmetic.AckermannBounds.SquareValuesAndRationalDistances.arithmeticInProof_331)
+'Arithmetic.AckermannBounds.SquareValuesAndRationalDistances.anchoredRationalDistance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Arithmetic.AckermannBounds.SquareValuesAndRationalDistances.buchi_integerSquares : Corollaries.EffectiveNumberFieldBounds.BuchiBound
+  (Corollaries.EffectiveNumberFieldBounds.valueRunBound
+    Arithmetic.AckermannBounds.SquareValuesAndRationalDistances.polyValueAbcConstant 2)
+'Arithmetic.AckermannBounds.SquareValuesAndRationalDistances.buchi_integerSquares' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Arithmetic.AckermannBounds.SquareValuesAndRationalDistances.eq_X_add_C_pow_of_rthPowerValues : Corollaries.EffectiveNumberFieldBounds.MonicPowerValuesBound
+  (Corollaries.EffectiveNumberFieldBounds.valueRunBound
+    Arithmetic.AckermannBounds.SquareValuesAndRationalDistances.polyValueAbcConstant)
+'Arithmetic.AckermannBounds.SquareValuesAndRationalDistances.eq_X_add_C_pow_of_rthPowerValues' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Arithmetic.AckermannBounds.SquareValuesAndRationalDistances.isSquare_of_squareValues : Corollaries.EffectiveNumberFieldBounds.SquareValuesBound
+  fun r =>
+  (r + 1) *
+    (Corollaries.EffectiveNumberFieldBounds.valueRunBound
+        Arithmetic.AckermannBounds.SquareValuesAndRationalDistances.polyValueAbcConstant r +
+      1)
+'Arithmetic.AckermannBounds.SquareValuesAndRationalDistances.isSquare_of_squareValues' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Arithmetic.AckermannBounds.SquareValuesAndRationalDistances.monicSeparable_not_allPowerfulValues : Corollaries.EffectiveNumberFieldBounds.MonicPowerfulValuesBound
+  (Corollaries.EffectiveNumberFieldBounds.valueRunBound
+    Arithmetic.AckermannBounds.SquareValuesAndRationalDistances.polyValueAbcConstant)
+'Arithmetic.AckermannBounds.SquareValuesAndRationalDistances.monicSeparable_not_allPowerfulValues' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Arithmetic.AckermannBounds.SquareValuesAndRationalDistances.separableCubic_noSquareProgression : Corollaries.EffectiveNumberFieldBounds.CubicSquareProgressionBound
+  (Corollaries.EffectiveNumberFieldBounds.valueRunBound
+    Arithmetic.AckermannBounds.SquareValuesAndRationalDistances.polyValueAbcConstant 3)
+'Arithmetic.AckermannBounds.SquareValuesAndRationalDistances.separableCubic_noSquareProgression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Arithmetic.AckermannBounds.SquareValuesAndRationalDistances.separable_not_allSquareValues : Corollaries.EffectiveNumberFieldBounds.SeparableSquareValuesBound
+  (Corollaries.EffectiveNumberFieldBounds.valueRunBound
+    Arithmetic.AckermannBounds.SquareValuesAndRationalDistances.polyValueAbcConstant)
+'Arithmetic.AckermannBounds.SquareValuesAndRationalDistances.separable_not_allSquareValues' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Arithmetic.AckermannBounds.NatCastFloorEqFloorLeFloorTheory.asymptoticFermat : Corollaries.AsymptoticFermatBound
+  (Corollaries.fermatExponentBound Arithmetic.ExplicitConstantsForm.lamIdentity_11
+    Arithmetic.PreperiodicPoints.ExplicitInequalitiesImpl.arithmeticExplicitInequalities_9
+    (Corollaries.rangeInProof_21 Corollaries.corollariesInProof_41))
+'Arithmetic.AckermannBounds.NatCastFloorEqFloorLeFloorTheory.asymptoticFermat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Arithmetic.AckermannBounds.NatCastFloorEqFloorLeFloorTheory.asymptoticFermat_coeff : Corollaries.AsymptoticFermatCoeffBound
+  (Corollaries.fermatExponentBound Arithmetic.ExplicitConstantsForm.lamIdentity_11
+    Arithmetic.PreperiodicPoints.ExplicitInequalitiesImpl.arithmeticExplicitInequalities_9
+    (Corollaries.rangeInProof_21 Corollaries.corollariesInProof_41))
+'Arithmetic.AckermannBounds.NatCastFloorEqFloorLeFloorTheory.asymptoticFermat_coeff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Arithmetic.AckermannBounds.NatCastFloorEqFloorLeFloorTheory.exists_ellipticPrimitiveDivisor : Corollaries.EllipticPrimitiveDivisorBound
+  (Corollaries.primitiveDivisorThreshold (Arithmetic.ExplicitConstantsForm.integerConstant 49)
+    (Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.explicitInequalities_11 3 15))
+'Arithmetic.AckermannBounds.NatCastFloorEqFloorLeFloorTheory.exists_ellipticPrimitiveDivisor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Arithmetic.AckermannBounds.NatCastFloorEqFloorLeFloorTheory.integralMultiples_natAbs_le : Corollaries.IntegralMultipleBound
+  (Corollaries.integralMultipleIndexBound (Arithmetic.ExplicitConstantsForm.integerConstant 49)
+    (NatMulToCompTheory.rangeInProof_25 Arithmetic.ExplicitConstantsForm.lamIdentity_11))
+'Arithmetic.AckermannBounds.NatCastFloorEqFloorLeFloorTheory.integralMultiples_natAbs_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Arithmetic.AckermannBounds.NatCastFloorEqFloorLeFloorTheory.mul_buchiDefinable : Corollaries.BuchiDefinesProduct
+  (max
+    (Corollaries.EffectiveNumberFieldBounds.valueRunBound
+      Arithmetic.AckermannBounds.SquareValuesAndRationalDistances.polyValueAbcConstant 2)
+    2)
+'Arithmetic.AckermannBounds.NatCastFloorEqFloorLeFloorTheory.mul_buchiDefinable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Arithmetic.AckermannBounds.NatCastFloorEqFloorLeFloorTheory.sIntegralMultiples_sq_le : Corollaries.SIntegralMultipleBound
+  (Corollaries.sIntegralMultipleConstant (Arithmetic.ExplicitConstantsForm.integerConstant 49)
+    (NatMulToCompTheory.rangeInProof_44 Arithmetic.ExplicitConstantsForm.lamIdentity_11 1 3))
+'Arithmetic.AckermannBounds.NatCastFloorEqFloorLeFloorTheory.sIntegralMultiples_sq_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Arithmetic.AckermannBounds.NatCastFloorEqFloorLeFloorTheory.squaring_buchiDefinable : Corollaries.BuchiDefinesSquaring
+  (max
+    (Corollaries.EffectiveNumberFieldBounds.valueRunBound
+      Arithmetic.AckermannBounds.SquareValuesAndRationalDistances.polyValueAbcConstant 2)
+    2)
+'Arithmetic.AckermannBounds.NatCastFloorEqFloorLeFloorTheory.squaring_buchiDefinable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.exists_powerFreeValue_Ioc_two_mul : Corollaries.PowerFreeValues.PowerFreeValueInDyadicBound
+  (Corollaries.PowerFreeValues.powerFreeDyadicThreshold
+    Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.arithmeticInProof_131)
+'Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.exists_powerFreeValue_Ioc_two_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.exists_squarefree_shortInterval : Corollaries.PowerFreeValues.SquarefreeInShortIntervalBound
+  fun a =>
+  Corollaries.PowerFreeValues.squarefreeShortIntervalThreshold
+    Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.arithmeticInProof_131 a 1
+'Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.exists_squarefree_shortInterval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.goormaghtigh_bounded : Corollaries.GoormaghtighBound
+  (Corollaries.goormaghtighMax Arithmetic.ExplicitConstantsForm.integerConstant
+    (Corollaries.factorialRange_6 Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.arithmeticInProof_131))
+'Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.goormaghtigh_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.perfectPowerProgression_bounded : ∀ {n d k y l : ℕ},
+  Corollaries.IsPerfectPowerProgression n d k y l →
+    5 ≤ k ∨ k = 4 ∧ 3 ≤ l →
+      n ≤ Corollaries.powerProgressionBound Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.arithmeticInProof_271 ∧
+        d ≤ Corollaries.powerProgressionBound Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.arithmeticInProof_271 ∧
+          k ≤ Corollaries.powerProgressionBound Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.arithmeticInProof_271 ∧
+            y ≤ Corollaries.powerProgressionBound Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.arithmeticInProof_271 ∧
+              l ≤ Corollaries.powerProgressionBound Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.arithmeticInProof_271
+'Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.perfectPowerProgression_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.powerFreeValues_shortIntervals : Corollaries.PowerFreeValues.PowerFreeShortIntervalBound
+  (Corollaries.PowerFreeValues.powerFreeShortIntervalThreshold
+    Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.arithmeticInProof_131)
+'Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.powerFreeValues_shortIntervals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.squarefree_shortIntervals : Corollaries.PowerFreeValues.SquarefreeShortIntervalBound
+  (Corollaries.PowerFreeValues.squarefreeShortIntervalThreshold
+    Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.arithmeticInProof_131)
+'Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.squarefree_shortIntervals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Arithmetic.PolynomialAbcCorollaries.ExplicitInequalitiesImpl.infinite_prime_squarefree_eval : ∀ {f : Polynomial ℤ},
+  (Polynomial.map (Int.castRingHom ℚ) f).Separable →
+    1 ≤ f.natDegree →
+      Arithmetic.PolynomialAbcCorollaries.LocallySquarefreeOnUnits f →
+        {p | Nat.Prime p ∧ Squarefree (Polynomial.eval (↑p) f)}.Infinite
+'Arithmetic.PolynomialAbcCorollaries.ExplicitInequalitiesImpl.infinite_prime_squarefree_eval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Arithmetic.PolynomialAbcCorollaries.ExplicitInequalitiesImpl.powerFreeValues_powerSaving : Arithmetic.PolynomialAbcCorollaries.ExplicitInequalitiesImpl.PowerFreeCountPowerSaving
+  (Arithmetic.PolynomialAbcCorollaries.ExplicitInequalitiesImpl.minDiscr_4
+    Arithmetic.IntegerAbcCorollaries.ExplicitInequalitiesImpl.abcStatementTower_4)
+  (Arithmetic.PolynomialAbcCorollaries.ExplicitInequalitiesImpl.arithmeticExplicitInequalities_12
+    Arithmetic.IntegerAbcCorollaries.ExplicitInequalitiesImpl.abcStatementTower_4)
+'Arithmetic.PolynomialAbcCorollaries.ExplicitInequalitiesImpl.powerFreeValues_powerSaving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Arithmetic.AckermannBounds.PowerFreeBoxes.powerFreeValues_boxDensity : Corollaries.PowerFreeValues.PowerFreeBoxBound
+  (Corollaries.PowerFreeValues.powerFreeBoxThreshold
+    (Corollaries.corollariesInProof_76 Corollaries.corollariesInProof_24 Corollaries.corollariesInProof_27
+      Arithmetic.ExplicitConstantsForm.sharpConstant))
+'Arithmetic.AckermannBounds.PowerFreeBoxes.powerFreeValues_boxDensity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FunctorialResolution.strongResolutionOfSingularitiesCharZero : FunctorialResolution.StrongResolutionOfSingularitiesCharZero
+'FunctorialResolution.strongResolutionOfSingularitiesCharZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

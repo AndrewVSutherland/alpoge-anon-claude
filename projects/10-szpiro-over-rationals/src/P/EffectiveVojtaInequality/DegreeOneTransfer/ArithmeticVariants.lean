@@ -1,0 +1,16 @@
+module
+public import P.EffectiveVojtaInequality.DegreeOneCharPStep.ElimInrSubmodule
+public import P.EffectiveVojtaInequality.DegreeOneCharPStep.WittVector3
+public import P.EffectiveVojtaInequality.DegreeOneCharPStep.WittVector4
+public import P.EffectiveVojtaInequality.DegreeOneCharPStep.UnivErase
+public import P.EffectiveVojtaInequality.DegreeOneCharPStep.DenMon
+
+@[expose] public section
+
+namespace Arithmetic.V.DegreeOneTransfer
+
+theorem arithmeticVariants_27 : BirationalDataCondition_2 :=
+  Arithmetic.Variants.DegreeOneTransferLemmas.PrimeCharPCondition_33.descendMax Arithmetic.Variants.DegreeOneTransferLemmas.PrimeCharPCondition_33.elimInrSubmodule_2 Arithmetic.Variants.DegreeOneTransferLemmas.PrimeCharPCondition_33.denNum_15 Arithmetic.Variants.DegreeOneTransferLemmas.PrimeCharPCondition_33.hkDen_3 Arithmetic.Variants.DegreeOneTransferLemmas.PrimeCharPCondition_33.hkDen_2
+    Arithmetic.Variants.DegreeOneTransferLemmas.PrimeCharPCondition_33.denMon
+
+end Arithmetic.V.DegreeOneTransfer

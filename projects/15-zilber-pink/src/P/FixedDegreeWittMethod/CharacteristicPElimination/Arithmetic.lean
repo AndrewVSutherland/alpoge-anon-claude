@@ -1,0 +1,17 @@
+module
+public import P.FixedDegreeWittMethod.CharacteristicPElimination.HTsubCTotalDegree
+public import P.FixedDegreeWittMethod.CharacteristicPElimination.ElimInrFinsupp
+public import P.FixedDegreeWittMethod.CharacteristicPElimination.NeZeroIffMvPolynomial
+public import P.FixedDegreeWittMethod.CharacteristicPElimination.AevalIdentityCard
+public import P.FixedDegreeWittMethod.CharacteristicPElimination.HchartNatAbs
+public import P.FixedDegreeWittMethod.CharacteristicPElimination.HcountEquivFin
+
+@[expose] public section
+
+namespace Arithmetic.V.GrowthSteps
+
+theorem arithmeticInProof_81 : PrimeCharPCondition_40 :=
+  hcountEquivFin hTsubCTotalDegree elimInrFinsupp neZeroIffMvPolynomial
+    aevalIdentityCard hchartNatAbs
+
+end Arithmetic.V.GrowthSteps

@@ -1,0 +1,28 @@
+import P.SiegelModularVarieties.ThetaSeriesAnalysis.SchemeSetting
+import P.SiegelModularVarieties.ThetaSeriesAnalysis.HasSumGeometricTwoSym
+import P.SiegelModularVarieties.ThetaSeriesAnalysis.SchemeSettingNonnegativeBound
+import P.SiegelModularVarieties.ThetaSeriesAnalysis.P2Sym
+import P.SiegelModularVarieties.ThetaSeriesAnalysis.InrSummableExpSummable
+import P.SiegelModularVarieties.ThetaSeriesAnalysis.CoeSmulMapSmulEq
+import P.SiegelModularVarieties.ThetaSeriesAnalysis.CastSuccLast
+import P.SiegelModularVarieties.ThetaSeriesAnalysis.InstNoIndexOfNat
+import P.SiegelModularVarieties.ThetaSeriesAnalysis.RepAdd
+import P.SiegelModularVarieties.ThetaSeriesAnalysis.SymMulLePow
+import P.SiegelModularVarieties.ThetaSeriesAnalysis.TailGtPolynomialConditionTerm
+import P.SiegelModularVarieties.ThetaSeriesAnalysis.VMembershipToSubring
+import P.SiegelModularVarieties.ThetaSeriesAnalysis.Count
+
+set_option autoImplicit false
+namespace MixedSiegelBounds.C
+open SiegelOptimalBounds.P
+
+theorem padEtaleLam : SubmoduleNonnegativeCondition := schemeSettingNonnegativeBound schemeSetting (SiegelOptimalBounds.E.constMono schemeSetting) SiegelOptimalBounds.E.nonnegativeBoundNonnegative
+theorem jt : SubmoduleInrInlCondition := schemeSettingExpSym schemeSetting (elimEqMonomial schemeSetting) castNeZeroSumUnivFour padEtaleLam
+theorem subDepRep : SubmoduleValuationSubringCondition_3 := SubmoduleValuationSubringCondition_3.subDepRep schemeSetting padEtaleLam jt
+theorem schemeSettingLim : SubmoduleSymCondition_3 := vMembershipToSubring schemeSetting padEtaleLam (schemeSettingMemNhds schemeSetting (elimEqMonomial schemeSetting) padEtaleLam jt) (SiegelOptimalBounds.valuationSubringOver.schemeSettingP1 schemeSetting (elimEqMonomial schemeSetting) padEtaleLam) subDepRep
+theorem subgroupRangeExacts (mvPolynomialEqT : CardAlgOfSizeCondition) (ch : EqvSymCondition) (rangeExacts : SubmoduleDenCondition_2) (lim : SubringCharZeroCondition_2) (vIdentityToLin : SubgroupSubringCondition_2)
+    (h : ∀ g M, subringInProof 5 g M → SiegelOptimalBounds.ValuationCondition g M (SiegelOptimalBounds.E 20 M)) : SubringMvPolynomialCondition_5 :=
+  BinaryPolynomialTopCondition.submonoidValuePos SiegelOptimalBounds.BallEvalCondition_2.idealIffMono SiegelOptimalBounds.C.cardMembershipAlg (SiegelModularVarieties.SequenceOfBlowupsCondition.symPosDef SiegelModularVarieties.SequenceOfBlowupsCondition.hfInProof SiegelModularVarieties.SequenceOfBlowupsCondition.mulIdentityOfReal SiegelModularVarieties.SequenceOfBlowupsCondition.symOfApply) h TailGtPolynomialCondition.coe SubmoduleExpSymCondition.expSymExp
+    (vIdentityToLin schemeSettingLim ch mvPolynomialEqT (subgroupInProof_19.nz SiegelOptimalBounds.E.nonnegativeBoundNonnegative) TailGtPolynomialCondition.coe rangeExacts (SubmoduleCardCondition_2.castNeZeroNe_7 IntermediateFieldCondition.coeSmulMapSmulEq mvPolynomialEqT schemeSetting padEtaleLam) lim)
+
+end MixedSiegelBounds.C

@@ -1,0 +1,14 @@
+import Mathlib
+import P.EllipticTranscendence.IsogenyEstimates.SubmodulePointSubmodule2
+import P.EllipticTranscendence.IsogenyEstimates.SubmoduleFoldr2
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace IsogenyEstimates.C
+
+theorem submoduleFoldr : IsogenyEstimates.C.SubmoduleCharZeroCondition_5 := IsogenyEstimates.C.MaxSynthPendingDepthHDefTheory.maxSynthPendingDepthInProof_18 IsogenyEstimates.C.submodulePointSubmodule
+theorem submoduleFoldr_5 : IsogenyEstimates.C.SubmoduleCharZeroCondition_6 := IsogenyEstimates.C.MaxSynthPendingDepthHDefTheory.maxSynthPendingDepthInProof_21 IsogenyEstimates.C.submodulePointSubmodule
+theorem submoduleFoldr_3 : IsogenyEstimates.C.SubmoduleCharZeroCondition_4 := IsogenyEstimates.C.MaxSynthPendingDepthHDefTheory.submoduleFoldr_4 IsogenyEstimates.C.submodulePointSubmodule
+
+end IsogenyEstimates.C

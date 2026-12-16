@@ -1,0 +1,11 @@
+import P.ArithmeticMiyaokaYau.NodalCharts.BeforeRow
+import P.ArithmeticMiyaokaYau.NodalCharts.Arithmetic
+
+namespace Arithmetic.Parshin.SchemeSetting
+
+theorem computableBounds : ComputableBounds := EffectiveFormImpl.effectiveFormSubalgebra (arithmeticSchemeSetting_7 subalgebraInProof_35) rootIffScheme rootInProof_2
+
+theorem effectiveFormSubalgebra_2 : ComputableNumberFieldCondition_16 :=
+  EffectiveFormImpl.effectiveFormSubalgebra_2 (fibreFlatIntegralCondition subalgebraInProof_35) rootIffScheme arithmeticInProof_252 EffectiveFormImpl.computableGtAck_2 (EffectiveFormImpl.twoGood SmoothCurve.effectiveShafarevich)
+
+end Arithmetic.Parshin.SchemeSetting

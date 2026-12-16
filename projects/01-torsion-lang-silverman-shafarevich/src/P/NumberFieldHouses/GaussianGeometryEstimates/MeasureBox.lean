@@ -1,0 +1,49 @@
+import P.NumberFieldHouses.GaussianGeometryEstimates.BoxSums
+import P.NumberFieldHouses.GaussianGeometryEstimates.StepNegNonneg
+import P.NumberFieldHouses.GaussianGeometryEstimates.DerivationDerivationIdentity
+import P.NumberFieldHouses.GaussianGeometryEstimates.PolynomialLog
+import P.NumberFieldHouses.GaussianGeometryEstimates.LogPolynomial
+import P.NumberFieldHouses.GaussianGeometryEstimates.UnfoldSumAddDistrib
+import P.NumberFieldHouses.GaussianGeometryEstimates.SumRed
+import P.NumberFieldHouses.GaussianGeometryEstimates.FinSumLeTsum
+import P.NumberFieldHouses.GaussianGeometryEstimates.FloorNatCastBox
+import P.NumberFieldHouses.GaussianGeometryEstimates.GoodStep
+import P.NumberFieldHouses.GaussianGeometryEstimates.StepSupportMonomial
+import P.NumberFieldHouses.GaussianGeometryEstimates.BoundSumLeSum
+import P.NumberFieldHouses.GaussianGeometryEstimates.MeasureRes
+import P.NumberFieldHouses.GaussianGeometryEstimates.SupBelow
+import P.NumberFieldHouses.GaussianGeometryEstimates.PartsHU
+import P.NumberFieldHouses.GaussianGeometryEstimates.SubBound2
+import P.NumberFieldHouses.GaussianGeometryEstimates.HnPolynomialLog
+import P.NumberFieldHouses.GaussianGeometryEstimates.SubCondition
+import P.NumberFieldHouses.GaussianGeometryEstimates.FinSummable
+import P.NumberFieldHouses.GaussianGeometryEstimates.SubmoduleHN
+import P.NumberFieldHouses.GaussianGeometryEstimates.Arithmetic
+import P.NumberFieldHouses.GaussianGeometryEstimates.HyLeRfl
+import P.NumberFieldHouses.GaussianGeometryEstimates.GoodKey
+import P.NumberFieldHouses.GaussianGeometryEstimates.ValuationConditionValuation
+import P.NumberFieldHouses.GaussianGeometryEstimates.RelGrpOver
+import P.NumberFieldHouses.GaussianGeometryEstimates.AssembleSupFinSummable
+import P.LocalDegreesAtPrimes.ImageDefectEstimates.InjInjective
+import P.LocalDegreesAtPrimes.ImageDefectEstimates.IocIntegrableHsSub
+
+namespace Arithmetic.AllDegreesForm.GaussianGeometryEstimates
+open Arithmetic.AllDegreesForm.GaussianGeometryMethod
+
+theorem measureInProof_4 : LogPrimesLogCondition :=
+  Box.sumRed
+    (Box.finSumLeTsum
+      (ConvIndexTheory.hyLeRfl ConvIndexTheory.valuationConditionValuation (ConvIndexTheory.goodKey ConvIndexTheory.valuationConditionValuation) ConvIndexTheory.hyLeRfl_2)
+      SummableNeTopOfTsumNeTopTheory.subCondition_2 (Box.hyHz ConvIndexTheory.hyLeRfl_2) (Box.goodStep ConvIndexTheory.valuationConditionValuation))
+    (Box.primesCastNonneg
+      (Box.boundSumLeSum (Box.stepSupportMonomial (Box.goodStep ConvIndexTheory.valuationConditionValuation))
+        (Box.hyHz ConvIndexTheory.hyLeRfl_2)))
+
+theorem measureBox : ModelConditionCondition_3 :=
+  boxSums measureInProof_4 (partsHU ⟨SummableNeTopOfTsumNeTopTheory.subCondition_2, SummableNeTopOfTsumNeTopTheory.finSummable, Box.supBelow⟩) stepNegNonneg
+    derivationDerivationIdentity polynomialLog hnPolynomialLog logPolynomial (ConvIndexTheory.boxInProof_18 measureInProof_4)
+    SummableNeTopOfTsumNeTopTheory.finSummableHSClosed SummableNeTopOfTsumNeTopTheory.subBound_26 arithmeticInProof_122 ConvIndexTheory.submoduleHN StrictSubRelRelMapData.constantFamilyComparisonConstant_4 unfoldSumAddDistrib
+    StrictSubRelRelMapData.assembleSupFinSummable SubBigOperatorsTheory.arithmeticAllDegreesForm_32 SubBigOperatorsTheory.finInProof_9 SubBigOperatorsTheory.injInjective_4 PadicValIntENNRealTheory.intFinDivFin
+    PadicValIntENNRealTheory.iocIntegrableFinLab PadicValIntENNRealTheory.iocIntegrableHsSub
+
+end Arithmetic.AllDegreesForm.GaussianGeometryEstimates

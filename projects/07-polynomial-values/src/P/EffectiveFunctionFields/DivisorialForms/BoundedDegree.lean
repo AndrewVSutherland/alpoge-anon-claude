@@ -1,0 +1,2 @@
+module
+public import P.ArithmeticVariants.EtaleCoordinateSystems.SupportCoeff

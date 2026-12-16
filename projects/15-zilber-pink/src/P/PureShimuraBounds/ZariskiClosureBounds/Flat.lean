@@ -1,0 +1,7 @@
+import P.PureShimuraBounds.ZariskiClosureBounds.AffineHeight
+import P.PureShimuraBounds.ZariskiClosureBounds.IterateAddApplySubmatrix
+
+set_option autoImplicit false
+namespace PureShimuraBounds.K.ForAllDataInProof
+theorem flat : MatrixMvPolynomialCondition_10 := dualNumber.flat wIdentity_2 denIsIntegral
+end PureShimuraBounds.K.ForAllDataInProof

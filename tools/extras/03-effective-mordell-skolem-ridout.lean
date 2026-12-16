@@ -1,0 +1,10 @@
+import P.DiophantineApplications.CurveAndDistanceBounds.UniformBounds
+
+#check @Arithmetic.CurveAndDistanceBounds.nfIntegralPoints_card_le
+#print axioms Arithmetic.CurveAndDistanceBounds.nfIntegralPoints_card_le
+#check @Arithmetic.CurveAndDistanceBounds.rationalDistance_generalPosition
+#print axioms Arithmetic.CurveAndDistanceBounds.rationalDistance_generalPosition
+#check @Arithmetic.CurveAndDistanceBounds.rationalDistance_lineOrCircle
+#print axioms Arithmetic.CurveAndDistanceBounds.rationalDistance_lineOrCircle
+#check @Arithmetic.CurveAndDistanceBounds.rationalDistance_nearLineOrCircle
+#print axioms Arithmetic.CurveAndDistanceBounds.rationalDistance_nearLineOrCircle

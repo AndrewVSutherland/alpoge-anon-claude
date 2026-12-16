@@ -1,0 +1,173 @@
+module
+public import P.DiophantineApplications.SuperellipticHeights.Superelliptic
+public import P.DiophantineApplications.SuperellipticHeights.HeightOneSpectrum
+public import P.DiophantineApplications.SuperellipticHeights.LogarithmicRadicalLeLogIdeal
+public import P.DiophantineApplications.SuperellipticHeights.LogBound
+public import P.DiophantineApplications.SuperellipticHeights.HeightOneSpectrum2
+public import P.DiophantineApplications.SuperellipticHeights.AevalEqIntermediateField
+
+@[expose] public section
+
+namespace Corollaries
+
+open NumberField IsDedekindDomain Module Polynomial AbcStatement
+
+private lemma valuationLeOne_7 (v : HeightOneSpectrum (𝓞 ℚ)) (a : ℤ) :
+    v.valuation ℚ (a : ℚ) ≤ 1 := by
+  rw [← map_intCast (algebraMap (𝓞 ℚ) ℚ)]
+  exact v.valuation_le_one _
+
+private lemma valuationIffAsIdeal_5 (v : HeightOneSpectrum (𝓞 ℚ)) (a : ℤ) :
+    v.valuation ℚ (a : ℚ) = 1 ↔ (a : 𝓞 ℚ) ∉ v.asIdeal := by
+  rw [← map_intCast (algebraMap (𝓞 ℚ) ℚ)]
+  exact HeightOneSpectrum.valuation_eq_one_iff_notMem (R := 𝓞 ℚ) (K := ℚ) (v := v)
+
+private lemma asIdealNotMem_7 (v : HeightOneSpectrum (𝓞 ℚ)) (S : Finset ℕ)
+    {u : ℤ} (hu : u ≠ 0) (hPMemS : ∀ p ∈ u.natAbs.primeFactors, p ∈ S)
+    (hP : (((∏ p ∈ S, p : ℕ) : ℤ) : 𝓞 ℚ) ∉ v.asIdeal) : (u : 𝓞 ℚ) ∉ v.asIdeal := by
+  intro hmem
+  have habs : ((u.natAbs : ℕ) : 𝓞 ℚ) ∈ v.asIdeal := by
+    rcases Int.natAbs_eq u with h | h
+    · rw [h, Int.cast_natCast] at hmem; exact hmem
+    · rw [h, Int.cast_neg, neg_mem_iff, Int.cast_natCast] at hmem; exact hmem
+  rw [Nat.prod_primeFactors_pow_factorization (Int.natAbs_ne_zero.2 hu), Nat.cast_prod] at habs
+  obtain ⟨p, hp, hpvImpl⟩ := Ideal.IsPrime.prod_mem_iff.1 habs
+  rw [Nat.cast_pow] at hpvImpl
+  have hp' : ((p : ℕ) : 𝓞 ℚ) ∈ v.asIdeal := v.isPrime.mem_of_pow_mem _ hpvImpl
+  apply hP
+  obtain ⟨k, hk⟩ := Finset.dvd_prod_of_mem (fun q : ℕ => q) (hPMemS p hp)
+  rw [Int.cast_natCast, hk, Nat.cast_mul]
+  exact Ideal.mul_mem_right _ _ hp'
+
+private lemma logIdentity_141 {x y : ℤ} (hy : 0 < y) (hxy : IsCoprime x y) :
+    ht ((x : ℚ) / (y : ℚ)) = Real.log (max |(x : ℝ)| |(y : ℝ)|) := by
+  have hc : Nat.Coprime x.natAbs y.natAbs := Int.isCoprime_iff_gcd_eq_one.1 hxy
+  have hn := Rat.num_div_eq_of_coprime hy hc
+  have hd := Rat.den_div_eq_of_coprime hy hc
+  unfold ht
+  rw [finrank_self, Nat.cast_one, div_one, Rat.logHeight₁_eq_log_max, hn]
+  congr 1
+  have hd' : (((x / y : ℚ).den : ℤ) : ℝ) = (y : ℝ) := by rw [hd]
+  push_cast at hd'
+  rw [Nat.cast_max, hd', abs_of_pos (by exact_mod_cast hy : (0 : ℝ) < y)]
+  simp [Nat.cast_natAbs]
+
+private lemma logIdentity_133 {x y : ℤ} (hy : y ≠ 0) (hxy : IsCoprime x y) :
+    ht ((x : ℚ) / (y : ℚ)) = Real.log (max |(x : ℝ)| |(y : ℝ)|) := by
+  rcases hy.lt_or_gt with hy | hy
+  · have h := logIdentity_141 (neg_pos.2 hy) hxy.neg_neg
+    have he : (((-x : ℤ) : ℚ) / ((-y : ℤ) : ℚ)) = (x : ℚ) / (y : ℚ) := by
+      push_cast; exact neg_div_neg_eq _ _
+    rw [he] at h
+    rw [h]
+    push_cast
+    rw [abs_neg, abs_neg]
+  · exact logIdentity_141 hy hxy
+
+private lemma algebraicClosureIdentity_3 (n : ℕ) (f : ℤ[X]) :
+    rootSetNcard (AlgebraicClosure ℚ) n (f.map (algebraMap ℤ ℚ)) = rootSetNcard ℂ n f := by
+  unfold rootSetNcard
+  have hdegImpl : (f.map (algebraMap ℤ ℚ)).natDegree = f.natDegree :=
+    natDegree_map_eq_of_injective (algebraMap ℤ ℚ).injective_int f
+  have himgImpl := (IsAlgClosed.splits ((f.map (algebraMap ℤ ℚ)).map
+    (algebraMap ℚ (AlgebraicClosure ℚ)))).image_rootSet
+    (IsAlgClosed.lift (M := ℂ) (R := ℚ) (S := AlgebraicClosure ℚ))
+  rw [hdegImpl, ← rootSet_map (T := ℚ) (R := ℂ) f, ← himgImpl]
+  congr 1
+  exact (Set.ncard_image_of_injective _
+    (RingHom.injective
+      (IsAlgClosed.lift (M := ℂ) (R := ℚ) (S := AlgebraicClosure ℚ)).toRingHom)).symm
+
+private lemma algebraMapLeLog_2 {n : ℕ} {f : ℤ[X]} (hf : f.natDegree ≤ n) {H : ℝ} (m : ℤ)
+    (hH : ∀ i, |(f.coeff i : ℝ)| ≤ H) :
+    rangeNatDegree_4 (f.map (algebraMap ℤ ℚ)) ≤
+      (n + 1) * Real.log (max (max H |(m : ℝ)|) 2) := by
+  have hdegImpl : (f.map (algebraMap ℤ ℚ)).natDegree = f.natDegree :=
+    natDegree_map_eq_of_injective (algebraMap ℤ ℚ).injective_int f
+  have hL : 0 ≤ Real.log (max (max H |(m : ℝ)|) 2) :=
+    Real.log_nonneg (by linarith [le_max_right (max H |(m : ℝ)|) 2])
+  unfold rangeNatDegree_4
+  rw [hdegImpl]
+  calc ∑ i ∈ Finset.range (f.natDegree + 1), ht ((f.map (algebraMap ℤ ℚ)).coeff i)
+      ≤ ∑ _i ∈ Finset.range (f.natDegree + 1), Real.log (max (max H |(m : ℝ)|) 2) := by
+        refine Finset.sum_le_sum fun i _ => ?_
+        rw [coeff_map, algebraMap_int_eq, eq_intCast, natAbsBound]
+        refine Real.log_le_log (by positivity) (max_le ?_ ?_)
+        · exact (hH i).trans ((le_max_left _ _).trans (le_max_left _ _))
+        · exact le_max_of_le_right one_le_two
+    _ = (f.natDegree + 1) * Real.log (max (max H |(m : ℝ)|) 2) := by
+        rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]; push_cast; ring
+    _ ≤ (n + 1) * Real.log (max (max H |(m : ℝ)|) 2) := by
+        gcongr
+
+private lemma logIdealLeLog (S : Finset ℕ) (hS : ∀ p ∈ S, p.Prime) :
+    logIdeal_2 (heightOneSpectrum (((∏ p ∈ S, p : ℕ) : ℤ) : ℚ)) ≤ 2 * ∑ p ∈ S, Real.log p := by
+  refine (logIdealLeMul _).trans ?_
+  have hP : (1 : ℝ) ≤ ((∏ p ∈ S, p : ℕ) : ℝ) := by
+    exact Nat.one_le_cast.2 (Nat.one_le_iff_ne_zero.2
+      (Finset.prod_ne_zero_iff.2 fun p hp => (hS p hp).ne_zero))
+  rw [natAbsBound]
+  push_cast at hP ⊢
+  rw [abs_of_nonneg (by positivity), max_eq_left hP,
+    Real.log_prod (fun p hp => by exact_mod_cast (hS p hp).ne_zero)]
+
+theorem logMax_11 : CorollariesCondition_340 := by
+  intro symplecticGroupInProof_18 n hn
+  obtain ⟨c, hc⟩ := symplecticGroupInProof_18 n hn
+  refine ⟨4 + |c| * (n + 3), ?_⟩
+  intro f hfd oneLeExpExp H S hS m u x y hH hm hu hPMemS hxy heq
+  set L := Real.log (max (max H |(m : ℝ)|) 2) with hLdef
+  have hL2 : Real.log 2 ≤ L := Real.log_le_log two_pos (le_max_right _ _)
+  have hLogIdentity_3 : (1 : ℝ) / 2 < Real.log 2 := by
+    have := Real.log_two_gt_d9; linarith
+  have hsum : 0 ≤ ∑ p ∈ S, Real.log (p : ℝ) :=
+    Finset.sum_nonneg fun p _ => Real.log_natCast_nonneg p
+  have hc' : 0 ≤ 4 + |c| * (n + 3) := by positivity
+  by_cases hy : y = 0
+  · subst hy
+    have hx : |x| = 1 := Int.isUnit_iff_abs_eq.1 (isCoprime_zero_right.1 hxy)
+    have hx' : |(x : ℝ)| = 1 := by rw [← Int.cast_abs, hx, Int.cast_one]
+    rw [hx', Int.cast_zero, abs_zero, max_eq_left zero_le_one, Real.log_one]
+    exact mul_nonneg hc' (by linarith)
+  · set P : ℕ := ∏ p ∈ S, p with hPdef
+    have hP0 : ((P : ℤ) : ℚ) ≠ 0 := by
+      exact_mod_cast Finset.prod_ne_zero_iff.2 fun p hp => (hS p hp).ne_zero
+    have hdegImpl : (f.map (algebraMap ℤ ℚ)).natDegree = f.natDegree :=
+      natDegree_map_eq_of_injective (algebraMap ℤ ℚ).injective_int f
+    have hw : ValuationCondition_11 (heightOneSpectrum ((P : ℤ) : ℚ)) (u : ℚ) := by
+      refine ⟨Int.cast_ne_zero.2 hu, fun v hvImpl => ?_⟩
+      rw [valuationIff_6 hP0, not_not, valuationIffAsIdeal_5] at hvImpl
+      rw [valuationIffAsIdeal_5]
+      exact asIdealNotMem_7 v S hu hPMemS hvImpl
+    have hform : rangeCoeff n (f.map (algebraMap ℤ ℚ)) (x : ℚ) (y : ℚ) = (m : ℚ) * (u : ℚ) := by
+      have h := congrArg (Int.cast : ℤ → ℚ) heq
+      unfold rangeCoeff at h ⊢
+      push_cast at h
+      simpa [coeff_map] using h
+    have key := hc ℚ (finrank_self ℚ) (f.map (algebraMap ℤ ℚ)) (hdegImpl.le.trans hfd)
+      (by rw [algebraicClosureIdentity_3]; exact oneLeExpExp)
+      (fun i => by rw [coeff_map, algebraMap_int_eq, eq_intCast]; exact isIntegral_algebraMap)
+      (heightOneSpectrum ((P : ℤ) : ℚ)) (m : ℚ) (u : ℚ) (x : ℚ) (y : ℚ) (Int.cast_ne_zero.2 hm) hw
+      (Int.cast_ne_zero.2 hy) (fun v _ => valuationLeOne_7 v x)
+      (fun v _ => valuationLeOne_7 v y) hform
+    rw [logIdentity_133 hy hxy, Rat.numberField_discr, Int.cast_one, abs_one,
+      Real.log_one, add_zero] at key
+    have hA := logIdealLeLog S hS
+    have hB : ht (m : ℚ) ≤ L := by
+      rw [natAbsBound]
+      refine Real.log_le_log (by positivity) (max_le ?_ ?_)
+      · exact (le_max_right _ _).trans (le_max_left _ _)
+      · exact le_max_of_le_right one_le_two
+    have hC := algebraMapLeLog_2 hfd m hH
+    have hC0Impl : 0 ≤ rangeNatDegree_4 (f.map (algebraMap ℤ ℚ)) :=
+      Finset.sum_nonneg fun i _ => valueNonneg_2 _
+    have hcXImpl : c * (1 + rangeNatDegree_4 (f.map (algebraMap ℤ ℚ))) ≤ |c| * ((n + 3) * L) := by
+      calc c * (1 + rangeNatDegree_4 (f.map (algebraMap ℤ ℚ)))
+          ≤ |c| * (1 + rangeNatDegree_4 (f.map (algebraMap ℤ ℚ))) :=
+            mul_le_mul_of_nonneg_right (le_abs_self c) (by linarith)
+        _ ≤ |c| * ((n + 3) * L) := by
+            gcongr; nlinarith
+    have logInProof_168 : 0 ≤ |c| * (n + 3) * ∑ p ∈ S, Real.log (p : ℝ) := by positivity
+    nlinarith
+
+end Corollaries

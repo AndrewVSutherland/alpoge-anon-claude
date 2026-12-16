@@ -1,0 +1,5 @@
+import P.TranscendenceValuations.TrdegIntermediateFields.RatFuncTrdeg
+import P.TranscendenceValuations.TrdegIntermediateFields.ValuationSubringIsDiscrete
+
+set_option autoImplicit false
+theorem UniformPoints.AdjoinXAddOneMulTheory.C.fderivEqAdd (factorialBound : UniformBounds.NumberFieldFinrankCondition_2) : UniformPoints.C.IsCMConditionUniformBoundsCondition := UniformPoints.AdjoinXAddOneMulTheory.C.valuationSubringIsDiscrete factorialBound

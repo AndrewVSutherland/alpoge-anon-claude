@@ -1,0 +1,21 @@
+import P.NumberFieldHouses.GaussianGeometryEstimates.ValuationConditionValuation
+import P.NumberFieldHouses.GaussianGeometryEstimates.GoodKey
+import P.NumberFieldHouses.GaussianGeometryEstimates.RelGrpOver
+import P.NumberFieldHouses.GaussianGeometryEstimates.HyLeRfl
+import P.NumberFieldHouses.GaussianGeometryEstimates.HyLeMaxLeft
+import P.NumberFieldHouses.GaussianGeometryEstimates.LogLogNatCastNonneg
+import P.NumberFieldHouses.GaussianGeometryEstimates.Arithmetic
+import P.NumberFieldHouses.GaussianGeometryEstimates.SubmoduleHN2
+import P.NumberFieldHouses.GaussianGeometryEstimates.HSClosed
+
+namespace Arithmetic.AllDegreesForm.GaussianGeometryEstimates.ConvIndexTheory
+open Arithmetic.AllDegreesForm.GaussianGeometryEstimates
+
+theorem goodKeyHSClosed : PrimesIntegralIdentityCondition_2 :=
+  hyLeMaxLeft (hyLeRfl valuationConditionValuation (goodKey valuationConditionValuation) hyLeRfl_2) SummableNeTopOfTsumNeTopTheory.hSClosed
+
+theorem boxInProof_18 (box : LogPrimesLogCondition) : PrimesIntegralIdentityCondition_4 := logLogNatCastNonneg box goodKeyHSClosed
+
+theorem submoduleHN : PrimesSupportMonomialCondition_2 := submoduleHN_2 goodKeyHSClosed
+
+end Arithmetic.AllDegreesForm.GaussianGeometryEstimates.ConvIndexTheory

@@ -1,0 +1,18 @@
+Arithmetic.CurveAndDistanceBounds.nfIntegralPoints_card_le : Corollaries.Integral.NumberFieldIntegralPointsBound
+  fun g => ack 7 (g + 5)
+'Arithmetic.CurveAndDistanceBounds.nfIntegralPoints_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Arithmetic.CurveAndDistanceBounds.rationalDistance_generalPosition : Corollaries.IsSquareCosphericalTheory.RationalDistanceGeneralPosition
+  (ack 12 5)
+'Arithmetic.CurveAndDistanceBounds.rationalDistance_generalPosition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Arithmetic.CurveAndDistanceBounds.rationalDistance_lineOrCircle : Corollaries.RationalDistanceSets.RationalDistanceLineOrCircle
+  (ack 12 5)
+'Arithmetic.CurveAndDistanceBounds.rationalDistance_lineOrCircle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Arithmetic.CurveAndDistanceBounds.rationalDistance_nearLineOrCircle : Corollaries.IsSquareCosphericalTheory.RationalDistanceNearLineOrCircle
+  (ack 12 5)
+'Arithmetic.CurveAndDistanceBounds.rationalDistance_nearLineOrCircle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,39 @@
+import Mathlib
+import P.EllipticTranscendence.IsogenyEstimates.AffineHeight
+import P.EllipticTranscendence.DifferentialElimination.VarsCore
+import P.EllipticTranscendence.DifferentialElimination.Transfer
+import P.EllipticTranscendence.DifferentialElimination.LamInlInr
+import P.EllipticTranscendence.DifferentialElimination.RelHbd
+import P.EllipticTranscendence.DifferentialElimination.LamHnLamHu
+import P.EllipticTranscendence.DifferentialElimination.IndepCondition
+import P.EllipticTranscendence.IsogenyEstimates.HeightOneSpectrumAsIdealCondition
+import P.EllipticTranscendence.IsogenyEstimates.AnalyticAtValuationSubring
+import P.EllipticTranscendence.IsogenyEstimates.Primorial
+import P.EllipticTranscendence.IsogenyEstimates.Hscalar
+import P.EllipticTranscendence.IsogenyEstimates.FinrankFinrankPos
+import P.EllipticTranscendence.IsogenyEstimates.TwoTorsionPolynomialWeierstrass
+import P.EllipticTranscendence.IsogenyEstimates.MemInsert
+import P.EllipticTranscendence.IsogenyEstimates.TermSubfieldInProof
+import P.EllipticTranscendence.IsogenyEstimates.AbsNorm
+import P.EllipticTranscendence.IsogenyEstimates.IdealBound
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace IsogenyEstimates.EffectiveCaseTorsionCondition
+
+theorem relInProof_19 : IsogenyEstimates.X.NumberFieldValuationCondition_3 := IsogenyEstimates.X.lamCoreLamHcong IsogenyEstimates.M.lamHnLamHu IsogenyEstimates.X.lamInlInr_2 IsogenyEstimates.X.relInProof_10
+
+theorem coreInProof_84 : IsogenyEstimates.Core.Core := IsogenyEstimates.X.coreInProof_83 IsogenyEstimates.E.indepCondition_2 relInProof_19
+
+theorem coreInProof_90 : IsogenyEstimates.F.NumberFieldWeierstrassCurveCondition_62 := IsogenyEstimates.F.coreInProof_77 coreInProof_84 IsogenyEstimates.L.analyticAtValuationSubring
+
+theorem coreIdealBound (h2 : IsogenyEstimates.F.NumberFieldLamCondition) : IsogenyEstimates.F.NumberFieldWeierstrassCurveCondition_40 :=
+  IsogenyEstimates.F.primorialInProof_2 coreInProof_90 h2 IsogenyEstimates.F.numberFieldIsGalois IsogenyEstimates.G.absNormInProof IsogenyEstimates.G.idealBound_9
+
+theorem hscalarMemInsert (h2 : IsogenyEstimates.F.NumberFieldLamCondition) : IsogenyEstimates.NumberFieldWeierstrassCurveCondition_28 :=
+  IsogenyEstimates.F.hscalarInProof IsogenyEstimates.F.twoTorsionPolynomialWeierstrass IsogenyEstimates.F.memInsert (coreIdealBound h2)
+
+theorem coreInProof_76 (h2 : IsogenyEstimates.F.NumberFieldLamCondition) : IsogenyEstimates.NumberFieldWeierstrassCurveCondition_29 := IsogenyEstimates.F.finrankFinrankPos_39 (hscalarMemInsert h2)
+
+end IsogenyEstimates.EffectiveCaseTorsionCondition

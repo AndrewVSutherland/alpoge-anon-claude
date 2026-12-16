@@ -1,0 +1,3 @@
+'SquarefreeShortIntervalsBridge.fc_erdos_208_parts_i_of_alpoge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

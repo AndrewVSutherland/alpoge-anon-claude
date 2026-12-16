@@ -1,0 +1,8 @@
+import P.SiegelSubdomainBounds.MumfordTateBounds.OnePosCardBound
+import P.SiegelModularVarieties.ThetaSeriesAnalysis.Top
+
+namespace PureShimuraBounds.J
+theorem subIffEqn : SiegelOptimalBounds.ValuationConditionSubringCondition_2 := SiegelModularVarieties.MumfordTateBounds.cardMembershipSubmoduleMatrix SiegelOptimalBounds.J.subIffFrame SiegelOptimalBounds.sumMemSubmodule_2.toSubmoduleLieMem
+theorem eqnCut : SiegelOptimalBounds.ValuationConditionSubringCondition := SiegelOptimalBounds.sumMemSubmodule_2.eqn (SiegelZilberPink.powerSeriesSubIff ⟨⟩) SiegelOptimalBounds.sumMemSubmodule_2.cut
+theorem eqnCutSubIff : MatrixNatCastNatAbsTheory.SubMembershipValuationCondition_2 := PureShimura.InvariantKernel.T.eqnCutSubIff SiegelOptimalBounds.J.iffSchemeSetting SiegelOptimalBounds.coefficientNormSubgroupRel_2 subIffEqn eqnCut SiegelOptimalBounds.J.subIff_4
+end PureShimuraBounds.J

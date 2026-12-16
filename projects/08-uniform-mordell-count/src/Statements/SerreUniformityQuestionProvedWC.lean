@@ -1,0 +1,13 @@
+import Statements.SerreUniformityQuestion
+import P.EllipticGaloisImages.LargeImageFrames.SerreUniformityQuestionSerreUniformity
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option maxSynthPendingDepth 3
+
+theorem SerreUniformityQuestionProofWC.definitions_agree : @SerreUniformityQuestion.SerreUniformity = @_root_.SerreUniformity := rfl
+
+theorem SerreUniformityQuestionProofWC.statement_eq_proof_type : SerreUniformityQuestion.SerreUniformity = (type_of% @serreUniformityQuestionSerreUniformity) :=
+  SerreUniformityQuestionProofWC.definitions_agree
+
+theorem SerreUniformityQuestionProofWC.theoremProved : SerreUniformityQuestion.SerreUniformity := SerreUniformityQuestionProofWC.statement_eq_proof_type.mpr @serreUniformityQuestionSerreUniformity

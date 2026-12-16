@@ -1,0 +1,19 @@
+import P.AbcPolynomialMethod.AllDegreesAbcConstants.RelativeLogHeight
+import P.AbcPolynomialMethod.AllDegreesAbcConstants.ValuationIdentity
+import P.AbcPolynomialMethod.AllDegreesAbcConstants.ArithmeticAllDegreesFormCondition
+import P.AbcPolynomialMethod.AllDegreesAbcConstants.OneLePowUnfold
+import P.AbcPolynomialMethod.AllDegreesAbcConstants.ElimInr
+import P.AbcPolynomialMethod.AllDegreesAbcConstants.PowPosCastPos
+import P.AbcPolynomialMethod.AllDegreesAbc.ToFunSupportMonomial
+import P.AbcPolynomialMethod.AllDegreesAbc.InductionLinearWeight
+import P.AbcPolynomialMethod.AllDegreesAbc.DetNeZMod
+
+noncomputable section
+namespace Arithmetic.AllDegreesForm.WeightedHomogenization
+
+theorem hzeroZMODHkillKeyDep : CardMvPolynomialCondition_4 :=
+  hPdimT_2 Arithmetic.E.ConstantHAbcStatementCondition.exa Arithmetic.E.ConstantHAbcStatementCondition.castPosOut Arithmetic.E.ConstantHAbcStatementCondition.leRflSupportIff Arithmetic.E.ConstantHAbcStatementCondition.hsuppWittVector_2
+      wittVectorSubfield_5 keyRelativeLogHeight
+    powPosCastPos leTransArithmetic oneLePowUnfold unfoldMulNonneg powNeZeroCastNeZero hsuppSupport_2 supportMonomial_20 subfieldAevalIdentity subInProof_92 hkillKey
+
+end Arithmetic.AllDegreesForm.WeightedHomogenization

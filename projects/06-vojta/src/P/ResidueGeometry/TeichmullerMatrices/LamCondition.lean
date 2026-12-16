@@ -1,0 +1,14 @@
+import P.ResidueGeometry.TeichmullerMatrices.LimRule
+import P.ResidueGeometry.TeichmullerMatrices.MatrixCondition
+import P.ResidueGeometry.TeichmullerMatrices.WittVectorIsUnitOfCoeffZeroNeZero
+import P.ResidueGeometry.TeichmullerMatrices.MatrixDetTransvectionOfNe
+import P.ResidueGeometry.TeichmullerMatrices.RuleEventuallyAll
+import P.ResidueGeometry.TeichmullerMatrices.Matrix3
+
+namespace Arithmetic.AllDegreesForm
+
+theorem lamCondition_2 : LamCondition_3 :=
+  ModFibreTransportBotData.FramesImpl.frameRule ModFibreTransportBotData.FramesImpl.matrixCondition_21 ModFibreTransportBotData.FramesImpl.wittVectorIsUnitOfCoeffZeroNeZero
+    ModFibreTransportBotData.FramesImpl.matrixDetTransvectionOfNe ModFibreTransportBotData.FramesImpl.ruleEventuallyAll ModFibreTransportBotData.FramesImpl.ruleEquiv
+
+end Arithmetic.AllDegreesForm

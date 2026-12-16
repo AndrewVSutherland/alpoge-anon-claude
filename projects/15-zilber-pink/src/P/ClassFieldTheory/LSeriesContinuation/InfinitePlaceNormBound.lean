@@ -1,0 +1,11 @@
+import Mathlib
+import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
+import P.ClassFieldTheory.ArtinReciprocity.InfinitePlace
+import P.ClassFieldTheory.LSeriesContinuation.NormBound3
+
+namespace DeductionImpl
+
+theorem infinitePlaceNormBound : NumberFieldIsGaloisCondition :=
+  ArtinReciprocity.infinitePlaceInProof_27 normBoundInProof_14
+
+end DeductionImpl

@@ -1,0 +1,27 @@
+module
+public import P.EffectiveVojtaInequality.DegreeOneTransfer.LogProdAbsEqOne
+public import P.EffectiveVojtaInequality.DegreeOneTransfer.HeightLogHeight
+public import P.EffectiveVojtaInequality.DegreeOneTransfer.EqOrNeAbsNormBot
+public import P.EffectiveVojtaInequality.DegreeOneTransfer.Ideal2
+public import P.EffectiveVojtaInequality.DegreeOneTransfer.Ideal
+public import P.EffectiveVojtaInequality.DegreeOneTransfer.IdealCard
+public import P.EffectiveVojtaInequality.DegreeOneTransfer.BGtIdeal
+public import P.EffectiveVojtaInequality.DegreeOneTransfer.BGtFinrankPos
+public import P.EffectiveVojtaInequality.DegreeOneTransfer.BGtResidue
+public import P.EffectiveVojtaInequality.DegreeOneTransfer.BGtRoot
+public import P.EffectiveVojtaInequality.DegreeOneTransfer.BGtCommon
+
+@[expose] public section
+
+noncomputable section
+namespace Arithmetic.V.DegreeOneTransfer
+
+theorem arithmeticVariants_28 : SubmoduleMatrixCoreCondition_5 :=
+  Arithmetic.Variants.DegreeOneTransferLemmas.NumberFieldFinrankCondition_10.bGtResidue Arithmetic.Variants.DegreeOneTransferLemmas.NumberFieldFinrankCondition_10.logProdAbsEqOne Arithmetic.Variants.DegreeOneTransferLemmas.NumberFieldFinrankCondition_10.eqOrNeAbsNormBot
+    Arithmetic.Variants.DegreeOneTransferLemmas.NumberFieldFinrankCondition_10.mulSupportFinitePlace_2 Arithmetic.Variants.DegreeOneTransferLemmas.NumberFieldFinrankCondition_10.heightLogHeight_2
+    Arithmetic.Variants.DegreeOneTransferLemmas.NumberFieldFinrankCondition_10.commonCastNeZero Arithmetic.Variants.DegreeOneTransferLemmas.NumberFieldFinrankCondition_10.idealCard
+    Arithmetic.Variants.DegreeOneTransferLemmas.NumberFieldFinrankCondition_10.bGtIdeal Arithmetic.Variants.DegreeOneTransferLemmas.NumberFieldFinrankCondition_10.bGtFinrankPos
+    Arithmetic.Variants.DegreeOneTransferLemmas.NumberFieldFinrankCondition_10.bGtResidue_2 Arithmetic.Variants.DegreeOneTransferLemmas.NumberFieldFinrankCondition_10.bGtRoot
+    Arithmetic.Variants.DegreeOneTransferLemmas.NumberFieldFinrankCondition_10.bGtCommon_3
+
+end Arithmetic.V.DegreeOneTransfer

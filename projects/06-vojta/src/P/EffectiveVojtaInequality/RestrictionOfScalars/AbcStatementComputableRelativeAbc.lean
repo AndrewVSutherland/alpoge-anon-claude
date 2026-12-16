@@ -1,0 +1,41 @@
+import P.EffectiveVojtaInequality.RestrictionOfScalars.IocLeB
+import P.NumberFieldHouses.IdealNormBounds.AbcStatementComputableRelativeAbc
+import P.AbcPolynomialMethod.RankDimensionComparison.ArithmeticComparisonConstant2
+import P.AbcPolynomialMethod.AbcNullCertificates.ComputableCondition2
+import P.AbcPolynomialMethod.AtomRules.CardDepRuleUnfold
+import P.AbcPolynomialMethod.NullSpaceVanishing.LeTransConstantSizeC
+import P.AbcPolynomialMethod.NullSpaceVanishing.ConstantSizeCUnfold2
+import P.AbcPolynomialMethod.NullSpaceVanishing.HQQHJ
+import P.AbcPolynomialMethod.NullSpaceVanishing.Arithmetic
+import P.AbcPolynomialMethod.AllDegreesAbc.EvalDistinct
+import P.GaussianGeometryMethod.DependencyMatrices.ConstantMConditionAuxiliary
+import P.AbcPolynomialMethod.TowerConstants.Below
+
+namespace Arithmetic
+open E
+
+open ConstantTuple in
+theorem E.coeffIdentity_365 : ConstantCConstantHCondition :=
+  ConstantHAbcStatementCondition.leTransConstantSizeC coeffEqConstantCoeff depSubmoduleDep depInProof_27 coeffIdentity_3 (constantSizeCInProof_2 arithmeticConstantTuple_3) oneLePow_2 leTransMulNonneg (hkOneLeCast depInProof_27 arithmeticConstantTuple_3 ltOfLtOfLeUnfold mvPolynomialCastRingHom sizedSupLeSupRight sizedSupLeSupRight_2 hcongSupIdentity) valuePosOneNeZero hcongInProof arithmeticConstantTuple_3
+    ConstantHAbcStatementCondition.constantSizeCUnfold ConstantHAbcStatementCondition.hJInProof ConstantHAbcStatementCondition.arithmeticInProof_68
+
+theorem constantZeroInProof : CardCondition_5 constantZero :=
+  derivativeConstantInProof ConstantFamily.arithmeticComparisonConstant RuleSystemTransfer.constantMConditionAuxiliary AtomRulesTheory.arithmeticInProof_191 E.coeffIdentity_365 ConstantHAbcStatementCondition.evalDistinct_2
+
+theorem abcStatementRelativeInequalityAt_4 (d n : ℕ) : AbcStatement.RelativeInequalityAt d (1 / (n + 1)) (A0Impl d n) :=
+  abcStatementRelativeInequalityAt_3 constantZeroInProof blockSizeInProof F.arithmeticInProof_48 A.arithmeticInProof_39 MonicCondition.arithmeticInProof_153 d n
+
+theorem abcStatementNaturalInequalityAt_5 (n : ℕ) : AbcStatement.NaturalInequalityAt (1 / (n + 1)) (submoduleMatrix_5 n) := PosMatrixSubData.arithmeticInProof_126 n _ (abcStatementRelativeInequalityAt_4 1 n)
+
+theorem abcStatementRelativeAbcWithCoarse : AbcStatement.RelativeAbcWithCoarseTower := relativeAbcWithCoarseTower abcStatementRelativeInequalityAt_4
+theorem abcStatementNaturalAbcWithCoarse : AbcStatement.NaturalAbcWithCoarseTower := naturalAbcWithCoarseTower abcStatementNaturalInequalityAt_5
+
+theorem E.abcStatementComputableRelativeAbc_8 : AbcStatement.ComputableRelativeAbc ∧ AbcStatement.ComputableNaturalAbc ∧ AbcStatement.ComputableRelativeAbcFixedExponent :=
+  PosMatrixSubData.abcStatementComputableRelativeAbc_4 ConstantFamily.arithmeticComparisonConstant RuleSystemTransfer.constantMConditionAuxiliary AtomRulesTheory.arithmeticInProof_191 E.coeffIdentity_365 ConstantHAbcStatementCondition.evalDistinct_2
+    blockSizeInProof F.arithmeticInProof_48 A.arithmeticInProof_39 MonicCondition.arithmeticInProof_153 ConstantFamily.ncardCard_2
+
+theorem abcStatementComputableRelativeAbc_6 : AbcStatement.ComputableRelativeAbc := E.abcStatementComputableRelativeAbc_8.1
+theorem abcStatementComputableNaturalAbc : AbcStatement.ComputableNaturalAbc := E.abcStatementComputableRelativeAbc_8.2.1
+theorem abcStatementComputableRelativeAbc_2 : AbcStatement.ComputableRelativeAbcFixedExponent := E.abcStatementComputableRelativeAbc_8.2.2
+
+end Arithmetic

@@ -1,0 +1,49 @@
+import P.EffectiveFaltingsCosets.GroupSchemeLogForms.AbelianSetting2
+import P.EffectiveFaltingsCosets.GenericPointSpecialisation.PointZeroMem
+import P.EffectiveFaltingsCosets.AdditionLawLogForms.HgenMvPolynomial
+import P.EffectiveFaltingsCosets.GenericPointSpecialisation.HomogeneousSpanning
+import P.EffectiveVojtaInequality.VojtaBoundAssembly.VojtaConstArithmetic2
+import P.EffectiveFaltingsCosets.IntegralSpecialisations.HaveICharZero
+import P.EffectiveFaltingsCosets.HypersurfaceApproximation.Telescope
+import P.EffectiveFaltingsCosets.HypersurfaceApproximation.NumberFieldPoint
+import P.EffectiveFaltingsCosets.HypersurfaceApproximation.HderivLiftAeval
+import P.EffectiveFaltingsCosets.HypersurfaceApproximation.ExistsLiftAeval
+import P.EffectiveFaltingsCosets.HypersurfaceApproximation.Hqhom
+import P.EffectiveFaltingsCosets.HypersurfaceApproximation.UnivFilter
+import P.EffectiveFaltingsCosets.GroupSchemeLogForms.Derivation
+import P.EffectiveFaltingsCosets.GroupSchemeLogForms.AbelianSetting
+import P.EffectiveFaltingsCosets.GroupSchemeLogForms.Hqhom
+import P.EffectiveFaltingsCosets.GroupSchemeLogForms.PolynomialEvalEval
+
+namespace Arithmetic.AckermannBounds.LogCotangentImpl
+
+open Corollaries.LogCotangent
+
+theorem homogeneousSpanning : NumberFieldMvPolynomialCondition_67 := homogeneousSpanning_4 pointZeroMem hgenMvPolynomial
+
+theorem abelianSetting_2 : AlgebraicNumbersPlaceCondition := haveICharZero_5 vojtaConstArithmetic_4
+
+theorem homogeneousSpanning_6 : NumberFieldMvPolynomialCondition_72 :=
+  hqhomInProof homogeneousSpanning (hderivLiftHaveI abelianSetting_2)
+    (hderivLiftAeval abelianSetting_2 (hderivLiftTrdegBound abelianSetting_2)) effectiveFaltingsIffRoot
+
+theorem homogeneousSpanning_5 : NumberFieldMvPolynomialCondition_65 :=
+  univFilter_32 homogeneousSpanning (hderivLiftHaveI abelianSetting_2) (hderivLiftTrdegBound abelianSetting_2) effectiveFaltingsIffRoot
+
+theorem homogeneousSpanning_3 : NumberFieldMvPolynomialCondition_62 := existsLiftAeval_3 homogeneousSpanning
+
+end Arithmetic.AckermannBounds.LogCotangentImpl
+
+namespace AbelianSetting
+
+open Corollaries.LogCotangent
+
+theorem homogeneousSpanning_6 : AbelianSetting.NumberFieldMvPolynomialCondition_72 :=
+  AbelianSetting.hqhomInProof additivePointAddEquiv (hgoodMono originRedHringSecond derivationRelativeInequalityAt equivFinCard) abelianSetting
+    Arithmetic.AckermannBounds.LogCotangentImpl.homogeneousSpanning_3 Arithmetic.AckermannBounds.LogCotangentImpl.homogeneousSpanning_6
+
+theorem homogeneousSpanning_5 : AbelianSetting.NumberFieldMvPolynomialCondition_65 :=
+  AbelianSetting.univFilter_32 additivePointAddEquiv mvPolynomialAevalIdentity (hgoodMono originRedHringSecond derivationRelativeInequalityAt equivFinCard) abelianSetting
+    Arithmetic.AckermannBounds.LogCotangentImpl.homogeneousSpanning_3 Arithmetic.AckermannBounds.LogCotangentImpl.homogeneousSpanning_5
+
+end AbelianSetting

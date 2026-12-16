@@ -1,0 +1,10 @@
+import P.NumberFieldHouses.IntegralPointsAllDegrees.Mordell
+import P.NumberFieldHouses.IntegralPointsAllDegrees.Siegel
+import P.NumberFieldHouses.IntegralPointsAllDegrees.SupportCoeff
+import P.NumberFieldHouses.IntegralPointsAllDegrees.PolynomialMvPolynomial
+
+namespace Arithmetic.IntegralPoints.AllDegrees
+
+theorem siegel : Siegel := siegel_7 boundedDegreeSubDep supportCoeff_19 polynomialMvPolynomial_14
+
+end Arithmetic.IntegralPoints.AllDegrees

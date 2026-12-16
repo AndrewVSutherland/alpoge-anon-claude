@@ -1,0 +1,15 @@
+import Mathlib
+import P.EllipticTranscendence.PeriodLattices.MemInsertMemSingleton
+import P.EllipticTranscendence.PeriodLattices.ArithmeticAbelianHeights
+import P.EllipticTranscendence.ModularGroupAction.IdealCondition
+import P.EllipticTranscendence.HolomorphicPointCounting.HdNcardLeNcard
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace JInvariantUnlikelyIntersections.E
+
+theorem idealConditionHyNPos : JInvariantUnlikelyIntersections.E.OverIndepCondition_2 :=
+  JInvariantUnlikelyIntersections.E.memInsertMemSingleton JInvariantUnlikelyIntersections.P.idealCondition_5 JInvariantUnlikelyIntersections.J.hyNPosTheo JInvariantUnlikelyIntersections.J.hyNPos_5 JInvariantUnlikelyIntersections.J.hyNPos_8 JInvariantUnlikelyIntersections.H.hdInProof_2
+
+end JInvariantUnlikelyIntersections.E

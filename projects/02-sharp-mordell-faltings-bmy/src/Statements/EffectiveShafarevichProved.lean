@@ -1,0 +1,4 @@
+import Statements.EffectiveShafarevichDefinitions
+import P.PointedCurveHeights.CurvesDiscsAndForms.EffectiveShafarevich
+
+theorem EffectiveShafarevichProof.theoremProved : EffectiveShafarevich.Statement := CurveReductionHasPlaneModelTheory.iff.2 _root_.Arithmetic.SmoothCurve.effectiveShafarevich

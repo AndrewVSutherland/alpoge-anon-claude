@@ -1,0 +1,7 @@
+import P.EllipticGaloisImages.SerreUniformityAndFreyMazur.NumberFieldTheorem
+import R.BlowupsOfSchemes.EmbeddedResolution.HironakaTheorem
+
+#check @freyMazurOverNumberFields
+#print axioms freyMazurOverNumberFields
+#check @FunctorialResolution.strongResolutionOfSingularitiesCharZero
+#print axioms FunctorialResolution.strongResolutionOfSingularitiesCharZero

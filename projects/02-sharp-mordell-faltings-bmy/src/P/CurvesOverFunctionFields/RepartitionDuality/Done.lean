@@ -1,0 +1,17 @@
+import P.CurvesOverFunctionFields.RepartitionDuality.ValDual
+import P.CurvesOverFunctionFields.RepartitionDuality.FormHspan
+import P.CurvesOverFunctionFields.RepartitionDuality.SubmoduleSubfieldZMod
+import P.CurvesOverFunctionFields.RepartitionDuality.Pairing
+import P.CurvesOverFunctionFields.RepartitionDuality.BoundPush
+import P.CurvesOverFunctionFields.RepartitionDuality.FormCanon
+import P.CurvesOverFunctionFields.RepartitionDuality.LetIToAlgebra
+import P.CurvesOverFunctionFields.RepartitionDuality.FormHeightHspan
+import P.CurvesOverFunctionFields.RepartitionDuality.FormHeightAlgHom
+import P.CurvesOverFunctionFields.RepartitionDuality.AlgHgen
+
+namespace Arithmetic.FunctionFieldCurves.PointsImpl
+
+theorem done : SchemeBranchSmoothCurveIntegralData → NumberFieldFinrankCondition_5 → FrameDerivationConditionCondition ∧ FilterConditionCondition_7 ∧ FilterConditionIntermediateField ∧ FilterConditionLogBoundCondition :=
+  valDual pairingInProof letIToAlgebra_8 algHgen submoduleSubfieldZMod_3 formHeightHspan_2 formHspan boundPush formCanon formHeightAlgHom
+
+end Arithmetic.FunctionFieldCurves.PointsImpl

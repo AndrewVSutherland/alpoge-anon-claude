@@ -1,0 +1,7 @@
+import P.SpecialClosureComplexity.HilbertFunctionBounds.GamMatrix
+import P.SpecialClosureComplexity.HilbertFunctionBounds.StarRingAutStar
+
+set_option autoImplicit false
+namespace PureShimura.AdicIndexBounds.WeilRestrictionEmbeddings
+theorem gamMatrix : SpecialClosureComplexity.SubmoduleConditionSubmoduleCondition_3 := gamMatrix_2 fun _ _ _ => TendstoImplicitFunctionOfProdTheory.zMemF
+end PureShimura.AdicIndexBounds.WeilRestrictionEmbeddings

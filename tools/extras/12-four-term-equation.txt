@@ -1,0 +1,19 @@
+Arithmetic.PlaneOctic.lowGenusFermatCurves_classification : Arithmetic.PlaneOctic.LowGenusFermatClassification ∧
+  Arithmetic.PlaneOctic.FermatCurveCounts
+'Arithmetic.PlaneOctic.lowGenusFermatCurves_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Arithmetic.PlaneOctic.octicEqualSums_finite : Arithmetic.PlaneOctic.OcticEqualSumsFinite
+'Arithmetic.PlaneOctic.octicEqualSums_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Arithmetic.PlaneOctic.planeOctic_geometry : Arithmetic.PlaneOctic.PlaneOcticParametrization ∧
+  Arithmetic.PlaneOctic.OcticParamBirational ∧ Arithmetic.PlaneOctic.PlaneOcticIrreducible
+'Arithmetic.PlaneOctic.planeOctic_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+Arithmetic.PlaneOctic.sevenFullSums_infinite_iff : Arithmetic.PlaneOctic.SevenFullSumsInfiniteIff
+'Arithmetic.PlaneOctic.sevenFullSums_infinite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Arithmetic.PlaneOctic.sevenFull_isOnOctic_or_logHeight_le : Arithmetic.PlaneOctic.SevenFullHeightBound
+'Arithmetic.PlaneOctic.sevenFull_isOnOctic_or_logHeight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Arithmetic.SubIffFamCondition.fourTermMixedExponents_natAbs_le : ∀ (c x : Fin 4 → ℤ) (k : Fin 4 → ℕ),
+  (∀ (i : Fin 4), 7 ≤ k i) →
+    (Arithmetic.LevelSeven.IsNondegenerateZeroSum fun i => c i * x i ^ k i) →
+      Finset.univ.gcd x = 1 → ∀ (i : Fin 4), (c i * x i ^ k i).natAbs ≤ (3 * (∏ j, c j).natAbs) ^ ack 13 29
+'Arithmetic.SubIffFamCondition.fourTermMixedExponents_natAbs_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

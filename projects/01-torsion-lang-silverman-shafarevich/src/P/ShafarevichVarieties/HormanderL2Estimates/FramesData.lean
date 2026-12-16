@@ -1,0 +1,13 @@
+import P.ShafarevichVarieties.RegularPluriforms.TangentTangentSmoothHypersurfaces
+import P.ShafarevichVarieties.HormanderL2Estimates.QualitativeNaturalAbc8
+
+open Arithmetic Arithmetic.Hyperbolic
+
+namespace ProjectiveVarieties.B
+
+structure FramesData : Prop where
+  toFrameInProof : Log.CharZeroModelCondition → SmoothHypersurfaces.CharZeroIsAlgebraicCondition → CharZeroAdjoinCondition_4
+  smoothHypersurfaces_48 : BombieriLang.CharZeroIsAlgClosedCondition_16 → SmoothHypersurfaces.CharZeroIsAlgebraicCondition → CharZeroValuationSubringCondition_19
+  smoothHypersurfaces_49 : BombieriLang.ValuationSubringValuationCondition_2 → SmoothHypersurfaces.ValuationSubringCondition_3 → primeAlgebraicNumbers → CharZeroValuationSubringCondition_11 → DerivationAdjoinCondition
+
+end ProjectiveVarieties.B

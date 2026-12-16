@@ -1,0 +1,52 @@
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.CommonInter
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.UnivSupCondition
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.LeAntisymmCiInfLe
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.UniformPointsFinrankIdentity
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.ZeroSmulZeroNeOne
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.LinearMapKer
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.AppendFinrankIdentity
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.HspanHdrop
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.Arithmetic
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.AlgebraMapAlgebraMapApply
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.AlgebraMapIdentity
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.FinitePlace
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.AlgebraMapMemMemAdjoinSimpleSelf
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.HuHcard
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.Place
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.Subty
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.Arithmetic2
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.MvPolynomial
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.HNNMemSingletonSelf
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.BFree
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.SubtyArithmetic
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.Frame
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.MvPolynomial2
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.LinearEquivFiniteDimensional
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.ResHuHcard
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.VHspan2
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.VValuation
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.VHspan
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.VFiniteDimensional3
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.Append3
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.VFiniteDimensional
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.VFiniteDimensional2
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.VLeSupLeft
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.MaxUniv
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.VChar
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.VSubmodule
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.FiniteMatrix
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.MatrixCur
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.MultisetVec
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.FactorialHW
+import P.CurvesOverFunctionFields.AdelicNormedSpaces.VMkQ
+
+namespace Arithmetic.FunctionFieldCurves
+
+theorem commonInterRuleZeta (c : CardInjectiveSupportMonomialPrimes) : NormValuationMeanVData :=
+  commonInter ⟨ruleZeta, leAntisymmCiInfLe, uniformPointsFinrankIdentity, zeroSmulZeroNeOne, linearMapKer_6, appendFinrankIdentity, hspanHdrop, arithmeticInProof_12, algebraMapAlgebraMapApply_2,
+    toAlgebraAlgebraMap, finitePlaceReadCondition, algebraMapMemMemAdjoinSimpleSelf, huHcard, charAlg, subty, arithmeticInProof_258, mvPolynomialInProof_396, hNNMemSingletonSelf, placeSurjInv, subtyArithmetic,
+    frameInProof_18, mvPolynomialInProof_283, idealBoundHsurj, resHuHcard, vHspan, vValuation, vHspan_2, vFiniteDimensional, vFiniteDimensional_2, vFiniteDimensional_3,
+    vFiniteDimensional_4, vLeSupLeft, vIsEmptyOrNonempty, vChar, vSubmodule, finiteMatrix, matrixCur, matrixClosed,
+    factorialHW, vHW⟩ c
+
+end Arithmetic.FunctionFieldCurves

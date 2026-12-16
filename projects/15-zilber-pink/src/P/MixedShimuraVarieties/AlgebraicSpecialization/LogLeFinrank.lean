@@ -1,0 +1,11 @@
+import P.MixedShimuraVarieties.AlgebraicSpecialization.TopGoodCutEqnData
+import P.SiegelModularVarieties.ThetaSeriesAnalysis.Countable
+
+set_option autoImplicit false
+
+namespace MixedSiegelBounds.J
+open SiegelModularVarieties MixedSiegelCaseAssembly
+
+theorem logLeFinrank : SubringMvPolynomialCondition_5 := C.countableInProof_7 coefficientNormSubgroupRel_3
+
+end MixedSiegelBounds.J

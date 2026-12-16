@@ -1,0 +1,3 @@
+import P.AbcPolynomialMethod.TangentProximityBounds.PairAlgebraicIndependentCondition
+import P.AbcPolynomialMethod.TangentProximityBounds.LiftConditionLiftCondition
+import P.AbcPolynomialMethod.WittRootLifting.ArithmeticEffectiveFormCondition

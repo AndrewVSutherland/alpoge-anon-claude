@@ -1,0 +1,20 @@
+module
+public import P.EffectiveVojtaInequality.UltrafilterFrames.HcoverHboundsCountForms
+public import P.VarietiesOverNumberFields.LogWronskianCovers.BoundaryEq
+public import P.VarietiesOverNumberFields.LogWronskianCovers.NumberFieldLogarithmicRadical
+public import P.VarietiesOverNumberFields.LogWronskianCovers.Derivation
+public import P.VarietiesOverNumberFields.LogWronskianCovers.MvPolynomial
+public import P.VarietiesOverNumberFields.LogWronskianCovers.ScalarColumnImage
+public import P.VarietiesOverNumberFields.LogWronskianCovers.HsmoothXNe
+public import P.VarietiesOverNumberFields.LogWronskianCovers.UnfoldPoints
+
+@[expose] public section
+
+namespace Arithmetic.V.PairForm
+
+theorem uniformCondition : UniformCondition := uniformCondition_2 pairMvPolynomial numberFieldLogarithmicRadical
+
+theorem gluePointsHqHpq : MonotoneConditionExplicitCondition :=
+  gluePoints hqHpq hsingSingle haveIIdeal hsmoothXNe unfoldPoints
+
+end Arithmetic.V.PairForm

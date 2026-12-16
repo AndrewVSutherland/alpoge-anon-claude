@@ -1,0 +1,8 @@
+import P.ArithmeticHyperbolicity.GeneralTypeModels.Arithmetic
+import P.ArithmeticHyperbolicity.RegularForms.NotAlgebraMapCharZero
+
+namespace Arithmetic.SubElimCondition
+
+theorem arithmeticInProof_134 : CharZeroIntermediateFieldCondition_10 := MultiFamilyLinearIndependentFieldTheory.arithmeticInProof_211 RegularForms.integralExistsLift_5
+
+end Arithmetic.SubElimCondition

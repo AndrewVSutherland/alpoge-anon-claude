@@ -1,0 +1,7 @@
+module
+
+public import P.PrimeDigitModels.DigitModelConstruction.Shift
+
+namespace ArithmeticProofFramework.ZerosVariant
+end ArithmeticProofFramework.ZerosVariant
+open ArithmeticProofFramework.ZerosVariant

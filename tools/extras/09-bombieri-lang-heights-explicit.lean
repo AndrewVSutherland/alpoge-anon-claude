@@ -1,0 +1,4 @@
+import R.BlowupsOfSchemes.EmbeddedResolution.HironakaTheorem
+
+#check @FunctorialResolution.strongResolutionOfSingularitiesCharZero
+#print axioms FunctorialResolution.strongResolutionOfSingularitiesCharZero

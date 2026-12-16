@@ -1,0 +1,41 @@
+import P.BombieriLangHeights.AmpleCotangent.HcardEqZeroOrPos
+import P.BombieriLangHeights.AmpleCotangent.UnfoldMatrix
+import P.BombieriLangHeights.AmpleCotangent.HcardNeZero
+import P.BombieriLangHeights.AmpleCotangent.SelExistsMaxImage
+import P.BombieriLangHeights.AmpleCotangent.ComapSubmoduleIdentity
+import P.BombieriLangHeights.AmpleCotangent.HqnHmn
+import P.BombieriLangHeights.AmpleCotangent.IdealSubalgebra
+import P.BombieriLangHeights.AmpleCotangent.UnfoldAeval
+import P.BombieriLangHeights.AmpleCotangent.HbAlgebraMap
+import P.BombieriLangHeights.AmpleCotangent.MatrixCons
+import P.BombieriLangHeights.AmpleCotangent.HspanExistsLinearIndependent
+import P.BombieriLangHeights.AmpleCotangent.ArchAbsValProd
+import P.BombieriLangHeights.AmpleCotangent.InfiniteCharZero
+import P.BombieriLangHeights.AmpleCotangent.InfiniteOfInjective
+import P.BombieriLangHeights.AmpleCotangent.MatrixConsNeIff
+import P.BombieriLangHeights.AmpleCotangent.Factorial
+import P.BombieriLangHeights.AmpleCotangent.BasisHomogeneousSubmodule2
+import P.BombieriLangHeights.AmpleCotangent.MatrixDet
+import P.BombieriLangHeights.AmpleCotangent.InductionOnEmpty
+import P.BombieriLangHeights.AmpleCotangent.SupportCoeff
+import P.BombieriLangHeights.AmpleCotangent.SumIdentity
+import P.BombieriLangHeights.AmpleCotangent.Submodule
+import P.BombieriLangHeights.AmpleCotangent.MatrixDiagonalTransvection
+import P.BombieriLangHeights.AmpleCotangent.LinearMapSubtype
+import P.BombieriLangHeights.AmpleCotangent.BasisHomogeneousSubmodule
+import P.BombieriLangHeights.AmpleCotangent.LinearMapDet
+
+namespace Arithmetic.TangentFormHeights
+
+open NumberFieldMvPolynomialCondition_3 AmpleCotangent.HomogeneousSubmoduleIsHomogeneousTheory
+
+theorem unfoldMatrixIdealSubalgebra : NumberFieldMvPolynomialCondition_3 :=
+  hcardEqZeroOrPos unfoldMatrix_4
+    (hcardNeZero idealSubalgebra unfoldAeval_2 hbAlgebraMap matrixCons_7 submoduleInProof_142 hspanExistsLinearIndependent_4
+      (selExistsMaxImage unfoldAeval_2 matrixCons_7 infiniteCharZero infiniteOfInjective_2 matrixConsNeIff factorialInProof_34
+        finrankEqCardBasisHomogeneous (matrixDiagonalTransvection linearMapSubtype finrankHomogeneousSubmodule matrixTransvection_6) matrixDet_22 inductionOnEmpty_3 supportCoeff_24
+        sumIdentity_16)
+      neIffCastNeZero)
+    comapSubmoduleIdentity_7 logInProof_46
+
+end Arithmetic.TangentFormHeights

@@ -1,0 +1,2 @@
+import P.LocalDegreesAtPrimes.ImageDefectEstimates.SubDegCondition
+import P.LocalDegreesAtPrimes.ImageDefectEstimates.PrimesLogCondition

@@ -1,0 +1,4 @@
+module
+public import P.EffectiveVojtaInequality.HeightBounds.DualConditionCondition
+public import P.EffectiveVojtaInequality.VojtaBoundAssembly.CutOutInWeight
+public import P.EffectiveVojtaInequality.WittTaylorExpansion.LiftCondition

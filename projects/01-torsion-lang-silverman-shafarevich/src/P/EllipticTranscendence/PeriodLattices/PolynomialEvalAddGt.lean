@@ -1,0 +1,13 @@
+import Mathlib
+import P.EllipticTranscendence.PeriodLattices.Matrix
+import P.EllipticTranscendence.PeriodLattices.AddGt4
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace JInvariantUnlikelyIntersections.C
+
+theorem polynomialEvalAddGt : JInvariantUnlikelyIntersections.C.SubmoduleDerivativeCondition :=
+  JInvariantUnlikelyIntersections.C.polynomialEval_11 JInvariantUnlikelyIntersections.G.addGt_6
+
+end JInvariantUnlikelyIntersections.C

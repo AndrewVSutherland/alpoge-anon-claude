@@ -1,0 +1,2 @@
+import P.EffectiveAbelianVarieties.QExpansionSystems.FoundationsLemmas
+import P.FaltingsHeightBounds.CyclotomicThetaRelations.ArithmeticAbelianHeightsCondition5

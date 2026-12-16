@@ -1,0 +1,28 @@
+module
+public import P.EffectiveVojtaInequality.IteratedDerivatives.FinsetSumDerivationApply2
+public import P.EffectiveVojtaInequality.IteratedDerivatives.Arithmetic
+public import P.EffectiveVojtaInequality.IteratedDerivatives.ArithmeticCondition2
+public import P.EffectiveVojtaInequality.IteratedDerivatives.Constants
+public import P.EffectiveVojtaInequality.IteratedDerivatives.ExistsMulMemOfAlgebraMapMemMap
+public import P.EffectiveVojtaInequality.IteratedDerivatives.Count
+public import P.EffectiveVojtaInequality.IteratedDerivatives.ValuesSum
+public import P.EffectiveVojtaInequality.IteratedDerivatives.EvalIdentity
+public import P.EffectiveVojtaInequality.IteratedDerivatives.LogMax
+public import P.EffectiveVojtaInequality.IteratedDerivatives.LiftCondition13
+public import P.EffectiveVojtaInequality.UltrafilterFrames.HaveIPrime
+public import P.EffectiveFunctionFields.PlaceDeterminants.FinsetSumDerivationApply
+public import P.EffectiveFunctionFields.PlaceDeterminants.LiftCondition
+public import P.EffectiveVojtaInequality.IteratedDerivatives.ComapSubmoduleIdentity
+
+@[expose] public section
+
+namespace Arithmetic.V.UltrafilterLogDerivatives.SubmoduleMatrixFrameData
+
+open Arithmetic.V.UltrafilterLogDerivatives.ContinuousDifferentiableAtCondition Arithmetic.V.UltrafilterLogDerivatives.PlaceDeterminants in
+theorem dualHaveIPrime : DerivationLamCondition :=
+  cardMembershipCommuting dualInProof_4 finrankFinrankPos_2 (existsIsTranscendenceBasisSuperset DerivationCharZeroTheory.intermediateFieldAdjoin).1 haveIPrime
+    (valuesExpansion dualInProof_4 haveIPrime (existsIsTranscendenceBasisSuperset DerivationCharZeroTheory.intermediateFieldAdjoin).1) (liftCondition_41 dualInProof_4 haveIPrime)
+    hspanSubmodule_3 algebraMapHy detInProof arithmeticInProof_194 expansionVertical expansionRBound
+    liftCondition_51 valuesSum liftCondition_53 valuesLeading liftCondition_49
+
+end Arithmetic.V.UltrafilterLogDerivatives.SubmoduleMatrixFrameData

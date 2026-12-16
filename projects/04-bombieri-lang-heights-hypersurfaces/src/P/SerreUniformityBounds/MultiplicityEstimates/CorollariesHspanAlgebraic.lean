@@ -1,0 +1,23 @@
+module
+public import P.SerreUniformityBounds.MultiplicityEstimates.Corollaries
+public import P.SerreUniformityBounds.MultiplicityEstimates.HsurjIsConnected
+public import P.SerreUniformityBounds.MultiplicityEstimates.LatticePeriodPair
+public import P.SerreUniformityBounds.MultiplicityEstimates.PeriodPairLattice
+public import P.SerreUniformityBounds.MultiplicityEstimates.ZeroAddAddZero
+public import P.SerreUniformityBounds.MultiplicityEstimates.WeierstrassCurveIntermediateField
+public import P.SerreUniformityBounds.MultiplicityEstimates.ExistsLift
+public import P.SerreUniformityBounds.MultiplicityEstimates.HspanAlgebraic
+public import P.SerreUniformityBounds.MultiplicityEstimates.AlgebraicXPowSubCNeZero
+public import P.SerreUniformityBounds.MultiplicityEstimates.IsAlgClosedAlgebraic
+
+@[expose] public section
+
+namespace Corollaries.EllipticTranscendence
+
+open ToAffinePointTheory in
+theorem corollariesHspanAlgebraic : CorollariesCondition_92 :=
+  corollariesInProof_220 hsurjIsConnected periodPairPeriodPair_2 periodPairLattice
+    zeroAddAddZero twoLeEqOrLt neZeroOut_2
+    hspanAlgebraic algebraicXPowSubCNeZero isAlgClosedAlgebraic
+
+end Corollaries.EllipticTranscendence

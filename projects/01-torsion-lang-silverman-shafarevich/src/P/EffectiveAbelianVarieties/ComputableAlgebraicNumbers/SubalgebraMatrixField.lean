@@ -1,0 +1,13 @@
+import P.EffectiveAbelianVarieties.ComputableAlgebraicNumbers.ComputablePredGt
+import P.EffectiveAbelianVarieties.ComputableAlgebraicNumbers.AlgebraicNumbersIffSubmodule
+import P.EffectiveAbelianVarieties.ComputableAlgebraicNumbers.ComputablePredDistinct
+import P.EffectiveAbelianVarieties.ComputableAlgebraicNumbers.GetDIdentity
+
+namespace ExplicitAbelianVarieties
+
+theorem subalgebraMatrixField [Primcodable GaloisIsCommMonObjOfIsProperOfTheory.AlgebraicNumbers] (field : ComputableAlgebraicNumbersCondition) : PrimcodableAlgebraicNumbersTableData :=
+  have : ComputableAlgebraicNumbers.affineHeightIdeal.PrimcodableAlgebraicNumbersClass := ⟨field.1, field.2⟩
+  ⟨computablePredDistinct, computablePredGt_11, getDIdentity_2 computablePredGt_11 field,
+    ComputableAlgebraicNumbers.AndIffRightOfImpDecideEqTrueEqTheory.computablePredGtGen ComputableAlgebraicNumbers.matrixIdentityAlgebraicNumbers, computablePredGtSpan, algebraicNumbersIffSubmodule⟩
+
+end ExplicitAbelianVarieties

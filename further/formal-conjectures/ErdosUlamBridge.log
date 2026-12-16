@@ -1,0 +1,20 @@
+def FC.ErdosUlamProblem.erdos_ulam_problem_statement : Prop :=
+∃ S, Dense S ∧ FC.ErdosUlamProblem.PairwiseRationalDistances S
+def FC.ErdosUlamProblem.solymosi_de_zeeuw_statement : Prop :=
+∀ (S : Set (EuclideanSpace ℝ (Fin 2))),
+  FC.ErdosUlamProblem.PairwiseRationalDistances S →
+    ((∃ a b, a ≠ b ∧ {x | x ∈ S ∧ ∃ t, x = a + t • (b - a)}.Infinite) ∨
+        ∃ c ρ, 0 < ρ ∧ {x | x ∈ S ∧ dist x c = ρ}.Infinite) →
+      (∃ a b, a ≠ b ∧ {x | x ∈ S ∧ ¬∃ t, x = a + t • (b - a)}.Finite) ∨ ∃ c ρ, 0 < ρ ∧ {x | x ∈ S ∧ dist x c ≠ ρ}.Finite
+'ErdosUlamBridge.fc_not_erdos_ulam_of_alpoge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosUlamBridge.fc_solymosi_de_zeeuw_of_alpoge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosUlamBridge.fc_not_erdos_ulam_of_alpoge_variant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosUlamBridge.fc_solymosi_de_zeeuw_of_alpoge_variant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosUlamBridge.fc_not_erdos_ulam_of_alpoge_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosUlamBridge.fc_solymosi_de_zeeuw_of_alpoge_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosUlamBridge.fc_not_erdos_ulam_of_alpoge_near_variant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosUlamBridge.fc_solymosi_de_zeeuw_of_alpoge_near_variant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosUlamBridge.fc_not_erdos_ulam_of_alpoge_generalPosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosUlamBridge.fc_not_erdos_ulam_of_alpoge_generalPosition_variant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

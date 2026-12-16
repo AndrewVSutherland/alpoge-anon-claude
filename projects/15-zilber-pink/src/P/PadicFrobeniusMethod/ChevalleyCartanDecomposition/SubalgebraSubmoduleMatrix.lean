@@ -1,0 +1,15 @@
+import P.PadicFrobeniusMethod.WeightSupportedMatrices.MonotoneMapIsLocalHom
+import P.PadicFrobeniusMethod.ChevalleyCartanDecomposition.ExistsLeNatAbs
+import P.PadicFrobeniusMethod.ChevalleyCartanDecomposition.ForAllDataValuationSubringCondition
+import P.PadicFrobeniusMethod.ChevalleyCartanDecomposition.FactorialBoundLeRfl
+set_option autoImplicit false
+noncomputable section
+namespace PureShimura.ChevalleyGroups.Decompositions
+
+theorem aevalIffImp : LieSubmonoidCondition := inlInrAddBound containsSpecialLinear_3
+theorem subalgebraSubmoduleMatrix_2 : ForAllDataValuationSubringCondition_4 := factorialBoundHaveI containsSpecialLinear_3
+theorem subalgebraSubmoduleMatrix_4 : ForAllDataValuationSubringCondition_3 := factorialBoundHaveI_2 containsSpecialLinear_3
+theorem inrSummableExpSummable : BinaryPolynomialTopCondition := submonoidValuePos subalgebraSubmoduleMatrix_4
+theorem subalgebraSubmoduleMatrix_5 : SubringAddSubgroupCondition := factorialBoundLeRfl containsSpecialLinear_3
+
+end PureShimura.ChevalleyGroups.Decompositions

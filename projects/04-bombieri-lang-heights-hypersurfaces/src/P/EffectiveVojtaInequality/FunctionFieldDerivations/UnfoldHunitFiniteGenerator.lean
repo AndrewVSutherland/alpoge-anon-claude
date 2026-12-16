@@ -1,0 +1,23 @@
+module
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.IntermediateFieldAdjoin
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.IntermediateField
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.MvPolynomial
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.PolynomialMvPolynomialCondition
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.MvPolynomialAeval
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.MvPolynomialAeval2
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.IntermediateField2
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.Matrix
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.AlgebraicIndependentElim
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.Arithmetic3
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.FiniteGenerator
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.ModelGate
+
+@[expose] public section
+
+namespace Arithmetic.V.MvPolynomialPolynomialRootClsData
+
+theorem unfoldHunitFiniteGenerator : ArgCondition_4 :=
+  gateModel intermediateFieldAdjoin_12 intermediateFieldAdjoin_33 unfoldMvPolynomial unfoldHunit mvPolynomialAeval_6
+    mvPolynomialAeval_49 mvPolynomialEval_32 leRflMatrix algebraicIndependentElim_3 matrixZeroMul_2 finiteGenerator modelGate
+
+end Arithmetic.V.MvPolynomialPolynomialRootClsData

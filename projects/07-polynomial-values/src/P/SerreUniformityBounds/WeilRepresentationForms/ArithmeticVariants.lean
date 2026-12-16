@@ -1,0 +1,19 @@
+module
+public import P.SerreUniformityBounds.WeilRepresentationForms.CorollariesCondition
+import P.SerreUniformityBounds.WeilRepresentationForms.ModularForm2
+import P.SerreUniformityBounds.WeilRepresentationForms.NeZeroOut
+import P.SerreUniformityBounds.WeilRepresentationForms.DivNatCastImDivPos
+import P.SerreUniformityBounds.WeilRepresentationForms.ZModEisensteinSeries
+import P.SerreUniformityBounds.WeilRepresentationForms.UnfoldMatrix
+import P.SerreUniformityBounds.WeilRepresentationForms.EisSummand
+
+@[expose] public section
+
+namespace Corollaries
+
+theorem arithmeticVariants_8 : PrimeZModCondition_11 :=
+  Arithmetic.Variants.ModularFormHeights.eisSummandInProof Arithmetic.Variants.ModularFormHeights.hkPowNeZero
+    (Arithmetic.Variants.ModularFormHeights.zModEisensteinSeries Arithmetic.Variants.ModularFormHeights.neZeroOut_3 Arithmetic.Variants.ModularFormHeights.outPrime_15)
+    Arithmetic.Variants.ModularFormHeights.unfoldMatrix_3
+
+end Corollaries

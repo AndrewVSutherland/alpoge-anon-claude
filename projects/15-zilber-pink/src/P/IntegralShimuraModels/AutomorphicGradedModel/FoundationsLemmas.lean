@@ -1,0 +1,5 @@
+import P.IntegralShimuraModels.AutomorphicGradedModel.SubgroupZModModelCondition
+import P.IntegralShimuraModels.AutomorphicGradedModel.SubmoduleSystem
+
+set_option autoImplicit false
+theorem PureShimura.IntegralAffineCharts.R.lieInProof_23 (ex : PureShimura.LieSubmoduleSubmoduleCondition_2.ValuationSubringPrimeCondition_2) : PureShimura.IntegralAffineCharts.SubmoduleConditionIdealCondition := PureShimura.IntegralAffineCharts.R.isRegularPos ex

@@ -1,0 +1,14 @@
+import Mathlib
+import P.EllipticTranscendence.PeriodLattices.NatDegreeNeEval
+import P.EllipticTranscendence.ModularGroupAction.IndepCondition2
+import P.EllipticTranscendence.PeriodLattices.AevalTower
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace JInvariantUnlikelyIntersections.E
+
+theorem indepCondition_2 : JInvariantUnlikelyIntersections.E.AlgebraicNumbersCondition :=
+  JInvariantUnlikelyIntersections.E.hyNPos_9 JInvariantUnlikelyIntersections.I.indepCondition_3 JInvariantUnlikelyIntersections.E.ringHomKer_3
+
+end JInvariantUnlikelyIntersections.E

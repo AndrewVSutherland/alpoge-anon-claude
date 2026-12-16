@@ -1,0 +1,7 @@
+import P.ShafarevichVarieties.AlternantForms.DeriveConstantRatioFlowData
+import P.ShafarevichVarieties.AlternantForms.NotMemMonoAlgHomC
+
+set_option autoImplicit false
+namespace ProjectiveVarieties
+theorem allProjectiveVarieties : AevalCondition_4 := B2Impl.all
+end ProjectiveVarieties

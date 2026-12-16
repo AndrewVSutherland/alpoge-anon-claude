@@ -1,0 +1,16 @@
+import Mathlib
+import P.EllipticTranscendence.IsogenyEstimates.AlgebraicClosureCore
+import P.EllipticTranscendence.IsogenyEstimates.TwoTorsionPolynomial
+import P.EllipticTranscendence.IsogenyEstimates.AddValuationWithTop3
+import P.EllipticTranscendence.IsogenyEstimates.AbsNorm
+import P.EllipticTranscendence.IsogenyEstimates.AbsLogHeightMulHeightBound
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace IsogenyEstimates.F
+
+theorem hscalarInProof : IsogenyEstimates.F.hscalarImpl :=
+  IsogenyEstimates.F.hscalarInProof_6 IsogenyEstimates.F.twoTorsionPolynomialInProof IsogenyEstimates.G.mapNeZeroInjective IsogenyEstimates.G.absNormInProof IsogenyEstimates.G.isIntegralFiniteDimensional
+
+end IsogenyEstimates.F

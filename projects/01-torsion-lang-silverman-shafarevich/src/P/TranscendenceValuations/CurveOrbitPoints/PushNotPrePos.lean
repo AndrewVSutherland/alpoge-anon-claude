@@ -1,0 +1,35 @@
+import P.TranscendenceValuations.CurveOrbitPoints.PowLogLeSelfSuccMul
+import P.TranscendenceValuations.CurveOrbitPoints.GermEventuallyAll
+import P.TranscendenceValuations.CurveOrbitPoints.PrePos
+import P.TranscendenceValuations.CurveOrbitPoints.EventuallyImp
+import P.TranscendenceValuations.CurveOrbitPoints.OfFnEqX
+import P.TranscendenceValuations.CurveOrbitPoints.ComapIffValuation
+import P.TranscendenceValuations.CurveOrbitPoints.AevalDistinctTwo
+import P.TranscendenceValuations.CurveOrbitPoints.AevalDistinctPolynomialIdentity
+import P.TranscendenceValuations.CurveOrbitPoints.DPosPull
+import P.TranscendenceValuations.CurveOrbitPoints.FilterEqOne
+import P.TranscendenceValuations.CurveOrbitPoints.IsTranscendenceBasisIs
+import P.TranscendenceValuations.CurveOrbitPoints.BaseRoot
+import P.TranscendenceValuations.CurveOrbitPoints.LIdentity
+import P.TranscendenceValuations.CurveOrbitPoints.FoundationsLemmas
+import P.TranscendenceValuations.CurveOrbitPoints.PullToRingHom
+import P.TranscendenceValuations.CurveOrbitPoints.AevalBindEvalEqProdRoots
+import P.TranscendenceValuations.CurveOrbitPoints.TransitionMap
+import P.TranscendenceValuations.CurveOrbitPoints.ManyOpt
+import P.TranscendenceValuations.CurveOrbitPoints.AevalDistinctBothMono
+import P.TranscendenceValuations.CurveOrbitPoints.ZModIff
+import P.TranscendenceValuations.CurveOrbitPoints.HaveICharZeroOfInjectiveAlgebraMap
+set_option autoImplicit false
+
+namespace ProjectiveDynamics.CurveOrbitUltraproduct
+open FramePlaceDimDimData W
+
+theorem pushNotPrePos : BindCondition_3 := fun hvImpl pp =>
+  have bijectiveIdentity := matrixAdjoinIff pullToRingHom_2 matroidInProof
+  pushNotInProof_21 subInProof haveIAlgebraMap (prePos pp) (eventuallyImp pullToRingHom_2 neZeroIffMvPolynomial_2 matrixIdentityMemRangeMapIffCoeffs T.aevalMemSubmodule_2) (aevalDistinctDense aevalDistinct_2 (prePos pp))
+    (U.aevalDistinctTwo pullToRingHom_2 aevalDistinct_2 (IsRelPrimeEncardCondition.aevalDistinctBothMono hvImpl aevalDistinct_2)) (U.aevalDistinctPolynomialIdentity aevalDistinct_2)
+    (dPos_2 (lIdentity_14 pullToRingHom_2 conclusionInProof_9) (zModIff pullToRingHom_2 neZeroIffMvPolynomial_2) (isRelPrimePull pullToRingHom_2 (analyticAtAlgebraicIndependent pullToRingHom_2)) (dvdRflPull pullToRingHom_2)
+      (logEvalIff_2 pullToRingHom_2 haveICharZeroOfInjectiveAlgebraMap (analyticAtAlgebraicIndependent pullToRingHom_2)))
+    (genMembership_3 aevalDistinct_2) (isTranscendenceBasisIs pullToRingHom_2 aevalDistinct_2 bijectiveIdentity adjoinIffElim) (CharZeroSubmoduleCondition.baseRoot pullToRingHom_2 aevalDistinct_2 bijectiveIdentity (matrixElim_11 pullToRingHom_2 adjoinIffElim) haveICharZeroOfInjectiveAlgebraMap_2 analyticAtMvPolynomial)
+
+end ProjectiveDynamics.CurveOrbitUltraproduct

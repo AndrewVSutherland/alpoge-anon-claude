@@ -1,0 +1,9 @@
+import P.ArtinLFunctions.ArtinHolomorphy.RegularizedArtinHolomorphy
+import P.ArtinLFunctions.GaloisRepresentations.AnalyticOrderAtToNat
+
+namespace ArtinLSeries.artinLSeries_84
+
+theorem artinLSeriesClosed : NumberFieldIsGaloisCondition_39 :=
+  RepresentationInvariantsTheory.analyticOrderAtToNat ArtinLSeries.Unconditional.regularizedArtinHolomorphy
+
+end ArtinLSeries.artinLSeries_84

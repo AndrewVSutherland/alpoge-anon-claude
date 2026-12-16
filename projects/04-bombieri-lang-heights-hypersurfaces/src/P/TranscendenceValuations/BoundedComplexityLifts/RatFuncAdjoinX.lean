@@ -1,0 +1,14 @@
+import P.TranscendenceValuations.BoundedComplexityLifts.Grp
+import P.TranscendenceValuations.MordellLangCurves.ValuationSubringIdealCondition
+import P.TranscendenceValuations.MordellLangCurves.IsAlgClosedCharZeroCondition
+import P.TranscendenceValuations.MordellLangCurves.MvPolynomial
+set_option autoImplicit false
+open Filter IntermediateField FunctionFieldHeights GrpAlgebraicClosureTheory
+open scoped ENNReal Classical
+noncomputable section
+namespace EquationIffNonsingularOfEventuallyTheory
+abbrev F : Type := RatFunc AlgebraicNumbersImpl
+instance : IrreducibleSubmoduleCondition AlgebraicNumbersImpl F := finiteOfFinrankEqSuccIntermediate RatFunc.transcendental_X RatFunc.adjoin_X
+section
+end
+end EquationIffNonsingularOfEventuallyTheory

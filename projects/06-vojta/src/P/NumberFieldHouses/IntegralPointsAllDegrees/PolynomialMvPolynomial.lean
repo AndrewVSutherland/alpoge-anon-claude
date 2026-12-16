@@ -1,0 +1,9 @@
+import P.NumberFieldHouses.IntegralPointsAllDegrees.MatrixLog
+import P.NumberFieldHouses.IntegralPointsAllDegrees.ResidueFieldHC
+import P.NumberFieldHouses.HomogeneousProjections.SubmoduleMono
+
+namespace Arithmetic.IntegralPoints.AllDegrees
+
+theorem polynomialMvPolynomial_14 : PolyIsHomogeneousCondition := matrixLog_10 residueFieldHC submoduleMono_2
+
+end Arithmetic.IntegralPoints.AllDegrees

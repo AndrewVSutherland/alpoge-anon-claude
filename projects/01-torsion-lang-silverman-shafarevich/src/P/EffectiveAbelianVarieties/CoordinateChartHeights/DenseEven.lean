@@ -1,0 +1,9 @@
+import P.EffectiveAbelianVarieties.CoordinateChartHeights.RightNeZeroOfMulCastNeZero
+import P.EffectiveAbelianVarieties.TraceHeightBounds.DenseEven
+import P.EffectiveAbelianVarieties.CoordinateChartHeights.Default
+
+namespace ExplicitAbelianVarieties
+
+theorem denseEven_2 : NumberFieldAlgebraicNumbersCondition_16 ∧ NumberFieldRingHomCondition ∧ NumberFieldRingHomCondition_3 := ⟨rightNeZeroOfMulCastNeZero, denseEven, defaultInProof⟩
+
+end ExplicitAbelianVarieties

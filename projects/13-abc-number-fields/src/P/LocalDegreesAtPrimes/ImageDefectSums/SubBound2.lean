@@ -1,0 +1,15 @@
+import P.LocalDegreesAtPrimes.ImageDefectSums.SubCondition
+import P.LocalDegreesAtPrimes.ImageDefectSums.FinSummable
+import P.LocalDegreesAtPrimes.ImageDefectSums.HSClosed
+import P.LocalDegreesAtPrimes.ImageDefectSums.ValueNonnegSummable
+import P.LocalDegreesAtPrimes.ImageDefectSums.HnPolynomialLog
+import P.LocalDegreesAtPrimes.ImageDefectSums.SubBound
+
+namespace Arithmetic.AllDegreesForm.GaussianGeometryEstimates.SummableNeTopOfTsumNeTopTheory
+
+theorem finSummableHSClosed : PrimesSubCondition_3 :=
+  valueNonnegSummable subCondition_2 finSummable hSClosed
+
+theorem subBound_26 : PrimesIntegralIdentityCondition_3 := subBound_19 supportMonomialNatAbs
+
+end Arithmetic.AllDegreesForm.GaussianGeometryEstimates.SummableNeTopOfTsumNeTopTheory

@@ -1,0 +1,8 @@
+import P.EffectiveAbelianVarieties.AlgebraicNumberEmbeddings.ExistsSubmonoidIsLocalization
+
+namespace AlgebraicNumberSetting
+
+theorem conclusionInProof_4 : NumberFieldPrimeCondition_15 := by
+  exact MulLeProductMapTheory.existsSubmonoidIsLocalization
+
+end AlgebraicNumberSetting

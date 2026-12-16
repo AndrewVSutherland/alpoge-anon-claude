@@ -1,0 +1,21 @@
+import Mathlib
+import P.EllipticTranscendence.IsogenyEstimates.RatFuncToAffine2
+import P.EllipticTranscendence.IsogenyEstimates.MulLtOneRatFunc
+import P.EllipticTranscendence.IsogenyEstimates.Term
+import P.EllipticTranscendence.IsogenyEstimates.NatDegreeCoeffCondition
+import P.EllipticTranscendence.IsogenyEstimates.SubmoduleSubNeZero
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace IsogenyEstimates.V
+
+theorem linearCombinationInProof_2 : IsogenyEstimates.V.ContainsSpecialLinearCardCondition_6 := IsogenyEstimates.V.DegreeNeBotDegreeXSubCTheory.linearCombinationInProof IsogenyEstimates.V.submoduleSubEqZero
+
+theorem maxSynthPendingDepthInProof_16 : IsogenyEstimates.V.SubmoduleCharZeroCondition_11 := IsogenyEstimates.V.DegreeNeBotDegreeXSubCTheory.linearCombinationSubNeZero IsogenyEstimates.V.submoduleSubEqZero
+
+theorem submoduleMonic_2 : IsogenyEstimates.V.ContainsSpecialLinearCardCondition_9 := IsogenyEstimates.V.DegreeNeBotDegreeXSubCTheory.submoduleElimGt IsogenyEstimates.V.submoduleToFinset_2 IsogenyEstimates.V.submoduleSubEqZero IsogenyEstimates.V.submoduleMonic
+
+theorem submoduleHcardLinearCombination : IsogenyEstimates.V.SubmoduleCharZeroCondition_19 := IsogenyEstimates.V.RatFuncAlgebraMapNeZeroTheory.submoduleSubNeZero IsogenyEstimates.V.submoduleHcard linearCombinationInProof_2
+
+end IsogenyEstimates.V

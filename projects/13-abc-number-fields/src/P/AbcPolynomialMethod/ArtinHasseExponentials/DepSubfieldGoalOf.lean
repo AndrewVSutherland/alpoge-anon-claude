@@ -1,0 +1,22 @@
+import P.AbcPolynomialMethod.ArtinHasseExponentials.DepDepIdentity
+import P.AbcPolynomialMethod.ArtinHasseExponentials.DepUnfold
+import P.AbcPolynomialMethod.ArtinHasseExponentials.DepMapProd2
+import P.AbcPolynomialMethod.ArtinHasseExponentials.DepSubsingletonOrNontrivial
+import P.AbcPolynomialMethod.ArtinHasseExponentials.DepOut
+import P.AbcPolynomialMethod.ArtinHasseExponentials.GoalOf
+import P.AbcPolynomialMethod.ArtinHasseExponentials.DepHcoeff
+import P.AbcPolynomialMethod.ArtinHasseExponentials.DepElimInr
+import P.AbcPolynomialMethod.ArtinHasseExponentials.DepRange
+import P.AbcPolynomialMethod.ArtinHasseExponentials.DepMapProd
+import P.AbcPolynomialMethod.ArtinHasseExponentials.ElimValueValue
+import P.AbcPolynomialMethod.ArtinHasseExponentials.DepHcoeff2
+import P.AbcPolynomialMethod.ArtinHasseExponentials.DepSubfield
+
+namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepWittVectorTheory_2
+open Arithmetic.AllDegreesForm
+
+theorem depSubfieldGoalOf : PrimeDepCondition_14 :=
+  depSubfield_9 (goal_of (depOut_3 (depSubsingletonOrNontrivial depDepIdentity_4)) depUnfold_2 depMapProd)
+    (depHcoeff (depHcoeff_2 depDepIdentity_4) depElimInr_3 depRange (depMapProd_2 depDepIdentity_4) (elimValueValue depDepIdentity_4))
+
+end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepWittVectorTheory_2

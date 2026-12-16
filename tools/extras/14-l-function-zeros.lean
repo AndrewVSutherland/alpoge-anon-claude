@@ -1,0 +1,11 @@
+import P.ArtinLFunctions.ArtinHolomorphy.ArtinHolomorphy
+import P.ArtinLFunctions.ArtinHolomorphy.RegularizedArtinHolomorphy
+
+#check @ArtinLSeries.ArithmeticCondition_6.regularizedArtinGRH
+#print axioms ArtinLSeries.ArithmeticCondition_6.regularizedArtinGRH
+#check @ArtinLSeries.ArithmeticCondition_6.regularizedArtinHolomorphy
+#print axioms ArtinLSeries.ArithmeticCondition_6.regularizedArtinHolomorphy
+#check @ArtinLSeries.Unconditional.regularizedArtinGRH
+#print axioms ArtinLSeries.Unconditional.regularizedArtinGRH
+#check @ArtinLSeries.Unconditional.regularizedArtinHolomorphy
+#print axioms ArtinLSeries.Unconditional.regularizedArtinHolomorphy

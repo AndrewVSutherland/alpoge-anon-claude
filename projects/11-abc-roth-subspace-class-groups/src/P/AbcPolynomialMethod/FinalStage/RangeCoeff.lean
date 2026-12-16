@@ -1,0 +1,53 @@
+import P.AbcPolynomialMethod.FinalStage.HyPowerSeries
+import P.AbcPolynomialMethod.FinalStage.FactorialBoundFactorial
+import P.AbcPolynomialMethod.FinalStage.Multiset
+import P.AbcPolynomialMethod.FinalStage.MatrixIsLowerTriangular
+import P.AbcPolynomialMethod.FinalStage.ExistsLift
+import P.AbcPolynomialMethod.FinalStage.PowerSeriesCoeff
+import P.AbcPolynomialMethod.FinalStage.HunitOrder
+import P.AbcPolynomialMethod.FinalStage.SubNeZeroPos
+import P.AbcPolynomialMethod.FinalStage.HasseDerivEval
+import P.AbcPolynomialMethod.FinalStage.MaxLeMaxLeRfl
+import P.AbcPolynomialMethod.FinalStage.PosMulNeZero
+import P.AbcPolynomialMethod.FinalStage.RangeHGdef
+import P.AbcPolynomialMethod.FinalStage.MaxFactorial
+import P.AbcPolynomialMethod.FinalStage.HunitPowerSeries
+import P.AbcPolynomialMethod.FinalStage.PosPowerSeries
+import P.AbcPolynomialMethod.FinalStage.PowerSeriesDualNumber
+import P.AbcPolynomialMethod.FinalStage.AbsoluteValue
+import P.AbcPolynomialMethod.FinalStage.FIdentity
+import P.AbcPolynomialMethod.FinalStage.PowerSeriesDualNumber2
+import P.AbcPolynomialMethod.FinalStage.HrowsMatrix
+import P.AbcPolynomialMethod.FinalStage.ArithmeticOne
+import P.AbcPolynomialMethod.FinalStage.MatrixDetMul
+import P.AbcPolynomialMethod.FinalStage.ValuationIdentityEquiv
+import P.AbcPolynomialMethod.FinalStage.HtermEquiv
+import P.AbcPolynomialMethod.FinalStage.AbsoluteValue2
+import P.AbcPolynomialMethod.FinalStage.HrowsValuationIdentity
+import P.AbcPolynomialMethod.FinalStage.PrimePadicValNat
+import P.AbcPolynomialMethod.FinalStage.MapNeZeroSubNeZero2
+import P.AbcPolynomialMethod.FinalStage.MapNeZeroSubNeZero
+import P.AbcPolynomialMethod.FinalStage.AlgebraicClosureIsAlgClosed
+import P.AbcPolynomialMethod.FinalStage.FinrankPosFintypeCardLeFinran
+import P.AbcPolynomialMethod.FinalStage.MvPolynomialFactorial
+import P.AbcPolynomialMethod.FinalStage.ToRingHomToAlgebra
+import P.AbcPolynomialMethod.FinalStage.FinrankFinrankPos
+import P.AbcPolynomialMethod.FinalStage.FinrankCastPos
+
+section
+
+namespace ExplicitBounds.NumberFieldAbc.SymbolBound
+open NumberFieldAbc.FinalStage NumberFieldAbc.primeAlgebraicNumbers
+
+theorem rangeCoeff_2 : MvPolynomialEffectiveFormCondition :=
+  rootsInProof_3 hyPowerSeries factorialBoundFactorial hcritDerivative matrixIsLowerTriangular powerSeries_10
+    (boundMax powerSeriesCoeff_2 hunitOrder subNeZeroPos hasseDerivEval maxLeMaxLeRfl posMulNeZero
+      rangeHGdef maxFactorial_4 hunitPowerSeries posPowerSeries)
+    lmulCharpolyPowerSeries (fIdentityArithmetic isNontrivialInProof fIdentity_16) algebraicClosureArithmetic hrowsMatrix
+    (linearPlace ⟨arithmeticOne_5, matrixDetMul, valuationIdentityEquiv, htermEquiv, oneLtFinrankPos, hrowsValuationIdentity,
+      primePadicValNat, mapNeZeroSubNeZero_2, mapNeZeroSubNeZero, algebraicClosureIsAlgClosed,
+      finrankPosFintypeCardLeFinran⟩ SharpInequalityReduction.normNormNeZeroIff_2 SharpInequalityReduction.toRingHomToAlgebra SharpInequalityReduction.finrankFinrankPos_22
+          SharpInequalityReduction.finrankCastPos_4)
+    mvPolynomialFactorial
+
+end ExplicitBounds.NumberFieldAbc.SymbolBound

@@ -1,0 +1,25 @@
+import P.ArithmeticMiyaokaYau.FinitePlaceHeights.Arithmetic
+import P.ArithmeticMiyaokaYau.FinitePlaceHeights.SubBound
+import P.ArithmeticMiyaokaYau.FinitePlaceHeights.ToFunMapOne
+import P.ArithmeticMiyaokaYau.FinitePlaceHeights.DifferentIdealMaximalIdeal
+import P.ArithmeticMiyaokaYau.FinitePlaceHeights.AbsoluteValue2
+import P.ArithmeticMiyaokaYau.FinitePlaceHeights.MaximalIdealMkFinitePlace
+import P.ArithmeticMiyaokaYau.FinitePlaceHeights.IdealMvPowerSeries
+import P.ArithmeticMiyaokaYau.FinitePlaceHeights.ValueNonneg
+import P.ArithmeticMiyaokaYau.FinitePlaceHeights.AlgebraMapToRatAlgHom
+import P.ArithmeticMiyaokaYau.FinitePlaceHeights.FinInf
+import P.ArithmeticMiyaokaYau.FinitePlaceHeights.InfinitePlaceSumFiberwise
+import P.ArithmeticMiyaokaYau.FinitePlaceHeights.FinitePlaceLog
+import P.ArithmeticMiyaokaYau.FinitePlaceHeights.Tower
+import P.ArithmeticMiyaokaYau.FinitePlaceHeights.KeyFinitePlace
+import P.ArithmeticMiyaokaYau.FinitePlaceHeights.AsIdealAbsoluteValue
+import P.ArithmeticMiyaokaYau.FinitePlaceHeights.AbsoluteValue
+import P.ArithmeticMiyaokaYau.FinitePlaceHeights.AppIdentityIsIntegral
+
+namespace Arithmetic.Parshin.PluricanonicalDegree
+
+theorem haveIPrime : NumberFieldPlaceCondition :=
+  arithmeticInProof_223 infinitePlaceEmbeddingIdentity closedSubmodule inrDecode towerIsAlgebraic mulSumSimpRw arithmeticCondition_41 toAlgebraOfAlgebraMapEq_4 algebraMapToRatAlgHom finInf_7
+    valueNonneg_176 keyFinitePlace differentIdealDifferentIdealNeBot_3 appIdentityIsIntegral subBound_28 finitePlaceLog_6 flatCondition_2
+
+end Arithmetic.Parshin.PluricanonicalDegree

@@ -1,0 +1,14 @@
+module
+public import P.FaltingsHeightBounds.GoodReduction.HformIntermediateField
+public import P.FaltingsHeightBounds.GoodReduction.NeronGoodReduction
+public import P.FaltingsHeightBounds.GoodReduction.IntermediateField2
+
+@[expose] public section
+
+noncomputable section
+namespace Arithmetic.AbelianHeights.Neron
+
+public theorem intermediateFieldInProof_54 : LogConditionCondition_5 :=
+  NumberFieldMvPolynomialCondition_4.hformIntermediateField NumberFieldMvPolynomialCondition_4.neronGoodReduction NumberFieldMvPolynomialCondition_4.intermediateFieldInProof_81
+
+end Arithmetic.AbelianHeights.Neron

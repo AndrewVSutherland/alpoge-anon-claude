@@ -1,0 +1,20 @@
+module
+public import P.EffectiveFunctionFields.PrimitiveElementModels.LiftCondition3Clear
+public import P.EffectiveFunctionFields.PrimitiveElementModels.HgoodLevelElimInjective
+public import P.EffectiveFunctionFields.PrimitiveElementModels.DomainGtForm
+public import P.EffectiveFunctionFields.PrimitiveElementModels.HcardHT
+public import P.EffectiveFunctionFields.PrimitiveElementModels.GenToSubalgebra
+public import P.EffectiveFunctionFields.PrimitiveElementModels.PolynomialDerivative
+public import P.EffectiveFunctionFields.PrimitiveElementModels.OfDigitsFin
+public import P.EffectiveFunctionFields.PrimitiveElementModels.Change
+public import P.EffectiveFunctionFields.PrimitiveElementModels.MvPolynomialPolynomial
+
+namespace Arithmetic.AbelianHeights.ThetaNullHeight
+open ValuationConditionArithmetic ValuationConditionArithmetic_2
+
+public theorem liftCondition_164 : LiftCondition_3 :=
+  LiftCondition_3.hcardValuationCondition_2 LiftCondition_3.hgoodLevelElimInjective (hcardEqn expBound
+    (hcardHT ofDigitsFin_2 genToSubalgebra polynomialDerivative_5) encodeBound inverse)
+    homogeneousNeZero sizeValue
+
+end Arithmetic.AbelianHeights.ThetaNullHeight

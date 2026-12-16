@@ -1,0 +1,2 @@
+module
+public import P.DiophantineApplications.AbcStatementSettings.CorollariesCondition

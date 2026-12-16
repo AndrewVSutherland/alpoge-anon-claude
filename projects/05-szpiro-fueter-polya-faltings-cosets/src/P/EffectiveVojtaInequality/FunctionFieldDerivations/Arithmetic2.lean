@@ -1,0 +1,27 @@
+module
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.Arithmetic
+public import P.EffectiveVojtaInequality.UltrafilterFrames.MvPolynomialAeval
+public import P.EffectiveVojtaInequality.UltrafilterFrames.IntermediateField
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.HunitNotLt
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.FiniteDimensionalIffFg
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.Derivation
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.DualLoc
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.SumSmulDerivationApply
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.MatrixElim
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.Derivation2
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.NatDegreeMvPolynomial
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.MinorContraction
+
+@[expose] public section
+
+namespace Arithmetic.V.DerivationCharZeroTheory
+
+theorem framesPlaceInjectiveAeval : CharZeroIntermediateFieldCondition_47 :=
+  framesPlace mvPolynomialAeval intermediateFieldAdjoin hunitNotLt finiteDimensionalIffFg injectiveAeval matrixElim_2 natDegreeMvPolynomial
+    dualLoc placeMatrix dualExistsIsTranscendenceBasis minorContraction
+
+theorem dualCondition : DualCondition_2 := dualCondition_3 mvPolynomialAeval
+
+theorem arithmeticInProof_78 : Arithmetic.V.CharZeroIntermediateFieldCondition_11 := arithmeticInProof_201 framesPlaceInjectiveAeval
+
+end Arithmetic.V.DerivationCharZeroTheory

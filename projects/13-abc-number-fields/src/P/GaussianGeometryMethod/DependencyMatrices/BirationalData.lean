@@ -1,0 +1,31 @@
+import P.GaussianGeometryMethod.UltralimitSequences.DepLaws
+import P.GaussianGeometryMethod.UltralimitSequences.AffineHeight
+import P.AbcPolynomialMethod.AtomRules.RelativeInequalityAt
+import P.GaussianGeometryMethod.RandomIntegerVariables.SubmoduleConditionZSubmodule
+import P.ResidueGeometry.PrimeErrorTerms.PrimesErr
+import P.GaussianGeometryMethod.UltralimitSequences.HeightTransfer
+import P.GaussianGeometryEstimates.ShearFamilies.ArithmeticCondition2
+import P.LocalDegreesAtPrimes.LipschitzStepBounds.LieSubringCondition
+import P.GaussianGeometryMethod.UltralimitSequences.SubmoduleConditionCondition
+import P.LocalDegreesAtPrimes.LipschitzStepBounds.PostCarrier
+import P.AbcPolynomialMethod.AtomRules.ArithmeticCondition
+
+open scoped NNReal BigOperators
+noncomputable section
+namespace Arithmetic.E.RuleSystemTransfer
+open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction Arithmetic.E.InlCondition Arithmetic.E.ValuationSubringMvPolynomial
+open Arithmetic.G (FamElimInrDepNilData matrixInProof_2)
+
+structure VarRepInlConditionLiouvilleData : Prop where
+  var : SubmoduleConditionZSubmodule
+  leAddRightGood : MaxConditionCardConditionCondition
+  rep : InlCondition.HeightTransferSubmoduleCondition
+  arithmeticArithmeticFilter : InlCondition.ArithmeticInlConditionCondition_2
+  fib : PminBigOperatorsTheory.SubmoduleConditionCondition
+  arithmeticInProof_71 : PminBigOperatorsTheory.ArithmeticCondition_74
+  steps : BoundCondition.LieSubringCondition_2
+  cardBound : UnivFilterCondition.SubmoduleConditionCondition_2
+  exact : ValuationSubringMvPolynomial.PostCarrier
+  uniformMordellCountSharpEqRoot : AtomRulesTheory.ArithmeticOrderReductionHypotheses_2
+
+end Arithmetic.E.RuleSystemTransfer

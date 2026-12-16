@@ -1,0 +1,27 @@
+import P.AbcPolynomialMethod.AuxiliaryBinaryForms.MatrixIdentity
+import P.AbcPolynomialMethod.AuxiliaryBinaryForms.ValuationIdentity
+import P.AbcPolynomialMethod.AuxiliaryBinaryForms.TailENNReal
+import P.AbcPolynomialMethod.AuxiliaryBinaryForms.HZtopMatrixIdentity
+import P.AbcPolynomialMethod.AuxiliaryBinaryForms.LogLogPos
+import P.AbcPolynomialMethod.AuxiliaryBinaryForms.ElimInrFinsupp
+import P.AbcPolynomialMethod.AuxiliaryBinaryForms.ChartMonomialMulBound
+import P.AbcPolynomialMethod.AuxiliaryBinaryForms.Coord
+import P.AbcPolynomialMethod.AuxiliaryBinaryForms.DiteTrueWittVector
+import P.AbcPolynomialMethod.AuxiliaryBinaryForms.MapDvdMapPow
+import P.AbcPolynomialMethod.AuxiliaryBinaryForms.MatrixWittVector
+import P.AbcPolynomialMethod.AuxiliaryBinaryForms.MonicConditionInl
+
+namespace Arithmetic.ChartVanishingPolynomial
+
+private theorem factorialConditionMonicCondition :
+    PrimeCharPCondition_6 ∧ (WittCoordinateVanishing.MvPolynomialCertIsHomogeneousData → MvPolynomialMonicCondition 4 sizeDepthFactorial factorialSizeDepth) :=
+  detRem matrixIdentity_385 valuationIdentity_43 tailENNReal hZtopMatrixIdentity logLogPos_4 elimInrFinsupp_2 chartMonomialMulBound
+    countFrame primeOut_4 mapDvdMapPow matrixWittVector_7 monicConditionInl
+
+theorem primeCharP_7 : PrimeCharPCondition_6 :=
+  factorialConditionMonicCondition.1
+
+theorem detRemMap : WittCoordinateVanishing.MvPolynomialCertIsHomogeneousData → MvPolynomialMonicCondition 4 sizeDepthFactorial factorialSizeDepth :=
+  factorialConditionMonicCondition.2
+
+end Arithmetic.ChartVanishingPolynomial

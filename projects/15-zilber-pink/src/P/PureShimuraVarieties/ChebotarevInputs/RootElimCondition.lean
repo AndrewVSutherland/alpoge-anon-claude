@@ -1,0 +1,10 @@
+import P.PureShimuraBounds.ModelsAndOptimalHeights.RootElimCondition
+
+namespace TopTheory
+theorem rootRelativeForm : DedekindZetaIsArithFrobAtTheory.KeepCondition → PureShimuraBounds.RelativeFormImpl := UseIterateAddApplyTheory.rootRelativeForm
+theorem maxLeIoi : DedekindZetaIsArithFrobAtTheory.KeepCondition → PureShimuraBounds.AckCondition := UseIterateAddApplyTheory.maxLeIoi
+theorem rootInProof : DedekindZetaIsArithFrobAtTheory.KeepCondition → PureShimuraBounds.HyperbolicUniformPointsCondition := UseIterateAddApplyTheory.rootInProof
+theorem subgroupIffMatrix : DedekindZetaIsArithFrobAtTheory.KeepCondition → PureShimuraBounds.CoeffCondition := UseIterateAddApplyTheory.subgroupIffMatrix
+theorem rootInProof_8 : DedekindZetaIsArithFrobAtTheory.KeepCondition → PureShimuraBounds.ForAllDataFrameCondition_4 := UseIterateAddApplyTheory.rootInProof_8
+theorem rootElimCondition : DedekindZetaIsArithFrobAtTheory.KeepCondition → PureShimuraBounds.ElimCondition_2 := UseIterateAddApplyTheory.rootElimCondition
+end TopTheory

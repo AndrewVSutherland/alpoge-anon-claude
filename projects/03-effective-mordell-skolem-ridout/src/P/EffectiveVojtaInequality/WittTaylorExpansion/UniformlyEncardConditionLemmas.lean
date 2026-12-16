@@ -1,0 +1,24 @@
+module
+public import P.EffectiveVojtaInequality.WittTaylorExpansion.HasseDerivMapPowSubMulPow
+public import P.EffectiveVojtaInequality.WittTaylorExpansion.SubmoduleMemMap
+public import P.EffectiveVojtaInequality.WittTaylorExpansion.MinpolyDistinct
+public import P.EffectiveVojtaInequality.WittTaylorExpansion.ElimInr
+public import P.EffectiveVojtaInequality.WittTaylorExpansion.BaseChangeToAffine
+public import P.EffectiveVojtaInequality.WittTaylorExpansion.EtaleLamElim
+public import P.EffectiveVojtaInequality.WittTaylorExpansion.Submodule2
+public import P.EffectiveVojtaInequality.WittTaylorExpansion.NatDegreeMvPolynomial
+public import P.EffectiveVojtaInequality.WittTaylorExpansion.Submodule
+public import P.EffectiveVojtaInequality.WittTaylorExpansion.UniformlyEncardConditionProj
+public import P.EffectiveVojtaInequality.WittTaylorExpansion.MvPolynomialExpBound
+public import P.EffectiveVojtaInequality.WittTaylorExpansion.WittVectorConstantCoeff
+
+@[expose] public section
+
+namespace Arithmetic.V.UniformlyEncardCondition
+
+theorem logInProof_28 : ArithmeticAbelianHeightsCondition_5 :=
+  etaleLamForms mvPolynomialExpBound valuesDsimp_2
+    (bGtTrace monotoneWittVector (succPosHaveI monotoneWittVector arithmeticInProof_206 submoduleMemMap submoduleMemMap_2) minpolyDistinct wittVectorConstantCoeff baseChangeToAffine)
+    etaleLamElim_2
+
+end Arithmetic.V.UniformlyEncardCondition

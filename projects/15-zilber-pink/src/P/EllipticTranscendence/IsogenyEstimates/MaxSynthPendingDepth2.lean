@@ -1,0 +1,14 @@
+import Mathlib
+import P.EllipticTranscendence.IsogenyEstimates.SubmodulePointSubmodule2
+import P.EllipticTranscendence.IsogenyEstimates.PointSubmoduleNormZero
+import P.EllipticTranscendence.IsogenyEstimates.ExistsIsUnitFactorial
+import P.EllipticTranscendence.IsogenyEstimates.SubmoduleCharZeroCondition2
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace IsogenyEstimates.V
+
+theorem maxSynthPendingDepthInProof_22 : IsogenyEstimates.V.NumberFieldAddSubgroupCondition_2 := IsogenyEstimates.V.CardNsmulEqZeroLogHeightMulLeTheory.valuationIdentityCastNeZero_2 IsogenyEstimates.C.submodulePointSubmodule IsogenyEstimates.C.pointSubmoduleNormZero IsogenyEstimates.C.submoduleToFinset
+
+end IsogenyEstimates.V

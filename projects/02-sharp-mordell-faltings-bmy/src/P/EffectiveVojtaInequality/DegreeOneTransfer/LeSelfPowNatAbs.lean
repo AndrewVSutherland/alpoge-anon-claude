@@ -1,0 +1,22 @@
+import P.EffectiveVojtaInequality.DegreeOneTransfer.Arithmetic
+import P.EffectiveVojtaInequality.DegreeOneCharPStep.BGtMvPolynomial
+import P.EffectiveVojtaInequality.DegreeOneTransfer.OfCoords
+import P.EffectiveVojtaInequality.DegreeOneCharPStep.HcalcLeMulOfPosLeft
+import P.EffectiveVojtaInequality.DegreeOneTransfer.DescendedBlowupData
+import P.EffectiveVojtaInequality.DegreeOneCharPStep.WittVector
+import P.EffectiveVojtaInequality.DegreeOneTransfer.ArithmeticVariants
+import P.EffectiveVojtaInequality.DegreeOneCharPStep.MonMonomialHprodNorm
+import P.EffectiveVojtaInequality.DegreeOneTransfer.BGtNumBound
+import P.EffectiveVojtaInequality.DegreeOneTransfer.ArithmeticVariants2
+import P.EffectiveVojtaInequality.DegreeOneCharPStep.EvalDistinctEval
+import P.EffectiveVojtaInequality.DegreeOneCharPStep.Bottom
+import P.EffectiveVojtaInequality.DegreeOneTransfer.BGtMerge
+import P.FixedDegreeWittMethod.CharacteristicPElimination.PrimeCharP
+
+namespace Arithmetic.V.DegreeOneTransfer
+
+theorem leSelfPowNatAbs : LiftCountCondition_2 :=
+  maxBound_32 arithmeticSubmoduleMatrix mulLeMulLeftLeSucc arithmeticSubmoduleMatrix_15 finrankFinrankPos arithmeticInProof_57 bGtMvPolynomial bGtIndep hcalcLeMulOfPosLeft
+    descendedBlowupData arithmeticVariants_27 monMonomialHprodNorm bGtNumBound arithmeticVariants_28 evalDistinctEval boundDen bGtMerge
+
+end Arithmetic.V.DegreeOneTransfer

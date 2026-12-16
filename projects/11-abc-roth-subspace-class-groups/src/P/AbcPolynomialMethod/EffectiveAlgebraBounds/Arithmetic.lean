@@ -1,0 +1,13 @@
+import P.AbcPolynomialMethod.EffectiveAlgebraBounds.Point
+import P.AbcPolynomialMethod.EffectiveAlgebraBounds.CoeAevalEqEval
+import P.AbcPolynomialMethod.EffectiveAlgebraBounds.CoverInverse
+import P.AbcPolynomialMethod.EffectiveAlgebraBounds.HliftHcover
+
+section
+
+namespace ExplicitBounds.NumberFieldAbc.UniformEffectiveAlgebra
+
+theorem arithmeticInProof_32 : NumberFieldAbc.GrowthSteps.ArithmeticCondition_21 :=
+  NumberFieldAbc.GrowthSteps.hliftHcover hliftHcomp coeAevalEqEval coverInverse
+
+end ExplicitBounds.NumberFieldAbc.UniformEffectiveAlgebra

@@ -1,0 +1,21 @@
+import P.SerreUniformityBounds.ModularFormValueBounds.Prime
+import P.SerreUniformityBounds.ModularFormValueBounds.LeThreshold
+import P.SerreUniformityBounds.ModularFormValueBounds.TorsionPointsRange
+import P.SerreUniformityBounds.ModularFormValueBounds.NeZeroOut
+import P.SerreUniformityBounds.ModularFormValueBounds.Discr
+import P.SerreUniformityBounds.ModularFormValueBounds.MDifferentiableDenom
+import P.SerreUniformityBounds.ModularFormValueBounds.EtaBound
+import P.SerreUniformityBounds.ModularFormValueBounds.ModularGroupThreeLeFourMulImSqOf
+import P.SerreUniformityBounds.ModularFormValueBounds.HunitConj
+import P.SerreUniformityBounds.ModularFormValueBounds.IsAlgebraicCardinalMkLeMax
+import P.SerreUniformityBounds.ModularFormValueBounds.ModularFormGamma2
+
+namespace Corollaries
+
+open Arithmetic.Variants.ModularFormHeights
+
+theorem outPrimeHunitConj : ArithmeticConditionCondition_18 :=
+  primeInProof_19 pBoundPrime torsionPointsRange neZeroOut_7 pBoundLeTrans_2 zModZMod_2
+    outPrime_16 isAlgebraicCardinalMkLeMax hunitConj etaBound modularGroupThreeLeFourMulImSqOf
+
+end Corollaries

@@ -1,0 +1,17 @@
+import P.ArithmeticMiyaokaYau.NodalCharts.ValDual
+import P.ArithmeticMiyaokaYau.NodalCharts.Points
+import P.ArithmeticMiyaokaYau.NodalCharts.StarRingEndEqPadicAlgCl
+import P.ArithmeticMiyaokaYau.NodalCharts.Tower2
+import P.ArithmeticMiyaokaYau.NodalCharts.Count
+import P.ArithmeticMiyaokaYau.NodalCharts.HchartHfield
+import P.ArithmeticMiyaokaYau.NodalCharts.COfNatRevAtLe2
+import P.ArithmeticMiyaokaYau.NodalCharts.Presentation
+import P.ArithmeticMiyaokaYau.NodalCharts.PushNot
+
+namespace Arithmetic.Parshin.ToLinearMapSmulEqZModAddRightData
+
+theorem done : SmoothCurve.IndependentGeneratorDimensionData → SmoothCurve.NodalFamilyLemmas.PresentationDerivationCondition → SmoothCurve.NodalFamilyLemmas.ComplexCarrier →
+    SmoothCurve.NodalFamilyLemmas.MatrixMvPolynomialCondition_2 → SmoothCurve.NodalFamilyLemmas.DerivationConditionIdealCondition → SmoothCurveValuationSubringCondition :=
+  valDual letIHaveI presMvPolynomial adjoinRoot_2 valuationSubringIsUnit pushNotInProof integralCondition arrowInProof hchartHfield
+
+end Arithmetic.Parshin.ToLinearMapSmulEqZModAddRightData

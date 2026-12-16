@@ -1,0 +1,3 @@
+import P.FaltingsHeightBounds.HeightConjectureDefs.FoundationsLemmas3
+import P.EffectiveAbelianVarieties.HermiteReduction.FoundationsLemmas
+import P.FaltingsHeightBounds.ThetaAffineCharts.NumberFieldLogCondition

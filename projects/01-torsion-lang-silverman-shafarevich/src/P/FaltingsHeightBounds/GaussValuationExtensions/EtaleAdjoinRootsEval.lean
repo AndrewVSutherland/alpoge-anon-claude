@@ -1,0 +1,13 @@
+module
+public import P.FaltingsHeightBounds.GaussValuationResidues.MvPolynomialCoeffCondition
+public import P.FaltingsHeightBounds.GaussValuationResidues.InjectiveMvPolynomial
+public import P.FaltingsHeightBounds.GaussValuationResidues.RootsEval
+
+@[expose] public section
+
+namespace Arithmetic.AbelianHeights.Dual
+
+public theorem etaleAdjoinRootsEval : ConeConditionCondition_3 :=
+  ValuationAlgebraMapCondition_2.etaleAdjoin ValuationAlgebraMapCondition_2.injectiveMvPolynomial ValuationAlgebraMapCondition_2.rootsEval
+
+end Arithmetic.AbelianHeights.Dual

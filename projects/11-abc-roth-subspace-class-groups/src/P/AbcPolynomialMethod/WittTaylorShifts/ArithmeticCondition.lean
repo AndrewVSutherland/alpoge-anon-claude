@@ -1,0 +1,12 @@
+import P.AbcPolynomialMethod.WittTaylorShifts.CharPCharPOfInjectiveAlgebraMap2
+import P.AbcPolynomialMethod.WittTaylorShifts.HtmemToRingHom
+import P.AbcPolynomialMethod.WittTaylorShifts.CharPCharPOfInjectiveAlgebraMap
+
+section
+
+namespace ExplicitBounds.NumberFieldAbc.GrowthSteps
+
+theorem arithmeticCondition_17 : ArithmeticCondition_28 :=
+  charPCharPOfInjectiveAlgebraMap_2 charPCharPOfInjectiveAlgebraMap htmemToRingHom
+
+end ExplicitBounds.NumberFieldAbc.GrowthSteps

@@ -1,0 +1,50 @@
+import P.ArithmeticMiyaokaYau.BranchFrames.ValDual
+import P.ArithmeticMiyaokaYau.BranchFrames.CastMax
+import P.ArithmeticMiyaokaYau.BranchFrames.CharAlg
+import P.ArithmeticMiyaokaYau.BranchFrames.Mul
+import P.ArithmeticMiyaokaYau.BranchFrames.MulIdentityEvalIdentity
+import P.ArithmeticMiyaokaYau.BranchFrames.AlgMon
+import P.ArithmeticMiyaokaYau.BranchFrames.ValCondition
+import P.ArithmeticMiyaokaYau.BranchFrames.AlgebraMapAdjoin
+import P.ArithmeticMiyaokaYau.BranchFrames.FamCondition
+import P.ArithmeticMiyaokaYau.BranchFrames.HprodDerivIdealSheafIteratePowLe
+import P.ArithmeticMiyaokaYau.BranchFrames.AlgMon2
+import P.ArithmeticMiyaokaYau.BranchFrames.EvalIdentityInjectiveIdentity
+import P.ArithmeticMiyaokaYau.BranchFrames.DimRange
+import P.ArithmeticMiyaokaYau.BranchFrames.FinParam
+import P.ArithmeticMiyaokaYau.BranchFrames.FieldRangeDim
+import P.ArithmeticMiyaokaYau.BranchFrames.KeyDim
+import P.ArithmeticMiyaokaYau.BranchFrames.GenusLow
+import P.ArithmeticMiyaokaYau.BranchFrames.MulIdentityGenus
+import P.ArithmeticMiyaokaYau.BranchFrames.PowNonnegIInfNonneg
+import P.ArithmeticMiyaokaYau.BranchFrames.AddBoundArrGt
+import P.ArithmeticMiyaokaYau.BranchFrames.SubmoduleSpan
+import P.ArithmeticMiyaokaYau.BranchFrames.EvalIdentityValuation
+import P.ArithmeticMiyaokaYau.BranchFrames.Arithmetic
+import P.ArithmeticMiyaokaYau.BranchFrames.SchemeSettingToFinset
+import P.ArithmeticMiyaokaYau.BranchFrames.MatrixIdentityStarIdentity
+import P.ArithmeticMiyaokaYau.BranchFrames.HruleMatrix
+import P.ArithmeticMiyaokaYau.BranchFrames.TwoFin
+import P.ArithmeticMiyaokaYau.BranchFrames.ValuationSubring
+import P.ArithmeticMiyaokaYau.BranchFrames.IdealBoundTwo
+import P.ArithmeticMiyaokaYau.BranchFrames.InjectiveIdentityLog
+import P.ArithmeticMiyaokaYau.BranchFrames.LeSelfPowNatAbs
+import P.ArithmeticMiyaokaYau.BranchFrames.HcardHunit
+import P.ArithmeticMiyaokaYau.BranchFrames.CoreCast
+import P.ArithmeticMiyaokaYau.BranchFrames.CharZeroAlgebraRat
+import P.ArithmeticMiyaokaYau.BranchFrames.MvPolynomialPolynomialConstBallData
+import P.ArithmeticMiyaokaYau.BranchFrames.DisjointUnionUnion
+import P.ArithmeticMiyaokaYau.BranchFrames.Tangent
+import P.ArithmeticMiyaokaYau.BranchFrames.UltrafilterEventuallyExistsIff
+import P.ArithmeticMiyaokaYau.BranchFrames.SchemeCondition
+import P.ArithmeticMiyaokaYau.BranchFrames.EvalIdentityMatrixIdentity
+
+namespace Arithmetic.Parshin.DataImpl
+
+theorem done : SchemeBranchSmoothCurveIntegralData → FunctionFieldCurves.GenusConditionCondition → Val.ModelCondition → PluricanonicalDegree.NumberFieldPlaceCondition → SpecialisationHeights.ModelCondition → UnivFilterCondition.ModelCondition → LocalImpl → MvPolynomialIsHomogeneousCondition_6 → DimCondition ∧ OddMvPolynomialCondition :=
+  valDual evalIdentityValuation hcardHunit powBoundEvalDistinct twoFin idealBoundTwo finParam hruleMatrix hprodDerivIdealSheafIteratePowLe valCondition_6 algMon_2 algMon
+    tangentInProof_2 charAlg_2 evalIdentityMatrixIdentity mulIdentityGenus genusLow addBoundArrGt disjointUnionUnion submoduleSpanInProof injectiveIdentityLog powNonnegIInfNonneg arithmeticInProof_12 evalIdentityInjectiveIdentity schemeCondition algebraMapAdjoin
+    schemeSettingToFinset charZeroAlgebraRat matrixIdentityStarIdentity keyDim dimRange ultrafilterEventuallyExistsIff leSelfPowNatAbs famCondition genusZeroLe coneExacts mulIdentityEvalIdentity repLoc coreCast
+    castMax
+
+end Arithmetic.Parshin.DataImpl

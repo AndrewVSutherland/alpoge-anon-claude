@@ -1,0 +1,18 @@
+import P.NumberFieldHouses.HomogeneousProjections.UnfoldHmonoSubmoduleMono
+import P.NumberFieldHouses.HomogeneousProjections.SumDefIsWeightedHomogeneousX
+import P.NumberFieldHouses.HomogeneousProjections.ShapeMonic
+import P.NumberFieldHouses.HomogeneousProjections.SumDef
+import P.NumberFieldHouses.HomogeneousProjections.HRHmonic
+import P.NumberFieldHouses.HomogeneousProjections.MvPolynomial
+import P.NumberFieldHouses.HomogeneousProjections.HdiffHideal2
+import P.NumberFieldHouses.HomogeneousProjections.IsHomogeneousXAevalX
+import P.NumberFieldHouses.HomogeneousProjections.HxAlgebraMap
+import P.NumberFieldHouses.HomogeneousProjections.DataTransLt
+
+namespace Arithmetic.IntegralPoints
+
+theorem submoduleMono_2 : PrimeMvPolynomialCondition_2 :=
+  dataTransLt hmonoHRSubmoduleMono unfoldHmonoSubmoduleMono hfHg shapeMonic sumDef hRHmonic leRflPowNeZero
+    hdiffHideal isHomogeneousXAevalX hxAlgebraMap
+
+end Arithmetic.IntegralPoints

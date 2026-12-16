@@ -1,0 +1,27 @@
+import P.NumberFieldHouses.IdealNormBounds.Hunit
+import P.NumberFieldHouses.IdealNormBounds.FinrankBoundFinrankNonneg
+import P.NumberFieldHouses.IdealNormBounds.FinrankFinrankPos2
+import P.NumberFieldHouses.IdealNormBounds.FinrankCastPos
+import P.NumberFieldHouses.IdealNormBounds.NotInPrime
+import P.NumberFieldHouses.IdealNormBounds.Ideal
+import P.NumberFieldHouses.IdealNormBounds.NormIdentity
+import P.NumberFieldHouses.IdealNormBounds.FinrankFinrankPos3
+import P.NumberFieldHouses.IdealNormBounds.FinrankCastPos2
+import P.NumberFieldHouses.IdealNormBounds.AddCommIterateAddApply
+import P.NumberFieldHouses.IdealNormBounds.FinCasesExacts
+import P.NumberFieldHouses.IdealNormBounds.EqNegOfAddEqZeroLeftAddComm
+import P.NumberFieldHouses.IdealNormBounds.UnfoldBoundedDegree
+import P.NumberFieldHouses.IdealNormBounds.UnfoldFinrank
+import P.NumberFieldHouses.IdealNormBounds.Split
+import P.NumberFieldHouses.IdealNormBounds.FinrankFinrankPos
+import P.NumberFieldHouses.IdealNormBounds.FinrankRingOfIntegers
+import P.NumberFieldHouses.IdealNormBounds.GcdIdealMembership
+import P.NumberFieldHouses.IdealNormBounds.LmulFinrank
+
+namespace Arithmetic.F
+
+theorem arithmeticInProof_48 : Arithmetic.modularFormCard.NumberFieldLmulCharpolyCondition arithmeticInProof_18 :=
+  hunitInProof finrankBoundFinrankNonneg finrankFinrankPos_7 finrankCastPos_2 mulNeZeroIdeal group_ideal_powers_with_radical_bound normIdentity_2 finrankFinrankPos_2 finrankCastPos_7 addCommIterateAddApply finCasesExacts_3 eqNegOfAddEqZeroLeftAddComm unfoldBoundedDegree
+    unfoldFinrank splitInProof finrankFinrankPos_37 finrankRingOfIntegers gcdIdealMembership lmulFinrank
+
+end Arithmetic.F

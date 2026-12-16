@@ -1,0 +1,10 @@
+import P.EffectiveAbelianVarieties.LangSilvermanBound.RootAckFinrankCondition
+import P.EffectiveAbelianVarieties.LangSilvermanBound.NamedSizesSoundGood
+
+namespace AbelianSetting
+
+theorem abelianSetting_9 : RootAckNumberFieldCondition := namedSizesSoundGood.intermediateFieldAlgebraicNumbers.1
+
+theorem abelianSetting_8 : RootAckFinrankCondition := namedSizesSoundGood.intermediateFieldAlgebraicNumbers.2
+
+end AbelianSetting

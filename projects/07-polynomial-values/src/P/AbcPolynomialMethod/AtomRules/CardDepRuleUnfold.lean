@@ -1,0 +1,30 @@
+import P.AbcPolynomialMethod.AtomRules.Arithmetic2
+import P.AbcPolynomialMethod.AtomRules.Arithmetic
+import P.AbcPolynomialMethod.AtomRules.EqZeroOrPos
+import P.AbcPolynomialMethod.AtomRules.EqZeroOrPosAbsurd
+import P.AbcPolynomialMethod.AtomRules.ZModEqZero
+import P.AbcPolynomialMethod.AtomRules.AtomMemMap
+import P.AbcPolynomialMethod.AtomRules.LeTransPushNeg
+import P.AbcPolynomialMethod.AtomRules.HxSubmodule
+import P.AbcPolynomialMethod.AtomRules.UnivDep
+import P.AbcPolynomialMethod.AtomRules.HokRelativeInequalityAt
+import P.AbcPolynomialMethod.AtomRules.RuleUnfold
+import P.AbcPolynomialMethod.AtomRules.RulesForAllData
+import P.AbcPolynomialMethod.AtomRules.UnfoldAtom
+import P.AbcPolynomialMethod.AtomRules.SumCondition3
+import P.AbcPolynomialMethod.AtomRules.LeRflValuePos
+import P.AbcPolynomialMethod.AtomRules.SumCondition
+import P.AbcPolynomialMethod.AtomRules.SumCondition2
+import P.AbcPolynomialMethod.AtomRules.RuleForAllData
+
+namespace Arithmetic.E.AtomRulesTheory
+
+theorem arithmeticInProof_191 : Arithmetic.E.ConstantMConditionConstantMCondition :=
+  arithmeticInProof_243 filterInProof.ruleForAllData tauArithmeticNonneg primeCondition filterInProof.sumCondition_2 sumCondition eqZeroOrPos eqZeroOrPosLeSelfPow eqZeroOrPos_2
+
+theorem cardDepRuleUnfold : ArithmeticConditionArithmetic :=
+  arithmeticInProof_231 cardDep ruleUnfold depInProof_43 relativeInequalityAtDistCondition hokRelativeInequalityAt filterInProof.submoduleEvalIdentity filterInProof.univDep filterInProof.atomMemMap
+    filterInProof.atomSup filterInProof.hxSubmodule eqZeroOrPosAbsurd_2 unfoldAtom leRflValuePos zModUnfold zModEqZero_2 filterInProof.rulesForAllData relAbsSub
+    filterInProof.sumCondition_4 sumCondition_3 leTransPushNeg filterInProof.ruleForAllData tauArithmeticNonneg primeCondition sumCondition
+
+end Arithmetic.E.AtomRulesTheory

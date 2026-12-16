@@ -1,0 +1,26 @@
+import P.Framework.GaussianModels.StepRankIntegrals.SurjectiveIffValuation
+import P.GaussianGeometryExistence.Diophantine.BinaryGaussianModel
+import P.NumberFieldHouses.RestrictionOfScalars.ArithmeticAllDegreesForm2
+import P.NumberFieldHouses.RestrictionOfScalars.LinearMapCharpolyMonic
+import P.NumberFieldHouses.RestrictionOfScalars.PrimeLift
+import P.NumberFieldHouses.RestrictionOfScalars.ResRed
+import P.NumberFieldHouses.GaussianGeometryEstimates.MeasureBox
+import P.ResidueGeometry.WittVectorReduction.ArithmeticAllDegreesForm
+import P.NumberFieldHouses.RestrictionOfScalars.ArithmeticAllDegreesForm
+import P.NumberFieldHouses.RestrictionOfScalars.FinrankFinrankPos
+import P.LocalDegreesAtPrimes.ImageDefectEstimates.FrobBGtSubAnti
+import P.NumberFieldHouses.HouseAndTraceBounds.DualValue
+import P.GaussianGeometryMethod.TransferHypothesisProofs.Filter
+import P.AbcPolynomialMethod.TowerConstants.ExpSlopeSlope
+import P.AbcRelativeForms.TowerExponentBounds.MaxFieldWideLeafData
+
+namespace Arithmetic.RelativeForm
+open ArithmeticProofFramework Arithmetic.AllDegreesForm
+
+theorem boundedDegreeCardIdentity : ArithmeticRelativeFormCondition_16 := fun _ _ hn hb => KeepKeepData.leSelfPowTwoNeZeroGt (fun F _ _ T s m J hyp one hJImpl =>
+  GaussianGeometryMethod.BoundedDegreeImpl.transferHeightTransfer (resRed_2 (G.nonempty_binaryGaussianModel.elim nonempty_arithmeticGaussianGeometry_of_binaryModel)) GaussianGeometryMethod.BoundedDegreeImpl.frobBGtSubAnti
+    GaussianGeometryEstimates.measureBox
+    (primeLift arithmeticAllDegreesForm_13 linearMapCharpolyMonic) finrankFinrankPos_4 dualValue (arithmeticAllDegreesForm_16 ModFibreTransportBotData.arithmeticAllDegreesForm_15)
+    GaussianGeometryMethod.BoundedDegreeImpl.evalEqPow GaussianGeometryMethod.BoundedDegreeImpl.filterInProof_2 F T s m J hyp one (by rwa [GaussianGeometryMethod.BoundedDegreeImpl.logFinrank_9, add_comm])) hn hb
+
+end Arithmetic.RelativeForm

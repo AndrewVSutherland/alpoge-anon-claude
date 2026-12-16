@@ -1,0 +1,5 @@
+import P.EllipticGaloisImages.AuxiliaryFunctionBounds.Arithmetic
+import P.EllipticGaloisImages.JInvariantRadicals.RelativeInequalityAt
+
+theorem freyMazurOverNumberFields : FreyMazurOverNumberFields :=
+  Arithmetic.SubTranscendentalCondition.ToBlocksCondition.finrankNonnegTransLt Corollaries.hclosureHpModularForm

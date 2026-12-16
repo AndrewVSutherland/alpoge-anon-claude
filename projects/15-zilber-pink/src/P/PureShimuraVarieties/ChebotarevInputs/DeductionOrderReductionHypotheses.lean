@@ -1,0 +1,12 @@
+import P.ClassFieldTheory.RiemannHypothesisReductions.OrderReductionHypotheses2
+import P.GaloisGaussianGeometry.BaseGeometryExistence.GaloisPrimeEstimateInputs
+
+namespace ArithmeticProofFramework.ZerosVariant
+end ArithmeticProofFramework.ZerosVariant
+open ArithmeticProofFramework.ZerosVariant
+
+namespace DeductionImpl.mvPolynomialMatrix
+
+theorem deductionOrderReductionHypotheses : DeductionImpl.OrderReductionHypotheses := DeductionImpl.orderReductionHypotheses_4 ZeroFreeHalfPlane.all_regularizedZeta_zeroFree_rightOfHalf
+
+end DeductionImpl.mvPolynomialMatrix

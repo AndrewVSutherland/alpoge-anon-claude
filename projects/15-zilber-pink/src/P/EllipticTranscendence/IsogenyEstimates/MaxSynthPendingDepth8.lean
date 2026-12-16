@@ -1,0 +1,19 @@
+import Mathlib
+import P.EllipticTranscendence.IsogenyEstimates.AffineHeight
+import P.EllipticTranscendence.IsogenyEstimates.NumberFieldWeierstrassCurveCondition
+import P.EllipticTranscendence.IsogenyEstimates.IsDomainMvPolynomial
+import P.EllipticTranscendence.IsogenyEstimates.CoreMaxSynthPendingDepth
+import P.EllipticTranscendence.IsogenyEstimates.HbasisApplyFinrankPos
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace IsogenyEstimates.EffectiveCaseTorsionCondition
+
+theorem maxSynthPendingDepthInProof_12 : IsogenyEstimates.NumberFieldWeierstrassCurveCondition_28 := hscalarMemInsert IsogenyEstimates.F.isDomainMvPolynomial
+
+theorem isAlgebraicAdjoin_14 : IsogenyEstimates.NumberFieldWeierstrassCurveCondition_29 := coreInProof_76 IsogenyEstimates.F.isDomainMvPolynomial
+
+theorem maxSynthPendingDepthInProof_26 : IsogenyEstimates.NumberFieldWeierstrassCurveCondition_70 := IsogenyEstimates.unfoldOneLePow_2 isAlgebraicAdjoin_14 hbasisApplyFinrankPos
+
+end IsogenyEstimates.EffectiveCaseTorsionCondition

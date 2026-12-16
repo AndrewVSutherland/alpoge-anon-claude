@@ -1,0 +1,22 @@
+import P.NumberFieldHouses.GaussianGeometryEstimates.AssembleSup
+import P.NumberFieldHouses.GaussianGeometryEstimates.MatrixMapOne
+import P.NumberFieldHouses.GaussianGeometryEstimates.FinSummable2
+import P.NumberFieldHouses.GaussianGeometryEstimates.HUInsert
+import P.NumberFieldHouses.GaussianGeometryEstimates.GrpOverMono
+import P.NumberFieldHouses.GaussianGeometryEstimates.HUUnfoldMap
+import P.NumberFieldHouses.GaussianGeometryEstimates.HUScalar
+import P.NumberFieldHouses.GaussianGeometryEstimates.HUMatrix
+import P.NumberFieldHouses.GaussianGeometryEstimates.LogIdeal
+import P.NumberFieldHouses.GaussianGeometryEstimates.RelRelNonneg
+import P.NumberFieldHouses.GaussianGeometryEstimates.SupInf
+
+namespace Arithmetic.AllDegreesForm.GaussianGeometryEstimates.StrictSubRelRelMapData
+open Arithmetic.AllDegreesForm.GaussianGeometryEstimates
+
+theorem constantFamilyComparisonConstant_4 : PrimesSubCondition_4 :=
+  assembleInProof relRelNonneg grpOverMono logIdeal_2
+
+theorem assembleSupFinSummable : PrimesSubCondition_5 :=
+  assembleSup supInf matrixMapOne finSummable hUInsert hUUnfoldMap hUScalar hUMatrix logIdeal_2
+
+end Arithmetic.AllDegreesForm.GaussianGeometryEstimates.StrictSubRelRelMapData

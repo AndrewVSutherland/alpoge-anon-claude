@@ -1,0 +1,2 @@
+import P.EffectiveVojtaInequality.HeightBounds.PderivCondition
+import P.EffectiveAbelianVarieties.ComputableUniformBounds.FoundationsLemmas

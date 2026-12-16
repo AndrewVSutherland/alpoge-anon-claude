@@ -1,0 +1,4 @@
+import P.TranscendenceValuations.TranscendenceBasisExistence.MvPowerSeriesPowersHom
+
+set_option autoImplicit false
+theorem UniformBounds.CertFiniteEmptyTheory.valuationBound_4 : UniformBounds.UniformBoundsCondition_4 := UniformBounds.CertFiniteEmptyTheory.uniformBounds_57

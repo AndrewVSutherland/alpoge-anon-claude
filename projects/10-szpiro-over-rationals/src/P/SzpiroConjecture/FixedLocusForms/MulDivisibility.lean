@@ -1,0 +1,35 @@
+module
+public import P.SzpiroConjecture.FixedLocusForms.CorollariesCondition
+
+@[expose] public section
+
+namespace Corollaries
+
+open AbcStatement Real MeasureTheory UpperHalfPlane CongruenceSubgroup
+open scoped MatrixGroups ModularForm ENNReal
+theorem mulDivisibility_5 {N p : ℕ} (β : SL(2, ℤ)) (hNBound_10 : (N : ℤ) ∣ β 1 0)
+    (integerInProof_18 : (p : ℤ) ∣ β 1 1) {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 (p * N)) :
+    (p : ℤ) ∣ (β⁻¹ * γ * β) 0 1 ∧ (N : ℤ) ∣ (β⁻¹ * γ * β) 1 0 := by
+  rw [Gamma0_mem] at hγ
+  have hγ' : ((p * N : ℕ) : ℤ) ∣ γ 1 0 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp hγ
+  have hb : ((β 1 1 : ℤ) : ZMod p) = 0 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mpr integerInProof_18
+  have hc : ((β 1 0 : ℤ) : ZMod N) = 0 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mpr hNBound_10
+  have hZModIdentity_26 : ((γ 1 0 : ℤ) : ZMod p) = 0 :=
+    (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mpr (dvd_trans ⟨N, by push_cast; ring⟩ hγ')
+  have hExpLeN : ((γ 1 0 : ℤ) : ZMod N) = 0 :=
+    (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mpr (dvd_trans ⟨p, by push_cast; ring⟩ hγ')
+  simp only [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_inv,
+    Matrix.adjugate_fin_two, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply,
+    Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
+    Matrix.cons_val_fin_one]
+  constructor
+  · rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
+    push_cast
+    rw [hb, hZModIdentity_26]
+    ring
+  · rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
+    push_cast
+    rw [hc, hExpLeN]
+    ring
+
+end Corollaries

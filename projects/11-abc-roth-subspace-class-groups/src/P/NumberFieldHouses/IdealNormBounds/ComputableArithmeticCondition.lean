@@ -1,0 +1,9 @@
+import P.NumberFieldHouses.IdealNormBounds.TowerCondition
+import P.AbcPolynomialMethod.NumberFieldAbcTriples.Arithmetic
+import P.AbcPolynomialMethod.PowerBasisCoordinates.ArithmeticNullCondition
+
+namespace Arithmetic.E.PosMatrixSubData
+
+def ComputableBlockSizeCondition : Prop := PrimrecCondition → PrimcodableComputableCondition → Computable ExplicitBounds.DiscrNeZeroZsmulEqMulTheory.explicitBounds_14
+
+end Arithmetic.E.PosMatrixSubData

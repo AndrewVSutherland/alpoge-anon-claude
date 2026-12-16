@@ -1,0 +1,7 @@
+import P.PureShimuraBounds.EffectiveWitnesses.SubmoduleIsHomogeneousCondition
+import P.SiegelSubdomainBounds.MumfordTateBounds.SubmoduleContainsSpecialLinear
+
+set_option autoImplicit false
+namespace PureShimura.AdelicGaloisAction.FiniteDimensionalMatrixCondition
+theorem subgroupZMod_70 : PureShimuraBounds.NumberFieldFullCondition.FinrankSubringCondition := fun _ _ b l => PureShimuraBounds.ValInvImpTheory.natDegreeEqQ (xMemSubmodule b l)
+end PureShimura.AdelicGaloisAction.FiniteDimensionalMatrixCondition

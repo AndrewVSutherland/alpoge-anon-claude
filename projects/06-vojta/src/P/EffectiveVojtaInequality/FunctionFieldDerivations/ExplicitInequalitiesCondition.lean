@@ -1,0 +1,14 @@
+import P.EffectiveVojtaInequality.FunctionFieldDerivations.ArithmeticVariantsCondition
+import P.EffectiveVojtaInequality.FunctionFieldDerivations.EffectiveFormLiftCondition
+
+noncomputable section
+namespace Arithmetic.Variants.BelowCondition
+open Arithmetic.AllDegreesForm.UniformVojtaSteps
+
+def ExplicitInequalitiesCondition_4 : Prop := EffectiveFormLiftCondition_5 → ExplicitInequalitiesImpl.EffectiveFormLiftCondition_5
+
+def ExplicitInequalitiesCondition_2 : Prop := ArithmeticVariantsCondition_17 → ExplicitInequalitiesImpl.EffectiveFormLiftCondition_6
+
+def ExplicitInequalitiesCondition : Prop := EffectiveFormLiftCondition_2 → ExplicitInequalitiesImpl.EffectiveFormLiftCondition_2
+
+end Arithmetic.Variants.BelowCondition

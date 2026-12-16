@@ -1,0 +1,27 @@
+import P.AbcPolynomialMethod.NullSpaceVanishing.ConstantSizeC
+import P.AbcPolynomialMethod.NullSpaceVanishing.DivLeOne
+import P.AbcPolynomialMethod.NullSpaceVanishing.DepSubmoduleDep
+import P.AbcPolynomialMethod.NullSpaceVanishing.DepZMOD
+import P.AbcPolynomialMethod.NullSpaceVanishing.CoeffIdentity
+import P.AbcPolynomialMethod.NullSpaceVanishing.ArithmeticConstantTuple
+import P.AbcPolynomialMethod.NullSpaceVanishing.TwoFamGenSymData2
+import P.AbcPolynomialMethod.NullSpaceVanishing.OneLePow2
+import P.AbcPolynomialMethod.NullSpaceVanishing.HJCoeOne
+import P.AbcPolynomialMethod.NullSpaceVanishing.LeTransMulNonneg
+import P.AbcPolynomialMethod.NullSpaceVanishing.HkOneLeCast
+import P.AbcPolynomialMethod.NullSpaceVanishing.LtOfLtOfLeUnfold
+import P.AbcPolynomialMethod.NullSpaceVanishing.MvPolynomialCastRingHom
+import P.AbcPolynomialMethod.NullSpaceVanishing.Bottom
+import P.AbcPolynomialMethod.NullSpaceVanishing.DepHJ
+import P.AbcPolynomialMethod.NullSpaceVanishing.XDep
+import P.AbcPolynomialMethod.WittCoordinatePolynomials.Hcong
+import P.AbcPolynomialMethod.NullSpaceVanishing.DepWeight
+
+namespace Arithmetic.ConstantTuple
+
+theorem constantSizeCInProof_8 (h : CardMvPolynomialCondition_6) : CardConstantSizeCCondition constantSizeC :=
+  constantSizeCInProof_4 coeffEqConstantCoeff depSubmoduleDep depInProof_27 coeffIdentity_3 (constantSizeCInProof_2 arithmeticConstantTuple_3) oneLePow_2 cardConstantSizeC_2 leTransMulNonneg hkOneLeCast ltOfLtOfLeUnfold mvPolynomialCastRingHom h sizedSupLeSupRight_2 hcongSupIdentity valuePosOneNeZero hcongInProof arithmeticConstantTuple_3
+
+theorem constantSizeCInProof_3 : CardConstantSizeCCondition constantSizeC := constantSizeCInProof_8 sizedSupLeSupRight
+
+end Arithmetic.ConstantTuple

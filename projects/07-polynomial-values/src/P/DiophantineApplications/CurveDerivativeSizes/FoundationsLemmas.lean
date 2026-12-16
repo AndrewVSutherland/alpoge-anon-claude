@@ -1,0 +1,7 @@
+module
+public import P.DiophantineApplications.CurveFunctionFields.PowerSeriesPoly
+public import P.DiophantineApplications.CurveFunctionFields.MatrixRatFuncCondition
+public import P.DiophantineApplications.CurveDerivativeSizes.CharZeroIsAlgClosedCondition
+public import P.DiophantineApplications.FunctionSizeBounds.MvPolynomialIsHomogeneousCondition
+
+@[expose] public section

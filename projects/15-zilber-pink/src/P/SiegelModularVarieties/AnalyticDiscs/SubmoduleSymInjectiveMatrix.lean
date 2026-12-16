@@ -1,0 +1,54 @@
+import P.SiegelModularVarieties.ArithmeticSubgroupGrowth.VanishingIdealEqIdeal
+import P.SiegelModularVarieties.ArithmeticSubgroupGrowth.AIdentity
+import P.SiegelModularVarieties.ArithmeticSubgroupGrowth.MvPolynomialIdentity
+import P.SiegelModularVarieties.AnalyticDiscs.StarRingEndSqNorm
+import P.SiegelModularVarieties.AnalyticDiscs.StarRingEndAnalyticOnNhdId
+import P.SiegelModularVarieties.AnalyticDiscs.SubmoduleCondition2
+import P.SiegelModularVarieties.ArithmeticSubgroupGrowth.CardEqT
+import P.SiegelModularVarieties.ArithmeticSubgroupGrowth.AevalIdentity
+import P.SiegelModularVarieties.PureShimuraAssembly.CoeffConstantZeroCondition
+import P.SiegelModularVarieties.AnalyticDiscs.HHolHcLe
+import P.SiegelModularVarieties.AnalyticDiscs.EquivPerm
+import P.SiegelModularVarieties.PureShimuraAssembly.TotalDegreeEqAeval
+import P.SiegelModularVarieties.ProductLieSubalgebras.SubmatrixMulKroneckerMul
+import P.SiegelModularVarieties.ArithmeticSubgroupGrowth.MbFour
+import P.SiegelModularVarieties.ArithmeticSubgroupGrowth.HaveIAlgebraMap
+import P.SiegelModularVarieties.AnalyticDiscs.PropGramCard
+import P.SiegelModularVarieties.AnalyticDiscs.RowCoordinates
+import P.SiegelModularVarieties.AnalyticDiscs.ISqEval
+import P.SiegelModularVarieties.PureShimuraAssembly.Submodule
+import P.SiegelModularVarieties.PureShimuraAssembly.BallDenseIInterOfIsOpen
+import P.SiegelModularVarieties.ArithmeticSubgroupGrowth.IdealIdentity
+import P.SiegelModularVarieties.AnalyticDiscs.AMemIntermediateField
+import P.SiegelModularVarieties.AnalyticDiscs.MatrixEqArithmeticAction
+import P.SiegelModularVarieties.AnalyticDiscs.AddBoundCard
+import P.SiegelModularVarieties.ArithmeticSubgroupGrowth.AevalEqSpan
+import P.SiegelModularVarieties.PureShimuraAssembly.DiagonalEqZero
+import P.SiegelModularVarieties.AnalyticDiscs.JoinedInAnalyticAtConst
+import P.SiegelModularVarieties.AnalyticDiscs.AnalyticAtMvPolynomial
+import P.SiegelModularVarieties.AnalyticDiscs.Coord
+import P.SiegelModularVarieties.AnalyticDiscs.HqMem
+import P.SiegelModularVarieties.AnalyticDiscs.MulActionUniv
+set_option autoImplicit false
+noncomputable section
+namespace SiegelModularVarieties.GaloisOrbitLemmas
+open Matrix Complex Filter Topology Metric
+open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof zilberPinkHeightsIdentity SubMatrixLowRelEqCases)
+open MvPolynomial (eval)
+
+theorem submoduleSymInjectiveMatrix (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (expLeNorm : SubmoduleFinrankCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (addBound_3 : LieSubmoduleCondition) (dimInProof_3 : LieSubmoduleSubmoduleCondition) (dimInProof_2 : LieValuationPrimesCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (mulVecLinArithmeticAction : SymplecticGroupSubDepCondition)
+    (colLeSpan : ContainsSpecialLinearCardCondition) (u1 : SequenceOfBlowupsCondition.U1Impl) (j1Impl : SequenceOfBlowupsCondition.LamAlgebraicNumbersCondition) (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (hValuationSubringGtPowerSeries : SequenceOfBlowupsCondition.IdealCondition) (sumBound : SequenceOfBlowupsCondition.MatrixIdealConditionCondition) (coreInProof_10 : SequenceOfBlowupsCondition.MvPolynomialIsConnectedCondition) (powBoundLeTrans : SequenceOfBlowupsCondition.MatrixIntermediateFieldCondition_3)
+    (analyticOnNhdInProof_2 : SequenceOfBlowupsCondition.MvPolynomialSubgroupCondition_5) (analyticOnNhdInProof_3 : SequenceOfBlowupsCondition.MvPolynomialSubgroupCondition_4) (k4 : SequenceOfBlowupsCondition.IntermediateFieldSubgroupEquiv) (mon : SequenceOfBlowupsCondition.SubmoduleCondition_7) (coreInProof_8 : SequenceOfBlowupsCondition.SubgroupLieSubalgebraCondition) : IdealMvPolynomialCondition_8 :=
+  have h2 := ha2Impl j1Impl j2Impl hValuationSubringGtPowerSeries ha1Impl
+  have e1 := valuationEqOne_5 l1 l2Impl
+  have c := subMemSubmodule j2Impl hValuationSubringGtPowerSeries boundConditionFlat h2 e1
+  have d2 := InrInlCondition.submoduleSym l1 j2Impl hValuationSubringGtPowerSeries InrInlCondition.addIdentityMatrixIdentity
+  have f := InrInlCondition.injectiveMatrix_14 j2Impl InrInlCondition.addIdentityMatrixIdentity d2 (InrInlCondition.sumBoundEquiv sumBound (InrInlCondition.mapMulMulKroneckerMul u1 hValuationSubringGtPowerSeries) k4)
+    (InrInlCondition.monAddBound hValuationSubringGtPowerSeries mon coreInProof_8 addBound_3)
+  addBoundPos l1 l2Impl expLeNorm logLeMul addBound_3 dimInProof_3 dimInProof_2 dimInProof_5 mulVecLinArithmeticAction colLeSpan j2Impl hValuationSubringGtPowerSeries d2
+    (movePush j1Impl j2Impl hValuationSubringGtPowerSeries coreInProof_10 powBoundLeTrans analyticOnNhdInProof_2 analyticOnNhdInProof_3 d2 f boundConditionFlat h2 e1 c keyInj huBall evalIsCoveringMapRestrictPreimage leDivIffMax pushEvalGt
+      hcardEvalGt analyticAtMvPolynomial rootMove isPreconnectedOfForallPairEvalGt hrankRank hqMem starRingEndMulConj leDivIffNcard intermediateFieldBoundCondition uniqLift moveTwo
+      ha3Impl aevalIdentity mapsToIdentity prodEqOne colIdentity isOpenMemTarget AddValuationCondition.totalDegreeEqAeval_2 OfAssociativeAlgebraOfAssociativeTheory.expLeTrans normIntCast ballInProof_7 equivPerm_5 submoduleCondition_4)
+    boundConditionFlat h2 e1 c mvPolynomialAeval_4 vanishingIdealEqIdeal aIdentity cardEqT mvPolynomialIdentity_8 G.mulIdentityOneIdentity aevalEqSpan idealIdentity_2 G.leRflJSquared G.addBoundCard_2 G.idealIdentityCard G.proveClosedDistanceConstraints_2 G.residueIffSub G.rangeInclusionGen G.haveIAlgebraMap algebraMapIdentity_3 diagonalEqZero AddValuationCondition.iSqEval
+    AddValuationCondition.opsCard addBoundCard AddValuationCondition.gramCard_2 AddValuationCondition.propGramCard matrixEqArithmeticAction_2 G.wittVector_7 G.valuationLtPow aMemIntermediateField
+end SiegelModularVarieties.GaloisOrbitLemmas

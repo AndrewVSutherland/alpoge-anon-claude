@@ -1,0 +1,138 @@
+module
+public import P.SzpiroConjecture.ManinConstantBounds.Corollaries
+public import P.SzpiroConjecture.ModularParametrization.HType
+public import P.SzpiroConjecture.ModularParametrization.AnalyticAtAnalyticAt
+public import P.SzpiroConjecture.FixedLocusForms.DerivHCdef
+public import P.SzpiroConjecture.ModularParametrization.BaseHbase
+public import P.SzpiroConjecture.ModularParametrization.IsCompactClosedBallMetric
+public import P.SzpiroConjecture.ModularParametrization.StrongInductionOnLtOrGe
+public import P.SzpiroConjecture.ModularParametrization.AffineAddX
+public import P.SzpiroConjecture.FixedLocusForms.OneNeZeroUnfold
+public import P.SzpiroConjecture.ModularParametrization.DsimpCastRingHom
+public import P.SzpiroConjecture.ModularParametrization.MapCHcoeff
+public import P.SzpiroConjecture.FixedLocusForms.HDLeAntisymm
+public import P.SzpiroConjecture.FixedLocusForms.AemeasurableConstKey
+public import P.SzpiroConjecture.ModularParametrization.IsEllipticIsUnitIffNeZero
+public import P.SzpiroConjecture.ModularParametrization.NatDegreeMax
+public import P.SzpiroConjecture.ModularParametrization.NeZeroSummable
+public import P.SzpiroConjecture.ManinConstantBounds.EisSummandDivisorsAntidiagonal
+public import P.SzpiroConjecture.ManinConstantBounds.ToFunMatrix
+public import P.SzpiroConjecture.ModularParametrization.CoeffMkZeroDiv
+public import P.SzpiroConjecture.FixedLocusForms.NeZeroHasDerivAt
+public import P.SzpiroConjecture.FixedLocusForms.IsOpenIffMemNhdsEventuallyAll
+public import P.SzpiroConjecture.ModularParametrization.ConstantCoeff
+public import P.SzpiroConjecture.ModularParametrization.CoeffIdentityHj
+public import P.SzpiroConjecture.ModularParametrization.WIdentity
+public import P.SzpiroConjecture.ModularParametrization.ConstantCoeff2
+public import P.SzpiroConjecture.ModularParametrization.CastRingHomZMod3
+public import P.SzpiroConjecture.ModularParametrization.CastRingHomZMod
+public import P.SzpiroConjecture.ModularParametrization.ZModToAffine
+public import P.SzpiroConjecture.ModularParametrization.Prime
+public import P.SzpiroConjecture.ModularParametrization.HstabCoeff
+public import P.SzpiroConjecture.ModularParametrization.ConstantCoeffPowerSeries
+public import P.SzpiroConjecture.ManinConstantBounds.CardCondition
+public import P.SzpiroConjecture.ModularParametrization.CastRingHomZMod2
+public import P.SzpiroConjecture.ModularParametrization.Empty
+public import P.SzpiroConjecture.FixedLocusForms.VAddInvariantMeasureLattice
+public import P.SzpiroConjecture.ManinConstantBounds.HstabMulBound
+public import P.SzpiroConjecture.ManinConstantBounds.PowerSeries
+public import P.SzpiroConjecture.ModularParametrization.FractionRingZMod
+public import P.SzpiroConjecture.ManinConstantBounds.Additive
+public import P.SzpiroConjecture.ModularParametrization.InjOnOfComplex
+public import P.SzpiroConjecture.ManinConstantBounds.ValuationEqSubring
+public import P.SzpiroConjecture.ManinConstantBounds.HCMax
+public import P.SzpiroConjecture.ManinConstantBounds.HwHinv2
+public import P.SzpiroConjecture.FixedLocusForms.Corollaries2
+public import P.SzpiroConjecture.ModularParametrization.CountableCountableIUnion
+public import P.SzpiroConjecture.FixedLocusForms.NeZeroModularForm
+public import P.SzpiroConjecture.ModularParametrization.InlMapZero
+public import P.SzpiroConjecture.ModularParametrization.ExpExpPos
+public import P.SzpiroConjecture.FixedLocusForms.SummablePeriodicQParam
+public import P.SzpiroConjecture.FixedLocusForms.NeZeroNeZero
+public import P.SzpiroConjecture.ManinConstantBounds.PosOfDvdOfPos
+public import P.SzpiroConjecture.FixedLocusForms.SubgroupStrictPeriods
+public import P.SzpiroConjecture.ModularParametrization.IcoIci
+public import P.SzpiroConjecture.FixedLocusForms.OfComplex
+public import P.SzpiroConjecture.FixedLocusForms.MatrixDetFinTwo
+public import P.SzpiroConjecture.ModularParametrization.HcardCard
+public import P.SzpiroConjecture.FixedLocusForms.ErrImp
+public import P.SzpiroConjecture.FixedLocusForms.HCdefHterm
+public import P.SzpiroConjecture.FixedLocusForms.NeZeroPowNeZero
+public import P.SzpiroConjecture.MinimalDiscriminants.AbcStatementQualitativeNaturalAbc
+public import P.SzpiroConjecture.MinimalDiscriminants.HComp2
+
+@[expose] public section
+
+namespace Corollaries
+
+theorem corollariesInProof_513 : WeierstrassCurvePrimeCondition_7 :=
+  corollariesInProof_243 isEllipticIsUnitIffNeZero natDegreeMax zModToAffine
+    castRingHomZMod_2 castRingHomZMod_4
+
+theorem corollariesPrime_2 : WeierstrassCurvePrimeCondition :=
+  corollariesInProof_261 isEllipticIsUnitIffNeZero natDegreeMax zModToAffine
+    castRingHomZMod_2 castRingHomZMod_4 castRingHomZMod primeInProof_15
+
+theorem corollariesCorollariesPrime : WeierstrassCurveCondition :=
+  corollariesInProof_292 corollariesPrime_2 strongInductionOnLtOrGe
+
+theorem corollariesWIdentity : WeierstrassCurvePrimeCondition_5 :=
+  corollariesInProof_222 wIdentity_35 dsimpCastRingHom
+
+theorem constantCoeffCorollaries : WeierstrassCurveCondition_4 :=
+  fractionRingZMod constantCoeffInProof constantCoeffInProof_2 inlMapZero
+    hPHQ corollariesInProof_513 castRingHomZMod corollariesWIdentity
+
+theorem hstabCoeffWIdentity : WeierstrassCurveConstantCoeff_2 :=
+  hstabCoeff wIdentity_35 coeffIdentityHj constantCoeffCorollaries
+
+theorem wIdentity_26 : WeierstrassCurvePeriodPairCondition_6 :=
+  constantCoeffPowerSeries hstabCoeffWIdentity coeffMkZeroDiv analyticAtAnalyticAt_3
+    coeffIdentityHj wIdentity_35 corollariesCorollariesPrime
+
+theorem icoIciErrImp : CuspFormCondition_2 :=
+  corollariesInProof_208 injOnOfComplex icoIci maxEqZeroOrPos subgroupStrictPeriods
+    ofComplexInProof_4 baseHbase hCdefHterm errImp
+    corollariesInProof_304
+
+theorem icoIci_2 : CuspFormPeriodPairCondition :=
+  corollariesInProof_201 neZeroSummable injOnOfComplex icoIci
+    ofComplexInProof_4 isOpenIffMemNhdsEventuallyAll neZeroHasDerivAt derivHCdef vAddInvariantMeasureLattice
+    aemeasurableConstKey
+
+theorem icoIci_6 : CuspFormPeriodPairCondition_2 :=
+  corollariesInProof_211 neZeroSummable injOnOfComplex icoIci
+    ofComplexInProof_4 isOpenIffMemNhdsEventuallyAll neZeroHasDerivAt derivHCdef vAddInvariantMeasureLattice
+    aemeasurableConstKey hDLeAntisymm
+
+theorem corollariesPrime : WeierstrassCurveCuspFormCondition :=
+  corollariesInProof_324 corollariesPrime_2 matrixDetFinTwo_2 neZeroModularForm
+    neZeroNeZero_2 oneNeZeroUnfold
+
+theorem corollariesPrime_3 : WeierstrassCurveCuspFormCondition_3 :=
+  corollariesInProof_258 neZeroSummable neZeroPowNeZero_4 corollariesPrime_2 summablePeriodicQParam
+
+theorem hcardCardHCMax : InjectiveCountableCondition_2 :=
+  corollariesInProof_271 expExpPos hcardCard_4 powerSeriesCoeff_8
+    isCompactClosedBallMetric countableCountableIUnion hCMax
+
+theorem hwHinv_3 : CountableCardCondition_2 :=
+  corollariesInProof_185 hcardCardHCMax hwHinv_2
+
+theorem countableCondition_5 : CountableCondition_2 :=
+  countableCondition_2 coeffPeriodic keySlashAction hstabMulBound
+
+theorem countableConditionHwHinv : WeierstrassCurvePeriodPairCondition_19 :=
+  countableCondition_3 hcardCardHCMax hwHinv_2 coeffPeriodic
+    keySlashAction hstabMulBound cardCondition_23 meromorphicAddIdentity
+    wIdentity_26 neZeroSummable posOfDvdOfPos
+
+theorem corollariesPrimeHconstLat : WeierstrassCurvePeriodPairCondition_5 :=
+  corollariesInProof_289 countableConditionHwHinv corollariesPrime_3 neZeroSummable hconstLat
+
+theorem icoIciOneBound : QualitativeNaturalAbcCondition_3 :=
+  corollariesInProof_210 baseChangeLFunction corollariesCorollariesPrime corollariesPrime
+    corollariesPrimeHconstLat icoIci_2 icoIciErrImp corollariesInProof_81
+    oneBound_96 maxInProof_62
+
+end Corollaries

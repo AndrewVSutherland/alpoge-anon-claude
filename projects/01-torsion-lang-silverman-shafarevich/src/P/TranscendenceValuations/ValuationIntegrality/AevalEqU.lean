@@ -1,0 +1,49 @@
+import P.TranscendenceValuations.ValuationIntegrality.OverValuation
+import P.TranscendenceValuations.ResidueMaps.TransitionMap
+import P.TranscendenceValuations.ValuationIntegrality.Den
+
+set_option autoImplicit false
+noncomputable section
+namespace UniformPoints.AdjoinRangeEqRangeAevalValuationTheory
+open MvPolynomial Set
+open UniformBounds (ratFuncSubmodule RelativeInequalityAt submoduleIff_5)
+
+theorem aevalEqU (uniformPoints_3 : UniformPoints.SubringSpanBoundCondition) (uniformPoints_11 : UniformPoints.OverEvalCondition_2) (uniformBounds_3 : UniformBounds.SubringIsAlgebraicCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) : UniformPoints.CharZeroIsAlgClosedCondition := by
+  intro s k K _ _ _ _ fg σ _ _ z D isHomogeneousIdentity ac ne M _ x l u x1 top smImpl _ existsAnalyticAtMulPos _ j f hf
+  obtain ⟨co, coeffMembership⟩ := uniformPoints_3 k K fg σ z D isHomogeneousIdentity (Fin M) x top ac x1 smImpl
+  have lv := uniformBounds_3 k K fg σ z D isHomogeneousIdentity
+  choose p p0 hp using fun q : Fin M × (σ → Fin M) => submoduleMatrix_2.den (k := k) (fun a => x (q.2 a) / x q.1) f
+  obtain ⟨e, he⟩ : ∃ e, ∀ q, (p q).totalDegree ≤ e :=
+    ⟨Finset.univ.sup fun q => (p q).totalDegree, fun q => Finset.le_sup (f := fun q => (p q).totalDegree) (Finset.mem_univ q)⟩
+  have smImpl : ∀ O m t γ, RelativeInequalityAt D O m t γ → O.valuation f * γ ≤ 1 → RelativeInequalityAt D O m (f * t) 1 := by
+    rintro O m t γ ⟨w, h1, h2⟩ h3
+    refine ⟨w, h1, ?_⟩
+    rw [map_mul]
+    exact (mul_le_mul_right h2 _).trans (by rw [← mul_assoc]; exact mul_le_mul_left h3 _)
+  have u1 : u ∈ ratFuncSubmodule D l := submoduleIff_5.2 fun O o => by
+    obtain ⟨w, h1, h2⟩ := existsAnalyticAtMulPos.2.2.1 O o
+    exact ⟨w, h1, h2.trans (mul_le_mul_left (inv_le_one_of_one_le₀ (le_max_left _ _)) _)⟩
+  have un : ∀ n, u ^ n ∈ ratFuncSubmodule D (l * n) := fun n => by
+    induction n with
+    | zero => exact submoduleIff_5.2 fun O _ => ⟨fun _ => 0, fun _ => O.zero_mem, by simp⟩
+    | succ n ih =>
+      rw [pow_succ, Nat.mul_succ]
+      exact (lv _).2.1 _ (Submodule.mul_mem_mul ih u1)
+  refine (isIntegral_of_smul_mem_submodule (ratFuncSubmodule D (l * j * e)) (fun h => ?_) (lv _).1 f fun t ht => ?_).isAlgebraic
+  · have h1 := un (j * e)
+    rw [← mul_assoc, h] at h1
+    exact pow_ne_zero _ existsAnalyticAtMulPos.2.1 h1
+  refine coeffMembership _ _ fun O b pd => ?_
+  obtain ⟨w, i, natDegreeBound, -⟩ := pd.2.2
+  obtain ⟨comapInProof, -, ⟨π, hπ⟩, -⟩ := uniformBounds k K fg σ O w i natDegreeBound
+  rcases hf O b π pd hπ with g | g
+  · obtain ⟨J, efImpl⟩ := co O b pd
+    have h1 := (uniformPoints_11 k K fg σ z D isHomogeneousIdentity O _ comapInProof.2 efImpl).2.2 π hπ _ (p0 (b, J))
+    obtain ⟨y1Impl, D', hUniformBoundsEqBy, -⟩ := efImpl
+    have h2 := (O.valuation_le_one_iff _).2 (hp (b, J) hUniformBoundsEqBy.tb O comapInProof.2 y1Impl)
+    rw [map_mul, mul_comm] at h2
+    exact smImpl O _ t _ (g e t ht)
+      ((mul_le_mul_right ((pow_le_pow_right_of_le_one' hπ.2.1.le (he (b, J))).trans h1) _).trans h2)
+  · exact smImpl O _ t _ (submoduleIff_5.1 ht O comapInProof) (by rw [mul_one]; exact (O.valuation_le_one_iff _).2 g)
+
+end UniformPoints.AdjoinRangeEqRangeAevalValuationTheory

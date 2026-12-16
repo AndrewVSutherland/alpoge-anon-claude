@@ -1,0 +1,25 @@
+module
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.Arithmetic2
+public import P.EffectiveVojtaInequality.UltrafilterFrames.DualLiftStrictValuation
+public import P.EffectiveVojtaInequality.IteratedDerivatives.ValAddMvPolynomialX
+public import P.EffectiveVojtaInequality.IteratedDerivatives.MvPolynomialAeval
+public import P.EffectiveVojtaInequality.UltrafilterFrames.ExistsIsTranscendenceBasisSuperset
+public import P.EffectiveVojtaInequality.IteratedDerivatives.ValuesExpansion
+public import P.EffectiveVojtaInequality.IteratedDerivatives.SumSmulDerivationApply
+public import P.EffectiveVojtaInequality.IteratedDerivatives.FinsetSumDerivationApply
+public import P.EffectiveVojtaInequality.IteratedDerivatives.Arithmetic2
+public import P.EffectiveVojtaInequality.IteratedDerivatives.AbsoluteValue
+public import P.EffectiveVojtaInequality.IteratedDerivatives.SubtyArithmetic
+
+@[expose] public section
+
+namespace Arithmetic.V.UltrafilterLogDerivatives.DerivationCondition_2
+open ContinuousDifferentiableAtCondition
+
+theorem derivationCondition_11 (product : SupportLogCondition) (gate : PrimesLogCondition_8) : DerivationCondition_2 :=
+  derivationCondition_10 DerivationCharZeroTheory.mvPolynomialAeval DerivationCharZeroTheory.dualCondition dualInProof_4 (mvPolynomialAeval_14 dualInProof_4)
+    (existsIsTranscendenceBasisSuperset DerivationCharZeroTheory.intermediateFieldAdjoin).1 (existsIsTranscendenceBasisSuperset DerivationCharZeroTheory.intermediateFieldAdjoin).2
+    SpaceAnalyticAtCondition.dualLiftStrictValuation.1 gate product valuesExpansion_2 dualIndep verticalDual arithmeticInProof_94
+    valuesPoints subtyArithmetic
+
+end Arithmetic.V.UltrafilterLogDerivatives.DerivationCondition_2

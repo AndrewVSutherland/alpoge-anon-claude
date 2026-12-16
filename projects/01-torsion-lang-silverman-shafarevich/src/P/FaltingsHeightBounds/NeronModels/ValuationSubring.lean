@@ -1,0 +1,13 @@
+module
+public import P.FaltingsHeightBounds.NeronModels.HconstAlgebraMap
+public import P.FaltingsHeightBounds.NeronModels.ValuationSubring2
+public import P.FaltingsHeightBounds.NeronModels.InjectiveAlgebraMap
+public import P.FaltingsHeightBounds.NeronModels.IsLocalRingResidueSurjective
+
+namespace Arithmetic.AbelianHeights.Neron
+
+public theorem valuationSubringInProof_21 : NumberFieldHeightOneSpectrum_8 :=
+  NumberFieldHeightOneSpectrum_8.hconstAlgebraMap NumberFieldHeightOneSpectrum_8.valuationSubringInProof_51
+    NumberFieldHeightOneSpectrum_8.injectiveAlgebraMap_9 NumberFieldHeightOneSpectrum_8.isLocalRingResidueSurjective
+
+end Arithmetic.AbelianHeights.Neron

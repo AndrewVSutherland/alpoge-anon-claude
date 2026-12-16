@@ -1,0 +1,19 @@
+import P.PadicFrobeniusMethod.FrobeniusLiftConnections.MorCan
+import P.PadicFrobeniusMethod.FrobeniusLiftConnections.FixedFieldMemIcc
+import P.PadicFrobeniusMethod.FrobeniusLiftConnections.WeierstrassPIdentity
+import P.PadicFrobeniusMethod.FrobeniusLiftConnections.DetNeDiagonal
+import P.PadicFrobeniusMethod.FrobeniusLiftConnections.ToFunMapOne
+import P.PadicFrobeniusMethod.FrobeniusLiftConnections.SIdentity
+import P.PadicFrobeniusMethod.FrobeniusLiftConnections.AlgebraMapIdentity
+import P.PadicFrobeniusMethod.FrobeniusLiftConnections.ComapSubmodule
+import P.PadicFrobeniusMethod.FrobeniusLiftConnections.LagrangeIsNilpotent
+
+set_option autoImplicit false
+namespace PureShimura.FrobeniusDivisibility
+
+theorem yUConditionSep : ValuationSubringIsHomogeneous_2 := detNeDiagonal fun _ _ => powEqX
+theorem existsMatrixTrace (fn : YUCondition) (sep : SpecialPointFrobenius.PolynomialNatDegreeCondition) (auImpl : SpecialPointFrobenius.DetMatrixCondition_2) (inj : IntegralExpansions.ValuationSubringAevalCondition) (adjoinIffDetMatrix : HeckeFrobenius.ElimMvPolynomialCondition) : ∀ S, MulSemiringActionCarrier.MvPolynomialAevalCondition_5 S :=
+  morCan FrobeniusLifts.charPIdealIdeal FrobeniusLifts.algebraMapIdentity_23 FrobeniusLifts.algebIdentityImp_3 FrobeniusLifts.overEqLift FrobeniusLifts.freeAlgebraLePow inj adjoinIffDetMatrix ValuationAlgebraMapCondition.etaleLamExistsMatrix ValuationAlgebraMapCondition.sIdentity_11 (evalEqZero_2 ChevalleyGroups.comapIdentityConnectedComponentIn) ofRealIdentity_13 subMembershipArithmeticAction (fixedFieldMemIcc fn) (weierstrassPIdentity sep auImpl) yUConditionSep
+    (adjoinEqTop ChevalleyGroups.Jm.detCastDet_2 PadicFrobenius.ExistsMaximalForSubEqSelfTheory.arithmeticActionIdentity_3 (PadicFrobenius.B.topEquivFin ChevalleyGroups.genSubmodule ChevalleyGroups.comapIdentityConnectedComponentIn))
+
+end PureShimura.FrobeniusDivisibility

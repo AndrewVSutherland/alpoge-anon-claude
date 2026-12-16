@@ -1,0 +1,63 @@
+import P.ShafarevichVarieties.LocalTrivialisations.Submodule
+import P.ShafarevichVarieties.HolomorphicMaps.CoefficientNormBoundMap
+import P.ShafarevichVarieties.HolomorphicMaps.CenterInvariant
+import P.ShafarevichVarieties.HolomorphicMaps.RepConditionPowBoundMap
+import P.ShafarevichVarieties.HolomorphicMaps.MaxHcontMap
+import P.ShafarevichVarieties.HolomorphicMaps.ProjectiveVarietiesMap
+import P.ShafarevichVarieties.HolomorphicMaps.FinrankEqSubmodule
+import P.ShafarevichVarieties.HolomorphicMaps.MatrixCondition
+import P.ShafarevichVarieties.HolomorphicMaps.ToPEventuallyNhds
+import P.ShafarevichVarieties.HolomorphicMaps.CenterInvariant2
+import P.ShafarevichVarieties.HolomorphicMaps.PosSemidefContDiffAtPi
+import P.ShafarevichVarieties.CompactComplexManifolds.CompletionMemChartTarget
+import P.ShafarevichVarieties.HolomorphicMaps.ZModMaxMap
+import P.ShafarevichVarieties.HolomorphicMaps.ChartAtSource
+import P.ShafarevichVarieties.HolomorphicMaps.PosSemidefFderiv
+import P.ShafarevichVarieties.HolomorphicMaps.Nonnegative
+import P.ShafarevichVarieties.HolomorphicMaps.ContDiffAtFderiv
+import P.ShafarevichVarieties.HolomorphicMaps.DepCondition
+import P.ShafarevichVarieties.HolomorphicMaps.FrameDetIdentityMap
+import P.ShafarevichVarieties.HolomorphicMaps.ContinuousIffContinuousAtSubmonoid
+import P.ShafarevichVarieties.HolomorphicMaps.ContinuousAtEventuallyNeMap
+import P.ShafarevichVarieties.HolomorphicMaps.AllMap
+import P.ShafarevichVarieties.ProjectiveImmersions.HasDerivAtConeMap
+import P.ShafarevichVarieties.HolomorphicMaps.IdealSubsetSpan
+import P.ShafarevichVarieties.HolomorphicMaps.FinProdFinEquivPowLePowLeftMap
+import P.ShafarevichVarieties.HolomorphicMaps.OverSpecSubmoduleZModMap
+
+namespace ProjectiveVarieties.Hodge
+
+theorem projectiveVarieties_45 : ToPData := ⟨coefficientNormBoundMap, memChartSourceTopMap, repConditionPowBoundMap, maxHcontMap, projectiveVarietiesMap_9⟩
+
+theorem valuationSubringMatrixCondition_2 : ValuationSubringMatrixConditionData where
+  IsNoetherianRingIsAlgebraicCondition := smoothHypersurfacesEffectiveFormMap
+  valuationSubringInProof_4 := matrixCondition_24
+  MatrixIntermediateFieldCondition_4 := hhValMap
+  matrixCondition_7 := continuousAtCoefficientNormMap
+  hMap_48 := smoothHypersurfacesEffectiveFormMap_2
+  hMap_9 := smoothHypersurfacesEffectiveFormMap_3
+  hMap_32 := zModMaxMap
+  hMap_69 := projectiveVarietiesMap_11
+  hMap_63 := zModKeyMap
+  hMap_55 := etaleCoordinatesSourceMap_3
+  hMap_89 := memChartSourceChartAtMap
+  depCondition_4 := depCondition_5
+  hMap_75 := frameDetIdentityMap
+  hMap_68 := continuousIffContinuousAtSubmonoid
+  hMap_61 := continuousAtEventuallyNeMap
+  hMap_57 := allMap
+  hMap_73 := hasDerivAtConeMap
+  sourceInProof_3 := idealSubsetSpan_2
+  hMap_64 := finProdFinEquivPowLePowLeftMap
+  hMap_119 := overSpecSubmoduleZModMap
+
+theorem submoduleZMod_94 : SubmoduleZModSourceData := outSmoothCanonical.submoduleZMod_94 matrixAckMembership
+
+theorem submoduleZModProjectiveVarieties : DepConditionSourceData := valuationSubringMatrixCondition_2.matrixAckMembership submoduleZMod_94 (memChartSourceTopMap matrixAckMembership.toBinaryPolynomialSourceConditionSub.toMvPolynomialEvalCondition_2) (projectiveVarieties_45.matrixAckMembership matrixAckMembership.toBinaryPolynomialSourceConditionSub).1 (projectiveVarieties_45.matrixAckMembership matrixAckMembership.toBinaryPolynomialSourceConditionSub).2
+  (matrixComputableMap matrixAckMembership.toBinaryPolynomialSourceConditionSub) (depCondition_2 matrixAckMembership.toBinaryPolynomialSourceConditionSub) toLexIdentity.NumberFieldValuationCondition_2 (keyIsOpenMap submoduleZMod_94)
+
+theorem submoduleZMod_86 : ProjectiveVarietiesCondition_30 := outSmoothCanonical.hMap_78 matrixAckMembership.OfFunCondition matrixAckMembership.OfFunCondition_2 matrixAckMembership.C1 matrixAckMembership.fEqFinrank submoduleZMod_94.aLeCard submoduleZMod_94.submoduleZMod_5 submoduleZMod_94.hMap_33 submoduleZMod_94.hMap_43
+  (outSmoothCanonical.hMap_157 matrixAckMembership.OfFunCondition matrixAckMembership.depCondition submoduleZMod_94.aLeCard submoduleZMod_94.submoduleZMod_5 (outSmoothCanonical.hMap_20 submoduleZMod_94.xNeZeroIsHomogeneousXNotMem submoduleZMod_94.injectiveNeSubmatrix submoduleZMod_94.NumberFieldValuationCondition_3 submoduleZMod_94.submoduleZMod_5
+    (outSmoothCanonical.hMap_29 submoduleZMod_94.xNeZeroIsHomogeneousXNotMem submoduleZMod_94.injectiveNeSubmatrix submoduleZMod_94.logLeSubmodule submoduleZMod_94.finitePlaceLeHeight submoduleZMod_94.sourceInProof_5 submoduleZMod_94.sourceInProof) submoduleZMod_94.hMap_16))
+
+end ProjectiveVarieties.Hodge

@@ -1,0 +1,20 @@
+module
+public import P.GaussianGeometryExistence.Analytic.BinaryGaussianModel
+public import P.GaloisGaussianGeometry.BaseGeometryExistence.ExistsArithmeticGeometryWithFrobeniusAndStepJoins
+public import P.GaloisGeometryBaseChange.RestrictionOfScalars.BasisFinrank
+public import P.GaloisPrimeEstimates.ArithmeticDegree.GaloisPrimeEstimateInputs
+public import P.GaloisPrimeEstimates.ArithmeticDegree.ArithDegree
+
+@[expose] public section
+
+noncomputable section
+namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+
+theorem galoisPrimeEstimateInputs : GaloisPrimeEstimateInputs :=
+  ⟨ZeroFreeHalfPlane.exists_arithmeticGeometry_with_frobenius_and_stepJoins, ZeroFreeHalfPlane.existsLift.degree, ZeroFreeHalfPlane.existsLift.bGt, ZeroFreeHalfPlane.existsLift.fueterPolyaConjectureStatement,
+    ZeroFreeHalfPlane.Field.basisFinrank_5 ZeroFreeHalfPlane.existsLift.degree⟩
+
+theorem _root_.ZeroFreeHalfPlane.all_regularizedZeta_zeroFree_rightOfHalf : ZeroFreeHalfPlane.AllRegularizedZetaZeroFreeRightOfHalf :=
+  all_regularizedZeta_zeroFree_of_primeEstimateInputs galoisPrimeEstimateInputs
+
+end ZeroFreeHalfPlane.Field.QuantitativeImpl

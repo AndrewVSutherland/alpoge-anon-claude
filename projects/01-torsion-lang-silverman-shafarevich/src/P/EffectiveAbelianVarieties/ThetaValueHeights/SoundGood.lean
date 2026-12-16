@@ -1,0 +1,51 @@
+import P.EffectiveAbelianVarieties.ThetaValueHeights.ClsPrimesCondition
+import P.EffectiveAbelianVarieties.ThetaValueHeights.ValuationIdentity
+import P.EffectiveAbelianVarieties.ThetaValueHeights.FinsuppMembership
+import P.EffectiveAbelianVarieties.ThetaValueHeights.ZeroMemAddSubCancelMap
+import P.EffectiveAbelianVarieties.ThetaValueHeights.SpanEmbMap
+import P.EffectiveAbelianVarieties.ThetaValueHeights.Subfield
+import P.EffectiveAbelianVarieties.ThetaValueHeights.Right
+import P.EffectiveAbelianVarieties.ThetaValueHeights.ExistsFieldFunctionField
+import P.EffectiveAbelianVarieties.ThetaValueHeights.ValueNonnegMap
+import P.EffectiveAbelianVarieties.ThetaValueHeights.ComputableCondition
+import P.EffectiveAbelianVarieties.ThetaValueHeights.RetractSumIdentity
+import P.EffectiveAbelianVarieties.ThetaValueHeights.AddSubgroup
+import P.EffectiveAbelianVarieties.ThetaValueHeights.ToFunMapAdd
+import P.EffectiveAbelianVarieties.ThetaValueHeights.ClosedDimCondition
+import P.EffectiveAbelianVarieties.ThetaValueHeights.FormComapBoundMap
+import P.EffectiveAbelianVarieties.ThetaValueHeights.AlgIsAlgebraic
+import P.EffectiveAbelianVarieties.ThetaValueHeights.NatDenominator
+import P.EffectiveAbelianVarieties.ThetaValueHeights.UniqueFieldMap
+import P.EffectiveAbelianVarieties.ThetaValueHeights.Mono
+import P.EffectiveAbelianVarieties.ThetaValueHeights.TopInt
+import P.EffectiveAbelianVarieties.ThetaValueHeights.ActionLatticeCondition
+import P.EffectiveAbelianVarieties.ThetaValueHeights.CutLinearMap
+import P.EffectiveAbelianVarieties.ThetaValueHeights.NatDegreeIdentity
+import P.EffectiveAbelianVarieties.ThetaValueHeights.PeriodLatticeIff
+import P.EffectiveAbelianVarieties.ThetaValueHeights.Coord
+import P.EffectiveAbelianVarieties.ThetaValueHeights.Coord2
+import P.EffectiveAbelianVarieties.ThetaValueHeights.LiftLawMap
+import P.EffectiveAbelianVarieties.ThetaValueHeights.ToFunAdditive
+import P.EffectiveAbelianVarieties.ThetaValueHeights.SubmoduleMatrixMem
+import P.EffectiveAbelianVarieties.ThetaValueHeights.InfinitePlaceHy
+import P.EffectiveAbelianVarieties.ThetaValueHeights.ParEven
+import P.EffectiveAbelianVarieties.ThetaValueHeights.UniformMordellCountSharpEqRoot
+import P.EffectiveAbelianVarieties.ThetaValueHeights.LocalResolutionDataNeZero
+import P.EffectiveAbelianVarieties.ThetaValueHeights.SqrtBound
+import P.EffectiveAbelianVarieties.ThetaValueHeights.MonotoneLam
+
+namespace ExplicitAbelianVarieties.ThetaHeights
+
+theorem evalEqUniv_2 : ClsPrimesCondition :=
+  ⟨valuationIdentityEquivFin, spanMemMap, zeroMemAddSubCancelMap, spanEmbMap, subfieldInProof_32,
+    subalgebraMatrixHeight, existsFieldFunctionField, valueNonnegMap, computableCondition, retractSumIdentity,
+    latticeUnfoldMap, linearIntegral_2, fourLtOfLtOfLe, formComapBoundMap, algIsAlgebraic,
+    natDenominatorInProof, uniqueFieldMap, computableCondition_13, topInt, cardBound,
+    cutLinearMap, neZeroKer, periodLatticeIff, twoNeZeroEvenTwoMap, pointFractionRing,
+    liftLawMap, lawMatrix, submoduleMatrixMem, infinitePlaceHy, parEven,
+    uniformMordellCountSharpEqRoot, localResolutionDataNeZero, sqrtBound, monotoneLam⟩
+
+theorem soundGood : CMFieldPropertiesRangeSumCondition :=
+  evalEqUniv_2.soundGood
+
+end ExplicitAbelianVarieties.ThetaHeights

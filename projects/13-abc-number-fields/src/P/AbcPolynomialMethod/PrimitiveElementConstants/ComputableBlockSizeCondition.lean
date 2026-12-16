@@ -1,0 +1,11 @@
+import P.AbcPolynomialMethod.PrimitiveElementConstants.PrimcodableComputableCondition
+import P.AbcPolynomialMethod.PrimitiveElementConstants.PrimitiveElementConstant
+import P.NumberFieldHouses.IdealNormBounds.ConstantSizeC
+import P.NumberFieldHouses.IdealNormBounds.BoundedDegree
+
+namespace Arithmetic.E.PosMatrixSubData
+open Arithmetic.modularFormCard
+
+def ComputableBlockSizeCondition : Prop := PrimrecCondition → PrimcodableComputableCondition → Computable blockSize
+
+end Arithmetic.E.PosMatrixSubData

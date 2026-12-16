@@ -1,0 +1,13 @@
+import Mathlib
+import P.EllipticTranscendence.ModularGroupAction.PointSubmoduleCondition
+import P.EllipticTranscendence.ModularGroupAction.IdealCondition
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace JInvariantUnlikelyIntersections.I
+
+theorem countInProof_16 : JInvariantUnlikelyIntersections.I.countInProof :=
+  JInvariantUnlikelyIntersections.I.closureInterior JInvariantUnlikelyIntersections.P.periodPair_18
+
+end JInvariantUnlikelyIntersections.I

@@ -1,0 +1,21 @@
+import P.ResidueGeometry.TeichmullerMatrices.GramNormal
+import P.ResidueGeometry.TeichmullerMatrices.LimRule2
+import P.ResidueGeometry.TeichmullerMatrices.HruleZeta
+import P.ResidueGeometry.TeichmullerMatrices.RuleZeta
+import P.ResidueGeometry.TeichmullerMatrices.HruleMatrix
+import P.ResidueGeometry.TeichmullerMatrices.HruleHbase
+import P.ResidueGeometry.TeichmullerMatrices.Matrix4
+import P.ResidueGeometry.TeichmullerMatrices.LimMatrix
+import P.ResidueGeometry.TeichmullerMatrices.TransvectionTransvectionMulApplyOfNe
+import P.ResidueGeometry.TeichmullerMatrices.WittVectorTeichmuller
+import P.ResidueGeometry.TeichmullerMatrices.Matrix2
+import P.ResidueGeometry.TeichmullerMatrices.Matrix
+
+namespace Arithmetic.AllDegreesForm
+open ModFibreTransportBotData.FramesImpl
+
+theorem gramNormalLimRule : LamCondition_2 :=
+  gramNormal limRule_2 hruleZeta ruleZeta hruleMatrix hruleHbase limKey limMatrix keyInProof subfieldMatrix
+    limInProof hruleMatrix_2
+
+end Arithmetic.AllDegreesForm

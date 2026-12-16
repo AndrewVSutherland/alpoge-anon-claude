@@ -1,0 +1,32 @@
+module
+public import P.EffectiveVojtaInequality.RestrictionOfScalars.BlockSize
+public import P.EffectiveVojtaInequality.RestrictionOfScalars.PairIdentity
+public import P.EffectiveVojtaInequality.RestrictionOfScalars.AevalIdentityCoeff
+public import P.EffectiveVojtaInequality.RestrictionOfScalars.DepMemToAddSubgroup
+public import P.AbcPolynomialMethod.WittCoordinatePolynomials.MvPolynomialAlgHomExt
+public import P.EffectiveVojtaInequality.RestrictionOfScalars.SubmoduleMemInf
+public import P.EffectiveVojtaInequality.RestrictionOfScalars.AlgHomToLinearMapApply
+public import P.EffectiveVojtaInequality.RestrictionOfScalars.LogDiscrMax
+public import P.EffectiveVojtaInequality.RestrictionOfScalars.HaveICharP
+public import P.EffectiveVojtaInequality.RestrictionOfScalars.IsIntegralRingOfIntegers
+public import P.EffectiveVojtaInequality.RestrictionOfScalars.MvPolynomial
+public import P.EffectiveVojtaInequality.RestrictionOfScalars.CharZeroWittVector
+public import P.EffectiveVojtaInequality.RestrictionOfScalars.KeyNull
+public import P.EffectiveVojtaInequality.RestrictionOfScalars.FinrankEqSum
+public import P.AbcPolynomialMethod.WittCoordinatePolynomials.HunitWittVector
+public import P.EffectiveVojtaInequality.RestrictionOfScalars.LogDiscrZeroLeOne
+public import P.EffectiveVojtaInequality.RestrictionOfScalars.InlInr
+public import P.EffectiveVojtaInequality.RestrictionOfScalars.CharpolyHouse
+public import P.EffectiveVojtaInequality.RestrictionOfScalars.HouseFinal
+public import P.EffectiveVojtaInequality.RestrictionOfScalars.ToFunAeval
+
+@[expose] public section
+
+noncomputable section
+namespace Arithmetic
+
+theorem blockSizeInProof :
+    BlockSizeCardCondition blockSize :=
+  blockSizeInProof_8 (logDiscrZeroLeOne) (finrankEqSum) (isIntegralRingOfIntegers) (mvPolynomialDistinct_2) (logDiscrMax) (finrankFinrankPos_28) (mvPolynomialEqAeval_13) (monicInjective) (haveICharP_8) (pairIdentity_10) (inlInr_74) (aevalMonomialMapOne) (mvPolynomialAlgHomExt) (aevalIdentityCoeff) (keyNull_2) (submoduleMemInf_2) (algHomToLinearMapApply aevalMonomialMapOne mvPolynomialAlgHomExt) (hunitWittVector) (charZeroWittVector)
+
+end Arithmetic

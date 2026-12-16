@@ -1,0 +1,34 @@
+module
+public import P.EffectiveFunctionFields.PlaceDeterminants.Matrix2
+public import P.EffectiveFunctionFields.PlaceDeterminants.PivotPivotCard
+public import P.EffectiveVojtaInequality.UltrafilterFrames.SeminormMatrixCondition
+public import P.EffectiveVojtaInequality.UltrafilterFrames.Submodule
+public import P.EffectiveVojtaInequality.UltrafilterFrames.TransferLattice
+public import P.EffectiveVojtaInequality.UltrafilterFrames.SubmoduleDerivation
+public import P.EffectiveVojtaInequality.UltrafilterFrames.HaveIPrime
+public import P.EffectiveFunctionFields.PlaceDeterminants.FinsetSumDerivationApply
+public import P.EffectiveFunctionFields.PlaceDeterminants.LiftCondition
+public import P.EffectiveFunctionFields.PlaceDeterminants.ValDual
+public import P.EffectiveFunctionFields.PlaceDeterminants.SubmoduleDerivation
+public import P.EffectiveFunctionFields.PlaceDeterminants.Arithmetic
+public import P.EffectiveFunctionFields.PlaceDeterminants.Arithmetic2
+public import P.EffectiveFunctionFields.PlaceDeterminants.DetElimCondition
+public import P.EffectiveFunctionFields.PlaceDeterminants.Matrix
+public import P.EffectiveFunctionFields.PlaceDeterminants.FderivIdentityDichotomy
+public import P.EffectiveVojtaInequality.IteratedDerivatives.ComapSubmoduleIdentity
+
+@[expose] public section
+
+namespace Arithmetic.V.UltrafilterLogDerivatives.PlaceDeterminants
+
+open Arithmetic.V.UltrafilterLogDerivatives.ContinuousDifferentiableAtCondition in
+theorem algebraMapEqIsUnit : EtaleCoordinatesCardCondition := valDual_2 comapSubmoduleIdentity_7.2.1
+
+open Arithmetic.V.UltrafilterLogDerivatives.ContinuousDifferentiableAtCondition in
+theorem dualDualCondition (cardMembership : DerivationLamCondition) (space : DerivationCondition_2) : CharZeroCondition_6 :=
+  stepValuationConditionGt dualInProof_4 finrankFinrankPos_2 (existsIsTranscendenceBasisSuperset DerivationCharZeroTheory.intermediateFieldAdjoin).1 DerivationCharZeroTheory.dualCondition comapSubmoduleIdentity_7.2.1 cardMembership space
+    haveIPrime cardMatrix_5 pivotPivotCard arithmeticInProof_104 primesPrime transferLattice aevalIdentityMapZero bracketHsurj
+    valuesExpansion liftCondition_41 valDual_2 liftCondition_23 liftCondition_52 hbasisApplyHlength arithmeticInProof_96 shortPrimes
+    valuesAdjoin fderivIdentityDichotomy
+
+end Arithmetic.V.UltrafilterLogDerivatives.PlaceDeterminants

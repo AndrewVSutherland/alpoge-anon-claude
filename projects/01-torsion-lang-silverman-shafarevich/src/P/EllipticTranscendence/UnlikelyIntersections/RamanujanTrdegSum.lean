@@ -1,0 +1,48 @@
+import P.EllipticTranscendence.UnlikelyIntersections.FinSumFinEquiv
+import P.EllipticTranscendence.UnlikelyIntersections.MvPolynomialAlgebraMap
+import P.EllipticTranscendence.UnlikelyIntersections.Derivation2
+import P.EllipticTranscendence.UnlikelyIntersections.HaveICharZero
+import P.EllipticTranscendence.UnlikelyIntersections.Matrix
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace UnlikelyIntersections.ArithmeticCondition_6
+
+open UnlikelyIntersections.S
+
+theorem ramanujanTrdegSum : UnlikelyIntersections.RamanujanTrdegSum := by
+  have hMaxSynthPendingDepth_6 := UnlikelyIntersections.S.ERkEqToENatCRankEqTheory.algebraicIndependentMatroid_9
+  have hMaxSynthPendingDepth_15 := UnlikelyIntersections.S.ERkEqToENatCRankEqTheory.algebraicIndependentMatroid
+  have hMaxSynthPendingDepth_3 := UnlikelyIntersections.S.ERkEqToENatCRankEqTheory.algebraicIndependentMatroid_3
+  have hMaxSynthPendingDepth_18 := UnlikelyIntersections.S.ERkEqToENatCRankEqTheory.algebraicIndependentMatroid_2
+  have hMaxSynthPendingDepth_11 := UnlikelyIntersections.S.ERkEqToENatCRankEqTheory.algebraicIndependentMatroid_4
+  have hMaxSynthPendingDepth_14 := UnlikelyIntersections.S.ERkEqToENatCRankEqTheory.mvPolynomialAlgebraMap_7
+  have powBoundInProof_510 := UnlikelyIntersections.S.minpolyInProof
+  have hMaxSynthPendingDepth_19 := UnlikelyIntersections.S.isIntegralIsIntegral_2
+  have hMaxSynthPendingDepth_4 := UnlikelyIntersections.S.algebraicIndependentMatroid_7
+  have hMaxSynthPendingDepth_17 := UnlikelyIntersections.S.intermediateFieldAdjoin_24
+  have hMaxSynthPendingDepth_2 := UnlikelyIntersections.S.charZeroAlgebraMap_2
+  have hMinpolyIdentity_26 := UnlikelyIntersections.S.minpolyInProof_2
+  have hMaxSynthPendingDepth_10 := UnlikelyIntersections.S.NeOfBeqFalseERkUnionLeERkAddERkTheory.mapAddMapSub
+  have hMaxSynthPendingDepth_9 := UnlikelyIntersections.S.NeOfBeqFalseERkUnionLeERkAddERkTheory.subNeZero_8
+  have hMaxSynthPendingDepth_5 := UnlikelyIntersections.S.NeOfBeqFalseERkUnionLeERkAddERkTheory.rangeIsAlgebraic
+  have hLamDualIdentity := UnlikelyIntersections.S.NeOfBeqFalseERkUnionLeERkAddERkTheory.lamDual
+  have hMaxSynthPendingDepth_13 := UnlikelyIntersections.S.NeOfBeqFalseERkUnionLeERkAddERkTheory.haveICharZero_10 hMinpolyIdentity_26 hMaxSynthPendingDepth_11
+  have hMulEqMulLeMulOfNonnegLeft_10 := UnlikelyIntersections.S.NeOfBeqFalseERkUnionLeERkAddERkTheory.finCasesZeroEta
+  have hMaxSynthPendingDepth_12 := UnlikelyIntersections.S.NeOfBeqFalseERkUnionLeERkAddERkTheory.subNeZeroHa
+  have hMaxSynthPendingDepth_16 := UnlikelyIntersections.S.NeOfBeqFalseERkUnionLeERkAddERkTheory.matrixDetFinThree_2
+  have hMaxSynthPendingDepth_7 := UnlikelyIntersections.S.NeOfBeqFalseERkUnionLeERkAddERkTheory.finCasesMatrix
+  have hMaxSynthPendingDepth_8 := UnlikelyIntersections.S.NeOfBeqFalseERkUnionLeERkAddERkTheory.subNeZeroMulIdentity
+  have hFinCasesIdentity_4 := UnlikelyIntersections.S.NeOfBeqFalseERkUnionLeERkAddERkTheory.finCasesInProof_5
+  have hMatrixIdentity_97 := UnlikelyIntersections.S.matrixHsurj hMaxSynthPendingDepth_4 hMulEqMulLeMulOfNonnegLeft_10 hFinCasesIdentity_4
+  have hMatrixBoundIdentity_3 := UnlikelyIntersections.S.leAntisymmSubmoduleSubmodule hMulEqMulLeMulOfNonnegLeft_10 hMaxSynthPendingDepth_12 hFinCasesIdentity_4
+  have hAbsLeIdentity_8 := UnlikelyIntersections.S.huSupIdentity hMaxSynthPendingDepth_12 hFinCasesIdentity_4
+  have hMaxSynthPendingDepth := UnlikelyIntersections.S.eqTopIffSubmodule hMatrixIdentity_97
+  have cardGt := UnlikelyIntersections.S.pushNegSubmodule powBoundInProof_510 hMaxSynthPendingDepth_16 hMaxSynthPendingDepth_8 hAbsLeIdentity_8
+  have synthInstanceCheckSynthOrder := UnlikelyIntersections.S.hsurjPushNeg
+  have valuationSubringMembership := UnlikelyIntersections.S.matrixIdentityAlgebraicIndepOn powBoundInProof_510 hMaxSynthPendingDepth_16 hMaxSynthPendingDepth_7 hMaxSynthPendingDepth_8
+  exact UnlikelyIntersections.S.finSumFinEquivInProof_2 hMaxSynthPendingDepth_6 hMaxSynthPendingDepth_15 hMaxSynthPendingDepth_3 hMaxSynthPendingDepth_18 hMaxSynthPendingDepth_11 hMaxSynthPendingDepth_14 powBoundInProof_510 hMaxSynthPendingDepth_19 hMaxSynthPendingDepth_4 hMaxSynthPendingDepth_17 hMaxSynthPendingDepth_2 hMinpolyIdentity_26
+    hMaxSynthPendingDepth_10 hMaxSynthPendingDepth_9 hMaxSynthPendingDepth_5 hLamDualIdentity hMaxSynthPendingDepth_13 hMulEqMulLeMulOfNonnegLeft_10 hMaxSynthPendingDepth_12 hMaxSynthPendingDepth_16 hMaxSynthPendingDepth_7 hMaxSynthPendingDepth_8 hFinCasesIdentity_4 hMatrixIdentity_97 hMatrixBoundIdentity_3 hAbsLeIdentity_8 hMaxSynthPendingDepth cardGt synthInstanceCheckSynthOrder valuationSubringMembership
+
+end UnlikelyIntersections.ArithmeticCondition_6

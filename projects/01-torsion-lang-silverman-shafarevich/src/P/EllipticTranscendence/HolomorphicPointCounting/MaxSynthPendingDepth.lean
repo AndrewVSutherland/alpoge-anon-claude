@@ -1,0 +1,13 @@
+import Mathlib
+import P.EllipticTranscendence.HolomorphicPointCounting.HLdefLog
+import P.EllipticTranscendence.HolomorphicPointCounting.LtSuccOfLe
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace JInvariantUnlikelyIntersections.H
+
+theorem maxSynthPendingDepthInProof_14 : JInvariantUnlikelyIntersections.H.PolynomialIsAlgebraicCondition :=
+  JInvariantUnlikelyIntersections.H.hLdefLog JInvariantUnlikelyIntersections.H.ltSuccOfLe_2
+
+end JInvariantUnlikelyIntersections.H

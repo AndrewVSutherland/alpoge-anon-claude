@@ -1,0 +1,13 @@
+import Mathlib
+import P.EllipticTranscendence.PeriodLattices.MatrixMvPolynomial
+import P.EllipticTranscendence.PeriodLattices.SubgroupConditionSubgroup
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace JInvariantUnlikelyIntersections.C
+
+theorem maxSynthPendingDepthInProof_23 : JInvariantUnlikelyIntersections.C.AlgebraicIndependentIsAlgebraic_3 :=
+  JInvariantUnlikelyIntersections.C.matrixMvPolynomial_30 JInvariantUnlikelyIntersections.G.subgroupConditionSubgroup
+
+end JInvariantUnlikelyIntersections.C

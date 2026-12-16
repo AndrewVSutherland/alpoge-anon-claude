@@ -1,0 +1,13 @@
+import Mathlib
+import P.EllipticTranscendence.PeriodLattices.RangeCast
+import P.EllipticTranscendence.PeriodLattices.AddGt4
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace JInvariantUnlikelyIntersections.G
+
+theorem addGt_110 : JInvariantUnlikelyIntersections.G.IntermediateFieldFiniteDimensional_11 :=
+  JInvariantUnlikelyIntersections.G.rangeCast_3 JInvariantUnlikelyIntersections.G.addGt_6
+
+end JInvariantUnlikelyIntersections.G

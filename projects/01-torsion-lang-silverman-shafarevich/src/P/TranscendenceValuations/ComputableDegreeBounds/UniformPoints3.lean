@@ -1,0 +1,7 @@
+import P.TranscendenceValuations.ComputableDegreeBounds.ScalarColumnImage
+import P.TranscendenceValuations.EffectiveIdealMembership.UniformPoints4
+set_option autoImplicit false
+
+namespace UniformPoints.AdjoinLeIffRestrictTotalDegreeTheory
+theorem uniformPoints_136 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (evalEqPow : SmoothHypersurfaces.EffectiveFormImpl.PrimrecFactorialCondition) (rel : UniformPoints.MvPolynomialCardCondition) (uniformPoints_12 : UniformPoints.LinearIndependentMatrixCondition) (singleIdentity_5 : UniformPoints.UniformBoundsSubringCondition) : UniformPoints.AdjoinRangeCondition_9 := valuationBound_6 vEqZero evalEqPow rel uniformPoints_12 singleIdentity_5
+end UniformPoints.AdjoinLeIffRestrictTotalDegreeTheory

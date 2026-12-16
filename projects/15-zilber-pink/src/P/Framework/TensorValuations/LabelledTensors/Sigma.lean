@@ -1,0 +1,64 @@
+module
+
+public import P.Framework.TensorValuations.LabelledTensors.IntegralIdentity
+
+@[expose] public section
+
+open Finset Filter Topology
+
+namespace ArithmeticProofFramework
+
+set_option linter.unusedSectionVars false
+
+variable {V V' : Type} {X Y Z : V → Type} [Fintype V] [DecidableEq V] [∀ v, Fintype (X v)]
+  [∀ v, Fintype (Y v)] [∀ v, Fintype (Z v)]
+
+def sumMemSubmodule {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → V → Type}
+    (T : ∀ i, (∀ v, X i v) → ℚ) (z : ∀ v, Σ i, X i v) : ℚ :=
+  ∑ i, if h : ∀ v, (z v).1 = i then T i fun v => h v ▸ (z v).2 else 0
+
+variable {ι : Type} [Fintype ι] [DecidableEq ι] {W : ι → V → Type}
+
+def sigmaInProof_3 (T : ∀ i, (∀ v, W i v) → ℚ) (i : ι) (z : ∀ v, Σ i, W i v) : ℚ :=
+  if h : ∀ v, (z v).1 = i then T i fun v => h v ▸ (z v).2 else 0
+
+theorem sumIdentity_60 (T : ∀ i, (∀ v, W i v) → ℚ) :
+    sumMemSubmodule T = ∑ i, sigmaInProof_3 T i :=
+  funext fun z => by rw [Finset.sum_apply]; rfl
+
+theorem diteEqLeftGt (T : ∀ i, (∀ v, W i v) → ℚ) (i : ι) (x : ∀ v, W i v) :
+    sigmaInProof_3 T i (fun v => ⟨i, x v⟩) = T i x :=
+  dif_pos fun _ => rfl
+
+theorem iIdentity_8 {T : ∀ i, (∀ v, W i v) → ℚ} {i : ι} {z : ∀ v, Σ i, W i v}
+    (h : sigmaInProof_3 T i z ≠ 0) (v : V) :
+    (z v).1 = i :=
+  of_not_not fun hvImpl => h (dif_neg fun h' => hvImpl (h' v))
+
+theorem rangeMembership_3 {T : ∀ i, (∀ v, W i v) → ℚ} {i : ι} {z : ∀ v, Σ i, W i v}
+    (h : sigmaInProof_3 T i z ≠ 0) (v : V) : z v ∈ Set.range (Sigma.mk (β := fun i => W i v) i) :=
+  iIdentity_8 h v ▸ ⟨(z v).2, rfl⟩
+
+theorem sumIdentitySumApplyGt [Nonempty V] (T : ∀ i, (∀ v, W i v) → ℚ) (i : ι) (x : ∀ v, W i v) :
+    sumMemSubmodule T (fun v => ⟨i, x v⟩) = T i x := by
+  rw [sumIdentity_60, Finset.sum_apply, Fintype.sum_eq_single i, diteEqLeftGt]
+  exact fun _ hj => dif_neg fun h => hj (h (Classical.arbitrary V)).symm
+
+theorem existsSumIdentitySumApply {T : ∀ i, (∀ v, W i v) → ℚ} {z : ∀ v, Σ i, W i v}
+    (h : sumMemSubmodule T z ≠ 0) :
+    ∃ (i : ι) (x : ∀ v, W i v), z = fun v => ⟨i, x v⟩ := by
+  rw [sumIdentity_60, Finset.sum_apply] at h
+  obtain ⟨i, -, hi⟩ := exists_ne_zero_of_sum_ne_zero h
+  choose x hx using rangeMembership_3 hi
+  exact ⟨i, x, funext fun v => (hx v).symm⟩
+
+theorem sumIdentity_127 [∀ i v, Fintype (W i v)] (A : ∀ v, X v → (Σ i, W i v) → ℚ)
+    (T : ∀ i, (∀ v, W i v) → ℚ) :
+    applyTensorMaps A (sumMemSubmodule T) = ∑ i, applyTensorMaps (fun v x y => A v x ⟨i, y⟩) (T i) := by
+  rw [sumIdentity_60, sumIdentity_29]
+  refine sum_congr rfl fun i _ => ?_
+  rw [sumIdentityGt A (fun _ => Sigma.mk i) (fun _ => sigma_mk_injective)
+    fun _ => rangeMembership_3]
+  simp only [diteEqLeftGt]
+
+end ArithmeticProofFramework

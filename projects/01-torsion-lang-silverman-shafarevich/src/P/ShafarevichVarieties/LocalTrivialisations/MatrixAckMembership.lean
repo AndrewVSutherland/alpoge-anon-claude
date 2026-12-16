@@ -1,0 +1,6 @@
+import P.ShafarevichVarieties.ProjectiveImmersions.SubmonoidDepCondition
+
+namespace parameterInProof
+theorem projectiveVarieties_46 : ProjectiveVarieties.ProjectiveVarietiesCondition_4 1 0 := ProjectiveVarieties.submonoidDepCondition
+theorem matrixAckMembership : ProjectiveVarieties.Hodge.PostCarrier := ProjectiveVarieties.Hodge.matrixAckMembership
+end parameterInProof

@@ -1,0 +1,6 @@
+freyMazurOverNumberFields : FreyMazurOverNumberFields
+'freyMazurOverNumberFields' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctorialResolution.strongResolutionOfSingularitiesCharZero : FunctorialResolution.StrongResolutionOfSingularitiesCharZero
+'FunctorialResolution.strongResolutionOfSingularitiesCharZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

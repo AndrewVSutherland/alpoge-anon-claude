@@ -1,0 +1,16 @@
+import P.EffectiveVojtaInequality.TangentFormHeights.OrderOneCentersIsolated
+import P.EffectiveVojtaInequality.TangentFormHeights.LinearMapProj
+import P.EffectiveVojtaInequality.TangentFormHeights.HsmoothNeZero
+import P.EffectiveVojtaInequality.TangentFormHeights.NeIffHj
+import P.EffectiveVojtaInequality.TangentFormHeights.DivNeZeroProdNeZeroIff
+import P.EffectiveVojtaInequality.TangentFormHeights.MvPolynomialFinsupp
+import P.EffectiveVojtaInequality.TangentFormHeights.HCoeffValuePos
+
+namespace Arithmetic.TangentFormHeights
+
+open IsAlgClosedCharZeroCondition
+
+theorem arithmeticCondition_85 : ArithmeticCondition_159 := fun h =>
+  hCoeffValuePos h neZeroEval_2 hsmoothNeZero neIffHj divNeZeroProdNeZeroIff supportCoeff_23
+
+end Arithmetic.TangentFormHeights

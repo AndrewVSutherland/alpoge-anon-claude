@@ -1,0 +1,37 @@
+import Mathlib
+import P.EllipticTranscendence.UnlikelyIntersections.ContinuousLinearMap
+import P.EllipticTranscendence.PfaffianZeroCounting.ExtElemOfIsUnitDet
+import P.EllipticTranscendence.PfaffianZeroCounting.Subst
+import P.EllipticTranscendence.PfaffianZeroCounting.NatDegreeNeEval
+import P.EllipticTranscendence.PfaffianZeroCounting.OfFinrankEqContinuousLinearEquiv
+import P.EllipticTranscendence.PfaffianZeroCounting.FiniteDimensionalComplete
+import P.EllipticTranscendence.PfaffianZeroCounting.ExistsBoundOfContinuousOnMap
+import P.EllipticTranscendence.PfaffianZeroCounting.SubmoduleMatrix
+import P.EllipticTranscendence.PfaffianZeroCounting.Count
+import P.EllipticTranscendence.PfaffianZeroCounting.EqEmptyOrNonemptySmooth
+import P.EllipticTranscendence.PfaffianZeroCounting.EquivPerm
+import P.EllipticTranscendence.PfaffianZeroCounting.PowerSeriesEqTeichmuller
+import P.EllipticTranscendence.PfaffianZeroCounting.LamAlgebraicNumbersConditionPull
+import P.EllipticTranscendence.PfaffianZeroCounting.IteratedPreimage2
+import P.EllipticTranscendence.PfaffianZeroCounting.IteratedPreimage
+import P.EllipticTranscendence.PfaffianZeroCounting.Tower
+import P.EllipticTranscendence.PfaffianZeroCounting.HasFDerivAtApplyContDiffOn
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace ModularRelationBounds.K.ArithmeticCondition_6
+
+theorem derivativeInProof_28 : J0Impl := etaNeZeroPowNeZero UnlikelyIntersections.Z.derivativeInProof_6
+
+theorem submoduleMatrixMulGt : NormedAddCommGroupNormedSpace_11 :=
+  eqEmptyOrNonemptySmooth submoduleMatrix_46 mulGt_7 addGt_104 detLogExtendIff finiteDimensionalComplete (existsBoundOfContinuousOnMap finiteDimensionalComplete) (submoduleMatrix_55 submoduleMatrix_46 finiteDimensionalComplete (existsBoundOfContinuousOnMap finiteDimensionalComplete)) iooConj
+
+theorem subgroupSubmoduleMatrix : ContDiffOnCondition_2 :=
+  primrecGtIsOpen subgroupInProof_36 (submoduleMatrix_137 derivativeInProof_28 submoduleMatrix_46 mulGt_7 addGt_104 detLogExtendIff smoothBijSmooth
+    (detLogSmooth submoduleMatrix_46 mulGt_7 addGt_104 detLogExtendIff submoduleMatrixMulGt)) (submoduleMatrix_131 derivativeInProof_28 submoduleMatrix_46 smoothBijSmooth)
+    (submoduleMatrixIdealCondition_2 derivativeInProof_28 submoduleMatrix_46 smoothBijSmooth)
+
+theorem hyNPos_3 : GcdCondition_2 := cardInjective derivativeInProof_28 subgroupSubmoduleMatrix
+
+end ModularRelationBounds.K.ArithmeticCondition_6

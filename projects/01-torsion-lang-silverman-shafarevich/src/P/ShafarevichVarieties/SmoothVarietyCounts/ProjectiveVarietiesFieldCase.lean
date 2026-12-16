@@ -1,0 +1,8 @@
+import P.ShafarevichVarieties.SmoothVarietyCounts.ProjectiveVarietiesTorsion
+import P.ShafarevichVarieties.ReductionOfIdeals.NNeValuation
+import P.ShafarevichVarieties.SmoothVarietyCounts.NNeValuation
+
+namespace parameterInProof.T
+theorem projectiveVarietiesTorsion : ProjectiveVarieties.SummandCompactnessTheory.TorsionImpl := ProjectiveVarieties.SummandCompactnessTheory.nNeValuation
+theorem projectiveVarietiesFieldCase : ProjectiveVarieties.FieldCase.TorsionImpl := ProjectiveVarieties.FieldCase.nNeValuation
+end parameterInProof.T

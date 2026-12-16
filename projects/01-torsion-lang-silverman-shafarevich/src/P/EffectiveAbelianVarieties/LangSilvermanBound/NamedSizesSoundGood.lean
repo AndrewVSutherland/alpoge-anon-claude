@@ -1,0 +1,8 @@
+import P.EffectiveAbelianVarieties.ThetaValueHeights.SoundGood
+import P.EffectiveAbelianVarieties.LangSilvermanBound.RootAckCondition
+
+namespace AbelianSetting
+
+theorem namedSizesSoundGood : RootAckCondition := namedSizes ExplicitAbelianVarieties.ThetaHeights.soundGood
+
+end AbelianSetting

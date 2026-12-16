@@ -1,0 +1,15 @@
+import Mathlib
+import P.EllipticTranscendence.PeriodLattices.ToC
+import P.EllipticTranscendence.PeriodLattices.AevalTower
+import P.EllipticTranscendence.PeriodLattices.IndepCondition
+import P.EllipticTranscendence.PeriodLattices.IdealConditionHyNPos2
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace JInvariantUnlikelyIntersections.E
+
+theorem countInProof_9 : JInvariantUnlikelyIntersections.IsAlgClosedIdealCondition :=
+  JInvariantUnlikelyIntersections.E.overIndep JInvariantUnlikelyIntersections.E.aevalTowerInProof JInvariantUnlikelyIntersections.E.indepCondition_2 JInvariantUnlikelyIntersections.E.idealConditionHyNPos
+
+end JInvariantUnlikelyIntersections.E

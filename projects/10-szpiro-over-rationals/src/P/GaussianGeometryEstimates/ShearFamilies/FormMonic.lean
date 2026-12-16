@@ -1,0 +1,9 @@
+import P.GaussianGeometryEstimates.ShearFamilies.ArithmeticCondition
+import P.GaussianGeometryEstimates.ShearFamilies.DsimpZMod
+
+namespace Arithmetic.E.PminBigOperatorsTheory.filterInProof.NumberFieldFinrankCondition_14
+open Arithmetic.E.PminBigOperatorsTheory
+
+theorem formMonic : SubmoduleConditionCondition_18 := fun _ _ _ => filterInProof.CoeIntIsUnitIffIsCoprimePrimeIffTheory.dsimpZMod
+
+end Arithmetic.E.PminBigOperatorsTheory.filterInProof.NumberFieldFinrankCondition_14

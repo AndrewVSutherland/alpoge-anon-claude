@@ -1,0 +1,18 @@
+import P.NumberFieldHouses.WeightedWittVectors.MulPosUnfold
+import P.NumberFieldHouses.WeightedWittVectors.HRootZeroMem
+import P.NumberFieldHouses.WeightedWittVectors.HcoeffHnorm
+import P.NumberFieldHouses.WeightedWittVectors.HaveICharP
+import P.NumberFieldHouses.WeightedWittVectors.SubmoduleLinearIndependent
+import P.NumberFieldHouses.WeightedWittVectors.FinrankBoundLeRfl
+import P.NumberFieldHouses.WeightedWittVectors.ArithmeticAlg2
+import P.NumberFieldHouses.WeightedWittVectors.FinrankBoundSubfield
+import P.NumberFieldHouses.WeightedWittVectors.AddBoundOneApply
+import P.NumberFieldHouses.WeightedWittVectors.SupportNonemptyWeightedHomogeneous
+
+namespace Arithmetic.AllDegreesForm.BinaryForms.WittVectorWeights
+
+theorem arithmeticAlg : PrimeIsUnitCondition :=
+  mulPosUnfold Arithmetic.BinaryForms.WittVectorWeights.supportNonemptyWeightedHomogeneous hRootZeroMem hRootZeroLeOne haveICharP submoduleLinearIndependent finrankBoundLeRfl arithmeticAlg_2
+    finrankBoundSubfield addBoundOneApply
+
+end Arithmetic.AllDegreesForm.BinaryForms.WittVectorWeights

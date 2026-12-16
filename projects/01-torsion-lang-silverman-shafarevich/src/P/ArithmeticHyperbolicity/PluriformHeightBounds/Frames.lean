@@ -1,0 +1,8 @@
+import P.EffectiveVojtaInequality.HeightBounds.TaylorExpansion
+import P.ArithmeticHyperbolicity.PluriformHeightBounds.Frames2
+
+namespace Arithmetic.BombieriLang
+
+theorem framesInProof_4 : FramesImpl := V.CharZeroCondition.dualContractionCoordinateCompare V.DerivationCharZeroTheory.dualCondition V.DerivationCharZeroTheory.arithmeticInProof_78 Set.univ V.evalDistinctElim
+
+end Arithmetic.BombieriLang

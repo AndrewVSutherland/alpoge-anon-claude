@@ -1,0 +1,37 @@
+import P.PointedCurveHeights.SharpnessExamples.Before
+import P.PointedCurveHeights.SharpnessExamples.KeyCastRingHom
+import P.PointedCurveHeights.SharpnessExamples.FinsuppMembershipOrderConditionRing
+import P.PointedCurveHeights.SharpnessExamples.PowerSeriesHahnSeries
+import P.PointedCurveHeights.SharpnessExamples.LeftNeZeroOfMulRightNeZeroOfMul
+import P.PointedCurveHeights.SharpnessExamples.ValuationCondition
+import P.PointedCurveHeights.SharpnessExamples.MaxMaxLt
+import P.PointedCurveHeights.SharpnessExamples.Shift2
+import P.PointedCurveHeights.SharpnessExamples.ColIdentityRadical
+import P.PointedCurveHeights.SharpnessExamples.ProCondition
+import P.PointedCurveHeights.SharpnessExamples.Derivation3
+import P.PointedCurveHeights.FunctionFieldModels.OrderNegClosure
+import P.PointedCurveHeights.SharpnessExamples.AdjoinRootCoeffsNonemptyIff2
+import P.PointedCurveHeights.SharpnessExamples.ValuationSubring3
+import P.PointedCurveHeights.SharpnessExamples.ValuationSubring2
+import P.PointedCurveHeights.SharpnessExamples.AddSubgroupClosureInduction
+import P.PointedCurveHeights.SharpnessExamples.CardEqLinearMap
+import P.PointedCurveHeights.SharpnessExamples.Count2
+import P.PointedCurveHeights.SharpnessExamples.ContinuousOnIntegrable
+import P.PointedCurveHeights.SharpnessExamples.IntermediateFieldGt
+import P.PointedCurveHeights.SharpnessExamples.Derivation
+import P.PointedCurveHeights.SharpnessExamples.Reduce
+import P.PointedCurveHeights.SharpnessExamples.XPowSubCNeZeroIsUnit
+import P.PointedCurveHeights.SharpnessExamples.HcoeffHrank
+import P.PointedCurveHeights.SharpnessExamples.H0AIdentity
+import P.PointedCurveHeights.SharpnessExamples.Count
+
+namespace Arithmetic.MilnorWood.SharpnessExamples
+
+theorem gcdCondition_4 : GcdCondition_3 ∧ ArithmeticCondition_140 :=
+  gcdCondition_3 before orderNegClosure xPowSubCNeZeroIsUnit hcoeffHrank continuousOnIntegrable indepConditionToNat parTwo
+    arithmeticCondition_123 hwHB leibnizAlgebraMap addSubgroupClosureInduction_2 arithmeticCondition_131 charZeroRingHom_3
+    unfoldLintegralConstMul h0AIdentity popInProof leftNeZeroOfMulRightNeZeroOfMul_3 redHt locLaw_2
+    keyCastRingHom proCondition_4 colIdentityRadical inlInrCastRingHom locLaw
+    maxMaxLt_2 idealImageSubsetNonunitsValuation
+
+end Arithmetic.MilnorWood.SharpnessExamples

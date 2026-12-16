@@ -1,0 +1,13 @@
+import P.DiophantineApplications.CurveDerivativeSizes.DegreeBound
+import P.DiophantineApplications.CurveFunctionFields.JumpBaseBound
+
+#check @Arithmetic.CurveBounds.rationalDistance_generalPosition
+#print axioms Arithmetic.CurveBounds.rationalDistance_generalPosition
+#check @Arithmetic.CurveBounds.rationalDistance_lineOrCircle
+#print axioms Arithmetic.CurveBounds.rationalDistance_lineOrCircle
+#check @Arithmetic.CurveBounds.rationalDistance_nearLineOrCircle
+#print axioms Arithmetic.CurveBounds.rationalDistance_nearLineOrCircle
+#check @Arithmetic.ComputableAckLeAckTheory.integralPoints_card_le
+#print axioms Arithmetic.ComputableAckLeAckTheory.integralPoints_card_le
+#check @Arithmetic.ComputableAckLeAckTheory.sIntegralPoints_card_le
+#print axioms Arithmetic.ComputableAckLeAckTheory.sIntegralPoints_card_le

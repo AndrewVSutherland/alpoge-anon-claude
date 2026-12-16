@@ -1,0 +1,42 @@
+import P.AbcPolynomialMethod.TowerConstants.UniformPrimeVanishingOfLiftingInputs
+import P.AbcPolynomialMethod.GradedOperatorSlices.PrimeConditionDepCoeff
+import P.AbcPolynomialMethod.TowerConstants.LamIdentityMulComm
+import P.ResidueGeometry.ResidueBoundAssembly.Arithmetic
+import P.AbcPolynomialMethod.AbcOverRationals.ExpNatCastLeFourPow
+import P.AbcPolynomialMethod.AbcOverRationals.LeRflUnivSig
+import P.AbcPolynomialMethod.AbcOverRationals.LogLogPos
+import P.AbcPolynomialMethod.AbcOverRationals.HomOfLE
+import P.AbcPolynomialMethod.AbcOverRationals.PrimeFactorsFactorization
+import P.AbcPolynomialMethod.AbcOverRationals.ExpIdentityLogBound
+import P.AbcPolynomialMethod.AbcOverRationals.SizeValue
+import P.AbcPolynomialMethod.AbcOverRationals.LogRadicalBoundOfUniformBudget
+import P.AbcPolynomialMethod.AbcOverRationals.DepthBoundDepth
+import P.AbcPolynomialMethod.AbcOverRationals.HradNotLt
+import P.AbcPolynomialMethod.AbcOverRationals.AevalIdentityAeval
+import P.AbcPolynomialMethod.AbcOverRationals.OneLeTwoPowPowAdd
+import P.AbcPolynomialMethod.AbcOverRationals.HkLeSelfPow
+import P.AbcPolynomialMethod.AbcOverRationals.Arithmetic
+import P.AbcPolynomialMethod.AbcOverRationals.LtOfLtOfLeHxpos
+import P.AbcPolynomialMethod.AbcOverRationals.HQLeOfAddLeRight
+import P.AbcPolynomialMethod.AbcOverRationals.FinrankBoundLeMulOfPosLeft
+
+namespace Arithmetic
+open RationalAbc in
+theorem AbcPolynomialMethod.abc_and_logarithmicRadicalBound : AbcStatement.AbcInequality ∧ AbcStatement.LogarithmicRadicalBound :=
+  AbcPolynomialMethod.abcStatementAbcInequality @AbcPolynomialMethod.primeConditionDepCoeff @E.WidthExponentTheory.arithmeticInProof_60
+    (logRadicalBound_of_uniform_budget expIdentityLogBound depthBoundDepth (sizeValue ChartVanishingPolynomial.primeCharP_7 WittCoordinateVanishing.elim)
+      (logRadicalBound_of_vanishing_and_certificate hQLeOfAddLeRight (smallRadicalEncoding_of_primePowerGrouping group_prime_powers_with_radical_bound)
+        (hkLeSelfPow arithmeticInProof_103 (finrankBoundLeMulOfPosLeft arithmeticInProof_103 (outPrime_10 aevalIdentityAeval_2 leRflUnivSig)))))
+    cardInProof abc_of_logRadicalBoundAbove logLogPos
+
+theorem AbcPolynomialMethod.cardConditionArithmetic_2 : RationalAbc.UniformCriterionBudget IntegerPrimeVanishingCriterion (AbcPolynomialMethod.towerConstantsSize AbcPolynomialMethod.arithmeticInProof_7) :=
+  AbcPolynomialMethod.uniformPrimeVanishing_of_lifting_inputs @AbcPolynomialMethod.primeConditionDepCoeff @E.WidthExponentTheory.arithmeticInProof_60
+
+theorem abcInequalityRationals : AbcStatement.AbcInequality := AbcPolynomialMethod.abc_and_logarithmicRadicalBound.1
+
+theorem logarithmicRadicalBound : AbcStatement.LogarithmicRadicalBound := AbcPolynomialMethod.abc_and_logarithmicRadicalBound.2
+
+theorem explicitRelativeAbc : AbcStatement.ExplicitRelativeAbc :=
+  AbcPolynomialMethod.abcStatementExplicitRelativeAbc @AbcPolynomialMethod.primeConditionDepCoeff @E.WidthExponentTheory.arithmeticInProof_60 AbcPolynomialMethod.lamIdentityMulComm
+
+end Arithmetic

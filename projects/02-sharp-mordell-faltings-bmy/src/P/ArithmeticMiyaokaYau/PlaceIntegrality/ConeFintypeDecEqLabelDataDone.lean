@@ -1,0 +1,36 @@
+import P.ArithmeticMiyaokaYau.PlaceIntegrality.DomIntegralIdentityFinFaceData
+import P.ArithmeticMiyaokaYau.PlaceIntegrality.SchemeTowerMapSmul
+import P.ArithmeticMiyaokaYau.PlaceIntegrality.ExistsNeOfOneLtCardCardFin
+import P.ArithmeticMiyaokaYau.PlaceIntegrality.ValCondition2
+import P.ArithmeticMiyaokaYau.PlaceIntegrality.SupIdentity
+import P.ArithmeticMiyaokaYau.PlaceIntegrality.IntermediateField
+import P.ArithmeticMiyaokaYau.PlaceIntegrality.HpreimageSub2Pull
+import P.ArithmeticMiyaokaYau.PlaceIntegrality.MaximalIdealEmb
+import P.ArithmeticMiyaokaYau.PlaceIntegrality.PartInr
+import P.ArithmeticMiyaokaYau.PlaceIntegrality.HcompOfAlgebraMapEq
+import P.ArithmeticMiyaokaYau.PlaceIntegrality.ApplyNatCastLeOne
+import P.ArithmeticMiyaokaYau.PlaceIntegrality.SchemeCondition2
+import P.ArithmeticMiyaokaYau.PlaceIntegrality.ValCondition
+import P.ArithmeticMiyaokaYau.PlaceIntegrality.HpreimageSubPlacePre
+import P.ArithmeticMiyaokaYau.PlaceIntegrality.SwapExfalso
+import P.ArithmeticMiyaokaYau.PlaceIntegrality.HbasisInr
+import P.ArithmeticMiyaokaYau.PlaceIntegrality.ValCondition3
+import P.ArithmeticMiyaokaYau.PlaceIntegrality.FieldToAlgebra
+import P.ArithmeticMiyaokaYau.PlaceIntegrality.GamMax
+import P.ArithmeticMiyaokaYau.PlaceIntegrality.SchemeCondition
+import P.ArithmeticMiyaokaYau.PlaceIntegrality.CenterInvariant
+import P.ArithmeticMiyaokaYau.PlaceIntegrality.IsAlgebraicField
+import P.ArithmeticMiyaokaYau.PlaceIntegrality.ValCondition4
+import P.ArithmeticMiyaokaYau.PlaceIntegrality.MvPolynomial
+import P.ArithmeticMiyaokaYau.PlaceIntegrality.LetIField
+import P.ArithmeticMiyaokaYau.PlaceIntegrality.SignIdentity
+import P.ArithmeticMiyaokaYau.PlaceIntegrality.FiniteDimensionalIntermediateField
+
+namespace Arithmetic.Parshin.ConeFintypeDecEqLabelData
+
+theorem done : DomIntegralIdentityFinFaceData → NumberFieldSmoothCurveCondition_4 ∧ ((∀ g, 2 ≤ g → SmoothCurve.NumberFieldSmoothCurveCondition g) → NumberFieldFinrankCondition_44 → NumberFieldSmoothCurveCondition_8) :=
+  valDual valCondition_4 valCondition_3 valCondition mvPolynomialInProof_168 applyNatCastLeOne finiteDimensionalIntermediateField_3 existsNeOfOneLtCardCardFin hbasisInr_2 valCondition_5 swapExfalso intermediateFieldIntermediateField partInr
+    hpreimageSubPlace gamMax algebraMapIntermediateField_2 schemeCondition_2 schemeCondition_3 schemeCondition_4 letIField isAlgebraicField schemeTower fieldToAlgebra hcompOfAlgebraMapEq
+    onePosHspan hpreimageSub_2 maximalIdealInProof
+
+end Arithmetic.Parshin.ConeFintypeDecEqLabelData

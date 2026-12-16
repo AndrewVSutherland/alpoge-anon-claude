@@ -1,0 +1,28 @@
+module
+
+public import P.WittLinearExtension.ModuleRealization.LimLam
+public import P.WittLinearExtension.ModuleRealization.SuccWittVector
+public import P.WittLinearExtension.ModuleRealization.LamSubmoduleSubfield
+public import P.WittLinearExtension.ModuleRealization.FixLine
+public import P.WittLinearExtension.ModuleRealization.SubmoduleSubfieldZMod
+public import P.WittLinearExtension.ModuleRealization.Reduce
+public import P.WittLinearExtension.ModuleRealization.DisjointElimBind
+public import P.WittLinearExtension.ModuleRealization.LamAevalIdentity
+public import P.WittLinearExtension.ModuleRealization.LamHa
+public import P.WittLinearExtension.ModuleRealization.SupportToList
+public import P.WittLinearExtension.ModuleRealization.AddSubmonoidSubmoduleSubfield
+public import P.WittLinearExtension.ModuleRealization.LimLam2
+public import P.WittLinearExtension.ModuleRealization.LamInlInr
+public import P.WittLinearExtension.ModuleRealization.IsAlgClosedCharZeroConditionLemmas
+public import P.WittLinearExtension.ModuleRealization.LamComapBound
+
+@[expose] public section
+
+namespace ArtinLSeries.WittLinearExtension
+open ModuleRealization ModuleRealization.IsAlgClosedCharZeroCondition
+
+theorem fixLineLamHa : LamSubfieldCondition :=
+  limLam fixLine equivIdentity_8 submoduleSubfieldSubgroupZMod disjointElimBind_2 lamAevalIdentity lamHa (supportToList succWittVector)
+    lamAct limLam_2 lamSubmoduleSubfield lamInlInr topInProof_14 lamComapBound
+
+end ArtinLSeries.WittLinearExtension

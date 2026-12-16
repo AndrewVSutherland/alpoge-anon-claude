@@ -1,0 +1,18 @@
+module
+public import P.EffectiveVojtaInequality.WittTaylorExpansion.WittVector
+public import P.AbcRelativeForms.TaylorHenselLifting.IsHomogeneousEqMatrix
+public import P.EffectiveVojtaInequality.WittTaylorExpansion.AevalIdentity
+public import P.EffectiveVojtaInequality.WittTaylorExpansion.HliftFa
+public import P.EffectiveVojtaInequality.WittTaylorExpansion.WittVectorEval
+public import P.FixedDegreeWittMethod.CharacteristicPElimination.PNeTotalDegree
+public import P.EffectiveVojtaInequality.WittTaylorExpansion.TaylorElim
+
+@[expose] public section
+
+namespace Arithmetic.V.WittTaylorExpansion
+
+theorem familyTaylorNatDegree (hGGIndepHspanHsize : Arithmetic.WittVectorMethod.RationalPointInProof.BallEtaleSizedIteratesData) : ModelIdealCondition_6 :=
+  familyTaylor hGGIndepHspanHsize hsuppWittVector PolynomialMonicCondition_2.natDegreeInProof aevalIdentity_54 hliftFa clearElimPos clearInProof
+    taylorElim_2
+
+end Arithmetic.V.WittTaylorExpansion

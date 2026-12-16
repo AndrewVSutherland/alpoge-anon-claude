@@ -1,0 +1,10 @@
+import P.ShafarevichVarieties.SystemsOfHodgeBundles.RangeEqIdeal2
+import P.ShafarevichVarieties.ModuliHyperbolicity.Low
+
+open SmoothHypersurfaces SmoothHypersurfaces.Hodge
+
+namespace ProjectiveVarieties.Hodge
+
+theorem heightTransfer_2 : BijectiveInlIdentityCondition → NormedAddCommGroupInnerProduct_7 → MatrixCommuteCondition → MatrixAnalyticAtCondition → MatrixSubmoduleCondition_11 → AnalyticAtMatrixGramCondition := fun polynomialMvPolynomial_3 => fEqFinrank.rangeEqIdeal (NumberFieldLogHeightCondition_2.mvPolynomialNeAeval polynomialMvPolynomial_3) polynomialMvPolynomial_3
+
+end ProjectiveVarieties.Hodge

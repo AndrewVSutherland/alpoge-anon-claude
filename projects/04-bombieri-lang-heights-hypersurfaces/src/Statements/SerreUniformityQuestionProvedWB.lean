@@ -1,0 +1,13 @@
+import Statements.SerreUniformityQuestion
+import P.EllipticTranscendence.AuxiliaryFunctionBounds.SerreUniformityQuestionStrongUniformity
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option maxSynthPendingDepth 3
+
+theorem SerreUniformityQuestionProofWB.definitions_agree : @SerreUniformityQuestion.StrongUniformity = @_root_.StrongUniformity := rfl
+
+theorem SerreUniformityQuestionProofWB.statement_eq_proof_type : SerreUniformityQuestion.StrongUniformity = (type_of% @serreUniformityQuestionStrongUniformity) :=
+  SerreUniformityQuestionProofWB.definitions_agree
+
+theorem SerreUniformityQuestionProofWB.theoremProved : SerreUniformityQuestion.StrongUniformity := SerreUniformityQuestionProofWB.statement_eq_proof_type.mpr @serreUniformityQuestionStrongUniformity

@@ -1,0 +1,11 @@
+import P.MixedShimuraVarieties.MixedCaseAssembly.OverUltrafilter
+import P.MixedShimuraVarieties.MixedCaseAssembly.SubmoduleMatrixProjectiveVarieties
+import P.MixedShimuraVarieties.MixedCaseAssembly.DistBoundMembership
+
+set_option autoImplicit false
+noncomputable section
+namespace OptimalSubvarieties
+open Matrix Complex SiegelModularVarieties Filter Topology
+attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+variable {g r : ℕ}
+end OptimalSubvarieties

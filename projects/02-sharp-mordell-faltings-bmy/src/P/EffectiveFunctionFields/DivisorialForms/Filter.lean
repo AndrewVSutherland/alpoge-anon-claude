@@ -1,0 +1,33 @@
+import P.BombieriLangHeights.DivisorialModels.BoundCondition
+import P.EffectiveFunctionFields.DivisorialForms.LiftCondition3
+import P.EffectiveFunctionFields.DivisorialForms.ValuationValuationLeOneIff
+import P.EffectiveFunctionFields.DivisorialForms.InjectiveTop
+import P.EffectiveFunctionFields.DivisorialForms.LiftCondition2
+import P.EffectiveFunctionFields.DivisorialForms.TrailingCoeffLeadingCoeff
+import P.EffectiveFunctionFields.DivisorialForms.Clear
+import P.EffectiveFunctionFields.DivisorialForms.GenBasis
+import P.EffectiveFunctionFields.DivisorialForms.ValuationConditionLeMulOfPosRight
+import P.BombieriLangHeights.IdealSheafHeights.DualPole2
+import P.EffectiveFunctionFields.DivisorialForms.InjectiveOfComp
+import P.EffectiveFunctionFields.DivisorialForms.AlgebraMapCodRestrict
+import P.EffectiveFunctionFields.DivisorialForms.Indep
+import P.EffectiveFunctionFields.DivisorialForms.HcomapEqHunit2
+import P.EffectiveFunctionFields.DivisorialForms.LeRflKey
+import P.EffectiveFunctionFields.DivisorialForms.Indep2
+import P.EffectiveFunctionFields.DivisorialForms.HeRec2
+import P.EffectiveFunctionFields.DivisorialForms.Indep6
+import P.BombieriLangHeights.IdealSheafHeights.CountSums
+import P.EffectiveFunctionFields.DivisorialForms.HboundEqn
+import P.EffectiveFunctionFields.DivisorialForms.LtOrGeLogHeightZero
+import P.EffectiveFunctionFields.DivisorialForms.TorsionPointsFinitePlace
+import P.EffectiveFunctionFields.DivisorialForms.SumsNorm
+
+namespace Arithmetic.MilnorWood.TupleHeightInequality
+
+theorem filterInProof_2 : BirationalData :=
+  ⟨liftCondition_135, valuationValuationLeOneIff_3, injectiveTop_4, liftCondition_121, liftCondition_180, rootArithmetic_5,
+    genBasis, valuationConditionLeMulOfPosRight, dualPole_2, injectiveOfComp, smoothHypersurfacesEffectiveForm, monoMemIff_2, hcomapEqHunit_2,
+    leRflKey, finrankPos_3, hformRec, liftCondition_149, countSums, hboundEqn,
+    ltOrGeLogHeightZero, torsionPointsFinitePlace, sumsNorm⟩
+
+end Arithmetic.MilnorWood.TupleHeightInequality

@@ -1,0 +1,16 @@
+import P.ResidueGeometry.ModuleRealizations.RangeEmbeddingEq
+import P.ResidueGeometry.ModuleRealizations.ExtIff
+import P.ResidueGeometry.ModuleRealizations.HframeBot
+import P.ResidueGeometry.ModuleRealizations.AddEqMin
+import P.ResidueGeometry.ModuleRealizations.SubmoduleZModCondition2
+import P.ResidueGeometry.ModuleRealizations.Subfield
+
+namespace Arithmetic.AllDegreesForm
+
+theorem topBotLimRule : PrimeNeZeroCondition_28 :=
+  ModFibreTransportBotData.InnerProductAndFibreBounds.topBot_15 ModFibreTransportBotData.InnerProductAndFibreBounds.topBot_12 ModFibreTransportBotData.InnerProductAndFibreBounds.topBot_16
+    ModFibreTransportBotData.InnerProductAndFibreBounds.topBot_14 ModFibreTransportBotData.InnerProductAndFibreBounds.topBot_13 ModFibreTransportBotData.InnerProductAndFibreBounds.topBot_10
+        ModFibreTransportBotData.InnerProductAndFibreBounds.limRule_4
+    ModFibreTransportBotData.InnerProductAndFibreBounds.limInProof_2 ModFibreTransportBotData.huToFinset
+
+end Arithmetic.AllDegreesForm

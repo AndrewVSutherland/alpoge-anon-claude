@@ -1,0 +1,14 @@
+import Mathlib
+import P.EllipticTranscendence.AuxiliaryFunctionBounds.LamBindWeierstrassPTheo
+import P.EllipticTranscendence.AuxiliaryFunctionBounds.MatrixZMod
+import P.EllipticTranscendence.AuxiliaryFunctionBounds.EndAddSubmonoid
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace IsogenyEstimates.TranscendenceMethod
+
+theorem maxSynthPendingDepthInProof_3 : IsogenyEstimates.TranscendenceMethod.NumberFieldPolynomialCondition_2 :=
+  IsogenyEstimates.TranscendenceMethod.A.orderReductionHypothesesHcoef IsogenyEstimates.TranscendenceMethod.oneLePow_24 hwHf hcoefUnfoldLeTrans leTransHcoefUnfold lamBindWeierstrassPTheo IsogenyEstimates.TranscendenceMethod.endAddSubmonoid
+
+end IsogenyEstimates.TranscendenceMethod

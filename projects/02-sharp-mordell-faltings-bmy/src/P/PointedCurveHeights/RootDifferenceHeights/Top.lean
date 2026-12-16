@@ -1,0 +1,10 @@
+import P.PointedCurveHeights.ExplicitDiscriminantFamilies.Filter
+import P.PointedCurveHeights.RootDifferenceHeights.HrootsInjective
+import P.PointedCurveHeights.RootDifferenceHeights.HeightOneSpectrumNatGenerator
+
+namespace Arithmetic.MilnorWood
+
+theorem elimInProof_3 : NumberFieldInjectiveCondition ∧ NumberFieldFinrankCondition_89 ∧ OddMonicCondition ∧ OddNatDegreeCondition :=
+  CosSinDistCondition.filterInProof_2.top CoversAndRothBounds.hrootsInjective CoversAndRothBounds.univIdentity_4
+
+end Arithmetic.MilnorWood

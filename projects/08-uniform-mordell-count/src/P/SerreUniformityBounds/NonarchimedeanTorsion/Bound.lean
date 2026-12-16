@@ -1,0 +1,147 @@
+import P.SerreUniformityBounds.PeriodLatticeEstimates.LogBound
+import P.SerreUniformityBounds.IsogenySeriesCoefficients.PolynomialZpowAdd
+import P.SerreUniformityBounds.IsogenySeriesCoefficients.Polynomial
+import P.SerreUniformityBounds.NonarchimedeanTorsion.HcoefCard
+import P.SerreUniformityBounds.NonarchimedeanTorsion.HNoetherianHadmissible
+import P.SerreUniformityBounds.TorsionPointValuations.HevenLattice
+import P.SerreUniformityBounds.TorsionPointValuations.HprimeExacts
+import P.SerreUniformityBounds.NonarchimedeanTorsion.HcoefHmult
+import P.SerreUniformityBounds.TorsionPointValuations.ValuationValuation2
+import P.SerreUniformityBounds.NonarchimedeanTorsion.ImpHcast
+import P.SerreUniformityBounds.TorsionPointValuations.HmultHcase
+import P.SerreUniformityBounds.TorsionPointValuations.HasSubstOfConstantCoeffZero
+import P.SerreUniformityBounds.NonarchimedeanTorsion.InrInl
+import P.SerreUniformityBounds.IsogenySeriesCoefficients.MvPolynomialPolynomial
+import P.SerreUniformityBounds.TorsionPointValuations.IsAlgClosedExistsPowNatEq
+import P.SerreUniformityBounds.WeierstrassPFunction.HzeroInr
+import P.SerreUniformityBounds.NonarchimedeanTorsion.SylvesterResultant
+import P.SerreUniformityBounds.NonarchimedeanTorsion.HNoetherianOneLt
+import P.SerreUniformityBounds.ThetaSeriesBounds.ZModTwoNeZero
+import P.SerreUniformityBounds.ThetaSeriesBounds.LeTrans
+import P.SerreUniformityBounds.NonarchimedeanTorsion.AlgebraicClosureSpectralNorm
+import P.SerreUniformityBounds.ThetaSeriesBounds.MaxDiscriminant
+import P.SerreUniformityBounds.NonarchimedeanTorsion.SubalgebraCast
+import P.SerreUniformityBounds.ThetaSeriesBounds.PBoundZMod
+import P.SerreUniformityBounds.NonarchimedeanTorsion.FIdentityHprod
+import P.SerreUniformityBounds.PeriodLatticeEstimates.SubgroupCenter
+import P.SerreUniformityBounds.TorsionPointValuations.AbsurdKey
+import P.SerreUniformityBounds.LaurentSeriesIsogenies.HevenLattice
+import P.SerreUniformityBounds.NonarchimedeanTorsion.ZModMatrixZMod
+import P.SerreUniformityBounds.NonarchimedeanTorsion.HcoeffAlgebraMap
+import P.SerreUniformityBounds.TorsionPointValuations.HahnSeriesSingle
+import P.SerreUniformityBounds.TorsionPointValuations.PrimeValuation
+import P.SerreUniformityBounds.TorsionPointValuations.ValuationIdentityWeierstrassCurve
+import P.SerreUniformityBounds.TorsionPointValuations.Corollaries2
+import P.SerreUniformityBounds.NonarchimedeanTorsion.NeZeroModularForm
+import P.SerreUniformityBounds.TorsionPointValuations.OddOddOfNeTwo
+import P.SerreUniformityBounds.WeierstrassPFunction.EvenZMod2
+import P.SerreUniformityBounds.NonarchimedeanTorsion.HpreimageSubPrime
+import P.SerreUniformityBounds.NonarchimedeanTorsion.Corollaries
+import P.SerreUniformityBounds.NonarchimedeanTorsion.BaseChangeAlgebraicClosure
+import P.SerreUniformityBounds.NonarchimedeanTorsion.FIdentityHprod2
+import P.SerreUniformityBounds.NonarchimedeanTorsion.NotOrXRep
+import P.SerreUniformityBounds.ThetaSeriesBounds.CoefficientNormKey
+import P.SerreUniformityBounds.NonarchimedeanTorsion.PrimeCoprime
+import P.SerreUniformityBounds.NonarchimedeanTorsion.HzeroMaxMin
+import P.SerreUniformityBounds.TorsionPointValuations.HuCastNeZero
+import P.SerreUniformityBounds.NonarchimedeanTorsion.JInvSubNeZero
+import P.SerreUniformityBounds.ThetaSeriesBounds.Corollaries
+import P.SerreUniformityBounds.NonarchimedeanTorsion.HmarkedPBound
+import P.SerreUniformityBounds.TorsionPointValuations.NormEDSIdentity
+import P.SerreUniformityBounds.NonarchimedeanTorsion.OneIdentityPos
+import P.SerreUniformityBounds.NonarchimedeanTorsion.ToAlgebraXPowSubCNeZero
+import P.SerreUniformityBounds.NonarchimedeanTorsion.PrimeVAdd
+import P.SerreUniformityBounds.NonarchimedeanTorsion.PrimeOut3
+import P.SerreUniformityBounds.NonarchimedeanTorsion.PrimeOut2
+import P.SerreUniformityBounds.LaurentSeriesIsogenies.NeZeroIco
+import P.SerreUniformityBounds.IsogenySeriesCoefficients.InlInr
+import P.SerreUniformityBounds.NonarchimedeanTorsion.FractionRingSubring
+import P.SerreUniformityBounds.NonarchimedeanTorsion.LangCondition
+import P.SerreUniformityBounds.NonarchimedeanTorsion.PrimeFiniteDimensional
+import P.SerreUniformityBounds.NonarchimedeanTorsion.HeightOneSpectrumValuation
+import P.SerreUniformityBounds.NonarchimedeanTorsion.PrimeCastNeZero
+import P.SerreUniformityBounds.JInvariantValuations.HmainHdisc
+import P.SerreUniformityBounds.ThetaSeriesBounds.ImPosModularGroup
+import P.SerreUniformityBounds.JInvariantValuations.LogBoundJInv
+import P.SerreUniformityBounds.NonarchimedeanTorsion.LeTransPowBound
+import P.SerreUniformityBounds.ModularFormValueBounds.OutPrimeHprim
+import P.SerreUniformityBounds.NonarchimedeanTorsion.FormHeightHlead
+import P.SerreUniformityBounds.NonarchimedeanTorsion.PrimeOut
+import P.SerreUniformityBounds.ThetaSeriesBounds.Prime
+import P.SerreUniformityBounds.ModularFormValueBounds.HTypePowLePowRight
+import P.SerreUniformityBounds.TorsionPointValuations.ValuationValuation
+import P.SerreUniformityBounds.TorsionPointValuations.AbsoluteValueHfdef
+import P.SerreUniformityBounds.NonarchimedeanTorsion.HcardHunit
+import P.SerreUniformityBounds.NonarchimedeanTorsion.Corollaries3
+
+namespace Arithmetic.SubTranscendentalCondition.GroundNumberFieldCondition_7
+
+open AbcStatement Corollaries Corollaries.WeierstrassCurveBaseChangeTheory Arithmetic.Variants.ModularFormHeights
+
+theorem arithmeticCondition_163 : ArithmeticCondition_13 := hcoefInlInr rangeIdentityCoeffIff
+
+theorem corollariesInProof_359 : NumberFieldWeierstrassCurveCondition_73 :=
+  leTransPowBound_2 corollariesInProof_83
+
+theorem absurdKeyNormEDSIdentity_2 : WeierstrassCurveToAffineCondition :=
+  absurdKey normEDSIdentity
+
+theorem valuationValuation_8 : NumberFieldHeightOneSpectrum_20 :=
+  valuationIdentityWeierstrassCurve absoluteValueHfdef valuationValuation
+    absurdKeyNormEDSIdentity_2
+
+theorem valuationValuation_7 : CharZeroWeierstrassCurveCondition_2 :=
+  oddOddOfNeTwo absurdKeyNormEDSIdentity_2 (corollariesInProof_182 hevenLatticeHdescHbasis
+    absurdKeyNormEDSIdentity_2 valuationValuation_8)
+
+theorem polynomialInProof_85 : NumberFieldWeierstrassCurveCondition_34 :=
+  hprimeExacts_2 addEquivOfBijective polynomialZpowAdd (isAlgClosedExistsPowNatEq_3
+    hevenLatticeHdescHbasis) neZeroIco valuationValuation_5 absurdKeyNormEDSIdentity_2
+    valuationValuation_8 (primeValuation absurdKeyNormEDSIdentity_2 valuationValuation_8)
+    valuationValuation_7 hevenLattice_2 (hmultHcase polynomialInProof_42
+    addEquivOfBijective (isAlgClosedExistsPowNatEq_3 hevenLatticeHdescHbasis) valuationValuation_8
+    valuationValuation_7 hevenLattice_2 hahnSeriesSingle_3 hasSubstOfConstantCoeffZero)
+
+theorem polynomialLangCondition : NumberFieldWeierstrassCurveCondition_38 :=
+  hNoetherianHadmissible hevenLattice_4 polynomialZpowAdd hzeroInr
+    mvPolynomialPolynomial_13 polynomialInProof_85 corollariesInProof_204 huCastNeZero
+    inrInl_41 hcoefCard impHcast subalgebraCast_4 hcoefHmult
+    hNoetherianOneLt langCondition_4 hAHB_3 hcoeffAlgebraMap_2
+
+theorem zModMapOne_3 : NumberFieldWeierstrassCurveCondition_27 :=
+  primeInProof_20 zMod_82 mapOne corollariesInProof_68 modularGroupExistsSmulMemFd
+    coefficientNormKey (hTypePowLePowRight (evenZMod_3
+    arithmeticVariants_7 arithmeticVariants_8 corollariesInProof_68 hderivHP_3 hevenLatticeHdescHbasis
+    (hevenLattice derivWeierstrassPDerivWeierstrass)) (outPrimeHprim corollariesInProof_68
+    arithmeticCondition_163 arithmeticVariants_7 modularGroupExistsSmulMemFd)) (hmarkedPBound
+    (formHeightHlead corollariesInProof_68 arithmeticCondition_163 (zModMatrixZMod_2
+    neZeroModularForm_2) primeOut_9 neZeroModularForm_2
+    toAlgebraXPowSubCNeZero hcardHunit_2 fractionRingSubring_2) (pBoundZMod
+    cardIdentityCard_2) corollariesInProof_68) (primeVAdd (primeOut_11
+    (primeOut_10 algebraicClosureSpectralNorm fIdentityHprod_2
+    jInvSubNeZero (hzeroMaxMin corollariesInProof_86) oneIdentityPos hevenLatticeHdescHbasis)
+    evenZModArithmeticVariants_2 zMod_82 mapOne modularGroupExistsSmulMemFd) hevenLatticeHdescHbasis)
+    (corollariesInProof_297 zModTwoNeZero_2 zModToFun_2 corollariesInProof_173)
+    imPosModularGroup maxDiscriminant (leTransInProof_7 corollariesInProof_110)
+
+theorem zModMapOne_2 : NumberFieldWeierstrassCurveCondition_51 :=
+  heightOneSpectrumValuation_22
+    (CorollariesCondition_170.primeCastNeZero_2 corollariesInProof_86
+    addEquivOfBijective hevenLatticeHdescHbasis evenZModArithmeticVariants_2 zMod_82 mapOne
+    modularGroupExistsSmulMemFd) (primeFiniteDimensional primeCoprime fIdentityHprod
+    notOrXRep baseChangeAlgebraicClosure (hpreimageSubPrime
+    evenZModArithmeticVariants_2 zMod_82 mapOne modularGroupExistsSmulMemFd corollariesInProof_196)
+    algebraicClosureSpectralNorm hevenLatticeHdescHbasis)
+
+theorem subgroupCenter_4 : NumberFieldWeierstrassCurveCondition_26 :=
+  logBoundJInv hevenLatticeHdescHbasis existsPrimeOrderOfDvdCardOut
+    subgroupCenter polynomialLangCondition valuationValuation_4 inlInr_77 zModMapOne_3
+    zModMapOne_2 arithmeticInProof_76.1 corollariesInProof_359
+
+theorem boundInProof_6 : NumberFieldWeierstrassCurveCondition_4 bound :=
+  (boundInProof_4 hmainHdisc subgroupCenter_4 evenZModArithmeticVariants subgroupCenter_2).1
+
+theorem boundInProof_5 : WeierstrassCurvePrimeCondition_3 (bound 1 1) :=
+  (boundInProof_4 hmainHdisc subgroupCenter_4 evenZModArithmeticVariants subgroupCenter_2).2
+
+end Arithmetic.SubTranscendentalCondition.GroundNumberFieldCondition_7

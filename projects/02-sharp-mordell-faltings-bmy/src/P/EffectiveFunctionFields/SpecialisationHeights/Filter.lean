@@ -1,0 +1,66 @@
+import P.EffectiveFunctionFields.SpecialisationHeights.PresentDual
+import P.EffectiveFunctionFields.SpecialisationHeights.LiftCondition9
+import P.EffectiveFunctionFields.SpecialisationHeights.SumTop
+import P.EffectiveFunctionFields.DivisorialForms.AevalMapProdMap
+import P.EffectiveFunctionFields.DivisorialForms.DualModulusIdentity
+import P.EffectiveFunctionFields.DivisorialForms.InjectiveTop2
+import P.EffectiveFunctionFields.DivisorialForms.UnfoldSubmodule
+import P.EffectiveFunctionFields.DivisorialForms.InjectiveTop3
+import P.EffectiveFunctionFields.DivisorialForms.MvPolynomial
+import P.EffectiveFunctionFields.DivisorialForms.ToRatAlgHomHfinj
+import P.EffectiveFunctionFields.DivisorialForms.Transfer
+import P.EffectiveFunctionFields.DivisorialForms.Indep4
+import P.EffectiveFunctionFields.DivisorialForms.HcomapEqHunit
+import P.EffectiveFunctionFields.DivisorialForms.LeTrans
+import P.EffectiveFunctionFields.DivisorialForms.Indep3
+import P.EffectiveFunctionFields.DivisorialForms.HeRec
+import P.EffectiveFunctionFields.DivisorialForms.Indep5
+import P.EffectiveFunctionFields.DivisorialForms.CharZeroRatFunc
+import P.EffectiveFunctionFields.DivisorialForms.ConeCondition
+import P.EffectiveFunctionFields.DivisorialForms.FinitePlaceMaximalIdeal
+import P.EffectiveFunctionFields.DivisorialForms.UnfoldENNReal
+import P.EffectiveFunctionFields.DivisorialForms.DerivLe
+import P.EffectiveFunctionFields.DivisorialForms.FreeIsAlgebraicZero
+import P.EffectiveFunctionFields.DivisorialForms.InjectivePolynomial
+import P.EffectiveFunctionFields.DivisorialForms.CharZeroRingHom
+import P.EffectiveFunctionFields.DivisorialForms.FreeNeZero
+import P.EffectiveFunctionFields.DivisorialForms.AlgebraMap
+import P.EffectiveFunctionFields.SpecialisationHeights.SubmonoidConditionMap
+import P.EffectiveFunctionFields.SpecialisationHeights.IntermediateFieldAdjoin
+import P.EffectiveFunctionFields.SpecialisationHeights.HbelowFinitePlace
+import P.EffectiveFunctionFields.SpecialisationHeights.StalkClosedPointTo
+import P.EffectiveFunctionFields.SpecialisationHeights.HGPowBound
+import P.EffectiveFunctionFields.SpecialisationHeights.HframeHunit
+import P.EffectiveFunctionFields.SpecialisationHeights.LiftCondition4
+import P.EffectiveFunctionFields.SpecialisationHeights.LiftCondition
+import P.EffectiveFunctionFields.SpecialisationHeights.PowBoundFilterCondition
+import P.EffectiveFunctionFields.SpecialisationHeights.LiftCondition5
+import P.EffectiveFunctionFields.SpecialisationHeights.LiftCondition7
+import P.EffectiveFunctionFields.SpecialisationHeights.HptAlgebraMap
+import P.EffectiveFunctionFields.SpecialisationHeights.AlgebraMap
+import P.EffectiveFunctionFields.SpecialisationHeights.MvPolynomialAeval
+import P.EffectiveFunctionFields.SpecialisationHeights.FreeInjective
+import P.EffectiveFunctionFields.SpecialisationHeights.LiftCondition8
+import P.EffectiveFunctionFields.SpecialisationHeights.LiftCondition2
+import P.EffectiveFunctionFields.SpecialisationHeights.LiftCondition6
+import P.EffectiveFunctionFields.SpecialisationHeights.HsizeAddBound
+import P.EffectiveFunctionFields.SpecialisationHeights.LiftCondition3
+import P.EffectiveFunctionFields.SpecialisationHeights.FamPoint
+import P.EffectiveFunctionFields.SpecialisationHeights.ValuationConditionXBound
+import P.EffectiveFunctionFields.SpecialisationHeights.Hgood
+import P.EffectiveFunctionFields.SpecialisationHeights.HclosureHgood
+
+namespace Arithmetic.MilnorWood.Cone
+
+theorem filterInProof_2 : BirationalData :=
+  ⟨aevalMapProdMap, dualModulusIdentity, injectiveTop_3, unfoldSubmodule_3, injectiveTop_5, avoidsCenters,
+    toRatAlgHomHfinj, nonnegativeGtValuationCondition, monoMemIff, hcomapEqHunit, leTransInProof_8, leRflHl,
+    recInProof_13, hGGValuationCondition_5, charZeroRatFunc, coneCondition_5, finitePlaceMaximalIdeal, unfoldENNReal_5,
+    uniformPointsPolynomial, freeIsAlgebraicZero, injectivePolynomial_2, charZeroRingHom, freeNeZero, algebraMapInProof_50,
+    submonoidConditionMap, intermediateFieldAdjoin_35, hbelowFinitePlace, stalkClosedPointToInProof, hGPowBound_2, hframeHunit,
+    liftCondition_144, liftCondition_104, powBoundFilterCondition, liftCondition_142, liftCondition_173, hptAlgebraMap,
+    algebraMapInProof_59, mvPolynomialAeval_33, freeInjective, liftCondition_126, liftCondition_137,
+    liftCondition_155, hsizeAddBound, liftCondition_114, famPoint, valuationConditionXBound,
+    hgood_2, hclosureHgood, presentDual, liftCondition_120, sumTop⟩
+
+end Arithmetic.MilnorWood.Cone

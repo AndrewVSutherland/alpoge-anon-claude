@@ -1,0 +1,15 @@
+import P.SiegelModularVarieties.ThetaSeriesAnalysis.MvPolynomialEqDet
+import P.SiegelModularVarieties.ThetaSeriesAnalysis.ElimEqMonomial
+import P.SiegelModularVarieties.ThetaSeriesAnalysis.LogBound
+import P.SiegelModularVarieties.ThetaSeriesAnalysis.AddTransposeMul
+import P.SiegelModularVarieties.ThetaSeriesAnalysis.SchemeSettingAlg
+import P.SiegelModularVarieties.ThetaSeriesAnalysis.ExpSummable
+
+set_option autoImplicit false
+namespace SiegelOptimalBounds.P
+
+theorem schemeSetting : ExpSymExpCondition := M.nonnegativeUnfold SiegelModularVarieties.SequenceOfBlowupsCondition.expSummable
+theorem schemeSetting_2 (mvPolynomialSubring : SubmoduleNonnegativeCondition) (alg : SymCondition_6) : ValuationConditionSubmoduleCondition :=
+  schemeSettingAlg schemeSetting mvPolynomialSubring (schemeSettingMemNhds schemeSetting (elimEqMonomial schemeSetting) mvPolynomialSubring (schemeSettingExpSym schemeSetting (elimEqMonomial schemeSetting) castNeZeroSumUnivFour mvPolynomialSubring)) (alg schemeSetting (elimEqMonomial schemeSetting) mvPolynomialSubring)
+
+end SiegelOptimalBounds.P

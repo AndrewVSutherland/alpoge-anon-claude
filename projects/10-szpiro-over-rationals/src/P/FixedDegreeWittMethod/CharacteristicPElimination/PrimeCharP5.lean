@@ -1,0 +1,83 @@
+import P.FixedDegreeWittMethod.CharacteristicPElimination.AbcStatement
+import P.FixedDegreeWittMethod.CharacteristicPElimination.ArithmeticSubmoduleMatrix4
+import P.FixedDegreeWittMethod.CharacteristicPElimination.CardKey
+import P.FixedDegreeWittMethod.CharacteristicPElimination.AddSubgroup2
+import P.FixedDegreeWittMethod.CharacteristicPElimination.DenNum
+import P.FixedDegreeWittMethod.CharacteristicPElimination.ArithmeticSubmoduleMatrix
+import P.FixedDegreeWittMethod.CharacteristicPElimination.SubmoduleDepToAddSubgroup
+import P.FixedDegreeWittMethod.CharacteristicPElimination.SubmoduleDepToAddSubgroup2
+import P.FixedDegreeWittMethod.CharacteristicPElimination.MemToAddSubgroupDep
+import P.FixedDegreeWittMethod.CharacteristicPElimination.DenNum2
+import P.FixedDegreeWittMethod.CharacteristicPElimination.ArithmeticSubmoduleMatrix2
+import P.FixedDegreeWittMethod.CharacteristicPElimination.ToAddSubgroupCastZero
+import P.AbcPolynomialMethod.WittCoordinatePolynomials.MvPolynomialElimInr
+import P.AbcPolynomialMethod.WittCoordinatePolynomials.MulMemSpanSingletonMul
+import P.FixedDegreeWittMethod.CharacteristicPElimination.RenameElimInr
+import P.FixedDegreeWittMethod.CharacteristicPElimination.Clear
+import P.FixedDegreeWittMethod.CharacteristicPElimination.ElimMapSum
+import P.FixedDegreeWittMethod.CharacteristicPElimination.ArithmeticSubmoduleMatrix5
+import P.FixedDegreeWittMethod.CharacteristicPElimination.DenNum4
+import P.FixedDegreeWittMethod.CharacteristicPElimination.DenNum3
+import P.FixedDegreeWittMethod.CharacteristicPElimination.ArithmeticSubmoduleMatrix8
+import P.FixedDegreeWittMethod.CharacteristicPElimination.PolynomialAlgebraicNumbers
+import P.FixedDegreeWittMethod.CharacteristicPElimination.IffIff
+import P.FixedDegreeWittMethod.CharacteristicPElimination.Rename
+import P.EffectiveVojtaInequality.DegreeOneTransfer.HkCastNonneg
+import P.FixedDegreeWittMethod.CharacteristicPElimination.ElimInrDep
+import P.FixedDegreeWittMethod.CharacteristicPElimination.ArithmeticSubmoduleMatrix6
+import P.FixedDegreeWittMethod.CharacteristicPElimination.Factorial
+import P.FixedDegreeWittMethod.CharacteristicPElimination.Factorial2
+import P.FixedDegreeWittMethod.CharacteristicPElimination.ArithmeticSubmoduleMatrix9
+import P.FixedDegreeWittMethod.CharacteristicPElimination.ClsAddBound
+import P.FixedDegreeWittMethod.CharacteristicPElimination.PNeTotalDegree2
+import P.FixedDegreeWittMethod.CharacteristicPElimination.UnfoldHa
+import P.FixedDegreeWittMethod.CharacteristicPElimination.MaxNum
+import P.FixedDegreeWittMethod.CharacteristicPElimination.ClsFactorization
+import P.AbcRelativeForms.PadicValuations.ClsSupport
+import P.FixedDegreeWittMethod.CharacteristicPElimination.Bound
+import P.FixedDegreeWittMethod.CharacteristicPElimination.CardCondition
+import P.FixedDegreeWittMethod.CharacteristicPElimination.SelectSelectAddSelectNot
+import P.FixedDegreeWittMethod.CharacteristicPElimination.HderivPderiv
+import P.FixedDegreeWittMethod.CharacteristicPElimination.WittVector
+import P.FixedDegreeWittMethod.CharacteristicPElimination.AddSubgroup
+import P.FixedDegreeWittMethod.CharacteristicPElimination.WittVector2
+import P.FixedDegreeWittMethod.CharacteristicPElimination.PrimeCharP4
+import P.FixedDegreeWittMethod.CharacteristicPElimination.PrimeCharP3
+import P.FixedDegreeWittMethod.BlowupSubstitution.CoordBlowupSubst
+import P.FixedDegreeWittMethod.CharacteristicPElimination.ArithmeticSubmoduleMatrix3
+import P.FixedDegreeWittMethod.CharacteristicPElimination.PrimeArithmetic
+import P.FixedDegreeWittMethod.CharacteristicPElimination.PrimeArithmetic2
+import P.FixedDegreeWittMethod.CharacteristicPElimination.FinsuppWeight
+import P.FixedDegreeWittMethod.CharacteristicPElimination.FinrankBoundUniv
+import P.FixedDegreeWittMethod.CharacteristicPElimination.PrimeCharP2
+import P.FixedDegreeWittMethod.CharacteristicPElimination.Box
+
+namespace Arithmetic.WittVectorMethod
+
+theorem coreInProof_67 : Core.AddSubgroupMatrixCondition_5 :=
+  ModelSubmoduleCondition.cardKey ModelSubmoduleCondition.arithmeticSubmoduleMatrix_8
+
+theorem hGGIndepHspanHsize : RationalPointInProof.BallEtaleSizedIteratesData :=
+  CharPElimination.denNum (CharPElimination.primeCharP_10 CharPElimination.arithmeticSubmoduleMatrix_11 CharPElimination.castPosOut_2 CharPElimination.systemInProof
+    CharPElimination.hjDep CharPElimination.denNum_5 CharPElimination.arithmeticSubmoduleMatrix_12 CharPElimination.denNum_6 CharPElimination.denNum_3
+    CharPElimination.denNum_4 CharPElimination.denNum_7) CharPElimination.primeCharP_9 CharPElimination.primeCharP_8 CharPElimination.primeCharP_2 CharPElimination.clear
+
+theorem rationalPoint_8 : RationalPointInProof.CardConditionSubmoduleSubmodule :=
+  CharPElimination.denNum_16 CharPElimination.elimMapSum CharPElimination.arithmeticSubmoduleMatrix_38 CharPElimination.denNum_10 CharPElimination.denNum_11
+    CharPElimination.arithmeticSubmoduleMatrix_40 IntegerPointTransfer.equivEqZero
+
+theorem rationalPoint_5 : RationalPointInProof.BirationalDataCondition :=
+  IntegerPointTransfer.arithmeticSubmoduleMatrix_70 IntegerPointTransfer.cardSuccPos IntegerPointTransfer.hkCastNonneg IntegerPointTransfer.addSubCancel IntegerPointTransfer.arithmeticSubmoduleMatrix_36
+    IntegerPointTransfer.factorialInProof_13 IntegerPointTransfer.ofFiniteDecEq
+
+theorem rationalPoint_10 : RationalPointInProof.SubmoduleSubmoduleCondition_5 :=
+  IntegerPointTransfer.arithmeticSubmoduleMatrix_63 IntegerPointTransfer.arithmeticSubmoduleMatrix_57 IntegerPointTransfer.clsAddBound IntegerPointTransfer.supportIdentityLeTotalDegree IntegerPointTransfer.unfoldHa IntegerPointTransfer.mvPolynomialNumUniv
+    IntegerPointTransfer.evalEqUniv_2 IntegerPointTransfer.clsSupport IntegerPointTransfer.factorialInProof_13 IntegerPointTransfer.boundCard
+
+theorem primeCharP_3 : ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP K p], CharPAuxiliary.CardCondition_3 p K :=
+  fun p _ K _ _ => CharPAuxiliary.cardCondition_33 p K (CharPAuxiliary.primeArithmetic p) CharPAuxiliary.asSumSumInduction (CharPAuxiliary.primeArithmetic_4 p)
+    (CharPAuxiliary.primeCharP_12 p K) (CharPAuxiliary.isLtLtSuccSelf p K) (CharPAuxiliary.primeCharP_13 p K) (CharPAuxiliary.primeCharP_16 p K)
+    (CharPAuxiliary.coordBlowupSubst p K) (CharPAuxiliary.primeArithmetic_2 p) (CharPAuxiliary.primeArithmetic_3 p) (CharPAuxiliary.primeArithmetic_5 p) (CharPAuxiliary.primeArithmetic_6
+    p) (CharPAuxiliary.finrankBoundUniv K) (CharPAuxiliary.primeCharP_15 p K) (CharPAuxiliary.primeCharP_14 p K)
+
+end Arithmetic.WittVectorMethod

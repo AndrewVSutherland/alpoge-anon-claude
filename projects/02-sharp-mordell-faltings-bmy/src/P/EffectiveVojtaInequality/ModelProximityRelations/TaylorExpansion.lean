@@ -1,0 +1,26 @@
+module
+public import P.EffectiveVojtaInequality.ModelProximityRelations.Proved
+public import P.EffectiveVojtaInequality.ModelProximityRelations.MvPolynomial
+public import P.EffectiveVojtaInequality.ModelProximityRelations.ValuationIdentity
+public import P.EffectiveVojtaInequality.ModelProximityRelations.FrameTop
+public import P.EffectiveVojtaInequality.ModelProximityRelations.SupportFinitePlace
+public import P.EffectiveVojtaInequality.ModelProximityRelations.NumberFieldHeightOneSpectrum
+public import P.EffectiveVojtaInequality.ModelProximityRelations.AddCharZMod
+public import P.EffectiveVojtaInequality.ModelProximityRelations.ElimLogPos
+public import P.EffectiveVojtaInequality.ModelProximityRelations.PosIffEqInvOfMulEqOneRight
+public import P.EffectiveVojtaInequality.ModelProximityRelations.FinrankFinrankPos
+public import P.EffectiveVojtaInequality.ModelProximityRelations.RootInfinitePlace
+public import P.EffectiveVojtaInequality.ModelProximityRelations.UnivLoc
+public import P.EffectiveVojtaInequality.ModelProximityRelations.FamilyCover
+public import P.EffectiveVojtaInequality.ModelProximityRelations.HDrestrictCard
+
+@[expose] public section
+
+namespace Arithmetic.V.FinitePlaceCoreTheory
+
+theorem taylorExpansion_2 (primeSubmoduleMatrix : ∀ (p : ℕ) [Fact p.Prime], Arithmetic.WittVectorMethod.BlowupSubstitution.WittVectorCardCondition p (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p))
+    (family : WittTaylorExpansion.ModelIdealCondition_6) : SideConditionFramesCondition :=
+  productGate primeSubmoduleMatrix family natDegreeInProof_13 unfoldMvPolynomial_2 valuationIdentityDerivation frameTop supportFinitePlace numberFieldHeightOneSpectrum_2
+    heightOneSpectrum_10 posIffEqInvOfMulEqOneRight finrankFinrankPos_6 elimLogPos rootInfinitePlace_2 univLoc familyCover hDrestrictCard
+
+end Arithmetic.V.FinitePlaceCoreTheory

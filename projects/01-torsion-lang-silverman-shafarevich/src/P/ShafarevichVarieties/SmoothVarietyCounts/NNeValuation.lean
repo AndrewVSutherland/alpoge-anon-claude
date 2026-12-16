@@ -1,0 +1,4 @@
+import P.ShafarevichVarieties.SmoothVarietyCounts.SmoothHypersurfacesBGt
+import P.ShafarevichVarieties.SmoothVarietyCounts.NNeValuation2
+
+theorem ProjectiveVarieties.FieldCase.nNeValuation : ProjectiveVarieties.FieldCase.TorsionImpl := (ProjectiveVarieties.F.hyperbolicGtAck ProjectiveVarieties.D.smoothHypersurfaces_12.bGt ProjectiveVarieties.F.smoothHypersurfacesBGt).1 ProjectiveVarieties.SmoothCase.nNeValuation

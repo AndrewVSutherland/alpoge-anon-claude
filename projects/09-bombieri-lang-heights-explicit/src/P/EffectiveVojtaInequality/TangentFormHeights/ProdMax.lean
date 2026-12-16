@@ -1,0 +1,27 @@
+import P.EffectiveVojtaInequality.TangentFormHeights.IsLeftElim
+import P.EffectiveVojtaInequality.TangentFormHeights.IsLeftElimConditionSubst
+import P.EffectiveVojtaInequality.TangentFormHeights.SmallTotalDegreeC
+import P.EffectiveVojtaInequality.TangentFormHeights.HcardMax
+import P.EffectiveVojtaInequality.TangentFormHeights.HeightOneSpectrumValuation
+import P.EffectiveVojtaInequality.TangentFormHeights.HcardCard
+import P.EffectiveVojtaInequality.TangentFormHeights.ColProdEmpty
+import P.EffectiveVojtaInequality.TangentFormHeights.ColZeroLeOne
+import P.EffectiveVojtaInequality.TangentFormHeights.MatrixDetApply
+import P.EffectiveVojtaInequality.TangentFormHeights.HcoeffPowBound
+import P.EffectiveVojtaInequality.TangentFormHeights.Encard
+import P.EffectiveVojtaInequality.TangentFormHeights.ElimEqOrNe
+import P.EffectiveVojtaInequality.TangentFormHeights.LogHeightZeroLogHeightSumElimZero
+import P.EffectiveVojtaInequality.TangentFormHeights.ComapEqValuation
+import P.EffectiveVojtaInequality.TangentFormHeights.InlInrOneLePow
+import P.EffectiveVojtaInequality.TangentFormHeights.PowBoundUnfold
+import P.EffectiveVojtaInequality.TangentFormHeights.HCoeffHRoot
+
+namespace Arithmetic.TangentFormHeights
+open OrderOneCentersIsolated
+
+theorem prodMax : OrderOneCentersIsolatedCondition := fun kernel readyInProof =>
+  hcardADistinct (hCoeffHRoot aevalIdentityBoxZMod smallTotalDegreeC hcardMax (hcardCard_8 heightOneSpectrumValuation_8 kernel readyInProof)
+    (hcoeffPowBound posDefInProof_4 colZeroLeOne matrixDetApply_5) encardInProof elimEqOrNe logHeightZeroLogHeightSumElimZero prodIdentityLogHeight
+    inlInrOneLePow powBoundUnfold_2)
+
+end Arithmetic.TangentFormHeights

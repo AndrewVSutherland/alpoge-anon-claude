@@ -1,0 +1,16 @@
+import P.AbcPolynomialMethod.PrimitiveElementConstants.AntidiagonalHasAntidiagonal
+import P.AbcPolynomialMethod.PrimitiveElementConstants.WittStructureIntWittAdd
+import P.AbcPolynomialMethod.PrimitiveElementConstants.WeightDefs
+import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.ElimInrDep
+import P.NumberFieldHouses.IdealNormBounds.FinrankCastPos
+import P.NumberFieldHouses.IdealNormBounds.FinrankBoundFinrankNonneg
+import P.AbcPolynomialMethod.PrimitiveElementConstants.NumberFieldSupport
+import P.AbcPolynomialMethod.PrimitiveElementConstants.CoeffIdentityPrimrec
+import P.AbcPolynomialMethod.PrimitiveElementConstants.CoeffIdentityComputable
+import P.AbcPolynomialMethod.AllDegreesAbcConstants.NumberFieldFinrank
+
+namespace Arithmetic.Variants.MemSingletonMulMulHeightFunProdEqTheory
+
+def AllDegreesFormCondition : Prop := AllDegreesForm.ArithmeticAllDegreesFormCondition_77
+
+end Arithmetic.Variants.MemSingletonMulMulHeightFunProdEqTheory

@@ -1,0 +1,26 @@
+import P.ResidueGeometry.WittLinearExtensions.LinesLam
+import P.ResidueGeometry.WittLinearExtensions.LamSubmoduleSubfield
+import P.ResidueGeometry.WittLinearExtensions.ComapBoundTor
+import P.ResidueGeometry.WittLinearExtensions.LamGamIdentity
+import P.ResidueGeometry.WittLinearExtensions.NamesEmbedding
+import P.ResidueGeometry.WittLinearExtensions.LamKey
+import P.ResidueGeometry.WittLinearExtensions.Subgroup
+import P.ResidueGeometry.WittLinearExtensions.LamMeasurableSet
+import P.ResidueGeometry.WittLinearExtensions.LamUnfold
+import P.ResidueGeometry.WittLinearExtensions.LamLine
+import P.ResidueGeometry.WittLinearExtensions.LamHZ
+import P.ResidueGeometry.WittLinearExtensions.SpecMove
+import P.ResidueGeometry.WittLinearExtensions.LamSpan
+import P.ResidueGeometry.WittLinearExtensions.MoveLam
+import P.ResidueGeometry.WittLinearExtensions.ZModIdeal
+import P.ResidueGeometry.WittLinearExtensions.MoveComapBound
+
+noncomputable section
+namespace Arithmetic.AllDegreesForm.ModFibreTransportBotData
+open Arithmetic.AllDegreesForm
+
+theorem lamHZ : LamCondition_4 :=
+  linesLam lamGamIdentity namesEmbedding lamKey lamUnfold lamLine lamHZ_2 zModCIdentity specMove lamSpan
+    moveLam zModIdeal lamMeasurableSet moveComapBound lamSubmoduleSubfield comapBoundTor
+
+end Arithmetic.AllDegreesForm.ModFibreTransportBotData

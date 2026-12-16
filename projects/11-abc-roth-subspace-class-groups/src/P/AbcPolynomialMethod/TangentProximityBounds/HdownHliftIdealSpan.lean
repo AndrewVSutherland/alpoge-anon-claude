@@ -1,0 +1,16 @@
+import P.AbcPolynomialMethod.TangentProximityBounds.Subst
+import P.AbcPolynomialMethod.TangentProximityBounds.MatrixAeval
+import P.AbcPolynomialMethod.TangentProximityBounds.Equations
+import P.AbcPolynomialMethod.TangentProximityBounds.PointFractionRing
+import P.AbcPolynomialMethod.TangentProximityBounds.HdownHlift
+
+section
+
+noncomputable section
+namespace ExplicitBounds.JacobianCriterionHeights.TopologicalSpaceENNRealCondition
+open JacobianCriterionHeights.LiftSubMonoDepData
+
+theorem hdownHliftIdealSpan : CharZeroPointCondition :=
+  hdownHlift matrixAeval_3 idealSpan_8 injectiveFractionRing
+
+end ExplicitBounds.JacobianCriterionHeights.TopologicalSpaceENNRealCondition

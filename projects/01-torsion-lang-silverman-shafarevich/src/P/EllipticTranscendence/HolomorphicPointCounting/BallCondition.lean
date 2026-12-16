@@ -1,0 +1,20 @@
+import Mathlib
+import P.EllipticTranscendence.HolomorphicPointCounting.BallClosedBall
+import P.EllipticTranscendence.HolomorphicPointCounting.MaxLeMaxLeft
+import P.EllipticTranscendence.HolomorphicPointCounting.Range
+import P.EllipticTranscendence.HolomorphicPointCounting.MetricBall
+import P.EllipticTranscendence.HolomorphicPointCounting.DifferentiableDifferentiableOn
+import P.EllipticTranscendence.HolomorphicPointCounting.CardSigmaCardFin
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace JInvariantUnlikelyIntersections.A
+
+theorem metricBall_3 : DifferentiableOnBallCondition_10 := ballClosedBall memBallSelfToFun metricBall_2 inlLeRfl_3 cardSigmaCardFin_2
+
+theorem metricBall_4 : DifferentiableOnBallCondition_8 := maxLeMaxLeft_4 metricBall_2 differentiableDifferentiableOn
+
+theorem ballCondition : BallCondition_8 := metricBall_4
+
+end JInvariantUnlikelyIntersections.A

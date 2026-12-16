@@ -1,0 +1,9 @@
+import P.AbcPolynomialMethod.AtomRules.ArithmeticCondition
+
+noncomputable section
+namespace Arithmetic.E.AtomRulesTheory.filterInProof
+open ArithmeticProofFramework
+open ArithmeticProofFramework.PrimePowerModules (submoduleInProof_6 UltrafilterTendstoAtTopRepData)
+open ArithmeticProofFramework.PrimePowerModules.WittCellGeometry (subalgebraMvPolynomial_2)
+
+end Arithmetic.E.AtomRulesTheory.filterInProof

@@ -1,0 +1,6 @@
+import P.ShafarevichVarieties.ModuliHyperbolicity.SmoothHypersurfacesHyperbolic
+
+namespace FinitenessTheory
+theorem mvPolynomialIsHomogeneous_2 : SmoothHypersurfaces.ProjectiveVarietiesCondition_4 := SmoothHypersurfaces.mvPolynomialIsHomogeneous_2
+theorem smoothHypersurfacesHyperbolic : SmoothHypersurfaces.HyperbolicImpl := SmoothHypersurfaces.hyperbolic
+end FinitenessTheory

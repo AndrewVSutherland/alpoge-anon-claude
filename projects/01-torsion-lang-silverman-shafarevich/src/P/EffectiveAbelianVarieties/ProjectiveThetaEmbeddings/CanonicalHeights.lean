@@ -1,0 +1,5 @@
+import P.EffectiveAbelianVarieties.ProjectiveThetaEmbeddings.IsDedekindDomainHeightOneSpectrum
+set_option autoImplicit false
+
+theorem CanonicalHeights.P.canonicalHeights_19 (lb : Arithmetic.AbelianHeights.Neron.NumberFieldTopFormModelCondition_5) (ssImpl : Arithmetic.AbelianHeights.SmoothPlaces.IntermediateFieldAlgebraicClosure_13) (toAffinePoint : Arithmetic.AbelianHeights.Neron.NumberFieldAbelianVarietyCondition_3) : CanonicalHeights.GroundNumberFieldCondition_4 :=
+  MatrixFilterCondition.isDedekindDomainHeightOneSpectrum_5 lb ssImpl toAffinePoint

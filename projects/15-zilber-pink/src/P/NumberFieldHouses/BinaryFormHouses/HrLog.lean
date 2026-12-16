@@ -1,0 +1,168 @@
+import P.NumberFieldHouses.BinaryFormHouses.NumberFieldMvPolynomialCondition
+
+noncomputable section
+namespace Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+open NumberField Module Arithmetic.modularFormCard Arithmetic.AllDegreesForm
+open scoped nonZeroDivisors
+
+section primeAlgebraicNumbers
+variable {F : Type} [Field F] [NumberField F]
+
+private theorem houseBound (w : InfinitePlace F) (x : F) : w x ≤ house x := by
+  rw [← InfinitePlace.norm_embedding_eq w x]
+  simpa [house] using norm_le_pi_norm (canonicalEmbedding F x) w.embedding
+
+private theorem logBound_258 {x : 𝓞 F} (hx : x ≠ 0) (w : InfinitePlace F) :
+    Real.log (w (x : F)) ≤ varLocalHeight x := by
+  have hpos : 0 < w (x : F) := InfinitePlace.pos_iff.2 (by exact_mod_cast hx)
+  exact Real.log_le_log hpos ((houseBound w _).trans (le_max_right _ _))
+
+private theorem lBound_17 {x : 𝓞 F} (hx : x ≠ 0) {L : ℝ} (hL : 0 ≤ L)
+    (h : ∀ w : InfinitePlace F, Real.log (w (x : F)) ≤ L) : varLocalHeight x ≤ L := by
+  have hx' : (x : F) ≠ 0 := by exact_mod_cast hx
+  have h1 : house (x : F) ≤ Real.exp L := by
+    refine (pi_norm_le_iff_of_nonneg (Real.exp_pos L).le).2 fun φ => ?_
+    have hpos : 0 < InfinitePlace.mk φ (x : F) := InfinitePlace.pos_iff.2 hx'
+    have h2 := (Real.log_le_iff_le_exp hpos).1 (h (InfinitePlace.mk φ))
+    simpa using h2
+  unfold varLocalHeight
+  calc Real.log (max 1 (house (x : F))) ≤ Real.log (Real.exp L) :=
+        Real.log_le_log (by positivity) (max_le (Real.one_le_exp hL) h1)
+    _ = L := Real.log_exp L
+
+private theorem normInfinitePlace (x : 𝓞 F) :
+    |((Algebra.norm ℤ x : ℤ) : ℝ)| = ∏ w : InfinitePlace F, w (x : F) ^ w.mult := by
+  have h1 := InfinitePlace.prod_eq_abs_norm (x : F)
+  have h2 : ((Algebra.norm ℤ x : ℤ) : ℚ) = Algebra.norm ℚ (x : F) := Algebra.coe_norm_int x
+  rw [← h2] at h1
+  rw [h1]
+  push_cast
+  rfl
+
+private theorem infinitePlaceEqLog {x : 𝓞 F} (hx : x ≠ 0) :
+    ∑ w : InfinitePlace F, (w.mult : ℝ) * Real.log (w (x : F)) = Real.log |((Algebra.norm ℤ x : ℤ) : ℝ)| := by
+  have hx' : (x : F) ≠ 0 := by exact_mod_cast hx
+  rw [normInfinitePlace, Real.log_prod (fun w _ => pow_ne_zero _ (InfinitePlace.pos_iff.2 hx').ne')]
+  refine Finset.sum_congr rfl fun w _ => ?_
+  rw [Real.log_pow]
+
+end primeAlgebraicNumbers
+
+theorem hrLog (hB : NumberFieldFractionalIdealCondition) (hC : NumberFieldLogCondition_3) (hL : NumberFieldNormFinrankCondition) : NumberFieldLogCondition_6 := by
+  classical
+  intro F _ _ r hr y hy
+  obtain ⟨-, coeffFinsupp_4, -, -, -⟩ := hC F
+  obtain ⟨hA0Impl, hAle, -, -, hLogEqBy_106⟩ := hL F y y hy hy
+  have hr' : (0 : ℝ) < r := by exact_mod_cast hr
+  have hμ0 : 0 < finrankExp F := by linarith
+  have hℓ : logInProof_25 F = Real.log 3 + Real.log (finrankExp F) := by
+    unfold logInProof_25
+    rw [Real.log_mul (by norm_num) hμ0.ne']
+  have hLogIdentity_23 : 0 ≤ Real.log (finrankExp F) := Real.log_nonneg (by linarith)
+  have hLogIdentity_5 : 0 < Real.log 3 := Real.log_pos (by norm_num)
+  have hValueNonneg_25 : 0 ≤ logInProof_25 F := by linarith
+  set A := normFinrank y with hA
+  set g : InfinitePlace F → ℝ := fun w => (Real.log (w (y : F)) - A) / r with hg
+  have hrgImpl : ∀ w, (r : ℝ) * g w = Real.log (w (y : F)) - A := fun w => by
+    simp only [hg]
+    field_simp
+  have hsum : ∑ w : InfinitePlace F, (w.mult : ℝ) * g w = 0 := by
+    have e : ∀ w : InfinitePlace F,
+        (w.mult : ℝ) * g w = ((w.mult : ℝ) * Real.log (w (y : F)) - (w.mult : ℝ) * A) / r := by
+      intro w
+      simp only [hg]
+      ring
+    have hm : ∑ w : InfinitePlace F, (w.mult : ℝ) = finrank ℚ F := by
+      exact_mod_cast InfinitePlace.sum_mult_eq
+    rw [Finset.sum_congr rfl fun w _ => e w, ← Finset.sum_div, Finset.sum_sub_distrib, ← Finset.sum_mul,
+      infinitePlaceEqLog hy, hLogEqBy_106, hm, sub_self, zero_div]
+  have hprodImpl : ∏ w : InfinitePlace F, Real.exp (g w) ^ w.mult = 1 := by
+    rw [← Real.exp_zero, ← hsum, Real.exp_sum]
+    refine Finset.prod_congr rfl fun w _ => ?_
+    rw [← Real.exp_nat_mul]
+  obtain ⟨b, hb1, hb⟩ := hB F 1 (fun w => Real.exp (g w)) one_ne_zero (fun w => Real.exp_pos _)
+    (by rw [hprodImpl, FractionalIdeal.absNorm_one]; simp)
+  obtain ⟨β, rfl⟩ := (FractionalIdeal.mem_one_iff _).1 hb1
+  change ∀ w : InfinitePlace F, finrankExp F * Real.exp (g w) ≤ w (β : F) ∧
+    w (β : F) ≤ 3 * finrankExp F * Real.exp (g w) at hb
+  have finsuppStrictBound : InfinitePlace F := Classical.arbitrary _
+  have hValuationIdentity_13 : ∀ w : InfinitePlace F, 0 < w (β : F) := fun w =>
+    lt_of_lt_of_le (by positivity) (hb w).1
+  have hβ' : (β : F) ≠ 0 := fun h => by simpa [h] using hValuationIdentity_13 finsuppStrictBound
+  have hLogBound_62 : ∀ w : InfinitePlace F, Real.log (finrankExp F) + g w ≤ Real.log (w (β : F)) ∧
+      Real.log (w (β : F)) ≤ logInProof_25 F + g w := by
+    intro w
+    constructor
+    · rw [← Real.log_exp (g w), ← Real.log_mul hμ0.ne' (Real.exp_pos _).ne']
+      exact Real.log_le_log (by positivity) (hb w).1
+    · rw [← Real.log_exp (g w), logInProof_25, ← Real.log_mul (by positivity) (Real.exp_pos _).ne']
+      exact Real.log_le_log (hValuationIdentity_13 w) (hb w).2
+  have hnorm : ((FractionalIdeal.absNorm (FractionalIdeal.spanSingleton (𝓞 F)⁰ (β : F)) : ℚ) : ℝ) ≤
+      ∏ w : InfinitePlace F, (3 * finrankExp F) ^ w.mult := by
+    rw [FractionalIdeal.absNorm_span_singleton]
+    have e : ((|Algebra.norm ℚ (β : F)| : ℚ) : ℝ) = ∏ w : InfinitePlace F, w (β : F) ^ w.mult := by
+      rw [InfinitePlace.prod_eq_abs_norm]
+    rw [e]
+    calc ∏ w : InfinitePlace F, w (β : F) ^ w.mult
+        ≤ ∏ w : InfinitePlace F, (3 * finrankExp F * Real.exp (g w)) ^ w.mult :=
+by
+          gcongr with w
+          exact (hb w).2
+      _ = ∏ w : InfinitePlace F, (3 * finrankExp F) ^ w.mult := by
+          rw [← mul_one (∏ w : InfinitePlace F, (3 * finrankExp F) ^ w.mult), ← hprodImpl,
+            ← Finset.prod_mul_distrib]
+          refine Finset.prod_congr rfl fun w _ => ?_
+          rw [mul_pow]
+  have hI : FractionalIdeal.spanSingleton (𝓞 F)⁰ (β : F) ≠ 0 := by
+    rw [Ne, FractionalIdeal.spanSingleton_eq_zero_iff]
+    exact hβ'
+  obtain ⟨s, hs1, hs⟩ := hB F _ (fun _ => 3 * finrankExp F) hI (fun _ => by positivity) hnorm
+  obtain ⟨ζ, rfl⟩ := (FractionalIdeal.mem_spanSingleton _).1 hs1
+  have hMulIdentity_44 : ζ • (β : F) = ((ζ * β : 𝓞 F) : F) := by
+    rw [Algebra.smul_def]
+    push_cast
+    rfl
+  rw [hMulIdentity_44] at hs
+  have hws : ∀ w : InfinitePlace F, 0 < w ((ζ * β : 𝓞 F) : F) := fun w =>
+    lt_of_lt_of_le (by positivity) (hs w).1
+  have hs0 : ζ * β ≠ 0 := fun h => by simpa [h] using hws finsuppStrictBound
+  have hValueNonneg_2 : ζ ≠ 0 := left_ne_zero_of_mul hs0
+  have hζ' : (ζ : F) ≠ 0 := by exact_mod_cast hValueNonneg_2
+  have logInProof_155 : ∀ w : InfinitePlace F, Real.log (w ((ζ * β : 𝓞 F) : F)) ≤ 2 * logInProof_25 F := by
+    intro w
+    have h := Real.log_le_log (hws w) (hs w).2
+    rw [Real.log_mul (by positivity) (by positivity)] at h
+    have hc : logInProof_25 F = Real.log (3 * finrankExp F) := rfl
+    linarith
+  refine ⟨β, ζ, ζ * β, rfl, hs0, lBound_17 hs0 (by linarith) logInProof_155, ?_, ?_⟩
+  ·
+    have filterInProof_54 : β ≠ 0 := by exact_mod_cast hβ'
+    have hL0Impl : 0 ≤ logInProof_25 F + (varLocalHeight y - A) / r := add_nonneg hValueNonneg_25 (div_nonneg (by linarith) hr'.le)
+    have h := lBound_17 filterInProof_54 hL0Impl fun w => by
+      have h1 : g w ≤ (varLocalHeight y - A) / r := by
+        simp only [hg]
+        exact div_le_div_of_nonneg_right (by linarith [logBound_258 hy w]) hr'.le
+      linarith [(hLogBound_62 w).2]
+    have h2 := mul_le_mul_of_nonneg_left h hr'.le
+    rw [mul_add, mul_div_cancel₀ _ hr'.ne'] at h2
+    linarith
+  ·
+    have hPowNeMulNeZero : y * ζ ^ r ≠ 0 := mul_ne_zero hy (pow_ne_zero _ hValueNonneg_2)
+    refine lBound_17 hPowNeMulNeZero (by positivity) fun w => ?_
+    have hy' : (y : F) ≠ 0 := by exact_mod_cast hy
+    have hwy : 0 < w (y : F) := InfinitePlace.pos_iff.2 hy'
+    have hInfinitePlaceIdentity_3 : 0 < w (ζ : F) := InfinitePlace.pos_iff.2 hζ'
+    have e1 : Real.log (w ((y * ζ ^ r : 𝓞 F) : F)) = Real.log (w (y : F)) + r * Real.log (w (ζ : F)) := by
+      push_cast
+      rw [map_mul, map_pow, Real.log_mul hwy.ne' (pow_pos hInfinitePlaceIdentity_3 r).ne', Real.log_pow]
+    have e2 : Real.log (w ((ζ * β : 𝓞 F) : F)) = Real.log (w (ζ : F)) + Real.log (w (β : F)) := by
+      push_cast
+      rw [map_mul, Real.log_mul hInfinitePlaceIdentity_3.ne' (hValuationIdentity_13 w).ne']
+    have hValuationEqNeZero : Real.log (w (ζ : F)) ≤ 2 * logInProof_25 F - Real.log (finrankExp F) - g w := by
+      linarith [logInProof_155 w, (hLogBound_62 w).1]
+    have h3 := mul_le_mul_of_nonneg_left hValuationEqNeZero hr'.le
+    rw [mul_sub, mul_sub, hrgImpl w] at h3
+    rw [e1]
+    nlinarith [mul_nonneg hr'.le hLogIdentity_23]
+
+end Arithmetic.AllDegreesForm.BinaryForms.DataImpl

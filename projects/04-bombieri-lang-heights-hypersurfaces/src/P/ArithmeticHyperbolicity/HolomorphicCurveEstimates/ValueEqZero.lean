@@ -1,0 +1,176 @@
+import Mathlib
+
+open MeasureTheory Metric Set Filter Topology
+open scoped ContDiff
+
+namespace Arithmetic.Hyperbolic.EuclideanSpaceUpperSemicontinuous.IsMaxFilterUpperSemicontinuousTheory
+
+variable {d : ℕ}
+
+private lemma differentiableFderiv_2 {f : EuclideanSpace ℝ (Fin d) → ℝ} (hf : ContDiff ℝ ∞ f) :
+    Differentiable ℝ (fderiv ℝ f) :=
+  (hf.fderiv_right (m := 1) (by simp)).differentiable (by simp)
+
+private lemma fderivIdentity_19 {f g : EuclideanSpace ℝ (Fin d) → ℝ} (hf : ContDiff ℝ ∞ f) (hg : ContDiff ℝ ∞ g)
+    (y v : EuclideanSpace ℝ (Fin d)) :
+    fderiv ℝ (fderiv ℝ (f - g)) y v v = fderiv ℝ (fderiv ℝ f) y v v - fderiv ℝ (fderiv ℝ g) y v v := by
+  have h1 : fderiv ℝ (f - g) = fderiv ℝ f - fderiv ℝ g := by
+    funext x
+    exact fderiv_sub (hf.differentiable (by simp) x) (hg.differentiable (by simp) x)
+  rw [h1, fderiv_sub (differentiableFderiv_2 hf y) (differentiableFderiv_2 hg y)]
+  rfl
+
+private lemma fderivEqNorm (c : ℝ) (y v : EuclideanSpace ℝ (Fin d)) :
+    fderiv ℝ (fderiv ℝ (fun x : EuclideanSpace ℝ (Fin d) => c * ‖x‖ ^ 2)) y v v = 2 * c * ‖v‖ ^ 2 := by
+  have h1 : fderiv ℝ (fun x : EuclideanSpace ℝ (Fin d) => c * ‖x‖ ^ 2) =
+      fun x => c • fderiv ℝ (fun x : EuclideanSpace ℝ (Fin d) => ‖x‖ ^ 2) x := by
+    funext x
+    exact fderiv_const_mul ((contDiff_norm_sq ℝ (n := 1)).differentiable one_ne_zero x) c
+  rw [h1, fderiv_norm_sq]
+  have h2 : (fun x : EuclideanSpace ℝ (Fin d) => c • (2 • ⇑(innerSL ℝ (E := EuclideanSpace ℝ (Fin d)))) x) =
+      ⇑(c • (2 • innerSL ℝ (E := EuclideanSpace ℝ (Fin d)))) := by
+    funext x; simp
+  rw [h2, ContinuousLinearMap.fderiv]
+  simp
+  rw [innerSL_apply_apply, real_inner_self_eq_norm_sq]
+  ring
+
+private lemma fderivNonpos {f : EuclideanSpace ℝ (Fin d) → ℝ} (hf : ContDiff ℝ ∞ f) {y : EuclideanSpace ℝ (Fin d)}
+    (hmax : IsLocalMax f y) (v : EuclideanSpace ℝ (Fin d)) : fderiv ℝ (fderiv ℝ f) y v v ≤ 0 := by
+  by_contra hpos
+  rw [not_le] at hpos
+  set c := fderiv ℝ (fderiv ℝ f) y v v
+  set g : ℝ → ℝ := fun t => f (y + t • v) with hgdef
+  set D : ℝ → ℝ := fun t => fderiv ℝ f (y + t • v) v with denInProof_12
+  have hLogBound_36 : ∀ t : ℝ, HasDerivAt (fun s : ℝ => y + s • v) v t := by
+    intro t
+    simpa using ((hasDerivAt_id t).smul_const v).const_add y
+  have hg : ∀ t, HasDerivAt g (D t) t := fun t =>
+    ((hf.differentiable (by simp) _).hasFDerivAt).comp_hasDerivAt t (hLogBound_36 t)
+  have hD : HasDerivAt D c 0 := by
+    have h2 : HasFDerivAt (fun x => fderiv ℝ f x v) ((fderiv ℝ (fderiv ℝ f) y).flip v)
+        (y + (0 : ℝ) • v) := by
+      simp only [zero_smul, add_zero]
+      exact ((differentiableFderiv_2 hf y).hasFDerivAt.clm_apply (hasFDerivAt_const v y)).congr_fderiv
+        (by ext u; simp)
+    exact h2.comp_hasDerivAt (0 : ℝ) (hLogBound_36 0)
+  have htend : Tendsto (fun s : ℝ => y + s • v) (𝓝 0) (𝓝 y) := by
+    simpa using (hLogBound_36 0).continuousAt.tendsto
+  have hD0 : D 0 = 0 := by
+    have hIsLocalMaxEqBy : IsLocalMax g 0 := by
+      simpa [IsLocalMax, IsMaxFilter, hgdef] using htend.eventually hmax
+    exact hIsLocalMaxEqBy.hasDerivAt_eq_zero (hg 0)
+  have equationInProof := hD.tendsto_slope_zero_right
+  have hMvPolynomialIdentity_12 : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < D t := by
+    filter_upwards [equationInProof.eventually (lt_mem_nhds hpos), self_mem_nhdsWithin] with t ht htposImpl
+    simp only [zero_add, hD0, sub_zero, smul_eq_mul] at ht
+    exact (mul_pos_iff_of_pos_left (inv_pos.2 htposImpl)).1 ht
+  have hClosedBallIdentity : ∀ᶠ t in 𝓝[>] (0 : ℝ), g t ≤ g 0 := by
+    have := (htend.mono_left (nhdsWithin_le_nhds (s := Ioi 0))).eventually hmax
+    simpa [hgdef] using this
+  obtain ⟨δ, hδ, hSubIdentity_11⟩ := mem_nhdsGT_iff_exists_Ioo_subset.1 (hMvPolynomialIdentity_12.and hClosedBallIdentity)
+  obtain ⟨t, ht⟩ : (Ioo (0 : ℝ) δ).Nonempty := nonempty_Ioo.2 hδ
+  obtain ⟨ξ, hξ, hMulIdentity_24⟩ := exists_hasDerivAt_eq_slope g D ht.1
+    (fun s _ => (hg s).continuousAt.continuousWithinAt) (fun s _ => hg s)
+  have aevalInProof_89 : 0 < D ξ := (hSubIdentity_11 ⟨hξ.1, hξ.2.trans ht.2⟩).1
+  have hgt : g t ≤ g 0 := (hSubIdentity_11 ht).2
+  rw [hMulIdentity_24] at aevalInProof_89
+  have : 0 < g t - g 0 := by
+    have h3 := aevalInProof_89
+    rw [lt_div_iff₀ (sub_pos.2 ht.1)] at h3
+    simpa using h3
+  linarith
+
+theorem closedBallEuclideanSpace (hd : 0 < d) (w h : EuclideanSpace ℝ (Fin d) → ℝ) {r : ℝ}
+    (hr : 0 < r) (hw : UpperSemicontinuousOn w (closedBall 0 r))
+    (hsub : ∀ y ∈ ball (0 : EuclideanSpace ℝ (Fin d)) r, ∀ ψ : EuclideanSpace ℝ (Fin d) → ℝ,
+      ContDiff ℝ ∞ ψ → IsLocalMax (w - ψ) y →
+      0 ≤ ∑ j, fderiv ℝ (fderiv ℝ ψ) y (EuclideanSpace.single j 1) (EuclideanSpace.single j 1))
+    (hh : ContDiff ℝ ∞ h)
+    (fderivInProof_20 : ∀ y, ∑ j, fderiv ℝ (fderiv ℝ h) y (EuclideanSpace.single j 1) (EuclideanSpace.single j 1) = 0)
+    (hle : ∀ y ∈ sphere (0 : EuclideanSpace ℝ (Fin d)) r, w y ≤ h y) :
+    ∀ y ∈ closedBall (0 : EuclideanSpace ℝ (Fin d)) r, w y ≤ h y := by
+  intro y hy
+  have hq : ∀ ε : ℝ, ∀ z, ∑ j, fderiv ℝ (fderiv ℝ (h - fun x : EuclideanSpace ℝ (Fin d) => ε * ‖x‖ ^ 2)) z
+      (EuclideanSpace.single j 1) (EuclideanSpace.single j 1) = -(2 * ε * d) := by
+    intro ε z
+    simp_rw [fderivIdentity_19 hh (contDiff_const.mul (contDiff_norm_sq ℝ)), fderivEqNorm,
+      Finset.sum_sub_distrib, fderivInProof_20, PiLp.norm_single]
+    simp
+    ring
+  refine le_of_forall_pos_le_add fun δ hδ => ?_
+  set ε := δ / (r ^ 2 + 1) with univErase_21
+  have hε : 0 < ε := div_pos hδ (by positivity)
+  have hCardEqLeTrans : ε * r ^ 2 ≤ δ := by
+    rw [univErase_21, div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
+    nlinarith
+  set φ : EuclideanSpace ℝ (Fin d) → ℝ := fun x => w x + (ε * ‖x‖ ^ 2 - h x) with hDerivativeIdentity_4
+  have hcont : Continuous (fun x : EuclideanSpace ℝ (Fin d) => ε * ‖x‖ ^ 2 - h x) :=
+    (continuous_const.mul (continuous_norm.pow 2)).sub hh.continuous
+  have hφ : UpperSemicontinuousOn φ (closedBall 0 r) :=
+    hw.add (hcont.upperSemicontinuous.upperSemicontinuousOn _)
+  obtain ⟨z, hz, hExistsIsMaxOnNonemptyClosedBall⟩ := hφ.exists_isMaxOn (nonempty_closedBall.2 hr.le) (isCompact_closedBall 0 r)
+  have hzs : z ∈ sphere (0 : EuclideanSpace ℝ (Fin d)) r := by
+    by_contra hns
+    have hzb : z ∈ ball (0 : EuclideanSpace ℝ (Fin d)) r := by
+      rw [mem_ball_zero_iff]
+      rw [mem_closedBall_zero_iff] at hz
+      rw [mem_sphere_zero_iff_norm] at hns
+      exact lt_of_le_of_ne hz hns
+    have hloc : IsLocalMax (w - (h - fun x : EuclideanSpace ℝ (Fin d) => ε * ‖x‖ ^ 2)) z := by
+      filter_upwards [isOpen_ball.mem_nhds hzb] with x hx
+      have : φ x ≤ φ z := hExistsIsMaxOnNonemptyClosedBall (ball_subset_closedBall hx)
+      simp only [hDerivativeIdentity_4] at this
+      simp only [Pi.sub_apply]
+      linarith
+    have := hsub z hzb (h - fun x : EuclideanSpace ℝ (Fin d) => ε * ‖x‖ ^ 2) (hh.sub (contDiff_const.mul (contDiff_norm_sq ℝ))) hloc
+    rw [hq] at this
+    have : (0 : ℝ) < 2 * ε * d := by have : (0 : ℝ) < d := by exact_mod_cast hd
+                                     positivity
+    linarith
+  have h1 : φ y ≤ φ z := hExistsIsMaxOnNonemptyClosedBall hy
+  have h2 := hle z hzs
+  have hznImpl : ‖z‖ = r := mem_sphere_zero_iff_norm.1 hzs
+  simp only [hDerivativeIdentity_4, hznImpl] at h1
+  nlinarith [sq_nonneg ‖y‖, mul_nonneg hε.le (sq_nonneg ‖y‖)]
+
+
+theorem valueEqZero_479 (hd : 0 < d) (F : EuclideanSpace ℝ (Fin d) → ℝ) {r : ℝ} (hr : 0 < r)
+    (hF : ContDiff ℝ ∞ F)
+    (fderivInProof_20 : ∀ y, ∑ j, fderiv ℝ (fderiv ℝ F) y (EuclideanSpace.single j 1) (EuclideanSpace.single j 1) = 0)
+    (h0 : ∀ y ∈ sphere (0 : EuclideanSpace ℝ (Fin d)) r, F y = 0) :
+    ∀ y ∈ closedBall (0 : EuclideanSpace ℝ (Fin d)) r, F y = 0 := by
+  have hFilterEqBy_2 : ∀ G : EuclideanSpace ℝ (Fin d) → ℝ, ContDiff ℝ ∞ G →
+      (∀ y, ∑ j, fderiv ℝ (fderiv ℝ G) y (EuclideanSpace.single j 1) (EuclideanSpace.single j 1) = 0) →
+      ∀ y ∈ ball (0 : EuclideanSpace ℝ (Fin d)) r, ∀ ψ : EuclideanSpace ℝ (Fin d) → ℝ, ContDiff ℝ ∞ ψ → IsLocalMax (G - ψ) y →
+      0 ≤ ∑ j, fderiv ℝ (fderiv ℝ ψ) y (EuclideanSpace.single j 1) (EuclideanSpace.single j 1) := by
+    intro G hG subgroupInProof_125 y _ ψ hψ hmax
+    have hj := fun j : Fin d => fderivNonpos (f := G - ψ) (hG.sub hψ) hmax (EuclideanSpace.single j 1)
+    simp only [fderivIdentity_19 hG hψ] at hj
+    have hs := Finset.sum_nonpos (fun j (_ : j ∈ Finset.univ) => hj j)
+    rw [Finset.sum_sub_distrib, subgroupInProof_125] at hs
+    linarith
+  have h0Impl : ContDiff ℝ ∞ (0 : EuclideanSpace ℝ (Fin d) → ℝ) := contDiff_const
+  have hFderivEuclideanSpace : ∀ y, ∑ j, fderiv ℝ (fderiv ℝ (0 : EuclideanSpace ℝ (Fin d) → ℝ)) y
+      (EuclideanSpace.single j 1) (EuclideanSpace.single j 1) = 0 := by
+    intro y
+    have : fderiv ℝ (0 : EuclideanSpace ℝ (Fin d) → ℝ) = 0 := by
+      funext x; exact fderiv_const_apply (0 : ℝ)
+    simp [this]
+  have hFderiv_2 : ∀ y, ∑ j, fderiv ℝ (fderiv ℝ (-F)) y
+      (EuclideanSpace.single j 1) (EuclideanSpace.single j 1) = 0 := by
+    intro y
+    have hn : -F = 0 - F := (zero_sub F).symm
+    rw [hn]
+    simp_rw [fderivIdentity_19 h0Impl hF, Finset.sum_sub_distrib]
+    rw [hFderivEuclideanSpace, fderivInProof_20]; simp
+  intro y hy
+  have hA := closedBallEuclideanSpace hd F 0 hr (hF.continuous.upperSemicontinuous.upperSemicontinuousOn _)
+    (hFilterEqBy_2 F hF fderivInProof_20) h0Impl hFderivEuclideanSpace (fun z hz => by simp [h0 z hz]) y hy
+  have hB := closedBallEuclideanSpace hd (-F) 0 hr (hF.neg.continuous.upperSemicontinuous.upperSemicontinuousOn _)
+    (hFilterEqBy_2 (-F) hF.neg hFderiv_2) h0Impl hFderivEuclideanSpace (fun z hz => by simp [h0 z hz]) y hy
+  simp only [Pi.zero_apply, Pi.neg_apply] at hA hB
+  linarith
+
+
+end Arithmetic.Hyperbolic.EuclideanSpaceUpperSemicontinuous.IsMaxFilterUpperSemicontinuousTheory

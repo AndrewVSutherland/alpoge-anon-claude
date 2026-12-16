@@ -1,0 +1,11 @@
+module
+public import P.DiophantineApplications.CurveDerivativeSizes.SimpleExtensionEvaluationAndIntegrality
+public import P.DiophantineApplications.FunctionSizeBounds.SubsemiringFlat
+
+@[expose] public section
+
+namespace Arithmetic.CurveFunctionFields
+
+theorem polynomialIdentity_2 : Corollaries.Curves.MatrixTranslateIsSymmPhaseCases := evalDistinctDerivation absurdNatDegreePos
+
+end Arithmetic.CurveFunctionFields

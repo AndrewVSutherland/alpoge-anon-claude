@@ -1,0 +1,15 @@
+import P.ResidueGeometry.PrimeErrorTerms.LogTpos2
+import P.ResidueGeometry.PrimeErrorTerms.HzErr2
+import P.ResidueGeometry.PrimeErrorTerms.LogPowBound2
+import P.ResidueGeometry.PrimeErrorTerms.PowBoundLog2
+import P.ResidueGeometry.PrimeErrorTerms.CastNonnegLog2
+import P.ResidueGeometry.PrimeErrorTerms.LogPowBound
+import P.ResidueGeometry.PrimeErrorTerms.LeTransLtOfLtOfLe
+
+open Filter Topology
+open scoped NNReal BigOperators
+noncomputable section
+namespace Arithmetic.E.LeFloorIffPrimesTheory
+open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits ArithmeticProofFramework.Ultralimits.BoundedDegreeCondition RadialMetricAction
+
+end Arithmetic.E.LeFloorIffPrimesTheory

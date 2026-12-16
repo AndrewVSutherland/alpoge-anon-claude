@@ -1,0 +1,14 @@
+import Mathlib
+import P.ClassFieldTheory.RiemannHypothesisReductions.OrderReductionHypotheses
+import P.ClassFieldTheory.RiemannHypothesisReductions.DslopeDifferentiableOn
+import P.ClassFieldTheory.RiemannHypothesisReductions.HasZeroFreeRegularizedZetaContinuation
+
+namespace DeductionImpl
+
+theorem dslopeDifferentiableOn (h : ZeroFreeHalfPlane.AllRegularizedZetaZeroFreeRightOfHalf) : NumberFieldDifferentiableCondition_3 :=
+  SchemeSettingImpl.dslopeDifferentiableOn discrIdentity h
+
+theorem orderReductionHypotheses_4 (h : ZeroFreeHalfPlane.AllRegularizedZetaZeroFreeRightOfHalf) : OrderReductionHypotheses :=
+  orderReductionHypotheses_3 (dslopeDifferentiableOn h)
+
+end DeductionImpl

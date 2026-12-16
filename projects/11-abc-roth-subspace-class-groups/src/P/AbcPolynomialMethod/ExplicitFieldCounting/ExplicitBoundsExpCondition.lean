@@ -1,0 +1,29 @@
+import P.AbcPolynomialMethod.NumberFieldPlaces.ExplicitBoundsExpConditionCondition
+import P.AbcPolynomialMethod.TangentProximityBounds.PairAlgebraicIndependentCondition
+
+section
+
+noncomputable section
+namespace Arithmetic.V.PadicNormVectorTheory
+open AbcStatement MvPolynomial Arithmetic.V.EffectiveForm
+open Fintype (card)
+
+def filterInProof_3 {σ R : Type} [Fintype σ] [CommRing R] (e v : σ → R) (f : MvPolynomial σ ℤ) : R :=
+  ∑ i, v i * aeval e (pderiv i f)
+
+def PrimePadicNormCondition {σ : Type} [Fintype σ] (M : ℕ) (e v : σ → ℚ) (f : MvPolynomial σ ℤ) : Prop := ∀ q : ℕ, q.Prime →
+  padicNorm q (filterInProof_3 e v f) ≤ padicNorm q (aeval e f) * if q ∣ M ∨ padicNorm q (aeval e f) = 1 then 1 else q
+
+def CoeffFrameCondition {σ : Type} [Fintype σ] (g M : ℕ) (e : σ → ℚ) : Prop := ∀ v : σ → ℚ,
+  (∀ f, Bounded g f → g * |filterInProof_3 e v f| ≤ |aeval e f| ∧ PrimePadicNormCondition M e v f) → v = 0
+
+variable (G : ℕ → ℕ)
+
+def ExplicitBoundsFactorialCondition : Prop := ∀ (g n m : ℕ) (π : Fin (n + 1) → Fin (n + 1)) (z : Fin (n + 1) → ℂ), n ≤ g → ExplicitBounds.CycleTypeRingOfIntegersTheory.SizeIntermediateFieldCondition m π z →
+  CoeffFrameCondition (G g) (m * (G g).factorial) fun i : Fin (minpoly ℚ (z 0)).natDegree => (minpoly ℚ (z 0)).coeff i
+
+def ExplicitBoundsExpCondition : Prop := ∀ (n m : ℕ) (π : Fin (n + 1) → Fin (n + 1)) (L : ℝ) (z : Fin (n + 1) → ℂ), 0 ≤ L →
+  ExplicitBounds.CycleTypeRingOfIntegersTheory.SizeIntermediateFieldCondition m π z → ‖z‖ ≤ Real.exp L → (minpoly ℚ (z 0)).natDegree ≤ n + 1 ∧
+    ∀ i, ∃ a : ℤ, (minpoly ℚ (z 0)).coeff i = a ∧ |(a : ℝ)| ≤ Real.exp ((n + 1) * (L + 1))
+
+end Arithmetic.V.PadicNormVectorTheory

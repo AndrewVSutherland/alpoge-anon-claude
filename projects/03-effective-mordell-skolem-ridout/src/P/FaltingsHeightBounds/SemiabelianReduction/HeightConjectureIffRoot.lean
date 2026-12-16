@@ -1,0 +1,72 @@
+import P.SerreUniformityBounds.TorsionPointValuations.NormEDSIdentity
+import P.FaltingsHeightBounds.SemiabelianReduction.AckGt
+import P.FaltingsHeightBounds.SemiabelianReduction.SubIdentityTan
+import P.FaltingsHeightBounds.SemiabelianReduction.PosRed
+import P.FaltingsHeightBounds.SemiabelianReduction.LanRed
+import P.FaltingsHeightBounds.SemiabelianReduction.MinLtMin
+import P.FaltingsHeightBounds.SemiabelianReduction.MulEquivToEquiv
+import P.FaltingsHeightBounds.SemiabelianReduction.AlgebraicClosureIsAlgebraic
+import P.FaltingsHeightBounds.SemiabelianReduction.ToRingEquivToRingHom
+import P.FaltingsHeightBounds.SemiabelianReduction.LiftIsAlgClosureMap
+import P.FaltingsHeightBounds.SemiabelianReduction.HdiffHspan
+import P.FaltingsHeightBounds.SemiabelianReduction.AffineOpensFromSpec
+import P.FaltingsHeightBounds.SemiabelianReduction.CardRange
+import P.FaltingsHeightBounds.SemiabelianReduction.OfFiniteCharP
+import P.FaltingsHeightBounds.SemiabelianReduction.IhaIhb
+import P.FaltingsHeightBounds.SemiabelianReduction.HconjIntermediateField
+import P.FaltingsHeightBounds.SemiabelianReduction.IsLocalHomScheme
+import P.FaltingsHeightBounds.SemiabelianReduction.BaseChangeNegY
+import P.FaltingsHeightBounds.SemiabelianReduction.ERealUnfold
+import P.FaltingsHeightBounds.SemiabelianReduction.InjectiveAlgebraMap
+import P.FaltingsHeightBounds.SemiabelianReduction.ToOverFunctionField
+import P.FaltingsHeightBounds.SemiabelianReduction.ToOverFromSpecStalk
+import P.FaltingsHeightBounds.SemiabelianReduction.AbelianVarietySmoothModelCondition4Ext
+import P.FaltingsHeightBounds.SemiabelianReduction.CommSqFacRight
+import P.FaltingsHeightBounds.SemiabelianReduction.RatFunc
+import P.FaltingsHeightBounds.SemiabelianReduction.FailMemNonunitsIffExistsMemMaximalIdeal
+import P.FaltingsHeightBounds.SemiabelianReduction.AbelianVarietySmoothModelConditionGen
+import P.FaltingsHeightBounds.SemiabelianReduction.LocallyOfFiniteTypeQuasiCompact
+import P.FaltingsHeightBounds.SemiabelianReduction.MaximalIdealLeSSup
+import P.FaltingsHeightBounds.SemiabelianReduction.ArithmeticAction
+import P.FaltingsHeightBounds.SemiabelianReduction.IdealSpan
+import P.FaltingsHeightBounds.SemiabelianReduction.ExfalsoIntermediateField
+import P.FaltingsHeightBounds.SemiabelianReduction.OverSpec
+import P.FaltingsHeightBounds.SemiabelianReduction.HflatLaw
+import P.FaltingsHeightBounds.SemiabelianReduction.LawHcomm
+import P.FaltingsHeightBounds.SemiabelianReduction.LocallyQuasiFiniteOfFinitePreimage
+import P.FaltingsHeightBounds.SemiabelianReduction.Restrict
+import P.FaltingsHeightBounds.SemiabelianReduction.DualCondition2
+import P.FaltingsHeightBounds.SemiabelianReduction.IsCentralScalarTrivSqZeroExt
+import P.FaltingsHeightBounds.SemiabelianReduction.OverSpec2
+import P.FaltingsHeightBounds.SemiabelianReduction.AlgebraicClosureEmb
+import P.FaltingsHeightBounds.SemiabelianReduction.BijectiveKer
+import P.FaltingsHeightBounds.SemiabelianReduction.ValuationIdentity
+
+namespace Arithmetic.AbelianHeights.Semiabelian
+open Arithmetic.AckermannBounds.AckDualTheory
+
+theorem bGt : NumberFieldAbelianVarietyCondition_6 ∧ AbelianVarietySmoothModelCondition :=
+  subIdentityTan subsingletonForallDualApplyEqZero subringProd injectiveAlgebraMap_7 isClosedInProof_12 ratFunc_57
+    liftIsAlgClosureMap hconjInProof_2 algebraicClosureIsAlgebraic cardRange hconjIntermediateField tangentInProof
+    submoduleCondition_37 overSpec_12 exfalsoIntermediateField liftInProof_9 hdiffHspan toOverFunctionField_2 toOverFromSpecStalk
+    algebraMapCodRestrict_2 lanRed mulEquivToEquiv algebraicClosureEmb locallyOfFiniteTypeQuasiCompact_2 ofFiniteCharP
+    lawSpec locallyQuasiFiniteOfFinitePreimage lawHcomm keyOver
+
+theorem bGt_10 : NumberFieldAbelianVarietyCondition_6 := bGt.1
+
+theorem bGt_12 : AbelianVarietySmoothModelCondition := bGt.2
+
+theorem degreeIsStable : DegreeIsStable := toAlgebraOfAlgebraMapEq_3 bGt_10
+
+theorem slopeSharp : SlopeSharp :=
+  dualCondition_4 _ ackGt_6 allVarietiesOccurInFamilies dualSmall_2 minLtMin_4 hbasisProdNeZeroIff
+    unfoldZeroMem eRealUnfold idealSpan_24
+    (topGood dimGrp submoduleInProof_82 (hPHx Corollaries.normEDSIdentity) isLocalHomScheme
+      (liftToOver isLocalHomScheme))
+
+theorem hflatLaw_2 : IntermediateFieldAlgebraicClosure_20 :=
+  hflatLaw subringProd mulEquivToEquiv isFunctionFieldField toOverGrp
+
+theorem heightConjectureIffRoot_2 : IntermediateFieldAlgebraicClosure := posRed bGt_12 hflatLaw_2
+
+end Arithmetic.AbelianHeights.Semiabelian

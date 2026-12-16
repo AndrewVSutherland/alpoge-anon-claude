@@ -1,0 +1,4 @@
+import P.AbcPolynomialMethod.SubspaceTheoremEstimates.CCComputable
+
+#check @ExplicitBounds.SubspaceTheorem.manyTermAbc_computable
+#print axioms ExplicitBounds.SubspaceTheorem.manyTermAbc_computable

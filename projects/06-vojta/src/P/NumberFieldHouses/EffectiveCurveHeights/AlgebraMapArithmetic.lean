@@ -1,0 +1,57 @@
+import P.NumberFieldHouses.IntegralPointsAllDegrees.RangeArithmeticCondition
+import P.NumberFieldHouses.EffectiveCurveHeights.AlgebraMapSubmatrix
+
+namespace Arithmetic.AllDegreesForm
+open NumberField Polynomial ArithmeticProofFramework Arithmetic.D modularFormCard
+
+theorem algebraMapArithmetic : NumberFieldMatrixCondition_37 := by
+  intro F _ _ m n A l hl hA
+  classical
+  set B := A.map (algebraMap (𝓞 F) F) with hB
+  obtain ⟨a, c, ha, hdetImpl⟩ := Arithmetic.D.matrixInProof_989.injectiveNeZero_5 B
+  set δ : 𝓞 F := (A.submatrix a c).det with hδ
+  have hMvPolynomialIdentity_17 : ((δ : 𝓞 F) : F) = (B.submatrix a c).det := RingHom.map_det _ _
+  have hValueNonneg : δ ≠ 0 := by
+    intro h0
+    apply hdetImpl
+    rw [← hMvPolynomialIdentity_17, h0]
+    rfl
+  refine ⟨δ, hValueNonneg, ?_, ?_⟩
+  ·
+    have hk : B.rank ≤ m := by
+      simpa using Fintype.card_le_of_injective a ha
+    set Y : ℝ := ((m + n + 1 : ℕ) : ℝ) * Real.exp l with hY
+    have hHahnSeriesIdentity : 1 ≤ Y := one_le_mul_of_one_le_of_one_le (by exact_mod_cast Nat.le_add_left 1 (m + n))
+      (Real.one_le_exp hl)
+    have hNormLeX : ∀ i j, house (((A.submatrix a c) i j : 𝓞 F) : F) ≤ Real.exp l := by
+      intro i j
+      have h1 := Real.exp_le_exp.2 (hA (a i) (c j))
+      rw [varLocalHeight, Real.exp_log (by positivity)] at h1
+      exact (le_max_right _ _).trans h1
+    have hfac : ((B.rank.factorial : ℕ) : ℝ) ≤ ((m + n + 1 : ℕ) : ℝ) ^ B.rank := by
+      exact_mod_cast (Nat.factorial_le_pow B.rank).trans (Nat.pow_le_pow_left (by omega) _)
+    have hh : house ((δ : 𝓞 F) : F) ≤ Y ^ (m + n) := by
+      calc house ((δ : 𝓞 F) : F)
+            ≤ (Fintype.card (Fin B.rank)).factorial * Real.exp l ^ Fintype.card (Fin B.rank) :=
+            houseLeCard _ _ (Real.exp_pos l).le hNormLeX
+        _ = (B.rank.factorial : ℝ) * Real.exp l ^ B.rank := by rw [Fintype.card_fin]
+        _ ≤ ((m + n + 1 : ℕ) : ℝ) ^ B.rank * Real.exp l ^ B.rank :=
+            mul_le_mul_of_nonneg_right hfac (by positivity)
+        _ = Y ^ B.rank := by rw [hY, mul_pow]
+        _ ≤ Y ^ (m + n) := pow_le_pow_right₀ hHahnSeriesIdentity (by omega)
+    calc varLocalHeight δ ≤ Real.log (Y ^ (m + n)) :=
+          Real.log_le_log (by positivity) (max_le (one_le_pow₀ hHahnSeriesIdentity) hh)
+      _ = (m + n) * (l + Real.log (m + n + 1)) := by
+          rw [Real.log_pow, hY, Real.log_mul (by positivity) (Real.exp_pos l).ne', Real.log_exp]
+          push_cast
+          ring
+  ·
+    intro K _ φ hMvPolynomialNeRightNeZeroOfMul
+    have hMapMatrixNeMatrix : ((A.map φ).submatrix a c).det ≠ 0 := by
+      have : (A.map φ).submatrix a c = φ.mapMatrix (A.submatrix a c) := rfl
+      rw [this, ← RingHom.map_det]
+      exact hMvPolynomialNeRightNeZeroOfMul
+    calc B.rank = Fintype.card (Fin B.rank) := (Fintype.card_fin _).symm
+      _ ≤ (A.map φ).rank := Arithmetic.D.matrixInProof_989.cardLeRank_3 _ a c hMapMatrixNeMatrix
+
+end Arithmetic.AllDegreesForm

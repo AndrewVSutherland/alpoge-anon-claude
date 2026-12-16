@@ -1,0 +1,23 @@
+module
+public import P.EffectiveVojtaInequality.UltrafilterFrames.SumBoundUniv
+public import P.EffectiveVojtaInequality.UltrafilterFrames.FinCasesLogHeight
+public import P.EffectiveVojtaInequality.UltrafilterFrames.FinitePlaceUniv
+public import P.EffectiveVojtaInequality.UltrafilterFrames.LogMax
+public import P.EffectiveVojtaInequality.UltrafilterFrames.Subfield
+public import P.EffectiveVojtaInequality.UltrafilterFrames.OfFiniteRename
+public import P.EffectiveVojtaInequality.UltrafilterFrames.RangeAlgebraicIndependent
+public import P.EffectiveVojtaInequality.UltrafilterFrames.ValuationIdentity
+public import P.EffectiveVojtaInequality.UltrafilterFrames.CoordinateCompare
+public import P.EffectiveVojtaInequality.UltrafilterFrames.PointExchange
+public import P.EffectiveVojtaInequality.UltrafilterFrames.HopenSucc
+public import P.EffectiveVojtaInequality.UltrafilterFrames.UnfoldCoordinate
+
+@[expose] public section
+
+namespace Arithmetic.V.CharZeroCondition
+
+theorem dualContractionCoordinateCompare : AbcRelativeFixedDegreeCondition :=
+  dualContraction sumBoundUniv finCasesLogHeight finitePlaceUniv absoluteValueLogMax aevalDistinctMapProd ofFiniteRename
+    rangeAlgebraicIndependent dualHaveI coordinateCompare pointExchange hopenSucc unfoldCoordinate
+
+end Arithmetic.V.CharZeroCondition

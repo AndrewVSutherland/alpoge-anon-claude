@@ -1,0 +1,239 @@
+import P.SiegelModularVarieties.PureShimuraAssembly.VanishingIdealIff
+import P.PureShimuraVarieties.ShimuraDatumOperations.FillRenameEq
+import P.PureShimuraVarieties.ShimuraDatumOperations.ApplyMulVecLinApply
+import P.SiegelModularVarieties.EtaleCoordinates.AllData
+import P.PureShimuraVarieties.HermitianSymmetricDomains.PullIffSubring
+import P.InvariantKernelsAndNorms.RootOfUnityAverages.MatrixMulContinuousConst
+import P.PureShimuraVarieties.HermitianSymmetricDomains.ContinuousContinuous
+import P.PureShimuraVarieties.HermitianSymmetricDomains.StatementEqProofType2
+import P.PureShimuraVarieties.HermitianSymmetricDomains.SurjectiveOfInjectiveSubMulVec
+import P.PureShimuraVarieties.HermitianSymmetricDomains.OfRealAmToLinearMap
+import P.InvariantKernelsAndNorms.RootOfUnityAverages.SumIteMulVecSum
+import P.InvariantKernelsAndNorms.RootOfUnityAverages.SubLeftMulVecNeg
+import P.PureShimuraVarieties.GaloisActionOnPoints.LieFderiv
+import P.SiegelModularVarieties.UniformizingMaps.MemSubringIdentity
+import P.PureShimuraVarieties.ProjectiveEmbeddings.ConstMulAtTopDiagPos
+import P.PureShimuraVarieties.HermitianSymmetricDomains.CanonicalHeights
+import P.SiegelSubdomainBounds.SymplecticEmbeddingZilberPink.DifferentiableMulVecLin
+import P.SiegelModularVarieties.AnalyticZeroLoci.AwayZeroLocus
+import P.PureShimuraVarieties.GaloisActionOnPoints.CardLinearIndependentCondition
+import P.PureShimuraVarieties.HermitianSymmetricDomains.ContinuousLinearMapProj
+import P.PureShimuraVarieties.SiegelSets.BijLie
+import P.PureShimuraVarieties.DerivativeEstimates.LamNeZero
+import P.PureShimuraVarieties.DerivativeEstimates.BijDifferentiableOn
+import P.SiegelModularVarieties.PureShimuraAssembly.AddBoundSubring
+import P.InvariantKernelsAndNorms.WeightFiltrations.TwoNegCondition
+import P.SiegelModularVarieties.PureShimuraAssembly.UniformPoints
+import P.SiegelModularVarieties.PureShimuraAssembly.SpanBoundLeK
+import P.PureShimuraVarieties.HermitianSymmetricDomains.PolynomialIdentityEqIdeal
+import P.SiegelModularVarieties.ThetaCharacteristicMaps.BijOn
+import P.SiegelSubdomainBounds.SubdomainZeroEstimates.Zmultiples
+import P.SiegelSubdomainBounds.SiegelReductionTheory.KroneckerMap
+import P.SiegelSubdomainBounds.SiegelReductionTheory.HcMin
+import P.PureShimuraVarieties.HermitianSymmetricDomains.CenterInvariant
+import P.SiegelModularVarieties.PureShimuraAssembly.SmulRightAddRight
+import P.PureShimuraVarieties.GeneralPosition.ToFunLie
+import P.PureShimuraVarieties.HermitianSymmetricDomains.InjMatrix
+import P.SiegelSubdomainBounds.SiegelReductionTheory.HcMin2
+import P.PureShimuraVarieties.HermitianSymmetricDomains.MulBoundCardGt
+import P.SiegelModularVarieties.PureShimuraAssembly.Shift
+import P.PureShimuraVarieties.HermitianSymmetricDomains.Count
+import P.PureShimuraVarieties.HermitianSymmetricDomains.Subring
+import P.SiegelModularVarieties.PureShimuraAssembly.PowEqRange
+import P.InvariantKernelsAndNorms.WeightFiltrations.SubmoduleSubmoduleSubMembership
+import P.PureShimuraVarieties.HermitianSymmetricDomains.Noeth
+import P.SiegelModularVarieties.PureShimuraAssembly.SubgroupSubDep
+import P.SiegelSubdomainBounds.SubdomainZeroEstimates.WithTopZeroAdd
+import P.SiegelSubdomainBounds.SubdomainZeroEstimates.Ring
+import P.SiegelSubdomainBounds.SubdomainZeroEstimates.MetricBall
+import P.SiegelModularVarieties.NoetherianClosedSets.FiniteTypeOut
+import P.SiegelModularVarieties.PureShimuraAssembly.HballMetric
+import P.PureShimuraVarieties.GeneralPosition.SchemeBranchSmoothCurveIntegralData
+import P.PureShimuraVarieties.HermitianSymmetricDomains.VanishingIdealSubgroupOf
+import P.PureShimuraVarieties.HermitianSymmetricDomains.ComapDistinct
+
+set_option autoImplicit false
+namespace PureShimuraBounds.B.J
+
+theorem submoduleMatrix_44 : SiegelModularVarieties.F.IsDomainFiniteTypeCondition :=
+  SiegelModularVarieties.F.finiteTypeOut
+theorem submoduleMatrix_34 : SiegelModularVarieties.F.submoduleMatrix_9 :=
+  SiegelModularVarieties.F.submoduleMatrix_31 submoduleMatrix_44
+theorem submoduleMatrixHselfUnfold_2 : SiegelModularVarieties.F.ModelClosedConditionCondition_2 :=
+  SiegelModularVarieties.F.ofFunInProof
+theorem submoduleMatrixHselfUnfold : SiegelModularVarieties.F.ModelClosedConditionCondition :=
+  SiegelModularVarieties.F.submoduleMatrix_49 submoduleMatrix_34 submoduleMatrixHselfUnfold_2
+theorem canonicalHeights_7 : PureShimura.F.CanonicalHeightsImpl :=
+  PureShimura.L.canonicalHeights
+theorem lieInProof_11 : PureShimura.Lie.PtsBijOnCondition :=
+  PureShimura.L.lieInProof_3
+theorem lieInProof_10 : PureShimura.Lie.TailGtPolynomialCondition :=
+  PureShimura.L.lieInProof_6
+theorem lieLieTheor : PureShimura.F.LieSubmoduleCondition :=
+  PureShimura.SpecialClosureComplexity.PrimrecPredEncCondition.addBound_3
+theorem lieHcMin : PureShimura.F.SymplecticGroupSubDepCondition :=
+  PureShimura.L.injMatrix
+theorem hcMinCoefficientNorm : SiegelModularVarieties.NumberFieldFinrankCondition_7 :=
+  SiegelModularVarieties.hcMin
+theorem findLie : PureShimura.LieDerivationCondition :=
+  PureShimura.R.mulBoundCardGt hcMinCoefficientNorm
+theorem findFindLie : PureShimura.F.RelBoundSubmoduleSubmoduleCondition_2 :=
+  PureShimura.TorCondition.find findLie
+theorem lieTheor : PureShimura.N.EqvSymCondition :=
+  PureShimura.L.continuousContinuous
+theorem lieLieTheor_2 : PureShimura.F.LieSubmoduleSubmoduleCondition :=
+  PureShimura.L.antisymmPowBound lieInProof_11 lieInProof_10 lieTheor
+theorem schemeSettingSubmoduleMatrix : SiegelModularVarieties.SubmoduleMatrixSpanBoundCondition :=
+  SiegelModularVarieties.SchemeSettingImpl.subgroupSubDep
+theorem submoduleMatrixIdealCondition_4 : SiegelModularVarieties.IsOpenDifferentiableOnCondition_3 :=
+  SiegelModularVarieties.withTopZeroAdd
+theorem submoduleMatrixIdealCondition : SiegelModularVarieties.IdealMvPolynomialCondition_4 :=
+  schemeSettingSubmoduleMatrix submoduleMatrixIdealCondition_4
+theorem submoduleMatrix_59 : SiegelModularVarieties.DifferentiableOnMetricCondition :=
+  SiegelModularVarieties.hballMetric
+theorem mvPolynomialInProof_277 : PureShimura.mvPolynomialInProof_2.ThmCondition :=
+  PureShimura.mvPolynomialInProof_2.subringInProof_26
+theorem mvPolynomialInProof_281 : PureShimura.mvPolynomialInProof_2.LieContinuousOnCondition :=
+  PureShimura.mvPolynomialInProof_2.existsIdealSpan
+theorem mvPolynomialInProof_58 : PureShimura.mvPolynomialInProof_2.SubringAddSubgroupCondition :=
+  mvPolynomialInProof_281 lieInProof_11 lieInProof_10
+theorem mvPolynomialInProof_66 : PureShimura.mvPolynomialInProof_2.BasisDifferentiableCondition :=
+  mvPolynomialInProof_277 lieInProof_11 lieInProof_10 mvPolynomialInProof_58
+theorem hcMinCanonicalHeights : SiegelModularVarieties.S2Impl :=
+  SiegelModularVarieties.hcMin_2
+theorem canonicalHeightsMvPolynomial_2 : PureShimura.F.RelBoundSubmoduleSubmoduleCondition :=
+  PureShimura.TorCondition.addBoundSubmoduleBound hcMinCanonicalHeights canonicalHeights_7 lieLieTheor lieLieTheor_2 lieHcMin findFindLie
+theorem canonicalHeightsMvPolynomial : PureShimura.F.IsCompactRelBoundCondition :=
+  PureShimura.TorCondition.isCompactRelBound canonicalHeights_7 lieLieTheor_2 lieHcMin mvPolynomialInProof_66 canonicalHeightsMvPolynomial_2
+theorem mvPolynomialInProof_279 : PureShimura.mvPolynomialInProof_2.BaseConditionMinpolyIdentity_2 :=
+  PureShimura.mvPolynomialInProof_2.differentiableMulVecLin
+theorem mvPolynomialInProof_48 : PureShimura.mvPolynomialInProof_2.CastGtContinuousOnCondition :=
+  mvPolynomialInProof_279 mvPolynomialInProof_58 mvPolynomialInProof_66
+theorem mvPolynomialLieCondition : PureShimura.mvPolynomialInProof_2.LieCondition_3 :=
+  PureShimura.mvPolynomialInProof_2.lieCondition_2
+theorem mvPolynomialInProof_231 : PureShimura.mvPolynomialInProof_2.BaseConditionMinpolyIdentity :=
+  mvPolynomialLieCondition lieInProof_11 lieInProof_10 lieLieTheor mvPolynomialInProof_58 mvPolynomialInProof_66
+theorem mvPolynomialInProof_272 : PureShimura.mvPolynomialInProof_2.MeasureNNRealCondition :=
+  PureShimura.mvPolynomialInProof_2.detLog
+theorem mvPolynomialInProof_195 : PureShimura.mvPolynomialInProof_2.IsCompactSpanBoundCondition :=
+  mvPolynomialInProof_272 mvPolynomialInProof_66
+theorem subringInProof_125 : PureShimura.AutomorphicForms.SubmoduleCanonicalHeightsCondition :=
+  PureShimura.AutomorphicForms.Y.addBoundVarAtlas
+theorem lieLieTheor_3 : PureShimura.N.SubfieldCountableCondition :=
+  PureShimura.L.comapIdentityConnectedComponentIn
+theorem lieInProof_14 : PureShimura.Lie.MatrixIsHomogeneousCondition :=
+  PureShimura.L.lieInProof_9
+theorem lieInProof_19 : PureShimura.Lie.PtsTailGtCondition :=
+  PureShimura.L.lieInProof_13
+theorem subringInProof_46 : PureShimura.AutomorphicForms.BasisAevalIdentityCondition :=
+  PureShimura.AutomorphicForms.P.coneEqZero_2 lieTheor lieLieTheor_3 lieInProof_11 lieInProof_10 lieInProof_14 lieInProof_19
+theorem subringLie_2 : OptimalSubvarieties.UniformizingMaps.IsOpenDifferentiableOnCondition_2 :=
+  OptimalSubvarieties.UniformizingMaps.Q.differentiableAtGtFderiv
+theorem subringLie : PureShimura.MonodromyFramework.BasisDifferentiableCondition :=
+  PureShimura.MonodromyFramework.IsBoundedPreimageDifferentiableAtTheory.subringInProof_26 lieInProof_11 lieInProof_10 subringLie_2
+theorem subringInProof_52 : PureShimura.AutomorphicForms.SubalgebraCastGtCondition :=
+  PureShimura.AutomorphicForms.P.addBoundIdeal subringInProof_46 subringLie canonicalHeights_7
+theorem subringSubmodule : PureShimura.AutomorphicForms.submoduleInProof_10 :=
+  PureShimura.AutomorphicForms.P.submoduleInProof_199 subringInProof_46 lieTheor lieLieTheor_3 lieInProof_11 subringLie canonicalHeights_7
+theorem subringInProof_133 : PureShimura.AutomorphicForms.CanonicalHeightsSubmoduleCondition :=
+  PureShimura.AutomorphicForms.Y.redSubring
+theorem schemeSettingHcHbase : SiegelModularVarieties.SubmoduleIsHomogeneousCondition :=
+  SiegelModularVarieties.SchemeSettingImpl.minLeLeft
+theorem schemeSettingCoefficientNorm : SiegelModularVarieties.TendstoFilterCondition :=
+  SiegelModularVarieties.zmultiplesInProof
+theorem mvPolynomialHcMin : SiegelModularVarieties.NumberFieldIndepConditionCondition :=
+  SiegelModularVarieties.kroneckerMapInProof
+theorem lieTheorSubring : PureShimura.SubmoduleIsHomogeneousCondition :=
+  PureShimura.R.polynomialIdentityEqIdeal schemeSettingHcHbase schemeSettingCoefficientNorm mvPolynomialHcMin hcMinCoefficientNorm
+theorem lieTheorSubring_3 : PureShimura.N.IsProbabilityMeasureCondition :=
+  PureShimura.N.MatchScalarsInterMemTheory.fixedFieldMemIcc
+theorem lieTheorSubring_2 : PureShimura.N.NumberFieldSubmoduleCondition :=
+  lieTheorSubring_3 lieTheor lieLieTheor_3
+theorem subringInProof_107 : PureShimura.AutomorphicForms.MinpolyIdentitySliceCondition :=
+  PureShimura.N.AndSelfIffIsComplOrthogonalIffTheory.subringInProof_84 lieTheor lieLieTheor_3 lieTheorSubring_2 lieLieTheor
+theorem subringInProof_138 : PureShimura.AutomorphicForms.CastGtCardCondition :=
+  PureShimura.AutomorphicForms.P.addBoundNonnegOfMulNonnegLeft subringInProof_46 subringLie
+theorem subringInProof_87 : PureShimura.AutomorphicForms.IsCompactIsOpenCondition :=
+  PureShimura.InvariantKernel.H.matrixInProof_30
+theorem subringInProof_128 : PureShimura.AutomorphicForms.UltrafilterFilterCondition_2 :=
+  PureShimura.N.endInProof.subringInProof_99
+theorem subringInProof_136 : PureShimura.AutomorphicForms.SubringExtCastGtCondition :=
+  PureShimura.AutomorphicForms.G.powEqRange lieInProof_11 lieInProof_10 lieLieTheor_3 subringInProof_46
+theorem subringInProof_88 : PureShimura.AutomorphicForms.SubmoduleSubmoduleSubringCondition :=
+  PureShimura.AutomorphicForms.B.mvPolynomialCondInr lieInProof_11 lieTheor lieLieTheor_3 canonicalHeights_7 subringInProof_46 subringInProof_52 subringInProof_138 subringInProof_87 subringInProof_128 subringInProof_107 subringInProof_136
+theorem subringInProof_123 : PureShimura.AutomorphicForms.SubmoduleSubmoduleMinpolyIdentity :=
+  subringInProof_133 lieTheorSubring lieTheor lieLieTheor_3 lieTheorSubring_2 subringInProof_107 canonicalHeights_7 lieLieTheor lieLieTheor_2 lieHcMin canonicalHeightsMvPolynomial_2 subringInProof_46 subringInProof_52 subringInProof_88 subringInProof_87
+theorem metricBallSubring : SiegelModularVarieties.CardBallCondition :=
+  SiegelModularVarieties.metricBall_2
+theorem subringInProof_115 : PureShimura.AutomorphicForms.FinrankSubmoduleCondition_2 :=
+  PureShimura.AutomorphicForms.IntermediateFieldAdjoinCondition.finOfFinite metricBallSubring
+theorem subringSubringSubmodule : PureShimura.F.SubringLinearIndependentCondition :=
+  subringInProof_125 lieLieTheor subringInProof_52 subringSubmodule subringInProof_123 subringInProof_115
+theorem submoduleMatrixCanonicalHeights_2 : PureShimura.F.MinpolyIdentityMvPolynomialCondition :=
+  PureShimura.TorCondition.primeFull subringSubringSubmodule
+theorem submoduleMatrixCanonicalHeights : PureShimura.CharZeroFamCondition :=
+  PureShimura.TorCondition.vanishingIdealIff submoduleMatrixIdealCondition submoduleMatrix_59 submoduleMatrix_34 submoduleMatrixHselfUnfold_2 submoduleMatrixHselfUnfold canonicalHeights_7 lieLieTheor lieLieTheor_2 lieHcMin canonicalHeightsMvPolynomial mvPolynomialInProof_66 mvPolynomialInProof_48 mvPolynomialInProof_231 mvPolynomialInProof_195 submoduleMatrixCanonicalHeights_2
+theorem mvPolynomialInProof_251 : PureShimura.mvPolynomialInProof_2.CanonicalHeightsSubringCondition :=
+  PureShimura.mvPolynomialInProof_2.evalGt
+theorem mvPolynomialInProof_288 : PureShimura.mvPolynomialInProof_2.CanonicalHeightsSubMembership_2 :=
+  PureShimura.mvPolynomialInProof_2.iffClosedForms
+theorem mvPolynomialInProof_286 : PureShimura.mvPolynomialInProof_2.CanonicalHeightsSubringCondition_2 :=
+  PureShimura.mvPolynomialInProof_2.ackBound
+theorem mvPolynomialInProof_75 : PureShimura.mvPolynomialInProof_2.PrimrecPrimrecRelCondition_2 :=
+  mvPolynomialInProof_286 canonicalHeights_7 subringInProof_46 mvPolynomialInProof_58
+theorem mvPolynomialInProof_68 : PureShimura.mvPolynomialInProof_2.SubMembershipClosedCondition :=
+  mvPolynomialInProof_288 canonicalHeights_7 mvPolynomialInProof_66 mvPolynomialInProof_48 mvPolynomialInProof_75
+theorem mvPolynomialCanonicalHeights : PureShimura.CharZeroFamCondition_2 :=
+  mvPolynomialInProof_251 canonicalHeights_7 mvPolynomialInProof_68
+theorem lieSubringLie : PureShimura.MonodromyFramework.CharZeroCardCondition :=
+  PureShimura.MonodromyFramework.AnalyticOnNhdCongrExistsGtTheory.isIntegralIdeal lieInProof_11 lieInProof_10 lieInProof_14 subringLie_2
+theorem lieSubring : PureShimura.MonodromyFramework.SubringMatrixCondition :=
+  PureShimura.MonodromyFramework.ExistsGtDetOneAddMulCommTheory.analyticAtLeTrans lieInProof_11 lieInProof_10 lieSubringLie
+theorem subringInProof_96 : PureShimura.AutomorphicForms.IntermediateFieldAdjoinCondition.CastGtAtTopCondition :=
+  PureShimura.AutomorphicForms.P.addBoundSubring_2 subringInProof_46 lieTheor lieLieTheor_3 lieInProof_11 subringLie canonicalHeights_7
+theorem subringInProof_102 : PureShimura.AutomorphicForms.ComputableUniformlyCondition :=
+  PureShimura.AutomorphicForms.Y.uniformPoints_21 lieLieTheor_3 subringInProof_46
+theorem subringInProof_137 : PureShimura.AutomorphicForms.Y.SubmoduleSubmoduleSubMembership :=
+  PureShimura.AutomorphicForms.Y.redSubMembership lieTheorSubring lieLieTheor_3 canonicalHeights_7 lieHcMin canonicalHeightsMvPolynomial_2 subringInProof_46 subringInProof_52 subringInProof_88
+theorem subringInProof_70 : PureShimura.AutomorphicForms.IntermediateFieldAdjoinCondition.SubMembershipArithmeticAction :=
+  PureShimura.AutomorphicForms.Y.inlBoth subringInProof_137
+theorem subringInProof_127 : PureShimura.AutomorphicForms.IsDomainIsIntegrallyClosedCondition :=
+  PureShimura.AutomorphicForms.IntermediateFieldAdjoinCondition.conclusionInProof submoduleMatrixIdealCondition submoduleMatrix_44 submoduleMatrix_59 subringInProof_115
+theorem subringInProof_120 : PureShimura.AutomorphicForms.IntermediateFieldAdjoinCondition.LinearIndependentMvPolynomial :=
+  PureShimura.AutomorphicForms.IntermediateFieldAdjoinCondition.singleMembershipToSubmodule submoduleMatrixIdealCondition subringInProof_115 subringInProof_127
+theorem subringInProof_106 : PureShimura.AutomorphicForms.IntermediateFieldAdjoinCondition.CardLinearIndependentCondition :=
+  PureShimura.AutomorphicForms.IntermediateFieldAdjoinCondition.addBoundMvPolynomial_2 lieTheor canonicalHeights_7 lieLieTheor subringLie lieSubringLie lieSubring subringInProof_52 subringInProof_96 subringInProof_87 subringInProof_102 subringInProof_123 subringInProof_70 subringInProof_120
+theorem subringSubgroupZMod : PureShimura.SubringBaseCondition :=
+  PureShimura.AutomorphicForms.IntermediateFieldAdjoinCondition.algebraMapIdentity subringInProof_106
+theorem mvPolynomialInProof_259 : PureShimura.mvPolynomialInProof_2.CanonicalHeightsBaseCondition_2 :=
+  PureShimura.mvPolynomialInProof_2.comapDistinct
+theorem mvPolynomialInProof_79 : PureShimura.mvPolynomialInProof_2.OneCardCondition :=
+  mvPolynomialInProof_259 canonicalHeights_7
+theorem mvPolynomialInProof_265 : PureShimura.mvPolynomialInProof_2.CanonicalHeightsCondition_4 :=
+  PureShimura.mvPolynomialInProof_2.vEqZero
+theorem mvPolynomialInProof_69 : PureShimura.mvPolynomialInProof_2.MatrixIsHomogeneousCondition :=
+  mvPolynomialInProof_265 canonicalHeights_7 mvPolynomialInProof_58 mvPolynomialInProof_48
+theorem mvPolynomialInProof_261 : PureShimura.mvPolynomialInProof_2.CanonicalHeightsSubgroupCondition :=
+  PureShimura.mvPolynomialInProof_2.mvPolynomialEqAeval_2
+theorem mvPolynomialInProof_268 : PureShimura.mvPolynomialInProof_2.CanonicalHeightsBaseCondition :=
+  PureShimura.mvPolynomialInProof_2.isIntegralToSubring
+theorem mvPolynomialInProof_248 : PureShimura.mvPolynomialInProof_2.SubmoduleMatrixBaseCondition :=
+  PureShimura.mvPolynomialInProof_2.bMemV
+theorem mvPolynomialInProof_164 : PureShimura.mvPolynomialInProof_2.BaseConditionDistBoundCondition :=
+  mvPolynomialInProof_248 submoduleMatrix_34 submoduleMatrixHselfUnfold_2 submoduleMatrixHselfUnfold lieLieTheor submoduleMatrixCanonicalHeights
+theorem mvPolynomialInProof_289 : PureShimura.mvPolynomialInProof_2.CanonicalHeightsPolynomialCondition :=
+  PureShimura.mvPolynomialInProof_2.int
+theorem mvPolynomialInProof_190 : PureShimura.mvPolynomialInProof_2.MvPolynomialTopCondition :=
+  mvPolynomialInProof_289 canonicalHeights_7 mvPolynomialInProof_48 mvPolynomialInProof_75
+theorem mvPolynomialInProof_278 : PureShimura.mvPolynomialInProof_2.PolynomialMvPolynomialCondition_12 :=
+  PureShimura.mvPolynomialInProof_2.inlAeval
+theorem mvPolynomialInProof_233 : PureShimura.mvPolynomialInProof_2.UniformBoundsGeneralPosition :=
+  mvPolynomialInProof_268 submoduleMatrixIdealCondition canonicalHeights_7 lieLieTheor lieLieTheor_2 canonicalHeightsMvPolynomial mvPolynomialInProof_79 mvPolynomialInProof_66 mvPolynomialInProof_48 mvPolynomialInProof_75 mvPolynomialInProof_231 mvPolynomialInProof_195 mvPolynomialInProof_164 mvPolynomialInProof_190 mvPolynomialInProof_278
+theorem mvPolynomialInProof_136 : PureShimura.mvPolynomialInProof_2.SubringCharZeroCondition_3 :=
+  mvPolynomialInProof_261 canonicalHeights_7 lieLieTheor mvPolynomialInProof_75 mvPolynomialInProof_68 mvPolynomialInProof_233
+theorem subringInProof_100 : PureShimura.Z.IdealMvPolynomialCondition_7 :=
+  PureShimura.Z.A.conclusionInProof_2
+theorem subringSubringLie : PureShimura.InvariantKernel.ModelClosedConditionCondition :=
+  PureShimura.InvariantKernel.A.pullIffSubring subringInProof_46 subringLie
+
+end PureShimuraBounds.B.J

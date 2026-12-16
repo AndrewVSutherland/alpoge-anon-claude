@@ -1,0 +1,27 @@
+import P.AbcPolynomialMethod.AbcNullCertificates.HcertSubfield
+import P.AbcPolynomialMethod.AbcNullCertificates.PrimeSubfieldCondition
+import P.AbcPolynomialMethod.AbcNullCertificates.SubmoduleSubgroupEquiv
+import P.AbcPolynomialMethod.AbcNullCertificates.IterateFrobeniusDefExpChar
+import P.AbcPolynomialMethod.AbcNullCertificates.Arithmetic
+import P.AbcPolynomialMethod.AbcNullCertificates.EvalIff
+import P.AbcPolynomialMethod.AbcNullCertificates.Truncate
+import P.AbcPolynomialMethod.AbcNullCertificates.AlgebraMapIdentity
+import P.AbcPolynomialMethod.AbcNullCertificates.SupportFilterMonomial
+import P.AbcPolynomialMethod.AbcNullCertificates.ArithmeticLe
+import P.AbcPolynomialMethod.AbcNullCertificates.GrpOverSubfield
+import P.AbcPolynomialMethod.AbcNullCertificates.SubmoduleSpan
+import P.AbcPolynomialMethod.AbcNullCertificates.MvPolynomial
+import P.AbcPolynomialMethod.AbcNullCertificates.SingleEqFactorial
+import P.AbcPolynomialMethod.AbcNullCertificates.UnivFilter
+import P.AbcPolynomialMethod.AbcNullCertificates.SubfieldGrpOver
+import P.AbcPolynomialMethod.AbcNullCertificates.UnivFilter2
+
+namespace Arithmetic.A
+
+theorem arithmeticInProof_39 : Arithmetic.modularFormCard.CardPrimeCondition :=
+  hcertSubfield submoduleSubgroupEquiv haveICharP arithmeticInProof_125 outPrime_27
+    (hESubmoduleUniv haveICharP truncateInProof_3 outPrime_21 submoduleInProof_440 outPrime_27 arithmeticLe
+      grpOverSubfield)
+    finrankBoundLeRfl depthInProof_2 subfieldSubgroupEquiv univFilter_46 subfieldGrpOver univFilter_28
+
+end Arithmetic.A

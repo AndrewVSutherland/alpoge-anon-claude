@@ -1,0 +1,31 @@
+import P.EffectiveFunctionFields.DivisorialForms.IterateIterateSuccApply
+import P.EffectiveVojtaInequality.SizeCalculusRules.LiftConditionHmonoHG
+import P.EffectiveVojtaInequality.SizedFunctionFields.LiftHeightDualCondition
+import P.EffectiveVojtaInequality.HeightBounds.LiftHeightDualCondition
+import P.EffectiveVojtaInequality.VojtaBoundAssembly.BlockSizeAddLeAdd
+import P.EffectiveVojtaInequality.VojtaBoundAssembly.AevalEqRange
+import P.EffectiveVojtaInequality.VojtaBoundAssembly.Arithmetic
+import P.EffectiveVojtaInequality.VojtaBoundAssembly.FinrankFinrankPos
+import P.EffectiveVojtaInequality.VojtaBoundAssembly.BlockSizeComputable
+import P.EffectiveVojtaInequality.VojtaBoundAssembly.ComputableConst
+import P.EffectiveVojtaInequality.VojtaBoundAssembly.CutLeSelfPow
+import P.EffectiveVojtaInequality.VojtaBoundAssembly.AevalDistinct
+import P.EffectiveVojtaInequality.VojtaBoundAssembly.LevelHcard
+import P.NumberFieldHouses.EffectiveCurveHeights.ComputableCondition
+
+namespace Arithmetic.Variants.LogDerivativeLemmas.Core
+open Arithmetic.V.EffectiveForm Arithmetic.Variants.LogDerivativeLemmas.Field Arithmetic.Variants.LogDerivativeLemmas.EffectiveCaseTorsionCondition
+
+theorem cutUniv : LiftCardConditionCondition := PrimeCharPCondition.cutLeSelfPow PrimeCharPCondition.aevalEqRange
+
+theorem stepFinal_2 : ModelConditionCondition_8 := PrimeCharPCondition.stepFinal iterateSuccPos PrimeCharPCondition.arithmeticInProof_12 PrimeCharPCondition.levelHcard
+
+theorem vojtaBoundConstantZero (gate : CardConditionCondition_3) : ArithmeticAllDegreesFormCondition_8 (vojtaBound E.constantZero blockSize) :=
+  vojtaBoundBlockSize iterateSuccPos blockSizeAddLeAdd cutUniv liftConditionHmonoHG gate (liftHeightDualCondition finrankFinrankPos_3 hcardAeval) stepFinal_2
+    (liftHeightDualCondition_2 finrankFinrankPos_3 hcardAeval) constantZeroInProof blockSizeInProof
+
+theorem computableCondition_118 (gate : CardConditionCondition_3) : IsWeightedHomogeneousLogHeightTheory.ComputableCondition :=
+  (blockSizeComputable computableConst E.constantZero blockSize D.computableConstantZero (E.PosMatrixSubData.coeffIdentityComputable E.PosMatrixSubData.primrecUnpaired E.PosMatrixSubData.coeffIdentityPrimrec)
+    (vojtaBoundConstantZero gate)).2
+
+end Arithmetic.Variants.LogDerivativeLemmas.Core

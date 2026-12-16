@@ -1,0 +1,13 @@
+import P.PadicFrobeniusMethod.FrobeniusEigenvalues.RedSelGrp
+import P.PadicFrobeniusMethod.EffectiveSizeLevels.AnalyticAtFderivCondition
+import P.PadicFrobeniusMethod.EffectiveSizeLevels.MvPolynomialTopCondition3
+import P.PadicFrobeniusMethod.FrobeniusProofAssembly.MvPolynomialTopCondition2
+set_option synthInstance.maxSize 9999
+set_option exponentiation.threshold 999
+set_option linter.all false
+variable [PureShimuraBounds.EffectiveWitnesses.MvPolynomialCarrier_2]
+set_option autoImplicit false
+noncomputable section
+namespace PureShimura.PadicFrobenius.B
+theorem exponentiationInProof (matrixMvPolynomial : ChevalleyGroups.MorGtSubringCondition) (arithmeticActionIdentity_3 : DetMatrixCondition_3) (topEquivFin : SubalgebraStdCondition) : A.MvPolynomialTopCondition_83 := SubgroupTopCondition.up (mvPolynomialTop_23 matrixMvPolynomial arithmeticActionIdentity_3 topEquivFin)
+end PureShimura.PadicFrobenius.B

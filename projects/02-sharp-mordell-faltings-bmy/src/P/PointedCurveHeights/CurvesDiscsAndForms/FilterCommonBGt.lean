@@ -1,0 +1,11 @@
+import P.BombieriLangHeights.DivisorialModels.ComputableCondition2
+import P.PointedCurveHeights.CurvesDiscsAndForms.CommonBGt
+import P.PointedCurveHeights.RootDifferenceHeights.FiniteDimensionalLeDegree
+import P.EffectiveFunctionFields.DivisorialForms.Filter
+
+namespace Arithmetic.MilnorWood
+
+theorem filterCommonBGt : ComputableCondition_49 :=
+  TupleHeightInequality.computableCondition_21 TupleHeightInequality.filterInProof_2 TupleHeightInequality.finiteDimensionalLeDegree commonBGt
+
+end Arithmetic.MilnorWood

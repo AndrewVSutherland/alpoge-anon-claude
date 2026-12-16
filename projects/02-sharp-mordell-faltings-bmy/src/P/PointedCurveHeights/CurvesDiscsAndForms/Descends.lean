@@ -1,0 +1,21 @@
+import P.PointedCurveHeights.PointedCurveNormalForms.FramePre
+import P.PointedCurveHeights.RootDifferenceHeights.AddSubmonoid
+import P.PointedCurveHeights.CurvesDiscsAndForms.SubalgebraExistsLift
+import P.PointedCurveHeights.CurvesDiscsAndForms.SmoothOrderIff
+import P.PointedCurveHeights.CurvesDiscsAndForms.CellsSums
+import P.PointedCurveHeights.CurvesDiscsAndForms.AlgebraMapXSubCNeZero
+import P.PointedCurveHeights.CurvesDiscsAndForms.IsReducedIdeal2
+import P.PointedCurveHeights.CurvesDiscsAndForms.HspanMaximalIdeal
+import P.PointedCurveHeights.CurvesDiscsAndForms.IsGaloisGroupOfIsFractionRing
+import P.PointedCurveHeights.CurvesDiscsAndForms.HdiscHspan
+import P.PointedCurveHeights.CurvesDiscsAndForms.SumsExtension
+
+namespace Arithmetic.MilnorWood.MarkedCurves.EqnLocallyOpensToBaseData
+open CoversAndRothBounds
+
+theorem descendsImpl : SubmoduleSystemBasisSubmoduleRetData :=
+  lastSums subalgebraExistsLift smoothOrderIff cellsSums algebraMapXSubCNeZero isReducedIdeal_2
+    hspanMaximalIdeal isGaloisGroupOfIsFractionRing hdiscHspan_2 sumsExtension
+    GenusImpl.NormalForms.filterInProof_2.top univIdentity_4 (sumsHSfin mvPolynomialNorm univIdentity_4)
+
+end Arithmetic.MilnorWood.MarkedCurves.EqnLocallyOpensToBaseData

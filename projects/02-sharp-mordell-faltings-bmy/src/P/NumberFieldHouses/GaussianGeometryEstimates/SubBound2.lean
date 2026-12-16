@@ -1,0 +1,16 @@
+import P.NumberFieldHouses.GaussianGeometryEstimates.SubCondition
+import P.NumberFieldHouses.GaussianGeometryEstimates.FinSummable
+import P.NumberFieldHouses.GaussianGeometryEstimates.HSClosed
+import P.NumberFieldHouses.GaussianGeometryEstimates.SupportMonomialNatAbs
+import P.NumberFieldHouses.GaussianGeometryEstimates.HnPolynomialLog
+import P.NumberFieldHouses.GaussianGeometryEstimates.SubBound
+import P.NumberFieldHouses.GaussianGeometryEstimates.ValueNonnegSummable
+
+namespace Arithmetic.AllDegreesForm.GaussianGeometryEstimates.SummableNeTopOfTsumNeTopTheory
+
+theorem finSummableHSClosed : PrimesSubCondition_3 :=
+  valueNonnegSummable subCondition_2 finSummable hSClosed
+
+theorem subBound_26 : PrimesIntegralIdentityCondition_3 := subBound_19 supportMonomialNatAbs
+
+end Arithmetic.AllDegreesForm.GaussianGeometryEstimates.SummableNeTopOfTsumNeTopTheory

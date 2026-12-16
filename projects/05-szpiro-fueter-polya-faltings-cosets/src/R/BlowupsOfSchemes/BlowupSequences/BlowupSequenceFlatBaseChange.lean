@@ -1,0 +1,177 @@
+import Mathlib
+import R.BlowupsOfSchemes.BlowupSequences.BlowupBasic
+import R.BlowupsOfSchemes.BlowupSequences.BlowupExistence
+import R.BlowupsOfSchemes.BlowupSequences.BlowupSequenceRelations
+import R.BlowupsOfSchemes.BlowupSequences.BlowupSequenceBasic
+import R.BlowupsOfSchemes.BlowupSequences.BlowupFlatBaseChange
+import R.ResolutionOfSingularities.MarkedBlowupSequences.Boundary
+import R.BlowupsOfSchemes.BlowupSequences.SequenceOfBlowups
+
+universe u
+
+open CategoryTheory AlgebraicGeometry CategoryTheory.Limits Opposite
+
+noncomputable section
+
+namespace FunctorialResolution
+
+namespace SequenceOfBlowups
+
+variable {X : Scheme.{u}}
+
+@[simp]
+theorem transitionMap_self_eq_id (s : SequenceOfBlowups X) {i : ℕ} (h : i ≤ i) :
+    s.transitionMapImpl h = 𝟙 (s.schemeAt i) := by
+  rw [s.transitionMap_def, show ((homOfLE h).op : op i ⟶ op i) = 𝟙 (op i) from rfl, s.towerImpl.map_id]
+
+theorem isoZeroIdentity (s : SequenceOfBlowups X) :
+    s.isoZero.inv ≫ s.objSpec 0 = 𝟙 X := by
+  rw [s.projectionToBase_zero, s.isoZero.inv_hom_id]
+
+theorem isoZeroEqSchemeAt (s : SequenceOfBlowups X) :
+    s.objSpec 0 ≫ s.isoZero.inv = 𝟙 (s.schemeAt 0) := by
+  rw [s.projectionToBase_zero, s.isoZero.hom_inv_id]
+
+instance instIsIsoStructMapZero (s : SequenceOfBlowups X) : IsIso (s.objSpec 0) := by
+  rw [s.projectionToBase_zero]
+  infer_instance
+
+@[reassoc, simp]
+theorem pullbackTransitionMap_comp_fst (s : SequenceOfBlowups X) {X' : Scheme.{u}} (φ : X' ⟶ X) {i i' : ℕ}
+    (h : i ≤ i') :
+    s.pullbackTransitionMap φ h ≫ pullback.fst φ (s.objSpec i) = pullback.fst φ (s.objSpec i') :=
+  s.pullbackTransitionMap_fst φ h
+
+@[reassoc, simp]
+theorem pullbackTransitionMap_comp_snd (s : SequenceOfBlowups X) {X' : Scheme.{u}} (φ : X' ⟶ X) {i i' : ℕ}
+    (h : i ≤ i') :
+    s.pullbackTransitionMap φ h ≫ pullback.snd φ (s.objSpec i) =
+      pullback.snd φ (s.objSpec i') ≫ s.transitionMapImpl h :=
+  s.pullbackTransitionMap_snd φ h
+
+private theorem pullbackTransitionMap_refl (s : SequenceOfBlowups X) {X' : Scheme.{u}} (φ : X' ⟶ X)
+    {a : ℕ} (h : a ≤ a) :
+    s.pullbackTransitionMap φ h = 𝟙 (pullback φ (s.objSpec a)) := by
+  refine pullback.hom_ext ?_ ?_
+  · rw [s.pullbackTransitionMap_fst, Category.id_comp]
+  · rw [s.pullbackTransitionMap_snd, s.transitionMap_self_eq_id, Category.comp_id, Category.id_comp]
+
+private theorem pullbackTransitionMap_eq_comp (s : SequenceOfBlowups X) {X' : Scheme.{u}} (φ : X' ⟶ X)
+    {a b c : ℕ} (hba : b ≤ a) (hcb : c ≤ b) (hca : c ≤ a) :
+    s.pullbackTransitionMap φ hca = s.pullbackTransitionMap φ hba ≫ s.pullbackTransitionMap φ hcb := by
+  refine pullback.hom_ext ?_ ?_
+  · rw [s.pullbackTransitionMap_fst, Category.assoc, s.pullbackTransitionMap_fst, s.pullbackTransitionMap_fst]
+  · rw [s.pullbackTransitionMap_snd, Category.assoc, s.pullbackTransitionMap_snd, ← Category.assoc,
+      s.pullbackTransitionMap_snd, Category.assoc, s.transitionMap_trans]
+
+def baseChangeTower (s : SequenceOfBlowups X) {X' : Scheme.{u}} (φ : X' ⟶ X) : ℕᵒᵖ ⥤ Scheme.{u} where
+  obj i := pullback φ (s.objSpec i.unop)
+  map {_ _} f := s.pullbackTransitionMap φ (leOfHom f.unop)
+  map_id i := pullbackTransitionMap_refl s φ (leOfHom (𝟙 i).unop)
+  map_comp {_ _ _} f g :=
+    pullbackTransitionMap_eq_comp s φ (leOfHom f.unop) (leOfHom g.unop) (leOfHom (f ≫ g).unop)
+
+@[simp]
+theorem baseChangeTower_obj (s : SequenceOfBlowups X) {X' : Scheme.{u}} (φ : X' ⟶ X) (i : ℕ) :
+    (s.baseChangeTower φ).obj (op i) = pullback φ (s.objSpec i) := rfl
+
+@[simp]
+theorem baseChangeTower_map (s : SequenceOfBlowups X) {X' : Scheme.{u}} (φ : X' ⟶ X) {i i' : ℕ}
+    (h : i ≤ i') :
+    (s.baseChangeTower φ).map (homOfLE h).op = s.pullbackTransitionMap φ h := rfl
+
+theorem isIso_pullback_fst_projectionToBase_zero (s : SequenceOfBlowups X) {X' : Scheme.{u}} (φ : X' ⟶ X) :
+    IsIso (pullback.fst φ (s.objSpec 0)) := by
+  have hcomm : (𝟙 X') ≫ φ = (φ ≫ inv (s.objSpec 0)) ≫ s.objSpec 0 := by
+    simp
+  refine ⟨pullback.lift (𝟙 X') (φ ≫ inv (s.objSpec 0)) hcomm, ?_, ?_⟩
+  · refine pullback.hom_ext ?_ ?_
+    · rw [Category.assoc, pullback.lift_fst, Category.comp_id, Category.id_comp]
+    · rw [Category.assoc, pullback.lift_snd, Category.id_comp, ← Category.assoc,
+        pullback.condition, Category.assoc, IsIso.hom_inv_id, Category.comp_id]
+  · rw [pullback.lift_fst]
+
+instance instIsIsoPullbackFstStructMapZero (s : SequenceOfBlowups X) {X' : Scheme.{u}} (φ : X' ⟶ X) :
+    IsIso (pullback.fst φ (s.objSpec 0)) :=
+  s.isIso_pullback_fst_projectionToBase_zero φ
+
+def baseChangeTowerObjZeroIso (s : SequenceOfBlowups X) {X' : Scheme.{u}} (φ : X' ⟶ X) :
+    (s.baseChangeTower φ).obj (op 0) ≅ X' :=
+  @asIso Scheme.{u} _ _ _ (pullback.fst φ (s.objSpec 0)) (s.isIso_pullback_fst_projectionToBase_zero φ)
+
+@[simp]
+theorem baseChangeTowerObjZeroIso_hom (s : SequenceOfBlowups X) {X' : Scheme.{u}} (φ : X' ⟶ X) :
+    (s.baseChangeTowerObjZeroIso φ).hom = pullback.fst φ (s.objSpec 0) := rfl
+
+theorem isPullback_pullbackTransitionMap (s : SequenceOfBlowups X) {X' : Scheme.{u}} (φ : X' ⟶ X) (i : ℕ) :
+    IsPullback (pullback.snd φ (s.objSpec (i + 1))) (s.pullbackTransitionMap φ (Nat.le_succ i))
+      (s.transitionMapSucc i) (pullback.snd φ (s.objSpec i)) := by
+  have t : IsPullback (pullback.snd φ (s.objSpec i)) (pullback.fst φ (s.objSpec i))
+      (s.objSpec i) φ := (IsPullback.of_hasPullback φ (s.objSpec i)).flip
+  have hfst : s.pullbackTransitionMap φ (Nat.le_succ i) ≫ pullback.fst φ (s.objSpec i)
+      = pullback.fst φ (s.objSpec (i + 1)) := s.pullbackTransitionMap_fst φ (Nat.le_succ i)
+  have hstruct : s.transitionMapSucc i ≫ s.objSpec i = s.objSpec (i + 1) := by
+    rw [s.blowupMorphism_eq_transitionMap, s.transitionMap_comp_projectionToBase]
+  have hsnd : pullback.snd φ (s.objSpec (i + 1)) ≫ s.transitionMapSucc i
+      = s.pullbackTransitionMap φ (Nat.le_succ i) ≫ pullback.snd φ (s.objSpec i) := by
+    rw [s.pullbackTransitionMap_snd, s.blowupMorphism_eq_transitionMap]
+  have sq : IsPullback (pullback.snd φ (s.objSpec (i + 1)))
+      (s.pullbackTransitionMap φ (Nat.le_succ i) ≫ pullback.fst φ (s.objSpec i))
+      (s.transitionMapSucc i ≫ s.objSpec i) φ := by
+    rw [hfst, hstruct]
+    exact (IsPullback.of_hasPullback φ (s.objSpec (i + 1))).flip
+  exact sq.of_bot hsnd t
+
+private theorem isBlowupAlongIdealSheaf_baseChangeTower_map (s : SequenceOfBlowups X) {X' : Scheme.{u}} (φ : X' ⟶ X)
+    [AlgebraicGeometry.Flat φ] (i : ℕ) (hi : i < s.length) :
+    IsBlowupAlongIdealSheaf ((s.baseChangeTower φ).map (homOfLE (Nat.le_succ i)).op)
+      ((s.center i).comap (pullback.snd φ (s.objSpec i))) :=
+  (s.isBlowupAlongIdealSheaf_blowupMorphism i hi).of_isPullback_of_flat (pullback.snd φ (s.objSpec i))
+    (s.isPullback_pullbackTransitionMap φ i)
+
+def baseChangeImpl_2 (s : SequenceOfBlowups X) {X' : Scheme.{u}} (φ : X' ⟶ X) [AlgebraicGeometry.Flat φ] :
+    SequenceOfBlowups X' where
+  length := s.length
+  towerImpl := s.baseChangeTower φ
+  isoZero := s.baseChangeTowerObjZeroIso φ
+  center i := (s.center i).comap (pullback.snd φ (s.objSpec i))
+  isBlowup i hi := isBlowupAlongIdealSheaf_baseChangeTower_map s φ i hi
+
+@[simp]
+theorem baseChange_length (s : SequenceOfBlowups X) {X' : Scheme.{u}} (φ : X' ⟶ X)
+    [AlgebraicGeometry.Flat φ] : (s.baseChangeImpl_2 φ).length = s.length := rfl
+
+@[simp]
+theorem baseChange_schemeAt (s : SequenceOfBlowups X) {X' : Scheme.{u}} (φ : X' ⟶ X)
+    [AlgebraicGeometry.Flat φ] (i : ℕ) :
+    (s.baseChangeImpl_2 φ).schemeAt i = pullback φ (s.objSpec i) := rfl
+
+@[simp]
+theorem baseChange_blowupMorphism (s : SequenceOfBlowups X) {X' : Scheme.{u}} (φ : X' ⟶ X)
+    [AlgebraicGeometry.Flat φ] (i : ℕ) :
+    (s.baseChangeImpl_2 φ).transitionMapSucc i = s.pullbackTransitionMap φ (Nat.le_succ i) := rfl
+
+@[simp]
+theorem baseChange_isoObjZero_hom (s : SequenceOfBlowups X) {X' : Scheme.{u}} (φ : X' ⟶ X)
+    [AlgebraicGeometry.Flat φ] :
+    (s.baseChangeImpl_2 φ).isoZero.hom = pullback.fst φ (s.objSpec 0) := rfl
+
+@[simp]
+theorem baseChange_center (s : SequenceOfBlowups X) {X' : Scheme.{u}} (φ : X' ⟶ X)
+    [AlgebraicGeometry.Flat φ] (i : ℕ) :
+    (s.baseChangeImpl_2 φ).center i = (s.center i).comap (pullback.snd φ (s.objSpec i)) := rfl
+
+end SequenceOfBlowups
+
+theorem isStrictPullbackSequenceOfBlowups_baseChange {X X' : Scheme.{u}} (s : SequenceOfBlowups X) (φ : X' ⟶ X)
+    [AlgebraicGeometry.Flat φ] : IsStrictPullbackBlowupSeq φ (s.baseChangeImpl_2 φ) s := by
+  refine ⟨rfl, fun i _ => pullback.snd φ (s.objSpec i), ?_, ?_, ?_⟩
+  · show pullback.snd φ (s.objSpec 0) ≫ s.isoZero.hom
+      = pullback.fst φ (s.objSpec 0) ≫ φ
+    rw [← s.projectionToBase_zero, pullback.condition]
+  · intro i _
+    exact s.isPullback_pullbackTransitionMap φ i
+  · intro i _
+    rfl
+
+end FunctorialResolution

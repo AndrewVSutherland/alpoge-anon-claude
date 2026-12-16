@@ -1,0 +1,42 @@
+import P.DiophantineApplications.PlaneOcticHeights.ToSpanSingletonFiniteDimensionalOfLe
+import P.DiophantineApplications.PlaneOcticHeights.CenterInvariant
+import P.DiophantineApplications.PlaneOcticHeights.DivMemSubMem
+import P.DiophantineApplications.PlaneOcticHeights.MapOfNatComputeDegree
+import P.DiophantineApplications.PlaneOcticHeights.CenterInvariant2
+import P.DiophantineApplications.PlaneOcticHeights.ConjIdentityEquiv
+import P.DiophantineApplications.PlaneOcticHeights.IdxBasis
+import P.DiophantineApplications.PlaneOcticHeights.AlgebraMapAlgebraicClosure
+import P.DiophantineApplications.PlaneOcticHeights.Backward
+import P.DiophantineApplications.PlaneOcticHeights.RevertCondition
+import P.DiophantineApplications.PlaneOcticHeights.InlInrMulNeZero
+import P.DiophantineApplications.PlaneOcticHeights.SumIffAeval
+import P.DiophantineApplications.PlaneOcticHeights.KeyAlgebraMap
+import P.DiophantineApplications.PlaneOcticHeights.StatementEqProofType
+import P.DiophantineApplications.PlaneOcticHeights.OfNatMemKaehlerDifferential
+import P.DiophantineApplications.PlaneOcticHeights.CharZeroCharZeroOfInjectiveAlgebra
+import P.DiophantineApplications.PlaneOcticHeights.SwapApplyDefAlgebraicClosure
+import P.DiophantineApplications.PlaneOcticHeights.ConeCondition
+import P.DiophantineApplications.PlaneOcticHeights.Chart
+import P.DiophantineApplications.PlaneOcticHeights.IsAlgClosedExistsPowNatEq
+import P.DiophantineApplications.PlaneOcticHeights.ConjIdentity
+import P.DiophantineApplications.PlaneOcticHeights.NotOrHc
+
+namespace Arithmetic.PlaneOctic
+
+theorem planeOctic_geometry : PlaneOcticParametrization ∧ OcticParamBirational ∧ PlaneOcticIrreducible :=
+  ⟨regularCondition_2, birationalInProof_15, irreducibleInProof_9 regularCondition_2 irreducibleXPowSubCIrreducibleOf⟩
+
+theorem sevenFull_isOnOctic_or_logHeight_le : SevenFullHeightBound := algebraMapAlgebraicClosure_3 algebraMapIff centerInvariant_3
+
+theorem sevenFullSums_infinite_iff : SevenFullSumsInfiniteIff := expInj sevenFull_isOnOctic_or_logHeight_le (idxBasis regularCondition_2 birationalInProof_15)
+
+theorem octicEqualSums_finite : OcticEqualSumsFinite := revertInProof sevenFull_isOnOctic_or_logHeight_le (idxBasis regularCondition_2 birationalInProof_15)
+
+theorem offLines : OffLines := inlInrMulNeZero dualNumber_3
+
+theorem lowGenusFermatCurves_classification : LowGenusFermatClassification ∧ FermatCurveCounts :=
+  ⟨notOrHc (powGt_43 low idealIdentity_8 irreducibleXPowSubCIrreducibleOf (keyAlgebraMap SubIffFamCondition.curvesLevelSeven centerInvariant_3))
+    (charZeroCharZeroOfInjectiveAlgebra_27 regularCondition_2 birationalInProof_15 (memOfPredEqCharZero curvesCorollariesCurves)) (conjIdentityEquiv regularCondition_2)
+    aevalToRingHom_2 coneCondition_10 hANe (isAlgClosedExistsPowNatEq_6 idealIdentity_8 irreducibleXPowSubCIrreducibleOf), generatorsCondition_2⟩
+
+end Arithmetic.PlaneOctic

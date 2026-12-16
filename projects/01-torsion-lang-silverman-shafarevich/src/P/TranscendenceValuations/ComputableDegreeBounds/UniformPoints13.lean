@@ -1,0 +1,7 @@
+import P.TranscendenceValuations.ComputableDegreeBounds.PreIrreducible
+import P.TranscendenceValuations.ComputableDegreeBounds.PrimrecEqAdd
+
+set_option autoImplicit false
+namespace UniformPoints.ToRatAlgebraDivisionRingTheory
+theorem uniformPoints_66 : UniformPoints.ComputableIntermediateFieldCondition := primrecEqAdd_2
+end UniformPoints.ToRatAlgebraDivisionRingTheory

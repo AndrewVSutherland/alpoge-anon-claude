@@ -1,0 +1,36 @@
+module
+public import P.EffectiveVojtaInequality.VojtaBoundAssembly.VojtaBound
+public import P.EffectiveVojtaInequality.SizeCalculusRules.HGGPowLePowRight
+public import P.EffectiveVojtaInequality.SizeCalculusRules.LeSelfPowNatAbs
+public import P.EffectiveVojtaInequality.SizeCalculusRules.ArithmeticBoundedDegree
+public import P.EffectiveVojtaInequality.SizeCalculusRules.LinearIndependentIff
+public import P.EffectiveVojtaInequality.SizeCalculusRules.LiftCondition2
+public import P.EffectiveVojtaInequality.SizeCalculusRules.LiftCondition
+public import P.EffectiveVojtaInequality.SizeCalculusRules.HmonoHG
+public import P.EffectiveVojtaInequality.SizeCalculusRules.HGGHc
+public import P.EffectiveVojtaInequality.SizeCalculusRules.HGGLeAddRight
+public import P.EffectiveVojtaInequality.SizeCalculusRules.HGGIndep
+public import P.EffectiveVojtaInequality.SizeCalculusRules.HGGHspan
+public import P.EffectiveVojtaInequality.SizeCalculusRules.AevalIdentityInjective
+public import P.EffectiveVojtaInequality.SizeCalculusRules.ElimHchain
+public import P.EffectiveVojtaInequality.SizeCalculusRules.AevalOptionEquivLeft
+public import P.EffectiveVojtaInequality.SizeCalculusRules.HGGHcard
+public import P.EffectiveVojtaInequality.SizeCalculusRules.PolynomialMvPolynomial
+public import P.EffectiveVojtaInequality.SizeCalculusRules.HcardCardPosIff
+public import P.EffectiveVojtaInequality.SizeCalculusRules.HspanHsize
+public import P.EffectiveVojtaInequality.SizeCalculusRules.MvPolynomialAeval
+public import P.EffectiveVojtaInequality.SizeCalculusRules.HGGHspan2
+public import P.EffectiveVojtaInequality.SizeCalculusRules.Specialize
+public import P.EffectiveVojtaInequality.SizeCalculusRules.CountDependent
+
+@[expose] public section
+
+namespace Arithmetic.V.EffectiveForm
+
+theorem liftConditionHmonoHG : CardConditionCondition_4 := fun G G' h =>
+  SizeCalculus.countDependent_2 SizeCalculus.hGGPowLePowRight SizeCalculus.leSelfPowNatAbs SizeCalculus.arithmeticBoundedDegree SizeCalculus.linearIndependentIff_2 SizeCalculus.liftCondition_26 SizeCalculus.liftCondition_25
+    SizeCalculus.hmonoHG SizeCalculus.hGGHc SizeCalculus.hGGLeAddRight SizeCalculus.hGGIndep_2 SizeCalculus.hGGHspan SizeCalculus.aevalIdentityInjective SizeCalculus.elimHchain SizeCalculus.aevalOptionEquivLeft
+    SizeCalculus.hGGHcard_2 SizeCalculus.polynomialMvPolynomial_13 SizeCalculus.hcardCardPosIff SizeCalculus.hspanHsize SizeCalculus.mvPolynomialAeval_7 SizeCalculus.hGGHspan_2
+    SizeCalculus.liftCondition_35 G G' h
+
+end Arithmetic.V.EffectiveForm

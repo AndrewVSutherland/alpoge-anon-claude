@@ -1,0 +1,11 @@
+import P.DiophantineApplications.DirectionalValuations.MaxNonnegativeLevelSeven
+import P.DiophantineApplications.DirectionalValuations.HSGamIdentity
+import P.DiophantineApplications.DirectionalValuations.MaxUniv2
+import P.DiophantineApplications.DirectionalValuations.SubringIdentitySumUnivFour
+
+namespace Arithmetic.LevelSeven
+
+theorem arithmeticLevelSeven_4 : PlaceMaxCondition_3 := hBLevelSeven (analyticAtAlgebraMap subringIdentitySumUnivFour) hSGamIdentity prodUnivFour subringIdentitySumUnivFour
+theorem arithmeticLevelSeven_3 : PlaceMaxCondition_4 := maxNonnegativeLevelSeven subringIdentitySumUnivFour
+
+end Arithmetic.LevelSeven

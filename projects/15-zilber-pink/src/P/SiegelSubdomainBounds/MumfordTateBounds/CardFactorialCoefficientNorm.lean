@@ -1,0 +1,15 @@
+import P.SiegelSubdomainBounds.MumfordTateBounds.CBoundImp
+import P.SiegelSubdomainBounds.MumfordTateBounds.XBoundRepeat
+import P.SiegelSubdomainBounds.MumfordTateBounds.CardCardProd
+import P.SiegelSubdomainBounds.SiegelReductionTheory.CoefficientNorm
+import P.SiegelSubdomainBounds.SiegelReductionTheory.AnalyticAtValuationSubring
+import P.SiegelSubdomainBounds.SiegelReductionTheory.Submodule
+
+set_option autoImplicit false
+namespace SiegelModularVarieties
+
+theorem coefficientNormSubmodule : SiegelOptimalBounds.ContainsSpecialLinearCondition_5 := cBoundImp coefficientNormInProof_2 submoduleInProof_102
+theorem cardFactorialCoefficientNorm : ContainsSpecialLinearCardCondition_16 ∧ ContainsSpecialLinearCardCondition_37 ∧ ContainsSpecialLinearSubmodule_3 ∧ ContainsSpecialLinearCardCondition_14 ∧ ContainsSpecialLinearCondition_11 ∧ ContainsSpecialLinearLieCondition_2 ∧ SiegelOptimalBounds.ContainsSpecialLinearCondition_5 :=
+  ⟨cardFactorial_6, hcCardFactorial_2, cardFactorial_3, hcCardFactorial, xBoundRepeat, cardCardProd coefficientNormInProof_2 analyticAtValuationSubring submoduleInProof_102, coefficientNormSubmodule⟩
+
+end SiegelModularVarieties

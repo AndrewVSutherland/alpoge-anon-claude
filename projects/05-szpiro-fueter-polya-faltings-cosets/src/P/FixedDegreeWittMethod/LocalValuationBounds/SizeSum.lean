@@ -1,0 +1,43 @@
+module
+public import P.FixedDegreeWittMethod.LocalValuationBounds.ArithmeticSubmoduleMatrix
+public import P.FixedDegreeWittMethod.LocalValuationBounds.Subring
+public import P.FixedDegreeWittMethod.LocalValuationBounds.Sized
+public import P.FixedDegreeWittMethod.LocalValuationBounds.SizeSum2
+public import P.FixedDegreeWittMethod.LocalValuationBounds.Factorial
+public import P.EffectiveVojtaInequality.WittTaylorExpansion.SubmoduleMemMap
+public import P.EffectiveVojtaInequality.WittTaylorExpansion.WittVectorConstantCoeff
+public import P.FixedDegreeWittMethod.LocalValuationBounds.ArithmeticSubmoduleMatrix3
+public import P.FixedDegreeWittMethod.LocalValuationBounds.NatDegreeNatDegreePos
+public import P.FixedDegreeWittMethod.LocalValuationBounds.ValuationValuation
+public import P.FixedDegreeWittMethod.LocalValuationBounds.HcoeffValuation
+public import P.FixedDegreeWittMethod.LocalValuationBounds.EquivLeCard
+public import P.FixedDegreeWittMethod.LocalValuationBounds.ArithmeticSubmoduleMatrix4
+public import P.FixedDegreeWittMethod.LocalValuationBounds.LtSuccIffLtOrEqHj
+public import P.FixedDegreeWittMethod.LocalValuationBounds.SizeBound
+public import P.FixedDegreeWittMethod.LocalValuationBounds.ArithmeticSubmoduleMatrix2
+public import P.FixedDegreeWittMethod.LocalValuationBounds.RangeMonomial
+public import P.FixedDegreeWittMethod.LocalValuationBounds.CardIdentity
+public import P.FixedDegreeWittMethod.LocalValuationBounds.Action
+public import P.FixedDegreeWittMethod.LocalValuationBounds.SpecCommRingCat
+public import P.FixedDegreeWittMethod.LocalValuationBounds.NormNormNeZeroIff
+public import P.FixedDegreeWittMethod.LocalValuationBounds.ArithmeticSubmoduleMatrix5
+public import P.FixedDegreeWittMethod.LocalValuationBounds.LogSum
+public import P.FixedDegreeWittMethod.LocalValuationBounds.Ideal
+public import P.FixedDegreeWittMethod.LocalValuationBounds.AddSubgroup
+public import P.FixedDegreeWittMethod.LocalValuationBounds.CardPrime
+
+@[expose] public section
+
+namespace Arithmetic.WittVectorMethod.ArithmeticCondition_3
+open Arithmetic.WittVectorMethod.Loc Arithmetic.WittVectorMethod.Loc.SizedImpl Arithmetic.WittVectorMethod.Loc.EpFinsetProdTheory Arithmetic.V.UniformlyEncardCondition
+
+def sizeSum_4 : ℕ → ℕ → ℕ := equivReflIooCarrier arithmeticSubmoduleMatrix_30
+def sizeSum_8 : ℕ → ℕ := factorialInProof_75 arithmeticSubmoduleMatrix_30 (sizedInProof_11 subringInProof_157) (sizedInProof_8 subringInProof_157) sizeSum
+
+theorem sizeSum_10 : FinrankBoundLogCondition sizeSum_4 sizeSum_8 :=
+  equivRefl_11 specCommRingCat (arithmeticSubmoduleMatrix_66 monotoneWittVector submoduleMemMap cardIdentity_10 actionInProof_2 wittVectorConstantCoeff) (fun _ _ _ => succLeSuccLeRflLe)
+    (hwPrimes logSumImpl arithmeticSubmoduleMatrix_50 univInProof (unfoldInProof_14 natDegreeNatDegreePos equivLeCard arithmeticSubmoduleMatrix_51 univInProof sizeBound arithmeticSubmoduleMatrix_68)
+      (neZeroValuationCondition natDegreeNatDegreePos) (cardPrime valuationValuation_3 hcoeffValuation) (mvPolynomialLeSucc normNormNeZeroIff_3 arithmeticSubmoduleMatrix_59))
+    (cardInProof_91 hconjCard (mvPolynomialLeSucc normNormNeZeroIff_3 arithmeticSubmoduleMatrix_59)) submoduleInl_2
+
+end Arithmetic.WittVectorMethod.ArithmeticCondition_3

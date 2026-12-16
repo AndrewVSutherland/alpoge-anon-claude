@@ -1,0 +1,24 @@
+import P.AbcPolynomialMethod.AllDegreesAbc.SupportSupFinCases
+import P.AbcPolynomialMethod.AllDegreesAbc.FinrankFinrankPos
+import P.AbcPolynomialMethod.AllDegreesAbc.SubgroupNonnegValuePos
+import P.AbcPolynomialMethod.AllDegreesAbc.LtOfLtOfLeOneDivPos
+import P.AbcPolynomialMethod.AllDegreesAbc.LogBound
+import P.AbcPolynomialMethod.AllDegreesAbc.LogLogPos2
+import P.AbcPolynomialMethod.AllDegreesAbc.LogLogPos
+import P.AbcPolynomialMethod.AllDegreesAbc.LtOfLtOfLeUnfold
+import P.AbcPolynomialMethod.AllDegreesAbc.FinsuppMapDomain
+import P.AbcPolynomialMethod.AllDegreesAbc.ValuationIdentity
+import P.AbcPolynomialMethod.AllDegreesAbc.MonomialZeroCoeffMap
+import P.AbcPolynomialMethod.AllDegreesAbc.SupportMapSubsetSupLe
+
+namespace Arithmetic.AllDegreesForm.WeightedHomogenization
+
+theorem logNonneg_4 : CardMvPolynomialCondition_3 := logNonneg_27 finrankFinrankPos subgroupNonnegValuePos ltOfLtOfLeOneDivPos
+
+theorem hVal : NumberFieldCardCondition_16 := leTransHz logBound_183 finrankFinrankPos logLogPos_2 logLogPos_3 ltOfLtOfLeUnfold_3
+
+theorem arithmeticAllDegreesForm : NumberFieldCardCondition_6 := arithmeticAllDegreesForm_28 leTransUnfold castNeZeroNeZero_3
+
+theorem tagInProof_3 : NumberFieldMvPolynomialCondition_33 := supportSupFinCases tagInProof supportMapSubsetSupLe
+
+end Arithmetic.AllDegreesForm.WeightedHomogenization

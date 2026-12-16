@@ -1,0 +1,24 @@
+module
+public import P.SerreUniformityBounds.PeriodLatticeEstimates.HprimeOut
+public import P.SerreUniformityBounds.PeriodLatticeEstimates.MatrixZMod
+public import P.SerreUniformityBounds.PeriodLatticeEstimates.MvPolynomialMapSum
+public import P.SerreUniformityBounds.PeriodLatticeEstimates.MonomialZeroNatAbsOne
+public import P.SerreUniformityBounds.PeriodLatticeEstimates.MvPolynomialComputableGt
+public import P.SerreUniformityBounds.PeriodLatticeEstimates.InjectiveUnfold
+public import P.SerreUniformityBounds.PeriodLatticeEstimates.InfiniteGaloisFixedFieldFixing
+public import P.SerreUniformityBounds.PeriodLatticeEstimates.Algebraic
+public import P.SerreUniformityBounds.PeriodLatticeEstimates.LogBoundHp
+public import P.SerreUniformityBounds.PeriodLatticeEstimates.HEval
+public import P.SerreUniformityBounds.PeriodLatticeEstimates.HEval2
+
+@[expose] public section
+
+namespace Corollaries.EllipticTranscendence
+
+open PeriodPairWeierstrassPTheory in
+theorem hEvalHprimeOut : CorollariesCondition_77 :=
+  hEval_4 hprimeOut matrixZMod_28 mvPolynomialMapSum
+    monomialZeroNatAbsOne mvPolynomialComputableGt injectiveUnfold infiniteGaloisFixedFieldFixing
+    hshiftMvPolynomial logBoundHp hEval_3
+
+end Corollaries.EllipticTranscendence

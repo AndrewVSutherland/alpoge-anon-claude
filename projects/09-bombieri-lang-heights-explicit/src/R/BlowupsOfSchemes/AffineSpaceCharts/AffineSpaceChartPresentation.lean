@@ -1,0 +1,159 @@
+import Mathlib
+import R.BlowupsOfSchemes.BlowupSequences.BlowupSequenceRelations
+import R.BlowupsOfSchemes.AffineSpaceCharts.AffineSpaceCoordinates
+import R.BlowupsOfSchemes.AffineSpaceCharts.SmoothCoordinateCodimension
+import R.BlowupsOfSchemes.AffineSpaceCharts.SmoothCoordinateCodimensionPullback
+import R.BlowupsOfSchemes.AffineSpaceCharts.AffineResolutionRule
+import R.BlowupsOfSchemes.AffineSpaceCharts.AffineSpaceOrigin
+import R.BlowupsOfSchemes.AffineSpaceCharts.EmbeddedResolutionRule
+import R.BlowupsOfSchemes.AffineSpaceCharts.ClosedEmbeddingIntoAffineSpace
+import R.BlowupsOfSchemes.AffineSpaceCharts.AffineSpaceLinearEmbeddings
+import R.BlowupsOfSchemes.EmbeddedResolution.EmbeddedBlowupSequence
+import R.BlowupsOfSchemes.EmbeddedResolution.EmbeddedStrictTransform
+import R.BlowupsOfSchemes.BlowupSequences.SequenceIsomorphism
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+noncomputable section
+
+namespace FunctorialResolution
+
+private theorem affineSpace_reindex_symm_comp_reindex {n m : Type u} (e : n ≃ m) (S : Scheme.{u}) :
+    AffineSpace.reindex (e.symm : m → n) S ≫ AffineSpace.reindex (e : n → m) S =
+      𝟙 (AffineSpace n S) := by
+  ext1
+  · simp
+  · rename_i i
+    simp
+    show (ConcreteCategory.hom (Scheme.Hom.appTop (AffineSpace.reindex (e.symm : m → n) S)))
+        ((ConcreteCategory.hom (Scheme.Hom.appTop (AffineSpace.reindex (e : n → m) S)))
+          (AffineSpace.coord S i)) = AffineSpace.coord S i
+    simp
+
+private theorem affineSpace_reindex_comp_reindex_symm {n m : Type u} (e : n ≃ m) (S : Scheme.{u}) :
+    AffineSpace.reindex (e : n → m) S ≫ AffineSpace.reindex (e.symm : m → n) S =
+      𝟙 (AffineSpace m S) := by
+  ext1
+  · simp
+  · rename_i i
+    simp
+    show (ConcreteCategory.hom (Scheme.Hom.appTop (AffineSpace.reindex (e : n → m) S)))
+        ((ConcreteCategory.hom (Scheme.Hom.appTop (AffineSpace.reindex (e.symm : m → n) S)))
+          (AffineSpace.coord S i)) = AffineSpace.coord S i
+    simp
+
+def affineSpaceIsoOfEquiv {n m : Type u} (e : n ≃ m) (S : Scheme.{u}) :
+    AffineSpace n S ≅ AffineSpace m S where
+  hom := AffineSpace.reindex (e.symm : m → n) S
+  inv := AffineSpace.reindex (e : n → m) S
+  hom_inv_id := affineSpace_reindex_symm_comp_reindex e S
+  inv_hom_id := affineSpace_reindex_comp_reindex_symm e S
+
+@[simp]
+theorem affineSpaceIsoOfEquiv_hom {n m : Type u} (e : n ≃ m) (S : Scheme.{u}) :
+    (affineSpaceIsoOfEquiv e S).hom = AffineSpace.reindex (e.symm : m → n) S := rfl
+
+@[simp]
+theorem affineSpaceIsoOfEquiv_inv {n m : Type u} (e : n ≃ m) (S : Scheme.{u}) :
+    (affineSpaceIsoOfEquiv e S).inv = AffineSpace.reindex (e : n → m) S := rfl
+
+theorem affineSpaceIsoOfEquiv_hom_comp_over {n m : Type u} (e : n ≃ m) (S : Scheme.{u}) :
+    (affineSpaceIsoOfEquiv e S).hom ≫ (AffineSpace m S ↘ S) = (AffineSpace n S ↘ S) := by
+  simp [affineSpaceIsoOfEquiv, AffineSpace.reindex]
+
+theorem affineSpaceIsoOfEquivEqAffineSpace {n m : Type u} (e : n ≃ m) (S : Scheme.{u})
+    {Z : Scheme.{u}} (g : S ⟶ Z) :
+    (affineSpaceIsoOfEquiv e S).hom ≫ (AffineSpace m S ↘ S) ≫ g = (AffineSpace n S ↘ S) ≫ g := by
+  rw [← Category.assoc, affineSpaceIsoOfEquiv_hom_comp_over]
+
+theorem affineSpaceIsoOfEquiv_hom_comp_toSpec (k : Type u) [Field k] {n m : Type u} (e : n ≃ m) :
+    (affineSpaceIsoOfEquiv e (Spec (CommRingCat.of k))).hom ≫ affineSpaceIndexedByToSpec k m =
+      affineSpaceIndexedByToSpec k n := by
+  exact affineSpaceIsoOfEquiv_hom_comp_over e (Spec (CommRingCat.of k))
+
+theorem affineSpaceIsoOfEquivEqAffineSpace_2 (k : Type u) [Field k] {n m : Type u}
+    (e : n ≃ m) {Z : Scheme.{u}} (g : Spec (CommRingCat.of k) ⟶ Z) :
+    (affineSpaceIsoOfEquiv e (Spec (CommRingCat.of k))).hom ≫ affineSpaceIndexedByToSpec k m ≫ g =
+      affineSpaceIndexedByToSpec k n ≫ g := by
+  rw [← Category.assoc, affineSpaceIsoOfEquiv_hom_comp_toSpec]
+
+def uliftFinSumOneEquiv (n : ℕ) : ULift.{u, 0} (Fin n ⊕ Fin 1) ≃ ULift.{u, 0} (Fin (n + 1)) :=
+  Equiv.ulift.trans (finSumFinEquiv.trans Equiv.ulift.symm)
+
+def toAffineSpaceOfAmbientIso {k : Type u} [Field k] [CharZero k] {Y : Scheme.{u}}
+    {p : Y ⟶ Spec (CommRingCat.of k)} (G : EmbeddingDatum k Y p) (n : ℕ)
+    (φ : G.ambientImpl ≅ affineSpaceIndexedBy k (ULift.{u, 0} (Fin n))) :
+    G.ambientImpl ⟶ affineSpaceIndexedBy k (ULift.{u, 0} (Fin (n + 1))) :=
+  φ.hom ≫ affineSpaceInl k n 1 ≫
+    (affineSpaceIsoOfEquiv (uliftFinSumOneEquiv.{u} n) (Spec (CommRingCat.of k))).hom
+
+theorem isClosedImmersion_toAffineSpaceOfAmbientIso {k : Type u} [Field k] [CharZero k] {Y : Scheme.{u}}
+    {p : Y ⟶ Spec (CommRingCat.of k)} (G : EmbeddingDatum k Y p) (n : ℕ)
+    (φ : G.ambientImpl ≅ affineSpaceIndexedBy k (ULift.{u, 0} (Fin n))) :
+    AlgebraicGeometry.IsClosedImmersion (toAffineSpaceOfAmbientIso G n φ) := by
+  have h : AlgebraicGeometry.IsClosedImmersion
+      (φ.hom ≫ affineSpaceInl k n 1 ≫
+        (affineSpaceIsoOfEquiv (uliftFinSumOneEquiv.{u} n) (Spec (CommRingCat.of k))).hom) :=
+    inferInstance
+  exact h
+
+theorem toAffineSpaceOfAmbientIso_comp_toSpec {k : Type u} [Field k] [CharZero k] {Y : Scheme.{u}}
+    {p : Y ⟶ Spec (CommRingCat.of k)} (G : EmbeddingDatum k Y p) (n : ℕ)
+    (φ : G.ambientImpl ≅ affineSpaceIndexedBy k (ULift.{u, 0} (Fin n)))
+    (hφ : φ.hom ≫ affineSpaceIndexedByToSpec k (ULift.{u, 0} (Fin n)) = G.ambientStruct) :
+    toAffineSpaceOfAmbientIso G n φ ≫ affineSpaceIndexedByToSpec k (ULift.{u, 0} (Fin (n + 1))) =
+      G.ambientStruct := by
+  have h : toAffineSpaceOfAmbientIso G n φ =
+      φ.hom ≫ affineSpaceInl k n 1 ≫
+        (affineSpaceIsoOfEquiv (uliftFinSumOneEquiv.{u} n) (Spec (CommRingCat.of k))).hom := rfl
+  rw [h]
+  simp only [Category.assoc]
+  rw [affineSpaceIsoOfEquiv_hom_comp_toSpec, affineSpaceInl_comp_affineSpaceIndexedByToSpec, hφ]
+
+theorem hasSmoothCoordCodim_toAffineSpaceOfAmbientIso (hsmImpl : AffineSpaceIsSmooth.{u}) {k : Type u}
+    [Field k] [CharZero k] {Y : Scheme.{u}} {p : Y ⟶ Spec (CommRingCat.of k)}
+    (G : EmbeddingDatum k Y p) (n : ℕ)
+    (φ : G.ambientImpl ≅ affineSpaceIndexedBy k (ULift.{u, 0} (Fin n))) :
+    HasSmoothCoordCodim (affineSpaceIndexedByToSpec k (ULift.{u, 0} (Fin (n + 1))))
+      (toAffineSpaceOfAmbientIso G n φ) 1 := by
+  have h1 : HasSmoothCoordCodim (affineSpaceIndexedByToSpec k (ULift.{u, 0} (Fin n ⊕ Fin 1)))
+      (affineSpaceInl k n 1) 1 := hasSmoothCoordCodim_affineSpaceInl hsmImpl k n 1
+  have h2 : HasSmoothCoordCodim (affineSpaceIndexedByToSpec k (ULift.{u, 0} (Fin (n + 1))))
+      (affineSpaceInl k n 1 ≫
+        (affineSpaceIsoOfEquiv (uliftFinSumOneEquiv.{u} n) (Spec (CommRingCat.of k))).hom) 1 :=
+    h1.comp_iso_hom_2 (affineSpaceIsoOfEquiv (uliftFinSumOneEquiv.{u} n) (Spec (CommRingCat.of k)))
+      (affineSpaceIndexedByToSpec k (ULift.{u, 0} (Fin (n + 1))))
+      (affineSpaceIsoOfEquiv_hom_comp_toSpec k (uliftFinSumOneEquiv.{u} n))
+  have hdefImpl : toAffineSpaceOfAmbientIso G n φ =
+      φ.hom ≫ affineSpaceInl k n 1 ≫
+        (affineSpaceIsoOfEquiv (uliftFinSumOneEquiv.{u} n) (Spec (CommRingCat.of k))).hom := rfl
+  rw [hdefImpl]
+  exact h2.iso_hom_comp_2 φ
+
+def presentationOfAmbientIso (hsmImpl : AffineSpaceIsSmooth.{u}) {k : Type u} [Field k] [CharZero k]
+    {Y : Scheme.{u}} {p : Y ⟶ Spec (CommRingCat.of k)} (G : EmbeddingDatum k Y p) (n : ℕ)
+    (φ : G.ambientImpl ≅ affineSpaceIndexedBy k (ULift.{u, 0} (Fin n)))
+    (hφ : φ.hom ≫ affineSpaceIndexedByToSpec k (ULift.{u, 0} (Fin n)) = G.ambientStruct) :
+    ClosedEmbeddingIntoAffineSpace G where
+  codimBound := 1
+  dim := n + 1
+  toAffine := toAffineSpaceOfAmbientIso G n φ
+  one_le_codimBound := le_rfl
+  one_le_dim := Nat.succ_le_succ (Nat.zero_le n)
+  isClosedImmersion_toAffine := isClosedImmersion_toAffineSpaceOfAmbientIso G n φ
+  toAffine_comp := toAffineSpaceOfAmbientIso_comp_toSpec G n φ hφ
+  locallyConstCodim := hasSmoothCoordCodim_toAffineSpaceOfAmbientIso hsmImpl G n φ
+
+def affineSpaceChartPresentation (hembImpl : AffineEmbedsIntoAffineSpace.{u})
+    (hsnc : NilIsStrictNormalCrossingsOnAffineSpace.{u}) (hsmImpl : AffineSpaceIsSmooth.{u})
+    (k : Type u) [Field k] [CharZero k] (Y : Scheme.{u}) [AlgebraicGeometry.IsAffine Y]
+    (pYImpl : Y ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.LocallyOfFiniteType pYImpl] :
+    ClosedEmbeddingIntoAffineSpace (affineSpaceEmbeddingDatum hembImpl hsnc hsmImpl k Y pYImpl) :=
+  presentationOfAmbientIso hsmImpl (affineSpaceEmbeddingDatum hembImpl hsnc hsmImpl k Y pYImpl) ((hembImpl k Y pYImpl).choose)
+    (Iso.refl _) (by exact Category.id_comp _)
+
+end FunctorialResolution
+
+end

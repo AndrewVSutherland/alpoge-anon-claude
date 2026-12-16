@@ -1,0 +1,15 @@
+module
+public import P.FaltingsHeightBounds.GaussValuationResidues.FactsHprod2
+public import P.FaltingsHeightBounds.GaussValuationResidues.BasisLinearIndependent
+public import P.FaltingsHeightBounds.GaussValuationResidues.SubfieldClosure
+public import P.FaltingsHeightBounds.GaussValuationResidues.Subfield
+
+@[expose] public section
+
+noncomputable section
+namespace Arithmetic.AbelianHeights.Dual
+
+public theorem factsHprodSubmoduleRange : LiftConeConditionCondition_5 :=
+  UpdateCondition.factsHprod UpdateCondition.submoduleRange UpdateCondition.subfieldClosure_4 UpdateCondition.basisLinearIndependent
+
+end Arithmetic.AbelianHeights.Dual

@@ -1,0 +1,12 @@
+import P.ArtinLFunctions.ArtinHolomorphy.RegularizedArtinHolomorphy
+import P.ArtinLFunctions.GaloisRepresentations.ClearExpIdentity
+
+namespace ArtinLSeries.Dedekind
+
+theorem dedekindQuotient : NumberFieldDifferentiableCondition_5 :=
+  RestrictMapQTheory.haveIIsGalois Unconditional.regularizedArtinHolomorphy
+
+theorem dedekindCompositum : NumberFieldIntermediateField_7 :=
+  RestrictMapQTheory.clearExpIdentity Unconditional.regularizedArtinHolomorphy
+
+end ArtinLSeries.Dedekind

@@ -1,0 +1,14 @@
+import P.PointedCurveHeights.FunctionFieldModels.FinrankSubmodule
+import P.PointedCurveHeights.FunctionFieldModels.ProveClosedDistanceConstraintsMap
+import P.PointedCurveHeights.FunctionFieldModels.RegularCondition
+import P.PointedCurveHeights.FunctionFieldModels.RegularCondition2
+import P.PointedCurveHeights.FunctionFieldModels.AdjoinMinpoly
+import P.PointedCurveHeights.CurvesAndFunctionFields.DimensionSections
+
+namespace Arithmetic.SmoothCurve
+open MilnorWood.Field
+
+theorem coreInProof_3 : DegreeMvPolynomialCondition := ⟨proveClosedDistanceConstraintsMap, LaurentSeriesOrderTheory.finrankSubmodule_3 proveClosedDistanceConstraintsMap, secInProof_2,
+  regularCondition_2 proveClosedDistanceConstraintsMap secInProof_2 (MilnorWood.Field.regularCondition proveClosedDistanceConstraintsMap secInProof_2)⟩
+
+end Arithmetic.SmoothCurve

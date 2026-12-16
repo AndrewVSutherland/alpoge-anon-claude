@@ -1,0 +1,91 @@
+module
+public import P.DiophantineApplications.PowerFreeValueDensities.NeZeroPolynomial2
+public import P.DiophantineApplications.PowerFreeValueDensities.NatDegreeUnfold
+public import P.DiophantineApplications.PowerFreeValueDensities.CastRingHomAlgebraMap
+public import P.DiophantineApplications.PowerFreeValueDensities.NatDegreeNatAbs
+public import P.DiophantineApplications.PowerFreeValueDensities.RangePosRange
+public import P.DiophantineApplications.PowerFreeValueDensities.HboundsNeZero
+public import P.DiophantineApplications.PowerFreeValueDensities.NeZeroPolynomial
+public import P.DiophantineApplications.PowerFreeValueDensities.HlocNoethNotSeparableZero
+public import P.DiophantineApplications.PowerFreeValueDensities.HlocNoethAddBound
+public import P.DiophantineApplications.PowerFreeValueDensities.ComputableGtComputable
+public import P.DiophantineApplications.PowerFreeValueDensities.NatDegreeHTdef
+public import P.DiophantineApplications.PowerFreeValueDensities.HcountHlocNoeth
+public import P.DiophantineApplications.PowerFreeValueDensities.CastRingHomSeparable
+public import P.DiophantineApplications.PowerFreeValueDensities.CorollariesUpdateCondition
+public import P.DiophantineApplications.PowerFreeValueDensities.PrimePrimeIffPrimeInt
+public import P.DiophantineApplications.PowerFreeValueDensities.HrootsRange
+public import P.DiophantineApplications.PowerFreeValueDensities.IocHMdef
+public import P.DiophantineApplications.PowerFreeValueDensities.UnfoldRange
+public import P.DiophantineApplications.PowerFreeValueDensities.MvPolynomialTotalDegreeMul
+public import P.DiophantineApplications.PowerFreeValueDensities.HsizeHcoeff
+public import P.DiophantineApplications.PowerFreeValueDensities.HprodMvPolynomial
+public import P.DiophantineApplications.PowerFreeValueDensities.HprodHsize
+public import P.DiophantineApplications.PowerFreeValueDensities.TotalDegreeCastNonneg
+public import P.DiophantineApplications.PowerFreeValueDensities.Hsize
+public import P.DiophantineApplications.PowerFreeValueDensities.HsizeIcc
+public import P.DiophantineApplications.PowerFreeValueDensities.HsizeMvPolynomial
+public import P.DiophantineApplications.PowerFreeValueDensities.HsizeHprim2
+public import P.DiophantineApplications.PowerFreeValueDensities.HprodHprim
+public import P.DiophantineApplications.PowerFreeValueDensities.RangeCastRingHom
+public import P.DiophantineApplications.PowerFreeValueDensities.HcoeffRange
+public import P.DiophantineApplications.PowerFreeValueDensities.HcoefLeadingCoeff
+public import P.DiophantineApplications.PowerFreeValueDensities.HRootHcoef
+public import P.DiophantineApplications.PowerFreeValueDensities.HcoefRange
+public import P.DiophantineApplications.PowerFreeValueDensities.HsizeHcount
+public import P.DiophantineApplications.PowerFreeValueDensities.HsizeHprim
+public import P.DiophantineApplications.PowerFreeValueDensities.BddBelowRange
+public import P.DiophantineApplications.PowerFreeValueDensities.DivLeOneCastNonneg
+public import P.DiophantineApplications.PowerFreeValueDensities.Computable
+public import P.DiophantineApplications.PowerFreeValueDensities.HbaseSuccHprod
+public import P.DiophantineApplications.PowerFreeValueDensities.HxdefDerivative
+public import P.DiophantineApplications.PowerFreeValueDensities.PrimeAeval
+public import P.DiophantineApplications.PowerFreeValueDensities.RangeFilter
+public import P.DiophantineApplications.PowerFreeValueDensities.SubGtIcc
+
+@[expose] public section
+
+namespace Corollaries.PowerFreeValues
+
+theorem hrootsRangeIocHMdef : CorollariesUpdateConditionCondition_19 :=
+  hrootsHtail neZeroPolynomial_4 primePrimeIffPrimeInt
+    (hrootsRange primePrimeIffPrimeInt) iocHMdef
+    natDegreeUnfold castRingHomAlgebraMap_2 hboundsNeZero
+    natDegreeNatAbs rangePosRange hlocNoethNotSeparableZero
+    hlocNoethAddBound
+
+theorem hrootsInProof_6 : CastRingHomSeparableCondition_21 :=
+  hrootsInProof_2 neZeroPolynomial_4 primePrimeIffPrimeInt
+    neZeroPolynomial_2
+
+theorem hrootsInProof_5 : CorollariesUpdateConditionCondition_10 :=
+  corollariesUpdateCondition_36 hrootsRangeIocHMdef
+    hrootsInProof_6 natDegreeHTdef
+
+theorem unfoldRange_3 : CorollariesUpdateConditionCondition_6 :=
+  corollariesUpdateCondition_35 hrootsRangeIocHMdef
+    unfoldRange castRingHomSeparable_3
+
+theorem unfoldRange_2 : CorollariesUpdateConditionCondition_28 :=
+  corollariesUpdateCondition_37 unfoldRange_3
+    hcountHlocNoeth
+
+theorem computableCondition_53 : ComputableCondition_73 :=
+  computableGtComputable_3
+
+theorem hsizeHcoeffHsize : CorollariesUpdateConditionCondition_9 :=
+  hbaseSuccHprod mvPolynomialTotalDegreeMul hsizeHcoeff
+    hprodMvPolynomial hprodHsize totalDegreeCastNonneg_2
+    hsizeInProof hsizeIcc
+    hsizeMvPolynomial rangeCastRingHom hcoeffRange
+    hcoefLeadingCoeff hRootHcoef hcoefRange
+    (hrootsRange primePrimeIffPrimeInt) iocHMdef
+    hxdefDerivative primeAeval hsizeHprim_2
+    hprodHprim hsizeHcount hsizeHprim
+    bddBelowRange_3 rangeFilter_16 subGtIcc
+    divLeOneCastNonneg_5
+
+theorem computableCondition_63 : ComputableCondition_69 :=
+  computableInProof_42
+
+end Corollaries.PowerFreeValues

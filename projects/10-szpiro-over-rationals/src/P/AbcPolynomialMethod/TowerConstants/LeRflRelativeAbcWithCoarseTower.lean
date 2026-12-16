@@ -1,0 +1,10 @@
+import P.AbcPolynomialMethod.TowerConstants.AbcStatement
+import P.ResidueGeometry.DenseGeometryEstimates.DependsOnHbaseOrder
+
+namespace Arithmetic
+
+theorem leRflNaturalAbcWithCoarseTower_2 : AbcStatement.NaturalInequalityAtTowerCondition := (SubIffFamCondition_2.abcStatement_2 Variants.AbsoluteValueCastCondition.dependsOnHbaseOrder_2).1
+
+theorem leRflRelativeAbcWithCoarseTower : AbcStatement.RelativeInequalityAtTowerCondition := (SubIffFamCondition_2.abcStatement_2 Variants.AbsoluteValueCastCondition.dependsOnHbaseOrder_2).2
+
+end Arithmetic

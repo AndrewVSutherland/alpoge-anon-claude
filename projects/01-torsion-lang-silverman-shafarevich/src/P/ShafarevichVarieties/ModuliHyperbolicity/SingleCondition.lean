@@ -1,0 +1,7 @@
+import P.ShafarevichVarieties.ModuliHyperbolicity.Frames
+import P.ShafarevichVarieties.ModuliHyperbolicity.StarRingEndMeasure
+set_option autoImplicit false
+
+namespace SmoothHypersurfaces.Hodge
+theorem singleCondition : valuationInProof := IntegrableConstIffIsFiniteMeasureTheory.all
+end SmoothHypersurfaces.Hodge

@@ -1,0 +1,23 @@
+module
+public import P.EffectiveLogDerivatives.TangentVectorBounds.DualLift
+public import P.EffectiveLogDerivatives.TangentVectorBounds.ElimMemU
+public import P.EffectiveLogDerivatives.TangentVectorBounds.IntermediateFieldSubfield
+public import P.EffectiveLogDerivatives.TangentVectorBounds.EtaleHcard
+public import P.EffectiveLogDerivatives.TangentVectorBounds.AlgebraicIndependentIndep2
+public import P.EffectiveLogDerivatives.TangentVectorBounds.AlgebraicIndependentIndep
+public import P.EffectiveLogDerivatives.TangentVectorBounds.Constants
+public import P.EffectiveLogDerivatives.TangentVectorBounds.RenameBoundedDegree
+public import P.EffectiveLogDerivatives.TangentVectorBounds.IntermediateField
+public import P.EffectiveLogDerivatives.TangentVectorBounds.Chart
+public import P.EffectiveLogDerivatives.TangentVectorBounds.GenIntermediateField
+
+@[expose] public section
+
+namespace Arithmetic.V.EffectiveLogDerivatives.TopologicalSpaceENNRealCondition
+open Arithmetic.Variants.LogDerivativeLemmas.RenameSubfieldTheory
+
+theorem arithmeticVariants_12 : DualConditionLiftCondition_3 :=
+  dualLiftInProof_2 elimMemU intermediateFieldSubfield etaleHcard algebraicIndependentIndep_2 algebraicIndependentIndep intermediateFieldAdjoin_31
+    renameBoundedDegree indepAlgebraicIndependent dualIndep_3 Arithmetic.Variants.LogDerivativeLemmas.Field.FieldCharZeroCharZeroContractionData.genIntermediateField_2
+
+end Arithmetic.V.EffectiveLogDerivatives.TopologicalSpaceENNRealCondition

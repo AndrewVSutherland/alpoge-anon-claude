@@ -1,0 +1,59 @@
+import P.NumberFieldHouses.IdealNormBounds.HTFinsumNonneg
+import P.GaussianGeometryExistence.Diophantine.BinaryGaussianModel
+import P.AbcPolynomialMethod.GeneralPosition.DepDepIdentity
+import P.AbcPolynomialMethod.GeneralPosition.DepEx
+import P.AbcPolynomialMethod.GeneralPosition.TightDep
+import P.AbcPolynomialMethod.PrimitiveElementConstants.MatrixIndepConditionFilterPrimesData
+import P.RationalPointApproximation.Ultralimits.DepSubmatrixIdentity
+import P.AbcPolynomialMethod.PrimitiveElementConstants.HVIh
+import P.GaussianGeometryMethod.RandomIntegerVariables.PairwiseGtDisjoint
+import P.GaussianGeometryMethod.RandomIntegerVariables.OfDiscreteIndepFun
+import P.AbcPolynomialMethod.NullSpaceVanishing.ArithmeticConstantTupleCondition
+import P.NumberFieldHouses.IdealNormBounds.ConstantSizeC
+import P.AbcPolynomialMethod.NullSpaceVanishing.DepSubmoduleDep
+import P.AbcPolynomialMethod.WittCoordinatePolynomials.MvPolynomialIffAeval
+import P.AbcPolynomialMethod.NullSpaceVanishing.CoeffIdentity
+import P.AbcPolynomialMethod.NullSpaceVanishing.ArithmeticConstantTuple
+import P.AbcPolynomialMethod.NullSpaceVanishing.EvalDistinctCardCondition
+import P.AbcPolynomialMethod.NullSpaceVanishing.HkOneLeCast
+import P.AbcPolynomialMethod.NumberFieldAtomBounds.MonomialMemSubmoduleDep
+import P.AbcPolynomialMethod.NullSpaceVanishing.MvPolynomialCastRingHom
+import P.AbcPolynomialMethod.NullSpaceVanishing.Bottom
+import P.AbcPolynomialMethod.NullSpaceVanishing.DepHJ
+import P.AbcPolynomialMethod.WittCoordinatePolynomials.Hcong
+import P.AbcPolynomialMethod.NumberFieldAtomBounds.DepWittVector
+import P.NumberFieldHouses.IdealNormBounds.BlockSize
+import P.EffectiveVojtaInequality.RestrictionOfScalars.ArithmeticCondition
+import P.AbcPolynomialMethod.WittCoordinatePolynomials.PderivEqZero
+import P.AbcPolynomialMethod.WittCoordinatePolynomials.ElimInrDep
+import P.EffectiveVojtaInequality.RestrictionOfScalars.CharpolyHouse
+import P.EffectiveVojtaInequality.RestrictionOfScalars.HouseFinal
+import P.NumberFieldHouses.IdealNormBounds.BoundedDegree
+import P.NumberFieldHouses.IdealNormBounds.PolyCanonicalEmbedding
+import P.NumberFieldHouses.IdealNormBounds.FinrankBoundFinrankNonneg
+import P.NumberFieldHouses.IdealNormBounds.FinrankCastPos
+import P.NumberFieldHouses.IdealNormBounds.Ideal
+import P.NumberFieldHouses.IdealNormBounds.Split
+import P.AbcPolynomialMethod.SubspaceAuxiliaryPolynomial.Arithmetic
+import P.AbcPolynomialMethod.AbcNullCertificates.PrimeSubfieldCondition
+import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.ElimInrDep
+import P.AbcPolynomialMethod.AllDegreesAbcConstants.SigDiff
+import P.AbcPolynomialMethod.AbcNullCertificates.AlgebraMapIdentity
+import P.AbcPolynomialMethod.AbcNullCertificates.SubmoduleSpan
+import P.AbcPolynomialMethod.AllDegreesAbcConstants.MvPolynomial
+import P.AbcPolynomialMethod.AbcNullCertificates.SubfieldGrpOver
+import P.AbcPolynomialMethod.RankDimensionComparison.ArithmeticComparisonConstant2
+import P.AbcPolynomialMethod.AllDegreesAbc.DerivativeConstant
+import P.GaussianGeometryMethod.LiftsAndGenerators.ArithmeticConditionAuxiliary
+import P.ResidueGeometry.PrimeErrorTerms.ContainsSpecialLinearIdentity
+import P.GaussianGeometryMethod.AllDegreesFormSteps.VarArithmetic
+import P.AbcPolynomialMethod.AbcNullCertificates.PolynomialAlgebraLemmas
+import P.AbcPolynomialMethod.BinaryFormValueBounds.ComputableHT
+
+namespace Arithmetic.TowerConstantsImpl
+open E modularFormCard
+
+def arithmeticInProof_16 (F : ℕ → ℕ → ℕ) (a k : ℕ) : ℕ :=
+  (10 ^ 4 * k ^ 8 * (F (6 * a ^ 2) (1000 * k ^ 8) + 1)) ^ 2
+
+end Arithmetic.TowerConstantsImpl

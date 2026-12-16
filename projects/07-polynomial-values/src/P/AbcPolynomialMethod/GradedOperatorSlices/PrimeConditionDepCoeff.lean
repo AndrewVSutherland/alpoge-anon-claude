@@ -1,0 +1,33 @@
+import P.AbcPolynomialMethod.GradedOperatorSlices.ScaleLen
+import P.AbcPolynomialMethod.GradedOperatorSlices.DepSqrtLog
+import P.AbcPolynomialMethod.GradedOperatorSlices.ScaleDep
+import P.AbcPolynomialMethod.ArtinHasseExponentials.DepLiftIdentity
+import P.AbcPolynomialMethod.GradedOperatorSlices.HzeroDepDepHcont
+import P.AbcPolynomialMethod.GradedOperatorSlices.ScaleDep2
+import P.AbcPolynomialMethod.GeneralPosition.ProdIdentityStep
+import P.AbcPolynomialMethod.GradedOperatorSlices.TraceFilterUpwards
+import P.AbcPolynomialMethod.GradedOperatorSlices.BoxBlock
+import P.AbcPolynomialMethod.GradedOperatorSlices.ToNNRealHVdef
+import P.AbcPolynomialMethod.GradedOperatorSlices.SubRel
+import P.AbcPolynomialMethod.GradedOperatorSlices.ScaleLen2
+import P.AbcPolynomialMethod.GradedOperatorSlices.DepConstantTuple
+import P.AbcPolynomialMethod.GradedOperatorSlices.ShiftLen
+import P.AbcPolynomialMethod.GradedOperatorSlices.DepLinearMap
+import P.AbcPolynomialMethod.GradedOperatorSlices.ScaleSignIdentity
+import P.AbcPolynomialMethod.GradedOperatorSlices.Arithmetic
+import P.AbcPolynomialMethod.GradedOperatorSlices.DepMvPolynomial
+import P.AbcPolynomialMethod.GradedOperatorSlices.MeasurableSetSubring
+import P.AbcPolynomialMethod.GradedOperatorSlices.DepUniv
+import P.AbcPolynomialMethod.GradedOperatorSlices.HdistLog
+import P.AbcPolynomialMethod.WittCellGeometry.PrimeCondition
+import P.AbcPolynomialMethod.GradedOperatorSlices.LenSignIdentity
+import P.AbcPolynomialMethod.GradedOperatorSlices.DepCoeff
+
+namespace Arithmetic.AbcPolynomialMethod
+
+theorem primeConditionDepCoeff : DepCardCondition logSqrtLog :=
+  @signIdentityScale prodIdentityStep_2 primeCondition_11 measurableSetSubring_7 traceFilterUpwards depLiftIdentity depMvPolynomial_4
+    depCoeff_3 subRel_2 arithmeticInProof_251 toNNRealHVdef scaleDep_2 scaleDep shiftLen lenSignIdentity scaleLen
+    boxBlock scaleSignIdentity depLinearMap_2 hdistLog scaleLen_2 depUniv_5 depConstantTuple depSqrtLog hzeroDepDepHcont
+
+end Arithmetic.AbcPolynomialMethod

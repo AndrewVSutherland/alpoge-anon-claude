@@ -1,0 +1,8 @@
+module
+public import P.EllipticGaloisImages.InertiaSubgroupsOfGL2.MatrixNeZero2
+public import P.EllipticGaloisImages.InertiaSubgroupsOfGL2.MatrixEqMul
+public import P.EllipticGaloisImages.InertiaSubgroupsOfGL2.JNeTrace
+public import P.EllipticGaloisImages.InertiaSubgroupsOfGL2.XEqMatrix
+public import P.EllipticGaloisImages.InertiaSubgroupsOfGL2.AddNeZero
+
+@[expose] public section

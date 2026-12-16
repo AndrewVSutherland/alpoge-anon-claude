@@ -1,0 +1,5 @@
+import Statements.ZilberPinkHeightsDefinitions
+import P.ZilberPink.Assembly.Heights
+
+theorem ZilberPinkHeightsProofC.theoremProved : ZilberPinkHeights.Statement :=
+  BodyAnyModelBoundsTheory.of Unconditional.PureShimuraBoundsProof.modelHeightsWithEqns Unconditional.PureShimuraBoundsProof.anyModelBoundsWithEqns Unconditional.MixedShimuraBounds.J.heights

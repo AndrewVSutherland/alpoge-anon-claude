@@ -1,0 +1,50 @@
+import P.BombieriLangHeights.ExplicitTowerBounds.ComputableCurvesFilter
+import P.VarietiesOverNumberFields.KaehlerDifferentials.MvPolynomialUniqueAlgEquiv2
+import P.VarietiesOverNumberFields.KaehlerDifferentials.BetaReduceFinrank
+import P.VarietiesOverNumberFields.KaehlerDifferentials.HsizeSubalgebra
+import P.VarietiesOverNumberFields.KaehlerDifferentials.HspecInjective
+import P.VarietiesOverNumberFields.KaehlerDifferentials.HformHconst
+import P.VarietiesOverNumberFields.KaehlerDifferentials.Hspan
+import P.VarietiesOverNumberFields.KaehlerDifferentials.ExistsNatGtBoundedDegree
+import P.VarietiesOverNumberFields.KaehlerDifferentials.IsAffineOpenChart
+import P.VarietiesOverNumberFields.KaehlerDifferentials.HaffineHq
+import P.VarietiesOverNumberFields.KaehlerDifferentials.PresheafStalk
+import P.VarietiesOverNumberFields.KaehlerDifferentials.JacobsonSpaceIsLocallyClosed
+import P.VarietiesOverNumberFields.KaehlerDifferentials.FiniteOfRankEqNatFinrank
+import P.VarietiesOverNumberFields.KaehlerDifferentials.ExteriorPowerAlternatingMapLinear
+import P.VarietiesOverNumberFields.KaehlerDifferentials.ZeroLocusChart
+import P.VarietiesOverNumberFields.KaehlerDifferentials.SmoothExistsIsStandardSmoothOf
+import P.VarietiesOverNumberFields.KaehlerDifferentials.HxUHDU
+import P.VarietiesOverNumberFields.KaehlerDifferentials.IsLtHx
+import P.VarietiesOverNumberFields.KaehlerDifferentials.HprimHrank
+import P.VarietiesOverNumberFields.KaehlerDifferentials.ExistsPrimitiveElementOneNeZero
+import P.VarietiesOverNumberFields.KaehlerDifferentials.SmoothOfRelativeDimensionExistsIs
+import P.VarietiesOverNumberFields.KaehlerDifferentials.IsLtSubset
+import P.VarietiesOverNumberFields.KaehlerDifferentials.HspanIdealIdentity
+import P.VarietiesOverNumberFields.KaehlerDifferentials.ChartFunctionFieldIsFractionRingOf
+import P.VarietiesOverNumberFields.KaehlerDifferentials.HcoefMvPolynomial
+import P.VarietiesOverNumberFields.KaehlerDifferentials.SmoothOfRelativeDimensionExistsIs2
+import P.VarietiesOverNumberFields.KaehlerDifferentials.HformRangeConst
+import P.VarietiesOverNumberFields.KaehlerDifferentials.MatrixDet
+
+namespace Arithmetic.TowerBounds
+open Arithmetic.V.SchemeSetting Arithmetic.TowerFactorials
+
+theorem towerCondition_4 : (TowerCondition_2 → TowerCondition_9) ∧ (AbcStatementPairCondition_2 → TowerLogCondition_4) :=
+  hformHconst exteriorPowerAlternatingMapLinear (hformRangeConst zeroLocusChart)
+    (isLtHx (haffineHq isLtSubset isAffineOpenChart) jacobsonSpaceIsLocallyClosed
+      (hxUHDU (presheafStalk_3 smoothOfRelativeDimensionExistsIs_3
+        smoothOfRelativeDimensionExistsIs matrixDet_11)))
+    (fun _ _ _ => logFormsAreDivisorial) hsizeSubalgebra
+    (hspecInjective compactnessRegSpecialise.sizes (langCondition_12 compactnessRegSpecialise.sized)) mvPolynomialUniqueAlgEquiv_2
+    (betaReduceFinrank _ mvPolynomialUniqueAlgEquiv_2)
+
+theorem towerCondition_9 : TowerCondition_9 := towerCondition_4.1 computableCurvesFilter
+
+theorem hspanHprimHrank : NumberFieldIdealSheafDataCondition_2 :=
+  existsNatGtBoundedDegree (hspanInProof (hprimHrank existsPrimitiveElementOneNeZero
+    chartFunctionFieldIsFractionRingOf smoothExistsIsStandardSmoothOf_2 finiteOfRankEqNatFinrank zeroLocusChart hcoefMvPolynomial_2
+    hspanIdealIdentity) smoothExistsIsStandardSmoothOf_2 isAffineOpenChart jacobsonSpaceIsLocallyClosed
+    smoothOfRelativeDimensionExistsIs) _ towerCondition_9
+
+end Arithmetic.TowerBounds

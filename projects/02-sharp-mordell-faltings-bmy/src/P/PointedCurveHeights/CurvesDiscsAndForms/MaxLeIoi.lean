@@ -1,0 +1,12 @@
+import P.BombieriLangHeights.DivisorialModels.TowerConditionAckCondition
+import P.PointedCurveHeights.CurvesDiscsAndForms.CommonBGt
+import P.PointedCurveHeights.RootDifferenceHeights.FiniteDimensionalLeDegree
+import P.EffectiveFunctionFields.DivisorialForms.Filter
+import P.BombieriLangHeights.ExplicitTowerBounds.ComputableCurvesFilter
+
+namespace Arithmetic.MilnorWood
+
+theorem maxLeIoi : AckCondition :=
+  (TupleHeightInequality.towerConditionAckCondition TupleHeightInequality.filterInProof_2 TupleHeightInequality.finiteDimensionalLeDegree commonBGt).1 TowerFactorials.computableCurvesFilter
+
+end Arithmetic.MilnorWood

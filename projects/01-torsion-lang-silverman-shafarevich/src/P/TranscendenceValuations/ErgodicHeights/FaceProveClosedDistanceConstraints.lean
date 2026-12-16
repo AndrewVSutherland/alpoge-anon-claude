@@ -1,0 +1,88 @@
+import P.TranscendenceValuations.ErgodicHeights.LinearGen
+import P.TranscendenceValuations.ErgodicHeights.ComapStd
+
+set_option autoImplicit false
+noncomputable section
+namespace ErgodicHeights.T
+open MvPolynomial Filter DynamicalSetting ErgodicHeights.A
+open ValuationHeightToolkit (colLeSpan algebraicIndependentEqZero totalDegreeEqAeval Over OverValuationCondition)
+
+section
+variable {Ω k ι : Type} [Field Ω] [Algebra ℂ Ω] [Field k] [Algebra ℂ k] {O : ValuationSubring Ω} (ρ : O →+* k)
+def ratFuncSubmodule : Prop := Function.Surjective ρ ∧ (∀ a, ρ a = 0 ↔ O.valuation a < 1) ∧ ∀ c : ℂ, ∃ h : algebraMap ℂ Ω c ∈ O, ρ ⟨_, h⟩ = algebraMap ℂ k c
+def ValuationSubringOverCondition (y : ι → Ω) (j : ι) (z : ι → k) : Prop := y j ≠ 0 ∧ ∃ h : ∀ i, y i / y j ∈ O, z = fun i => ρ ⟨_, h i⟩
+end
+def MvPolynomialExpCondition : Prop := ∀ (Ω : Type) [Field Ω] [Algebra ℂ Ω] (O : ValuationSubring Ω), (Over ℂ O → ∃ (k : Type) (_ : Field k) (_ : Algebra ℂ k) (ρ : O →+* k), ratFuncSubmodule ρ) ∧
+  ∀ (k ι : Type) [Field k] [Algebra ℂ k] [Fintype ι] (ρ : O →+* k), ratFuncSubmodule ρ → (∀ y : ι → Ω, y ≠ 0 → ∃ j z, ValuationSubringOverCondition ρ y j z) ∧ ∀ y : ι → O, OverValuationCondition O (fun i => (y i : Ω)) (colLeSpan ℂ (ρ ∘ y)) ∧
+    ∀ P : valuationSubringInProof ι, ∃ h : aeval (fun i => (y i : Ω)) P ∈ O, ρ ⟨_, h⟩ = aeval (ρ ∘ y) P
+def MvPolynomialSubgroupCondition_8 : Prop := ∀ (W : W.submoduleInProof_6) (O : W.V) (k : Type) [Field k] [Algebra ℂ k] (ρ : O →+* k) d d' (C : addSubgroupLam d) (C' : addSubgroupLam d') y y' j j' z z' a a' b (c c' : W.Ω), 2 ≤ d → 2 ≤ d' → ErgodicHeights.W.OverValuationCondition_2 O →
+  ratFuncSubmodule ρ → 0 < b → C.J ≤ colLeSpan ℂ y → C'.J ≤ colLeSpan ℂ y' → ⇑(W.s ^ b) ∘ y = c • valuationBound_10 C.F a y → ⇑(W.s ^ b) ∘ y' = c' • valuationBound_10 C'.F a' y' → ValuationSubringOverCondition ρ y j z → ValuationSubringOverCondition ρ y' j' z' →
+    C.J ≤ colLeSpan ℂ z ∧ idealValuationSubring_2 y y' ≤ idealValuationSubring_2 (valuationBound_10 C.F a y) (valuationBound_10 C'.F a' y') ∧ (∀ n, idealValuationSubring_2 y y' ≤ idealValuationSubring_2 (valuationBound_10 C.F (a * n) z) (valuationBound_10 C'.F (a' * n) z')) ∧ ∀ g ∉ idealValuationSubring_2 y y', ∃ n, g ∉ idealValuationSubring_2 (valuationBound_10 C.F (a * n) z) (valuationBound_10 C'.F (a' * n) z')
+def LamSurjectiveCondition_2 : Prop := ProConditionAevalCondition → SubmoduleMatrixAlgebraicCondition_2 → MvPolynomialExpCondition → MvPolynomialSubgroupCondition_8
+def SubmoduleAevalConditionCondition_2 : Prop := ∀ (W : W.submoduleInProof_6) (O : W.V) (k : Type) [Field k] [Algebra ℂ k] (ρ : O →+* k) d (C : addSubgroupLam d) y j z (K : W.F) (n : ℕ), 2 ≤ d → ErgodicHeights.W.OverValuationCondition_2 O → ratFuncSubmodule ρ → AevalCondition_6 W C y → ValuationSubringOverCondition ρ y j z →
+  ErgodicHeights.W.PderivGtCondition K → ErgodicHeights.W.isAlgClosedIsLocalRing (totalDegreeEqAeval y) = K → ErgodicHeights.W.TrdegOverCondition O K n → algebraicIndependentEqZero ℂ (totalDegreeEqAeval z) = n ∧ algebraicIndependentEqZero ℂ (totalDegreeEqAeval y) = ErgodicHeights.W.aevalLeMul K
+def HomogeneousCondition : Prop := W.CharZeroCardCondition → sublatticeSub → IsHomogeneousAevalCondition → ProConditionCondition_3 → SubmoduleMatrixAlgebraicCondition_2 → MvPolynomialExpCondition → MvPolynomialSubgroupCondition_8 → SubmoduleAevalConditionCondition_2
+def HomogeneousStdCondition : Prop := ∀ N d (f : MvPolynomialIsHomogeneousAlgebraic ℂ N d) Y a j M (θ : MvPolynomialIsHomogeneousAlgebraic ℂ M (d ^ j)) B (H : HomogeneousImpl θ B) A (Ω k : Type) [Field Ω] [Algebra ℂ Ω] [Field k] [Algebra ℂ k]
+  (x : Fin (N + 1) → Ω) (c : Fin (M + 1) → Ω) (x' : Fin (N + 1) → k) (c' : Fin (M + 1) → k), 2 ≤ d → 1 ≤ j → IrredInlCondition Y → Std H → subgroupInProof H → x ≠ 0 → c ≠ 0 → x' ≠ 0 → c' ≠ 0 →
+  BallEvalCondition_3 c = B → BallEvalCondition_3 x' = f.eNNRealIdentity^[a] '' Y → AlgImpl (totalDegreeEqAeval x) (totalDegreeEqAeval c) → algebraicIndependentEqZero ℂ (totalDegreeEqAeval x') + algebraicIndependentEqZero ℂ (totalDegreeEqAeval c) = algebraicIndependentEqZero ℂ (totalDegreeEqAeval c') + algebraicIndependentEqZero ℂ (totalDegreeEqAeval x) → DistBoundValuationSubringCondition A θ (BallEvalCondition_3 c') → idealValuationSubring_2 x c ≤ idealValuationSubring_2 (valuationBound_10 f.F j x) (valuationBound_10 θ.F 1 c) →
+  (∀ n, idealValuationSubring_2 x c ≤ idealValuationSubring_2 (valuationBound_10 f.F (j * n) x') (valuationBound_10 θ.F (1 * n) c')) → (∀ g ∉ idealValuationSubring_2 x c, ∃ n, g ∉ idealValuationSubring_2 (valuationBound_10 f.F (j * n) x') (valuationBound_10 θ.F (1 * n) c')) → HomogeneousTorsionCondition f Y
+def YPairConditionCondition_5 : Prop := StdSingleCondition → YPairCondition → IsHomogeneousAevalCondition → ProConditionAevalCondition → ProConditionCondition_3 → SubmoduleMatrixAlgebraicCondition_2 → AdjoinRangeCondition_12 → FrameConditionCondition → SubgroupTorsionCondition → HomogeneousStdCondition
+def YPairConditionCondition_3 : Prop := ∀ H, W.MatrixSubmoduleConditionCondition H
+def YPairConditionCondition_4 : Prop := IdealValuationSubringCondition_2 → IsAlgClosedDenCondition → DynamicalSettingAevalCondition → DynamicalSettingSubmoduleCondition → SubmoduleAevalConditionCondition → YPairCondition → SubmoduleMatrixAlgebraicCondition_2 → AdjoinRangeCondition_12 → MvPolynomialExpCondition → MvPolynomialSubgroupCondition_8 → SubmoduleAevalConditionCondition_2 → HomogeneousStdCondition → YPairConditionCondition_3
+
+structure DomIntegralIdentityFinFaceData : Prop where
+  (neBotIffMemIff : A.IdealValuationSubringCondition_2) (ht0Impl : A.IntegrableLogCondition) (ht : A.AffineHeightInlIdentityCondition) (hh : A.submoduleInProof_44) (dom : A.IsAlgClosedDenCondition) (valuationLeCard : A.IdealValuationSubringCondition_3) (containsSpecialLinear_4 : A.ValuationSubringAevalCondition_2) (factorialBound : A.NumberFieldFinrankCondition_2) (integralIdentity : A.ValuationSubringContainsSpecial) (faceInProof_19 : A.ElimInrValuationSubringCondition) (fin : A.MvPolynomialEvalCondition_4) (mu : A.SubmoduleCompletionMeasureCondition) (zModIdentity_9 : A.GenNeBotCondition) (faceInProof_6 : A.EvalContainsSpecialLinearCondition) (impCoprimeFactorialOfLt : A.ValuationSubringIsHomogeneous)
+  (free : A.RangeGenCondition) (cs : A.sublatticeSub) (onePosLeRfl_2 : A.DynamicalSettingAevalCondition) (leAddRightGood : A.DynamicalSettingSubmoduleCondition) (castInProof_11 : A.SubmoduleAevalConditionCondition) (faceInProof_3 : A.SubmoduleFinrankCondition_4) (rk : A.ratFuncAlgebraicClosure) (pre : A.IsOfFinOrderExpCondition_2) (addBound_2 : A.TorsionValuationSubringCondition) (subringInProof_26 : A.BasisDifferentiableCondition) (faceInProof_2 : A.StdSingleCondition) (rat : A.MvPolynomialAnalyticOnNhdCondition)
+  (dim : V.LieCardCondition) (vanishingIdealEqIdeal_2 : V.DifferentiableAnalyticOnNhdCondition) (submoduleInProof_140 : V.DifferentiableDimCondition) (mulEqPrime : V.InjectiveSubmoduleCondition) (idealSpan_3 : V.ContinuousFderivCondition) (cone : V.BasisAevalIdentityCondition) (normLeBoundedContinuousFunction : K.ForAllDataMatrixCondition) (chain : K.ForAllDataIsOpenCondition) (logGt_4 : K.ForAllDataSubMembershipCondition) (measureInProof_2 : K.MA) (one : K.SubringPullCondition_2)
+  (etaleLam : Z.ElimInrBindCondition) (conn : Z.ClosureIsPreconnectedCondition) (faceInProof_5 : Z.SubmoduleMvPolynomialCondition_5) (glue : Z.LocMeasureCondition_3) (jac : Z.CharZeroMvPolynomialCondition_3) (mod : W.CharZeroCardCondition)
+structure FrobLinInjFaceData : Prop where
+  (hk : IntegrableLogCondition → submoduleInProof_44 → YPairCondition) (frob : IntegrableLogCondition → PrimeLogCondition_2) (pow : IdealValuationSubringCondition_2 → NumberFieldSubfieldCondition) (lin : CardConditionCondition_23) (wEqRepr : YPairConditionCardConditionCondition) (faceInProof : DifferentiableCondition_5) (gp : IsHomogeneousAevalCondition) (inj : IdealValuationSubringCondition_2 → IsAlgClosedDenCondition → ValuationSubringAevalCondition) (conclusionInProof : YPairConditionNormedAddCommGroup) (evalIff_9 : IsHomogeneousAevalCondition → NormedAddCommGroupNormedSpace_25)
+  (trans : IdealValuationSubringCondition_2 → IsAlgClosedDenCondition → ElimInrValuationSubringCondition → IsHomogeneousAevalCondition → Z.ClosureIsPreconnectedCondition → CharZeroIsAlgClosedCondition_47) (realInProof_21 : IdealValuationSubringCondition_2 → IntegrableLogCondition → IdealValuationSubringCondition_6) (mvPolynomialEqCoeff_3 : IdealValuationSubringCondition_2 → AlgRangeCondition) (copy : IsTranscendenceBasisAlgebraic) (mat : AlgebraicIndependentIsAlgebraic_4) (chartImpl : Z.ElimInrBindCondition → Z.ClosureIsPreconnectedCondition → ValuationSubringOverCondition_4) (ql : IsOfFinAddOrderSubmoduleCondition) (matrixEqFinitePlace : ForAllDataMatrixCondition_2)
+  (mvPolynomialDistinct_6 : DifferentiableSubmoduleCondition) (colIdentity : SubmoduleMvPolynomialCondition_4) (faceInProof_4 : NormedAddCommGroupNormedSpace_26) (proj : SubmoduleTransposeCondition) (faceInProof_16 : SubmoduleCountablCondition) (hMap_317 : IsHomogeneousAevalCondition → ProConditionAevalCondition) (faceInProof_14 : ValuationBoundCondition_4) (qDvdG : IdealValuationSubringCondition_2 → submoduleInProof_44 → IdealValuationSubringCondition_3 → ValuationSubringAevalCondition_2 → SubmoduleMatrixAlgebraicCondition_2)
+  (evalLePow_2 : IdealValuationSubringCondition_2 → IsAlgClosedDenCondition → IsHomogeneousAevalCondition → ProConditionAevalCondition → CharZeroIsAlgClosedCondition_47 → SubmoduleMatrixAlgebraicCondition_2 → V.LieCardCondition → AdjoinRangeCondition_12) (fderivLeNonnegative : IdealValuationSubringCondition_2 → IsAlgClosedDenCondition → IsHomogeneousAevalCondition → ProConditionAevalCondition → CharZeroIsAlgClosedCondition_47 → V.LieCardCondition → FrameConditionCondition)
+structure FaceProveClosedDistanceConstraints : Prop where
+  (factorialInProof_139 : DistBoundCondition_2) (face : YPairConditionFderivCondition) (faceInProof_8 : LinearCondition) (faceInProof_7 : LinearConditionCondition) (prodLeSum : SubmoduleSpanCondition_43) (toRingHomToAlgebraGt : ClosedUnivCondition) (proveClosedDistanceConstraints : SubgroupHomogeneousCondition_2) (primeCoprimeIffNotDvd : SubgroupHomogeneousCondition) (isPrimitiveRootIdentity : AnalyticAtCastCondition) (inv : DistBoundSubmoduleCondition_3) (faceInProof_17 : SubmoduleYPairConditionCondition_4)
+  (ld : ContainsSpecialLinearAevalIdentity_3) (faceInProof_20 : SubgroupValuationSubringCondition) (supp : SubmoduleBallCondition) (faceInProof_15 : SubmoduleIsConnectedCondition_2) (impSym : SubmoduleIdealCondition_2) (faceInProof_12 : ElimCastSuccCondition) (isDiscreteValuationRingIdentity : SubgroupSubmoduleCondition_4) (coreIffValuation_2 : YPairConditionIdealCondition) (coreIffValuation : SubmoduleDimCondition_2) (coreLeIdeal : DistBoundSubmoduleCondition_2) (mulEqIsOfFinOrder : SubmoduleYPairConditionCondition_2) (faceInProof_18 : YPairConditionCondition)
+  (matrixZMod : MatrixConditionAlgCondition) (finj : YPairConditionMatrixCondition) (faceInProof_10 : YPairConditionMatrixCondition_2) (vert : SingleAtTopCondition) (faceInProof_11 : MatrixConditionSingleCondition) (idealSpanBinaryPolynomial : SubmoduleYPairConditionCondition_3) (logHeightBound : GeneralPositionBoundedDegree) (minAnalyticAt : YPairConditionSubmonoidCondition) (sec : SubmoduleSubmonoidCondition) (cls : CanonicalHeightsPowerSeriesCondition) (elimBound_3 : MatrixConditionSubmoduleCondition_3)
+  (tor : SubmoduleYPairConditionCondition) (faceInProof_13 : YPairConditionSubgroupCondition) (subringMvPolynomial_10 : YPairConditionCondition_2) (res : MvPolynomialExpCondition) (pair : LamSurjectiveCondition_2) (faceInProof_9 : HomogeneousCondition) (gamEqZero_6 : YPairConditionCondition_5) (gamma : YPairConditionCondition_4)
+theorem mvPolynomialIffEval (G : DomIntegralIdentityFinFaceData) (a : FrobLinInjFaceData) (b : FaceProveClosedDistanceConstraints) : ValuationSubringAevalCondition_5 ∧ StdHomogeneousCondition ∧ SubgroupTorsionCondition ∧ YPairConditionCondition_3 := by
+  have hk := a.hk G.ht0Impl G.hh
+  have wEqRepr := a.wEqRepr G.neBotIffMemIff G.ht0Impl hk (a.lin G.neBotIffMemIff G.ht0Impl hk (a.frob G.ht0Impl) (a.pow G.neBotIffMemIff))
+  have gp := a.gp
+  have inj := a.inj G.neBotIffMemIff G.dom
+  have evalIff_9 := a.evalIff_9 gp
+  have trans := a.trans G.neBotIffMemIff G.dom G.faceInProof_19 gp G.conn
+  have chartImpl := a.chartImpl G.etaleLam G.conn
+  have hMap_317 := a.hMap_317 gp
+  have faceInProof_14 := a.faceInProof_14 gp hMap_317
+  have qDvdG := a.qDvdG G.neBotIffMemIff G.hh G.valuationLeCard G.containsSpecialLinear_4
+  have evalLePow_2 := a.evalLePow_2 G.neBotIffMemIff G.dom gp hMap_317 trans qDvdG G.dim
+  have factorialInProof_139 := b.factorialInProof_139 G.cone
+  have face := b.face G.ht0Impl hk G.cone
+  have faceInProof_8 := b.faceInProof_8 G.impCoprimeFactorialOfLt G.faceInProof_3 G.idealSpan_3 factorialInProof_139
+  have faceInProof_7 := b.faceInProof_7 G.impCoprimeFactorialOfLt G.faceInProof_3 G.idealSpan_3 G.cone factorialInProof_139
+  have proveClosedDistanceConstraints := b.proveClosedDistanceConstraints factorialInProof_139 (b.toRingHomToAlgebraGt G.subringInProof_26 G.submoduleInProof_140 factorialInProof_139)
+  have primeCoprimeIffNotDvd := b.primeCoprimeIffNotDvd G.cone a.faceInProof_4 factorialInProof_139 face faceInProof_8 proveClosedDistanceConstraints
+  have isPrimitiveRootIdentity := b.isPrimitiveRootIdentity G.faceInProof_19 gp factorialInProof_139 primeCoprimeIffNotDvd
+  have inv := b.inv G.vanishingIdealEqIdeal_2 factorialInProof_139
+  have faceInProof_17 := b.faceInProof_17 G.ht0Impl G.hh hk (a.conclusionInProof G.neBotIffMemIff G.ht0Impl G.ht G.valuationLeCard G.containsSpecialLinear_4 hk gp inj) factorialInProof_139 face proveClosedDistanceConstraints
+  have ld := b.ld G.impCoprimeFactorialOfLt G.normLeBoundedContinuousFunction G.chain G.logGt_4 G.measureInProof_2 G.faceInProof_5 G.glue a.ql faceInProof_8
+  have faceInProof_20 := b.faceInProof_20 G.integralIdentity G.mu G.one G.logGt_4 G.measureInProof_2
+  have supp := b.supp G.neBotIffMemIff G.faceInProof_19 G.valuationLeCard G.factorialBound G.integralIdentity G.faceInProof_6 G.jac gp chartImpl a.matrixEqFinitePlace factorialInProof_139 isPrimitiveRootIdentity inv ld
+  have faceInProof_15 := b.faceInProof_15 G.neBotIffMemIff chartImpl factorialInProof_139 inv
+  have impSym := b.impSym G.vanishingIdealEqIdeal_2 factorialInProof_139 faceInProof_15
+  have coreIffValuation_2 := b.coreIffValuation_2 G.neBotIffMemIff G.faceInProof_19 G.valuationLeCard G.factorialBound G.integralIdentity G.fin G.faceInProof_6 hk gp faceInProof_20 isPrimitiveRootIdentity faceInProof_17 (b.faceInProof_12 G.neBotIffMemIff G.dom G.containsSpecialLinear_4 gp inj evalIff_9 trans factorialInProof_139 proveClosedDistanceConstraints impSym) (b.isDiscreteValuationRingIdentity G.neBotIffMemIff gp evalIff_9 a.matrixEqFinitePlace ld impSym)
+  have faceInProof_18 := b.faceInProof_18 hk gp evalLePow_2 proveClosedDistanceConstraints coreIffValuation_2 (b.coreIffValuation G.neBotIffMemIff G.vanishingIdealEqIdeal_2 evalIff_9 factorialInProof_139 faceInProof_15) (b.coreLeIdeal G.rat G.dim G.vanishingIdealEqIdeal_2 G.submoduleInProof_140 factorialInProof_139)
+    (b.mulEqIsOfFinOrder G.hh hk G.mulEqPrime G.cone a.proj face faceInProof_8 (b.prodLeSum G.impCoprimeFactorialOfLt factorialInProof_139 faceInProof_8) faceInProof_17)
+  have matrixZMod := b.matrixZMod G.neBotIffMemIff G.dom inj evalLePow_2 factorialInProof_139 proveClosedDistanceConstraints
+  have finj := b.finj G.neBotIffMemIff G.valuationLeCard G.containsSpecialLinear_4 G.fin hk gp face
+  have vert := b.vert gp wEqRepr a.copy a.mat (b.faceInProof_10 G.neBotIffMemIff G.dom G.ht0Impl G.free hk gp factorialInProof_139 face finj)
+  have idealSpanBinaryPolynomial := b.idealSpanBinaryPolynomial G.neBotIffMemIff G.faceInProof_19 G.ht0Impl G.hh hk gp G.cone (a.realInProof_21 G.neBotIffMemIff G.ht0Impl) factorialInProof_139 (b.faceInProof_11 G.neBotIffMemIff G.faceInProof_19 G.faceInProof_2 G.cone trans evalLePow_2 factorialInProof_139 faceInProof_7)
+  have minAnalyticAt := b.minAnalyticAt G.neBotIffMemIff G.valuationLeCard G.containsSpecialLinear_4 hk gp faceInProof_20 matrixZMod idealSpanBinaryPolynomial (b.logHeightBound G.neBotIffMemIff G.dom G.valuationLeCard G.containsSpecialLinear_4 G.zModIdentity_9 hk gp trans evalLePow_2 factorialInProof_139 face faceInProof_20 supp matrixZMod)
+  have sec := b.sec G.neBotIffMemIff G.dom G.idealSpan_3 (a.mvPolynomialEqCoeff_3 G.neBotIffMemIff) (a.colIdentity a.mvPolynomialDistinct_6) evalLePow_2 factorialInProof_139 faceInProof_7 minAnalyticAt
+  have subringMvPolynomial_10 := b.subringMvPolynomial_10 G.neBotIffMemIff G.faceInProof_2 G.rk G.pre G.dim G.vanishingIdealEqIdeal_2 G.cone hk gp a.faceInProof_16 evalLePow_2 factorialInProof_139 (b.cls G.cone factorialInProof_139) (b.elimBound_3 G.neBotIffMemIff G.dom G.cone evalLePow_2 factorialInProof_139)
+    (b.tor G.neBotIffMemIff G.ht0Impl G.hh G.addBound_2 hk G.cone evalLePow_2 face finj) (b.faceInProof_13 G.neBotIffMemIff G.dom hk gp evalLePow_2 factorialInProof_139 face faceInProof_18 matrixZMod vert sec)
+  have pair := b.pair hMap_317 qDvdG b.res
+  exact ⟨a.faceInProof wEqRepr, primeCoprimeIffNotDvd, subringMvPolynomial_10, b.gamma G.neBotIffMemIff G.dom G.onePosLeRfl_2 G.leAddRightGood G.castInProof_11 hk qDvdG evalLePow_2 b.res pair (b.faceInProof_9 G.mod G.cs gp faceInProof_14 qDvdG b.res pair)
+    (b.gamEqZero_6 G.faceInProof_2 hk gp hMap_317 faceInProof_14 qDvdG evalLePow_2 (a.fderivLeNonnegative G.neBotIffMemIff G.dom gp hMap_317 trans G.dim) subringMvPolynomial_10)⟩
+end ErgodicHeights.T

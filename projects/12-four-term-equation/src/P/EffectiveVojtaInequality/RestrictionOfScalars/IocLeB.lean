@@ -1,0 +1,14 @@
+import P.NumberFieldHouses.IdealNormBounds.HTFinsumNonneg
+import P.AbcPolynomialMethod.GeneralPosition.CardIdentityDepHne
+import P.AbcPolynomialMethod.NullSpaceVanishing.ConstantSizeC2
+import P.EffectiveVojtaInequality.RestrictionOfScalars.BlockSize2
+import P.NumberFieldHouses.IdealNormBounds.Arithmetic
+import P.AbcPolynomialMethod.BinaryFormValueBounds.LinearIndependentIdentity
+import P.AbcPolynomialMethod.AbcNullCertificates.Arithmetic2
+
+namespace Arithmetic
+
+theorem iocLeB : AbcStatement.UniformImpl :=
+  abcStatementUniform cardIdentityDepHne ConstantTuple.constantSizeCInProof_3 blockSizeInProof F.arithmeticInProof_48 A.arithmeticInProof_39 modularFormCard.linearIndependentIdentity
+
+end Arithmetic

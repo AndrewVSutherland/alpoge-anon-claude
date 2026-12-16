@@ -1,0 +1,263 @@
+import P.TranscendenceValuations.ProjectiveEndomorphisms.ArithmeticAction
+import P.TranscendenceValuations.ProjectiveEndomorphisms.AddOneMulChooseEqCoeffEqZero
+import P.TranscendenceValuations.MordellLangCurves.AddSubmonoidSquarefreeCondition
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+noncomputable section
+namespace ProjectiveDynamics
+open MvPolynomial hiding funext
+open Matrix
+open Module (finrank)
+variable {K L : Type} [Field K] [Field L] {N e e' k l m : ℕ} {X Y : Set (MvPolynomialCarrier K N)}
+open FunctionFieldHeights (AlgebraicClosureCarrier)
+
+def SubmoduleSystem (f : EncPrimrecCondition K N e) : Set (MvPolynomialCarrier K N) := {x | x ≠ 0 ∧ ∃ (m n : ℕ) (c : K), m < n ∧ f.arithmeticActionImpl^[n] x = c • f.arithmeticActionImpl^[m] x}
+section
+variable {f : EncPrimrecCondition K N e}
+theorem arithmeticActionMemSubmoduleSystem (n : ℕ) : ∀ x ∈ SubmoduleSystem f, (f.isHomogeneousEqMatrix n).arithmeticActionImpl x ∈ SubmoduleSystem f := fun x ⟨a, i, j, c, b, d⟩ =>
+  ⟨EncPrimrecCondition.arithmeticActionNeZero _ a, i, j, c ^ e ^ n, b, by
+    rw [EncPrimrecCondition.arithmeticActionIdentity_35, ← Function.iterate_add_apply, ← Function.iterate_add_apply, add_comm j, add_comm i,
+      Function.iterate_add_apply, Function.iterate_add_apply, d, ← EncPrimrecCondition.arithmeticActionIdentity_35, EncPrimrecCondition.actIdentity, EncPrimrecCondition.arithmeticActionIdentity_35]⟩
+theorem submoduleSystem_29 (n : ℕ) : (f.isHomogeneousEqMatrix n).IdealMvPolynomialBaseDenData (SubmoduleSystem f) (SubmoduleSystem f) := fun x a =>
+  ⟨1, one_ne_zero, by rw [one_smul]; exact arithmeticActionMemSubmoduleSystem n x a⟩
+theorem submoduleSystem_12 : f.IdealMvPolynomialBaseDenData (SubmoduleSystem f) (SubmoduleSystem f) := fun x a => by simpa [EncPrimrecCondition.arithmeticActionIdentity_35] using submoduleSystem_29 1 x a
+theorem submoduleSystemMembership_4 {c : K} (h : c ≠ 0) : ∀ x ∈ SubmoduleSystem f, c • x ∈ SubmoduleSystem f := fun x ⟨a, i, j, t, b, d⟩ =>
+  ⟨smul_ne_zero h a, i, j, c ^ e ^ j * t / c ^ e ^ i, b, by
+    simp only [← EncPrimrecCondition.arithmeticActionIdentity_35] at d ⊢
+    rw [EncPrimrecCondition.actIdentity, EncPrimrecCondition.actIdentity, d, smul_smul, smul_smul, div_mul_cancel₀ _ (pow_ne_zero _ h)]⟩
+theorem submoduleSystemIdentity_53 (u : GL (Fin (N + 1)) K) : SubmoduleSystem (f.conj u u) = (u.1 *ᵥ ·) '' SubmoduleSystem f := by
+  have i := mulVec_injective_iff_isUnit.2 u.isUnit
+  ext y
+  obtain ⟨x, rfl⟩ := mulVec_surjective_iff_isUnit.2 u.isUnit y
+  have s := fun n => Function.Semiconj.iterate_right (f := u.1.mulVec) (fun x => (f.conjEqMatrix u u x).symm) n x
+  refine Iff.trans ?_ i.mem_set_image.symm
+  simp only [SubmoduleSystem, Set.mem_setOf_eq, ← s, ← mulVec_smul, i.eq_iff, i.ne_iff' (mulVec_zero _)]
+theorem subalgebraMvPolynomial.natDegreeNeEval {p : MvPolynomialCarrier K N → Prop} (h : subalgebraMvPolynomial k X p) (u : GL (Fin (N + 1)) K) :
+    subalgebraMvPolynomial k ((u.1 *ᵥ ·) '' X) fun y => ∃ x ∈ X, p x ∧ u.1 *ᵥ x = y := by
+  obtain ⟨G, m, n, a, b, c⟩ := h
+  refine ⟨_, _, (EncPrimrecCondition.natDegreeNeEval u⁻¹).bindNeZero one_pos n, a.aeval _ (EncPrimrecCondition.natDegreeNeEval u⁻¹).hom, by omega, ?_⟩
+  rintro _ ⟨x, y, rfl⟩ z
+  rw [EncPrimrecCondition.evalIdentity_56, EncPrimrecCondition.arithmeticActionIdentity_33, mulVec_mulVec, u.inv_mul, one_mulVec] at z
+  exact ⟨x, y, c x y z, rfl⟩
+theorem bindIdentity_2 (h : f.IdealMvPolynomialBaseDenData X X) (e0 : 0 < e) (s s' : K →+* L) {γ : Fin (N + 1) → ModelEmbZetaZetaData L N} (a : ∀ i, (γ i).IsHomogeneous m)
+    (o : subalgebraMvPolynomial k X fun x => ∃ a : L, a ≠ 0 ∧ ∀ i, eval (s ∘ x) (γ i) = a * s' (x i))
+    (g : GeneralPositionImpl (2 * (e * m) + (k + e * k)) X) (i j) : bind₁ (fun l => map s (f.F l)) (γ i) * bind₁ γ (map s' (f.F j)) =
+      bind₁ (fun l => map s (f.F l)) (γ j) * bind₁ γ (map s' (f.F i)) := by
+  have b := fun i j => ((a i).aeval _ (f.map s).hom).mul (((f.map s').hom j).aeval _ a)
+  refine sub_eq_zero.1 (gEqZero.1 ((evalEqMonomial s).2 (g.aevalIdentity_24 (o.depGt (h.pull e0 o)))) _ _ ((b i j).sub (b j i))
+    (by rw [mul_comm m, two_mul]) ?_)
+  rintro _ ⟨x, ⟨-, ⟨t, -, u⟩, c, c0, -, t', -, u'⟩, rfl⟩
+  have v : ∀ i, s c ^ m * eval (s ∘ x) (bind₁ (fun l => map s (f.F l)) (γ i)) = t' * (s' c * s' (f.arithmeticActionImpl x i)) := fun i => by
+    rw [← map_mul, ← smul_eq_mul c, ← Pi.smul_apply, ← u', evalIdentity_8, ← mvPolynomialIdentity_13 (a i)]
+    congr 2
+    exact funext fun l => (congrArg (s c * ·) (evalEqAeval _ _ _)).trans (map_mul s _ _).symm
+  have w : ∀ i, eval (s ∘ x) (bind₁ γ (map s' (f.F i))) = t ^ e * s' (f.arithmeticActionImpl x i) := fun i => by
+    rw [evalIdentity_8, show (fun i => eval (s ∘ x) (γ i)) = t • s' ∘ x from funext u, mvPolynomialIdentity_13 ((f.hom i).map s'), evalEqAeval]
+    rfl
+  refine (mul_eq_zero.1 ?_).resolve_left (pow_ne_zero m ((map_ne_zero s).2 c0))
+  rw [map_sub, map_mul, map_mul, mul_sub, ← mul_assoc, ← mul_assoc, v, v, w, w]
+  ring
+theorem Frame.totalDegreeEqAeval {ι : Type} {u : GL (Fin (N + 1)) K} (h : Frame ((u.1 *ᵥ ·) '' X)) (s s' : ι → K →+* L)
+    (A : ι → GL (Fin (N + 1)) L) (a : ∀ p, ∀ x ∈ X, ∃ c : L, (A p).1 *ᵥ (s p ∘ x) = c • s' p ∘ x) {x} (b : x ∈ X)
+    (x0 : x ≠ 0) : ∃ (c : K) (y : MvPolynomialCarrier K N), c ≠ 0 ∧ u.1 *ᵥ x = c • y ∧ ∀ i p, s p (y i) = s' p (y i) := by
+  obtain ⟨i, hi⟩ := Function.ne_iff.1 (EncPrimrecCondition.arithmeticActionIdentity_33 u x ▸ (EncPrimrecCondition.natDegreeNeEval u).arithmeticActionNeZero x0)
+  replace hi : (u.1 *ᵥ x) i ≠ 0 := hi
+  refine ⟨_, _, hi, (smul_inv_smul₀ hi _).symm, fun j p => ?_⟩
+  have m : ∀ (s : K →+* L) x, s ∘ (u.1 *ᵥ x) = (u.map s).1 *ᵥ (s ∘ x) := fun s x => funext (s.map_mulVec _ x)
+  have k : ∀ y ∈ (u.1 *ᵥ ·) '' X, ∃ c : L, (u.map (s' p) * A p * (u.map (s p))⁻¹).1 *ᵥ (s p ∘ y) = c • s' p ∘ y := by
+    rintro _ ⟨x, y, rfl⟩
+    refine (a p x y).imp fun c w => ?_
+    rw [m, m, mulVec_mulVec, ← Units.val_mul, inv_mul_cancel_right, Units.val_mul, ← mulVec_mulVec, w, mulVec_smul]
+  obtain ⟨t, ht⟩ := h.matrixInProof_189 _ _ k
+  obtain ⟨c, w⟩ := k _ ⟨x, b, rfl⟩
+  have t0 : t ≠ 0 := fun z => Units.ne_zero _ (ht.trans (by rw [z, zero_smul]))
+  rw [ht, smul_mulVec, one_mulVec] at w
+  replace w : ∀ i, t * s p ((u.1 *ᵥ x) i) = c * s' p ((u.1 *ᵥ x) i) := congrFun w
+  rw [Pi.smul_apply, smul_eq_mul, ← div_eq_inv_mul, map_div₀, map_div₀, ← mul_div_mul_left _ _ t0, w, w,
+    mul_div_mul_left _ _ (left_ne_zero_of_mul (w i ▸ mul_ne_zero t0 ((map_ne_zero _).2 hi)))]
+variable [NumberField K]
+theorem submoduleSystem_28 (e2 : 2 ≤ e) {C : ℝ} (h : ∀ z, z ≠ 0 → e * ht z ≤ ht (f.arithmeticActionImpl z) + C) : SubmoduleCondition C (SubmoduleSystem f) := by
+  rintro x ⟨a, i, j, c, b, d⟩
+  refine ⟨a, not_lt.1 fun n => ?_⟩
+  have z : ∀ n, f.arithmeticActionImpl^[n] x ≠ 0 := fun n => EncPrimrecCondition.arithmeticActionIdentity_35 f n x ▸ EncPrimrecCondition.arithmeticActionNeZero _ a
+  have s : ∀ n, C < ht (f.arithmeticActionImpl^[n] x) → ht (f.arithmeticActionImpl^[n] x) < ht (f.arithmeticActionImpl^[n + 1] x) := fun n w => by
+    rw [Function.iterate_succ_apply']
+    linarith [h _ (z n), mul_le_mul_of_nonneg_right (show (2 : ℝ) ≤ e by exact_mod_cast e2)
+      (show 0 ≤ ht (f.arithmeticActionImpl^[n] x) from valueNonneg_7 _)]
+  refine (strictMono_nat_of_lt_succ (fun k => s k (k.rec n fun k w => w.trans (s k w))) b).ne' ?_
+  exact (congrArg ht d).trans (logHeightSmulEqLogHeightLogHeightEq _ fun w => z j (by rw [d, w, zero_smul]))
+theorem lowEqZero_2 (e2 : 2 ≤ e) : ∃ U : ℕ, SubmoduleCondition U (SubmoduleSystem f) := by
+  obtain ⟨C, h⟩ := FunctionFieldHeights.logHeightLeC f.F e f.hom f.wEqZero
+  obtain ⟨U, hU⟩ := exists_nat_ge (C / finrank ℚ K)
+  refine ⟨U, submoduleSystem_28 e2 fun z _ => le_trans ?_ (add_le_add_right hU _)⟩
+  rw [ht, ht, ← mul_div_assoc, ← add_div]
+  exact div_le_div_of_nonneg_right (neg_le_sub_iff_le_add.1 (abs_le.1 (h z)).1) (finrankStrictBound_2 K).le
+theorem restrictImpl_2 (e2 : 2 ≤ e) {V : ℝ} (o : subalgebraMvPolynomial k (SubmoduleSystem f) fun x => ht x ≤ V)
+    (g : GeneralPositionImpl (2 * (ProjectiveDynamics.X.submoduleInProof_8 N e + e) + (k + e * k)) (SubmoduleSystem f)) : SubmoduleCondition (coeffEqSupport N (ProjectiveDynamics.X.submoduleInProof_8 N e + e) * (V + 1)) (SubmoduleSystem f) :=
+  submoduleSystem_28 e2 fun _ => mulLeArithmeticAction (Y := {x ∈ SubmoduleSystem f | ht x ≤ V}) (fun i => by
+      obtain ⟨A, -, w⟩ := ProjectiveDynamics.X.matrixInProof_125 f (by omega) (Nat.le_add_right _ _) (isHomogeneous_X_pow i _)
+      exact Ideal.mem_span_range_iff_exists_fun.2 ⟨A, w.symm⟩)
+    (fun _ a => a.2.2) (g.aevalIdentity_24 (o.depGt (submoduleSystem_12.pull (by omega) o))) (fun _ a => ⟨a.1.1, a.2.1⟩) fun _ a => ⟨a.1.1, a.2⟩
+end
+
+theorem archDesc : CardConditionCondition_7 := by
+  intro arch ⟨L, k, c, desc⟩ lin factorialBound δ derivationInProof_10
+  obtain ⟨isAdicCompleteIdeal_2, arch⟩ := arch 2 one_le_two
+  obtain ⟨algebraMapInProof, κ, lin⟩ := lin δ derivationInProof_10
+  obtain ⟨C, hC⟩ : ∃ C, C = coeffEqSupport 2 (ProjectiveDynamics.X.submoduleInProof_8 2 δ + δ) := ⟨_, rfl⟩
+  obtain ⟨t, factorialBound⟩ := factorialBound (650 * (C + 1))⁻¹ (by positivity)
+  obtain ⟨b, factorialBound⟩ := factorialBound (δ ^ t) (Nat.lt_pow_self derivationInProof_10).le
+  obtain ⟨w, hw⟩ : ∃ w, w = c + b + b * c + 2 * C + 4 + isAdicCompleteIdeal_2 + algebraMapInProof + κ + 2 * δ ^ t + 2 * (ProjectiveDynamics.X.submoduleInProof_8 2 δ + δ) := ⟨_, rfl⟩
+  obtain ⟨E, hE⟩ : ∃ E, E = k + 4 + (1 + (k + 2) * isAdicCompleteIdeal_2) := ⟨_, rfl⟩
+  refine ⟨(δ * w) ^ E, w * E, fun K _ _ f₀ => ?_⟩
+  classical
+  suffices ¬ GeneralPositionImpl ((δ * w) ^ E * finrank ℚ K ^ (w * E)) (SubmoduleSystem f₀.xIdentity_2) from
+    let ⟨G, m, a, b, c, d⟩ := not_not.1 this
+    ⟨G, m, a, b, c, fun x y z => by_contra (d x ⟨y, z⟩)⟩
+  intro g
+  have ex : ∃ (U : ℕ) (u : GL (Fin 3) K), SubmoduleCondition U ((u.1 *ᵥ ·) '' SubmoduleSystem f₀.xIdentity_2) :=
+    (lowEqZero_2 derivationInProof_10).imp fun U h => ⟨1, submoduleSystemIdentity_53 (f := f₀.xIdentity_2) 1 ▸ h⟩
+  obtain ⟨u₀, lo⟩ := Nat.find_spec ex
+  have aevalEqZero : ∀ (u v : GL (Fin 3) K) (V : ℕ), SubmoduleCondition V ((v.1 *ᵥ ·) '' ((u.1 *ᵥ ·) '' ((u₀.1 *ᵥ ·) '' SubmoduleSystem f₀.xIdentity_2))) →
+      Nat.find ex ≤ V := fun u v V h => Nat.find_min' ex ⟨v * (u * u₀), by
+    simpa only [Set.image_image, mulVec_mulVec, Units.val_mul] using h⟩
+  replace g := g.natDegreeNeEval u₀
+  generalize Nat.find ex = U at lo aevalEqZero
+  rw [← submoduleSystemIdentity_53] at lo aevalEqZero g
+  generalize f₀.xIdentity_2.conj u₀ u₀ = f at lo aevalEqZero g
+  have d1 : 1 ≤ finrank ℚ K := Module.finrank_pos
+  obtain ⟨a, a1, a2⟩ : ∃ a, w * finrank ℚ K ^ w ≤ δ ^ a ∧ δ ^ a ≤ δ * (w * finrank ℚ K ^ w) :=
+    ⟨_, (Nat.lt_pow_succ_log_self derivationInProof_10 _).le, (pow_succ' _ _).trans_le
+      (Nat.mul_le_mul_left _ (Nat.pow_log_le_self _ (by rw [hw]; positivity)))⟩
+  have le : ∀ x y, x ≤ w → y ≤ w → x * finrank ℚ K ^ y ≤ δ ^ a := fun x y p q =>
+    (Nat.mul_le_mul p (Nat.pow_le_pow_right d1 q)).trans a1
+  have analyticAtMatrix : w ≤ δ ^ a := by simpa using le w 0 le_rfl w.zero_le
+  have F : ∃ F : EncPrimrecCondition K 2 (δ ^ a), F.IdealMvPolynomialBaseDenData (SubmoduleSystem f) (SubmoduleSystem f) := ⟨_, submoduleSystem_29 a⟩
+  have F' : ∃ F : EncPrimrecCondition K 2 ((δ ^ a) ^ (k + 2)), F.IdealMvPolynomialBaseDenData (SubmoduleSystem f) (SubmoduleSystem f) := pow_mul δ a _ ▸ ⟨_, submoduleSystem_29 _⟩
+  generalize δ ^ a = W at *
+  obtain ⟨F, hF⟩ := F
+  have uniformPointsIffValuationSubring : 1 ≤ W := by omega
+  replace g : ∀ n, n ≤ W ^ E → GeneralPositionImpl n (SubmoduleSystem f) := fun n h => g.mono (h.trans ((Nat.pow_le_pow_left a2 E).trans_eq
+    (by rw [← mul_assoc, mul_pow, pow_mul]))) subset_rfl
+  have up : ∀ x i, x ≤ W → x * W ^ i ≤ W ^ (i + 1) := fun x i h => (Nat.mul_le_mul_right _ h).trans_eq (pow_succ' _ _).symm
+  rcases le_total U (W ^ (k + 1)) with hU | hU
+  · obtain ⟨F', hF'⟩ := F'
+    have lo' : SubmoduleCondition (W ^ (k + 1) : ℕ) (SubmoduleSystem f) := fun x y => ⟨(lo x y).1, (lo x y).2.trans (Nat.cast_le.2 hU)⟩
+    refine arch K _ F' _ _ _ (Nat.one_le_cast.2 (Nat.one_le_pow _ _ uniformPointsIffValuationSubring)) ?_ hF' lo' lo' (g _ ?_)
+    · exact_mod_cast up _ _ (by simpa using le isAdicCompleteIdeal_2 1 (by omega) (by omega))
+    · rw [← pow_mul]
+      exact (up _ _ (by omega)).trans (Nat.pow_le_pow_right uniformPointsIffValuationSubring (by omega))
+  have p0 : W ≤ W ^ (k + 1) := Nat.le_self_pow k.succ_ne_zero W
+  have p1 := up 4 k (by omega)
+  have p2 := up 4 (k + 1) (by omega)
+  have p3Impl := up 4 (k + 1 + 1) (by omega)
+  have primrecGtPair := (up 4 (k + 1 + 1 + 1) (by omega)).trans (Nat.pow_le_pow_right uniformPointsIffValuationSubring (show _ ≤ E by omega))
+  obtain ⟨intermediateFieldInProof, t1, t2⟩ := desc K W U _ (fun _ => F) (fun _ => SubmoduleSystem f) (le c c (by omega) (by omega))
+    (by exact_mod_cast (show W ^ k ≤ U by omega)) (fun _ _ => ⟨le_rfl, Nat.le_self_pow two_ne_zero W, hF⟩) fun _ _ => lo
+  replace lin := (lin K ⟨f.F, f.hom, f.wEqZero⟩).resolve_left (not_not.2 (g _ ((le algebraMapInProof κ (by omega) (by omega)).trans
+    (by omega))))
+  have : ∀ p : {p : (K →+* AlgebraicClosureCarrier) × (K →+* AlgebraicClosureCarrier) // intermediateFieldInProof p.1 p.2}, ∃ A : GL (Fin 3) AlgebraicClosureCarrier,
+      subalgebraMvPolynomial (W ^ k) (SubmoduleSystem f) fun x => ∃ c : AlgebraicClosureCarrier, A.1 *ᵥ (p.1.1 ∘ x) = c • p.1.2 ∘ x := fun p => by
+    obtain ⟨γ, r, o⟩ := t2 _ _ p.2
+    obtain ⟨A, h, e⟩ := lin _ _ _ γ r (by
+      obtain ⟨m, -, -, -, m1, prodEqMul, -⟩ := r
+      have := up δ k (by omega)
+      have := Nat.mul_le_mul_left δ m1
+      exact bindIdentity_2 submoduleSystem_12 (by omega) _ _ prodEqMul o (g _ (by omega)))
+    refine ⟨A, o.mono le_rfl subset_rfl fun x y ⟨r, tendstoGtAtTop, z⟩ => ?_⟩
+    replace z : ∀ i, eval (p.1.1 ∘ x) h * (A.1 *ᵥ (p.1.1 ∘ x)) i = r * p.1.2 (x i) := fun i => by
+      rw [← z, e, map_mul, ← EncPrimrecCondition.arithmeticActionIdentity_33]; rfl
+    obtain ⟨i, hi⟩ := Function.ne_iff.1 y.1
+    exact ⟨_ * r, funext fun j => ((eq_inv_mul_iff_mul_eq₀ (left_ne_zero_of_mul (z i ▸ mul_ne_zero tendstoGtAtTop
+      ((map_ne_zero _).2 hi)))).2 (z j)).trans (mul_assoc _ _ _).symm⟩
+  choose A hA using this
+  have oneMemPow := (subalgebraMvPolynomial.all Finset.univ fun p _ => hA p).mono (up _ k ((Fintype.card_subtype_le _).trans (by
+    simpa [sq, NumberField.Embeddings.card] using le 1 2 (by omega) (by omega)))) subset_rfl fun x _ h p => h p (Finset.mem_univ p)
+  obtain ⟨u, fr⟩ := existsFrame ((g _ (by omega)).aevalIdentity_24 oneMemPow)
+  let K₁ : IntermediateField ℚ K := (⨅ p : {p : (K →+* AlgebraicClosureCarrier) × (K →+* AlgebraicClosureCarrier) // intermediateFieldInProof p.1 p.2},
+    p.1.1.eqLocusField p.1.2).toIntermediateField fun q => Subfield.mem_iInf.2 fun p => by
+      simp [RingHom.mem_eqLocusField]
+  replace t1 := t1 K₁ fun σ σ' h x y => Subfield.mem_iInf.1 y ⟨(σ, σ'), h⟩
+  have powBoundInProof : subalgebraMvPolynomial (W ^ (k + 1)) (SubmoduleSystem (f.conj u u)) fun x => ∃ (c : K) (y : MvPolynomialCarrier K₁ 2), c ≠ 0 ∧ x = c • algebraMap K₁ K ∘ y :=
+    (oneMemPow.natDegreeNeEval u).mono le_rfl (submoduleSystemIdentity_53 u).le (by
+      rintro _ - ⟨x, y, z, rfl⟩
+      obtain ⟨c, v, c0, e, h⟩ := fr.totalDegreeEqAeval _ _ A (fun p x h => h.2 p) ⟨y, z⟩ y.1
+      exact ⟨c, fun i => ⟨v i, Subfield.mem_iInf.2 (h i)⟩, c0, e⟩)
+  have U1Impl : (2 * C + 4 : ℝ) ≤ U := by exact_mod_cast (show 2 * C + 4 ≤ U by omega)
+  have C0 := C.cast_nonneg (α := ℝ)
+  have lo' : SubmoduleCondition (325 * U) (SubmoduleSystem (f.conj u u)) := fun x y => ⟨y.1, by
+    obtain ⟨x, z, rfl⟩ := (submoduleSystemIdentity_53 u).le y
+    have := powBoundInProof_757 fr (fun x y => lo x y.1) x
+    norm_num at this
+    linarith [(lo x z).2]⟩
+  replace g := fun n h => (g n h).natDegreeNeEval u
+  replace aevalEqZero := aevalEqZero u
+  rw [← submoduleSystemIdentity_53] at g aevalEqZero
+  generalize f.conj u u = f' at *
+  generalize algebraMap K₁ K = ι at powBoundInProof
+  have ddImpl : finrank ℚ K₁ ≤ finrank ℚ K := LinearMap.finrank_le_finrank_of_injective (f := K₁.val.toLinearMap)
+    K₁.val.injective
+  have s1 := up (δ ^ t) (k + 1) (by omega)
+  obtain ⟨Φ, r, tendstoGtAtTop, hΦ⟩ := (f'.isHomogeneousEqMatrix t).sizeBound ι (X := {y | ∃ (c : K) (z : MvPolynomialCarrier K₁ 2), (f'.isHomogeneousEqMatrix t).arithmeticActionImpl (ι ∘ y) = c • ι ∘ z})
+    ((evalEqMonomial ι).1 (((g _ (by omega)).aevalIdentity_24 (powBoundInProof.depGt ((submoduleSystem_29 t).pull (by positivity) powBoundInProof))).smul (by
+      rintro _ ⟨-, ⟨c, y, c0, rfl⟩, c', c1, -, c'', z, -, e⟩
+      rw [EncPrimrecCondition.actIdentity, smul_smul, ← eq_inv_smul_iff₀ (mul_ne_zero c1 (pow_ne_zero _ c0)), smul_smul] at e
+      exact ⟨c⁻¹, inv_ne_zero c0, y, ⟨_, z, e⟩, (inv_smul_smul₀ c0 _).symm⟩))) fun _ h => h
+  have lo₁ : SubmoduleCondition (325 * U) {y | ι ∘ y ∈ SubmoduleSystem f'} := fun y h =>
+    ⟨fun z => h.1 (by rw [z]; exact funext fun _ => map_zero ι), (divEqDivIffNeEq ι y).symm.trans_le (lo' _ h).2⟩
+  obtain ⟨v, G, m, n, g1, g2, continuousLinearMapInProof⟩ := factorialBound K₁ Φ _ _ _ (by
+      have submoduleInProof_24 : (0 : ℝ) < W := by exact_mod_cast uniformPointsIffValuationSubring
+      have q1Impl : (b * finrank ℚ K₁ ^ b : ℝ) ≤ b * finrank ℚ K ^ b := by gcongr
+      have q2Impl : (b * finrank ℚ K ^ b : ℝ) ≤ U := by exact_mod_cast (le b b (by omega) (by omega)).trans (p0.trans hU)
+      have q3Impl : (b * finrank ℚ K ^ b * (c * finrank ℚ K ^ c) : ℝ) ≤ W := by
+        rw [mul_mul_mul_comm, ← pow_add]; exact_mod_cast le (b * c) (b + c) (by omega) (by omega)
+      have q4Impl : (W * W ^ k : ℝ) ≤ U := by rw [← pow_succ']; exact_mod_cast hU
+      refine (mul_le_mul_of_nonneg_left (add_le_add_right t1 1) (by positivity)).trans
+        ((mul_le_mul_of_nonneg_right q1Impl (by positivity)).trans ?_)
+      rw [mul_add, ← mul_assoc]
+      linarith [mul_le_mul_of_nonneg_right q3Impl (show (0 : ℝ) ≤ U / W + W ^ k by positivity), mul_div_cancel₀ (U : ℝ) submoduleInProof_24.ne'])
+    (fun y h => ⟨1, one_ne_zero, by
+      change ι ∘ _ ∈ SubmoduleSystem f'
+      convert submoduleSystemMembership_4 tendstoGtAtTop _ (arithmeticActionMemSubmoduleSystem t _ h) using 1
+      rw [one_smul]
+      exact funext fun i => (evalEqAeval _ _ _).symm.trans (by rw [hΦ, map_mul, eval_C]; rfl)⟩) lo₁ lo₁
+  have oneBound : subalgebraMvPolynomial (W ^ (k + 1 + 1)) (SubmoduleSystem (f'.conj (v.map ι) (v.map ι))) fun x => ht x ≤ (650 * (C + 1 : ℝ))⁻¹ * (325 * U) :=
+    ((powBoundInProof.depGt (q := fun x => eval x (map ι G) ≠ 0) ⟨_, m, (map_ne_zero_iff _ (map_injective ι ι.injective)).2 n,
+      g1.map ι, g2, fun _ _ => id⟩).natDegreeNeEval (v.map ι)).mono (by omega) (submoduleSystemIdentity_53 _).le (by
+      rintro _ - ⟨_, h, ⟨⟨c, y, c0, rfl⟩, z⟩, rfl⟩
+      rw [mvPolynomialIdentity_13 (g1.map ι), evalEqAeval] at z
+      rw [mulVec_smul, logIdentity_2, logHeightSmulEqLogHeightLogHeightEq _ c0, ← show ι ∘ (v.1 *ᵥ y) = (v.map ι).1 *ᵥ (ι ∘ y) from
+        funext (ι.map_mulVec _ y), divEqDivIffNeEq]
+      exact continuousLinearMapInProof y (inv_smul_smul₀ c0 (ι ∘ y) ▸ submoduleSystemMembership_4 (inv_ne_zero c0) _ h :) ((map_ne_zero ι).1 (right_ne_zero_of_mul z)))
+  have s2 := up δ (k + 1 + 1) (by omega)
+  have := restrictImpl_2 derivationInProof_10 oneBound (submoduleSystemIdentity_53 (f := f') (v.map ι) ▸ (g _ (by omega)).natDegreeNeEval _)
+  rw [submoduleSystemIdentity_53, ← hC] at this
+  have := aevalEqZero _ (U - 1) fun x y => ⟨(this x y).1, (this x y).2.trans (by
+    have : C * ((650 * (C + 1 : ℝ))⁻¹ * (325 * U)) ≤ U / 2 := by
+      rw [mul_left_comm, inv_mul_le_iff₀ (by positivity)]
+      linarith
+    rw [Nat.cast_pred (by omega)]
+    linarith)⟩
+  omega
+
+theorem lamNotLt : BindCondition_2 := by
+  intro optionEquivLeftEqPolynomial ch sl δ derivationInProof_10
+  obtain ⟨c₁, κ, optionEquivLeftEqPolynomial⟩ := optionEquivLeftEqPolynomial δ derivationInProof_10
+  obtain ⟨q, c₂, ch⟩ := ch δ derivationInProof_10
+  obtain ⟨lam, c₃, l1, sl⟩ := sl q
+  refine ⟨c₂ * (c₁ + c₃ + 1) ^ c₂, (κ + c₃) * c₂, fun K _ _ f S h => not_lt.1 fun n => ?_⟩
+  have d1 : 1 ≤ finrank ℚ K := Module.finrank_pos
+  obtain ⟨G, m, a, b, c, d⟩ := optionEquivLeftEqPolynomial K f
+  obtain ⟨H₀, hH⟩ := ch K f _ (c₃ * finrank ℚ K ^ c₃) S (not_not.2 ⟨G, m, a, b, c, fun x y z => z (d x y.1 y.2)⟩) h
+    (lt_of_le_of_lt (by
+      rw [mul_assoc, pow_mul, ← mul_pow, add_mul, add_mul, one_mul]
+      gcongr
+      exacts [Nat.le_add_right _ _, Nat.le_add_left _ _, Nat.one_le_pow _ _ d1]) n)
+  obtain ⟨T, hT⟩ := pow_unbounded_of_one_lt (c₃ * (finrank ℚ K : ℝ) ^ c₃ * max H₀ 1) l1
+  obtain ⟨C, hC⟩ := hH T
+  obtain ⟨H, -, h1, h2, -⟩ := sl K T C _ (le_max_right H₀ 1) fun ν a x y =>
+    ⟨(hC ν a x y).1, (hC ν a x y).2.trans (le_max_left _ _)⟩
+  exact (h2.trans_lt hT).not_ge (le_mul_of_one_le_left (by positivity) h1)
+
+end ProjectiveDynamics

@@ -1,0 +1,4 @@
+import P.EllipticGaloisImages.LargeImageFrames.SerreUniformity
+import P.EllipticGaloisImages.LargeImageFrames.Arithmetic
+
+theorem serreUniformityQuestionSerreUniformity : SerreUniformity := Arithmetic.SubTranscendentalCondition.GroundNumberFieldCondition_7.logInProof_103

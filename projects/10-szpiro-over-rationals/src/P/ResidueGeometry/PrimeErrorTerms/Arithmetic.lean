@@ -1,0 +1,35 @@
+import P.ResidueGeometry.PrimeErrorTerms.AuxiliaryConstantPowerSeries
+import P.ResidueGeometry.UnipotentAveraging.HlSetoid
+import P.ResidueGeometry.PrimeErrorTerms.UnfoldLtOfLtOfLe
+import P.AbcPolynomialMethod.AllDegreesAbcConstants.CardCondition
+import P.ResidueGeometry.PrimeErrorTerms.LogPowBound
+import P.ResidueGeometry.PrimeErrorTerms.UnfoldSubmodule
+import P.ResidueGeometry.PrimeErrorTerms.LogTpos
+import P.ResidueGeometry.PrimeErrorTerms.CastNonnegLog
+import P.ResidueGeometry.PrimeErrorTerms.HzErr
+import P.ResidueGeometry.PrimeErrorTerms.FilterPrimes
+import P.ResidueGeometry.PrimeErrorTerms.PowBoundCastNonneg
+import P.ResidueGeometry.PrimeErrorTerms.LeTransLtOfLtOfLe
+import P.ResidueGeometry.PrimeErrorTerms.LogCastNonneg
+import P.ResidueGeometry.PrimeErrorTerms.PowBoundLog
+
+noncomputable section
+namespace Arithmetic.E
+open ArithmeticProofFramework
+
+theorem arithmeticInProof_278 : LogResLogCondition :=
+  fun d _ h _ _ _ _ _ _ _ h₀ aevalEqZero hMBound_15 hMBound_14 maxInProof_6 hb hc hT hs => Arithmetic.AbsoluteValueCastCondition.resLogGt d h h₀ aevalEqZero hMBound_15 hMBound_14 maxInProof_6 hb hc hT hs
+
+theorem arithmeticInProof_368 : SubmoduleMaxCondition :=
+  maxLeTrans_2 PairMemDomUpperData.logCastNonneg arithmeticInProof_278 PairMemDomUpperData.unfoldLtOfLtOfLe_2
+
+theorem leTransArithmetic_2 : AuxiliaryConstantPowerSeries :=
+  leTransInProof_6 arithmeticInProof_368 PairMemDomUpperData.unfoldSubmodule_2
+
+theorem arithmeticInProof_83 : MaxConditionCardConditionCondition :=
+  analyticAtInProof_42 PairMemDomUpperData.maxCondition_3 PairMemDomUpperData.maxCondition_6 PairMemDomUpperData.maxCondition PairMemDomUpperData.absPowMulComm PairMemDomUpperData.cardCondition_27 PairMemDomUpperData.cardCondition_32 PairMemDomUpperData.cardCondition_30
+    PairMemDomUpperData.primesCondition_2 PairMemDomUpperData.hBHq PairMemDomUpperData.primesCard PairMemDomUpperData.cardTransLt PairMemDomUpperData.arithmeticInProof_110 PairMemDomUpperData.filterLeDivIff PairMemDomUpperData.filterPrimes_3
+    PairMemDomUpperData.logCastNonneg arithmeticInProof_278 PairMemDomUpperData.unfoldLtOfLtOfLe_2 PairMemDomUpperData.castNonnegLog PairMemDomUpperData.hzCastNonneg PairMemDomUpperData.partsDep
+    PairMemDomUpperData.filterInProof.leTransOneLePow PairMemDomUpperData.logTpos PairMemDomUpperData.filterInProof.leTransLtOfLtOfLe PairMemDomUpperData.hzErr PairMemDomUpperData.logPowBound PairMemDomUpperData.powBoundLog PairMemDomUpperData.powBoundCastNonneg
+
+end Arithmetic.E

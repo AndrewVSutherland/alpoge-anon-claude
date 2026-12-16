@@ -1,0 +1,239 @@
+import P.EffectiveVojtaInequality.FunctionFieldDerivations.GateEtale
+import P.EffectiveVojtaInequality.SizeCalculusRules.HGGPowLePowRight
+import P.EffectiveVojtaInequality.ModelProximityRelations.ClearHgood
+import P.EffectiveVojtaInequality.ModelProximityRelations.MvPolynomial2
+import P.EffectiveVojtaInequality.ModelProximityRelations.ScaleDenominator
+import P.EffectiveVojtaInequality.WittTaylorExpansion.LiftCondition2
+import P.EffectiveVojtaInequality.ModelProximityRelations.BlockSizeAddLeAdd
+import P.EffectiveFunctionFields.DivisorialForms.BoundedDegree
+import P.EffectiveVojtaInequality.SizedFunctionFields.AlgOfSizePowBound
+import P.EffectiveVojtaInequality.ModelProximityRelations.HcalcCard
+import P.EffectiveVojtaInequality.ModelProximityRelations.RangeInclusionRange
+import P.EffectiveVojtaInequality.ModelProximityRelations.ValuationIdentity2
+import P.EffectiveVojtaInequality.ModelProximityRelations.TaylorElim
+import P.EffectiveVojtaInequality.ModelProximityRelations.LiftCondition
+import P.EffectiveVojtaInequality.ModelProximityRelations.WittVectorEval
+import P.EffectiveVojtaInequality.ModelProximityRelations.LiftCondition5
+import P.EffectiveVojtaInequality.WittTaylorExpansion.EtaleLamElim2
+import P.EffectiveVojtaInequality.SizedFunctionFields.LiftCondition6
+import P.EffectiveVojtaInequality.SizedFunctionFields.LiftCondition2
+import P.EffectiveVojtaInequality.SizeCalculusRules.ArithmeticBoundedDegree
+import P.EffectiveVojtaInequality.ModelProximityRelations.LiftCondition2
+import P.EffectiveVojtaInequality.SizeCalculusRules.HGGHc
+import P.EffectiveVojtaInequality.ModelProximityRelations.AevalEqRange
+import P.EffectiveVojtaInequality.ModelProximityRelations.LiftCondition7
+import P.EffectiveVojtaInequality.SizeCalculusRules.LinearIndependentIff
+import P.EffectiveVojtaInequality.SizeCalculusRules.LiftCondition2
+import P.EffectiveVojtaInequality.SizeCalculusRules.ElimHchain
+import P.EffectiveVojtaInequality.SizedFunctionFields.LiftCondition4
+import P.EffectiveVojtaInequality.DegreeOneTransfer.SumBoundPowBound
+import P.EffectiveVojtaInequality.SizedFunctionFields.AevalIff
+import P.EffectiveVojtaInequality.SizeCalculusRules.HcardCardPosIff
+import P.EffectiveVojtaInequality.SizedFunctionFields.LiftCondition7
+import P.EffectiveVojtaInequality.DegreeOneCharPStep.LiftCondition
+import P.EffectiveVojtaInequality.SizedFunctionFields.HGGHcard
+import P.EffectiveVojtaInequality.SizedFunctionFields.IndepCardLeOfInjective
+import P.EffectiveVojtaInequality.WittTaylorExpansion.LiftCondition3
+import P.EffectiveVojtaInequality.ModelProximityRelations.LiftCondition12
+import P.EffectiveVojtaInequality.ModelProximityRelations.LiftCondition9
+import P.EffectiveVojtaInequality.SizedFunctionFields.LiftCondition8
+import P.EffectiveVojtaInequality.ModelProximityRelations.LiftCondition4
+import P.EffectiveVojtaInequality.SizedFunctionFields.HGGBGt
+import P.EffectiveVojtaInequality.ModelProximityRelations.BlockSizeComputable
+import P.EffectiveVojtaInequality.ModelProximityRelations.SystemHomogeneous
+import P.EffectiveVojtaInequality.SizedFunctionFields.RingHomKer
+import P.EffectiveVojtaInequality.ModelProximityRelations.HGGLead
+import P.EffectiveVojtaInequality.ModelProximityRelations.LiftCondition11
+import P.EffectiveVojtaInequality.ModelProximityRelations.LiftCondition8
+import P.EffectiveVojtaInequality.SizeCalculusRules.HGGHspan2
+import P.EffectiveVojtaInequality.HeightBounds.LiftCondition2
+import P.EffectiveVojtaInequality.ModelProximityRelations.ComputableConst
+import P.EffectiveVojtaInequality.DegreeOneTransfer.IndepPowBound
+import P.EffectiveVojtaInequality.ModelProximityRelations.Arithmetic
+import P.EffectiveVojtaInequality.SizeCalculusRules.PolynomialMvPolynomial
+import P.EffectiveVojtaInequality.ModelProximityRelations.LiftCondition6
+import P.EffectiveVojtaInequality.DegreeOneTransfer.MulDistinct
+import P.EffectiveVojtaInequality.ModelProximityRelations.OneBoundMax
+import P.EffectiveVojtaInequality.SizeCalculusRules.MvPolynomialAeval
+import P.EffectiveVojtaInequality.SizedFunctionFields.LiftCondition5
+import P.EffectiveVojtaInequality.ModelProximityRelations.LocHGG
+import P.EffectiveVojtaInequality.FunctionFieldDerivations.LiftCondition
+import P.EffectiveVojtaInequality.ModelProximityRelations.PderivInlMemDisjSum
+import P.EffectiveVojtaInequality.ModelProximityRelations.CutLeSelfPow
+import P.EffectiveVojtaInequality.ModelProximityRelations.CutUniv
+import P.EffectiveVojtaInequality.ModelProximityRelations.SupportCoeff
+import P.EffectiveVojtaInequality.ModelProximityRelations.IsIntegralAdjoin
+import P.EffectiveVojtaInequality.ModelProximityRelations.LiftCondition10
+import P.EffectiveVojtaInequality.ModelProximityRelations.EulerQuot
+import P.EffectiveVojtaInequality.SizeCalculusRules.HspanHsize
+import P.EffectiveVojtaInequality.ModelProximityRelations.IsEmptyInr
+import P.EffectiveVojtaInequality.SizeCalculusRules.AevalOptionEquivLeft
+import P.EffectiveVojtaInequality.ModelProximityRelations.LevelHcard
+import P.EffectiveVojtaInequality.ModelProximityRelations.ExistsNatGtMvPolynomial
+import P.EffectiveVojtaInequality.ModelProximityRelations.LeadGcongr
+import P.EffectiveVojtaInequality.SizedFunctionFields.LiftCondition
+import P.EffectiveVojtaInequality.SizeCalculusRules.HGGHcard
+import P.EffectiveVojtaInequality.SizeCalculusRules.LiftCondition
+import P.EffectiveVojtaInequality.SizeCalculusRules.Specialize
+import P.EffectiveVojtaInequality.SizeCalculusRules.HmonoHG
+import P.EffectiveVojtaInequality.ModelProximityRelations.LiftCondition13
+import P.EffectiveVojtaInequality.SizedFunctionFields.FinrankFinrankPos
+import P.EffectiveVojtaInequality.SizeCalculusRules.HGGIndep
+import P.EffectiveVojtaInequality.SizedFunctionFields.LiftCondition9
+import P.EffectiveVojtaInequality.SizeCalculusRules.LeSelfPowNatAbs
+import P.EffectiveVojtaInequality.SizedFunctionFields.LiftCondition3
+import P.EffectiveVojtaInequality.WittTaylorExpansion.LiftCondition4
+import P.EffectiveVojtaInequality.SizeCalculusRules.AevalIdentityInjective
+import P.EffectiveVojtaInequality.SizedFunctionFields.CompareBGt
+import P.EffectiveVojtaInequality.SizeCalculusRules.HGGLeAddRight
+import P.EffectiveVojtaInequality.SizeCalculusRules.SupportCoeff
+import P.EffectiveVojtaInequality.SizeCalculusRules.GenEqAeval
+import P.EffectiveVojtaInequality.SizeCalculusRules.HGGHspan
+import P.EffectiveVojtaInequality.ModelProximityRelations.HGGAsSum
+import P.EffectiveVojtaInequality.ModelProximityRelations.MonNum
+import P.EffectiveVojtaInequality.ModelProximityRelations.AddBound
+import P.EffectiveVojtaInequality.ModelProximityRelations.HGGAddBound
+import P.EffectiveVojtaInequality.ModelProximityRelations.WideAlgebra
+import P.EffectiveVojtaInequality.SizedFunctionFields.BasisBGt
+import P.EffectiveVojtaInequality.VojtaBoundAssembly.HquotAtTop
+import P.EffectiveVojtaInequality.SizedFunctionFields.HzeroDerivation
+import P.EffectiveVojtaInequality.SizedFunctionFields.HcardAeval
+import P.EffectiveVojtaInequality.HeightBounds.LiftCondition
+import P.EffectiveVojtaInequality.WittTaylorExpansion.Proj
+import P.EffectiveVojtaInequality.ModelProximityRelations.HGGArithmetic
+import P.EffectiveVojtaInequality.ModelProximityRelations.AddBoundInr
+import P.EffectiveVojtaInequality.ModelProximityRelations.ArithmeticEffectiveForm
+import P.EffectiveVojtaInequality.ModelProximityRelations.LiftCondition3
+import P.EffectiveVojtaInequality.RestrictionOfScalars.AbcStatementComputableRelativeAbc
+import P.EffectiveVojtaInequality.RestrictionOfScalars.BlockSize2
+import P.EffectiveVojtaInequality.DegreeOneCharPStep.BGtMvPolynomial
+import P.EffectiveVojtaInequality.DegreeOneTransfer.Arithmetic
+import P.EffectiveVojtaInequality.WittTaylorExpansion.BaseChangeToAffine
+import P.EffectiveVojtaInequality.WittTaylorExpansion.WittVector
+import P.AbcRelativeForms.TaylorHenselLifting.IsHomogeneousEqMatrix
+import P.EffectiveVojtaInequality.WittTaylorExpansion.AevalIdentity
+import P.EffectiveVojtaInequality.ModelProximityRelations.MvPolynomial
+import P.EffectiveVojtaInequality.ModelProximityRelations.RootInfinitePlace
+import P.EffectiveVojtaInequality.ModelProximityRelations.AddCharZMod
+import P.EffectiveVojtaInequality.ModelProximityRelations.FinrankFinrankPos
+import P.EffectiveVojtaInequality.ModelProximityRelations.PosIffEqInvOfMulEqOneRight
+import P.EffectiveVojtaInequality.ModelProximityRelations.SupportFinitePlace
+import P.EffectiveVojtaInequality.ModelProximityRelations.ElimLogPos
+import P.EffectiveVojtaInequality.ModelProximityRelations.NumberFieldHeightOneSpectrum
+import P.EffectiveVojtaInequality.FunctionFieldDerivations.Arithmetic2
+import P.EffectiveVojtaInequality.UltrafilterFrames.MvPolynomialAeval
+import P.EffectiveVojtaInequality.UltrafilterFrames.IntermediateField
+import P.EffectiveVojtaInequality.FunctionFieldDerivations.MatrixElim
+import P.EffectiveVojtaInequality.FunctionFieldDerivations.SumSmulDerivationApply
+import P.EffectiveVojtaInequality.FunctionFieldDerivations.DualLoc
+import P.EffectiveVojtaInequality.FunctionFieldDerivations.Matrix
+import P.EffectiveVojtaInequality.FunctionFieldDerivations.MvPolynomial
+import P.EffectiveVojtaInequality.FunctionFieldDerivations.PolynomialMvPolynomialCondition
+import P.EffectiveVojtaInequality.FunctionFieldDerivations.MvPolynomialAeval
+import P.EffectiveVojtaInequality.UltrafilterFrames.LogMax
+import P.EffectiveVojtaInequality.UltrafilterFrames.FinitePlaceUniv
+import P.EffectiveVojtaInequality.HeightBounds.HzeroSingle
+import P.EffectiveVojtaInequality.UltrafilterFrames.NeIffCastNeZero
+import P.EffectiveVojtaInequality.UltrafilterFrames.FinrankIdentityFinitePlace
+import P.FixedDegreeWittMethod.CharacteristicPElimination.PrimeCharP
+import P.EffectiveVojtaInequality.DegreeOneCharPStep.MvPolynomial
+import P.EffectiveVojtaInequality.RestrictionOfScalars.CoeffIdentityComputable2
+import P.EffectiveVojtaInequality.RestrictionOfScalars.CoeffIdentityComputable
+import P.EffectiveVojtaInequality.RestrictionOfScalars.KeyTower
+import P.AbcPolynomialMethod.RankDimensionComparison.ComputablePrimrec
+import P.FixedDegreeWittMethod.BlowupSubstitution.GenHunitFamily
+import P.EffectiveVojtaInequality.FunctionFieldDerivations.FiniteDimensionalIffFg
+import P.EffectiveVojtaInequality.FunctionFieldDerivations.HunitNotLt
+import P.EffectiveVojtaInequality.FunctionFieldDerivations.Derivation
+import P.EffectiveLogDerivatives.AckermannBounds.VojtaBoundBlockSize
+
+namespace Arithmetic.VojtaEffective.ClosedImpl
+
+open Arithmetic Arithmetic.V Arithmetic.V.EffectiveForm
+
+theorem liftConditionHmonoHG : CardConditionCondition_4 := fun G G' h => countDependent
+  SizeCalculus.hGGPowLePowRight SizeCalculus.leSelfPowNatAbs SizeCalculus.arithmeticBoundedDegree SizeCalculus.linearIndependentIff_2 SizeCalculus.liftCondition_26 SizeCalculus.liftCondition_25
+  SizeCalculus.hmonoHG SizeCalculus.hGGHc SizeCalculus.hGGLeAddRight SizeCalculus.hGGIndep_2 SizeCalculus.hGGHspan SizeCalculus.aevalIdentityInjective SizeCalculus.elimHchain
+  SizeCalculus.aevalOptionEquivLeft SizeCalculus.hGGHcard_2 SizeCalculus.polynomialMvPolynomial_13 SizeCalculus.hcardCardPosIff SizeCalculus.hspanHsize
+  SizeCalculus.mvPolynomialAeval_7
+  SizeCalculus.hGGHspan_2 SizeCalculus.liftCondition_35 G G' h
+
+theorem primeSubmoduleMatrix : ∀ (p : ℕ) [Fact p.Prime], WittVectorMethod.BlowupSubstitution.WittVectorCardCondition p (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) :=
+  fun p _ => WittVectorMethod.BlowupSubstitution.primeCharP_11 p _ (V.primeCharP_7 p _) (WittVectorMethod.BlowupSubstitution.primeCharP_5 p
+  _ WittVectorMethod.BlowupSubstitution.rangeNatDegree)
+    (WittVectorMethod.BlowupSubstitution.primeCharP_6 p _ (WittVectorMethod.BlowupSubstitution.primeInProof_4 p) WittVectorMethod.BlowupSubstitution.rangeNatDegree)
+    (WittVectorMethod.BlowupSubstitution.primeCharP_4 p _ (WittVectorMethod.BlowupSubstitution.primeInProof_4 p) WittVectorMethod.BlowupSubstitution.rangeNatDegree) (WittVectorMethod.BlowupSubstitution.genHunit
+    _)
+
+theorem dualLocInjectiveAeval : DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_14 :=
+  DerivationCharZeroTheory.dualLoc DerivationCharZeroTheory.mvPolynomialAeval DerivationCharZeroTheory.hunitNotLt DerivationCharZeroTheory.finiteDimensionalIffFg
+  DerivationCharZeroTheory.injectiveAeval
+
+theorem jumpLiftMvPolynomial : CardConditionCondition_3 :=
+  jumpLift_2 V.arithmeticSubmoduleMatrix V.arithmeticSubmoduleMatrix_15 (DegreeOneTransfer.finrankCastPos DegreeOneTransfer.finrankFinrankPos
+  DegreeOneTransfer.arithmeticInProof_57)
+    (DegreeOneTransfer.mvPolynomialInProof_128 DegreeOneTransfer.finrankFinrankPos) UniformlyEncardCondition.baseChangeToAffine WittTaylorExpansion.hsuppWittVector
+    WittTaylorExpansion.PolynomialMonicCondition_2.natDegreeInProof
+    (WittTaylorExpansion.aevalIdentity_54 V.arithmeticSubmoduleMatrix) FinitePlaceCoreTheory.unfoldMvPolynomial_2 primeSubmoduleMatrix
+    (FinitePlaceCoreTheory.rootInfinitePlace_2 FinitePlaceCoreTheory.supportFinitePlace FinitePlaceCoreTheory.numberFieldHeightOneSpectrum_2 (FinitePlaceCoreTheory.elimLogPos FinitePlaceCoreTheory.heightOneSpectrum_10)
+      FinitePlaceCoreTheory.posIffEqInvOfMulEqOneRight FinitePlaceCoreTheory.finrankFinrankPos_6)
+    finrankFinrankPos_3 ModelProximityRelations.hcalcCard ModelProximityRelations.sumBoundPowBound ModelProximityRelations.hGGAddBound
+    ModelProximityRelations.hGGAsSum_2 ModelProximityRelations.indepPowBound ModelProximityRelations.wideAlgebra ModelProximityRelations.liftCondition_31
+    ModelProximityRelations.liftCondition_46
+    ModelProximityRelations.oneBoundMax ModelProximityRelations.liftCondition_38 ModelProximityRelations.liftCondition_33 ModelProximityRelations.scaleDenominator
+    ModelProximityRelations.liftCondition_30
+    ModelProximityRelations.liftCondition_36 ModelProximityRelations.liftCondition_29 ModelProximityRelations.liftCondition_32 ModelProximityRelations.liftCondition_28
+    ModelProximityRelations.etaleLamElim ModelProximityRelations.liftCondition_16 ModelProximityRelations.liftCondition_45 ModelProximityRelations.liftCondition_44
+    ModelProximityRelations.clearHgood ModelProximityRelations.taylorElim ModelProximityRelations.hGGArithmetic
+    ModelProximityRelations.valuationIdentity_33 ModelProximityRelations.rangeInclusionRange ModelProximityRelations.locHGG ModelProximityRelations.liftCondition_27
+    ModelProximityRelations.liftCondition_57
+
+theorem liftHeightDualCondition : ModelConditionCondition_6 :=
+  liftHeight_2 DerivationCharZeroTheory.dualCondition DerivationCharZeroTheory.mvPolynomialAeval DerivationCharZeroTheory.intermediateFieldAdjoin
+    (DerivationCharZeroTheory.placeMatrix dualLocInjectiveAeval) DerivationCharZeroTheory.matrixElim_2 MvPolynomialPolynomialRootClsData.leRflMatrix
+    MvPolynomialPolynomialRootClsData.unfoldMvPolynomial MvPolynomialPolynomialRootClsData.unfoldHunit MvPolynomialPolynomialRootClsData.mvPolynomialAeval_6
+    CharZeroCondition.absoluteValueLogMax finrankFinrankPos_3 hcardAeval Field.ringHomKer Field.aevalIff_11
+    Field.hGGHcard Field.hzeroDerivation Field.liftCondition_2 Field.liftCondition
+    Field.liftCondition_10 Field.liftCondition_3 Field.liftCondition_8 Field.liftCondition_12
+    Field.liftCondition_11 Field.hGGBGt Field.liftCondition_6 Field.liftCondition_5
+    Field.liftCondition_7 Field.compareBGt Field.basisBGt
+
+theorem stepFinal_2 : ModelConditionCondition_8 :=
+  PrimeCharPCondition.stepFinal iterateSuccPos PrimeCharPCondition.arithmeticInProof_12 PrimeCharPCondition.levelHcard
+
+theorem liftHeightDualCondition_2 : ModelConditionCondition_4 :=
+  liftHeight DerivationCharZeroTheory.dualCondition DerivationCharZeroTheory.intermediateFieldAdjoin CharZeroCondition.finitePlaceUniv valuationInProof.hzeroSingle
+    PairForm.neIffCastNeZero PairForm.finrankIdentityFinitePlace finrankFinrankPos_3 hcardAeval Field.liftCondition_2
+    Field.liftCondition HeightBounds.liftCondition_9 HeightBounds.liftCondition_15 HeightBounds.leadGcongr
+    HeightBounds.hGGLead HeightBounds.eulerQuot HeightBounds.isEmptyInr HeightBounds.systemHomogeneous HeightBounds.liftCondition_21
+    HeightBounds.liftCondition_42 HeightBounds.liftCondition_13 HeightBounds.liftCondition_17 HeightBounds.liftCondition_18
+    HeightBounds.indepCardLeOfInjective HeightBounds.algOfSizePowBound HeightBounds.addBoundInr HeightBounds.arithmeticEffectiveForm_4
+
+def ackInProof_2 : ℕ → ℕ := fun g => ack 12 (g + 5)
+
+theorem ackInProof_14 : ArithmeticAllDegreesFormCondition_8 ackInProof_2 :=
+  vojtaBoundBlockSize_2 blockSizeAddLeAdd cutUniv liftConditionHmonoHG jumpLiftMvPolynomial liftHeightDualCondition stepFinal_2 liftHeightDualCondition_2 constantZeroInProof
+    blockSizeInProof _
+    vojtaBoundLeAck
+
+theorem computableAck_2 : Computable ackInProof_2 :=
+  computable₂_ack.comp (Computable.const 12)
+    ((Primrec.nat_add.comp Primrec.id (Primrec.const 5)).to_comp)
+
+theorem computableCondition_121 : IsWeightedHomogeneousLogHeightTheory.ComputableCondition :=
+  ⟨ackInProof_2, atSum ackInProof_2, computableAck_2,
+    (computableAck_2.comp (Primrec.nat_add.to_comp)).to₂, ackInProof_14.2.1⟩
+
+theorem ackInProof_13 : MvPolynomialCardCondition_4 ackInProof_2 (atSum ackInProof_2) := ackInProof_14.1
+
+theorem ackInProof_15 : IsWeightedHomogeneousLogHeightTheory.MvPolynomialCardCondition_3 ackInProof_2 (atSum ackInProof_2) := ackInProof_14.2.1
+
+theorem ackInProof_18 : NumberFieldExceptionalCondition ackInProof_2 (atSum ackInProof_2) := ackInProof_14.2.2.1
+
+theorem ackInProof_20 : UnivGcdCondition_2 ackInProof_2 ackInProof_2 := ackInProof_14.2.2.2.1
+
+theorem ackInProof_16 : MvPolynomialIsHomogeneousCondition_11 ackInProof_2 (atSum ackInProof_2) := ackInProof_14.2.2.2.2.1
+
+theorem ackInProof_17 : AbcStatementPairCondition ackInProof_2 (atSum ackInProof_2) := ackInProof_14.2.2.2.2.2
+
+end Arithmetic.VojtaEffective.ClosedImpl

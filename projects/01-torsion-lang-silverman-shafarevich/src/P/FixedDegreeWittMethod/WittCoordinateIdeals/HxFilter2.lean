@@ -1,0 +1,13 @@
+import P.FixedDegreeWittMethod.WittCoordinateIdeals.HfinCompHspanMap
+import P.FixedDegreeWittMethod.WittCoordinateIdeals.HxFilter
+import P.FixedDegreeWittMethod.WittCoordinateIdeals.SubsingletonOrNontrivialAbsurd
+import P.FixedDegreeWittMethod.WittCoordinateIdeals.InjectiveCard
+import P.FixedDegreeWittMethod.WittCoordinateIdeals.ExistsDualMapEqBotOfNotMem
+import P.FixedDegreeWittMethod.WittCoordinateIdeals.HmonoWittVector
+
+namespace Arithmetic.FixedDegree
+
+theorem hxFilter_2 : ArithmeticFixedDegreeCondition_2 :=
+  hfinCompHspanMap hxFilter subsingletonOrNontrivialAbsurd injectiveCard existsDualMapEqBotOfNotMem hmonoWittVector
+
+end Arithmetic.FixedDegree

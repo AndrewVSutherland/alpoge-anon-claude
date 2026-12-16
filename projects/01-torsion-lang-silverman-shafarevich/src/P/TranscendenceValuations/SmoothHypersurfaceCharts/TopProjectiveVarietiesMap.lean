@@ -1,0 +1,6 @@
+import P.TranscendenceValuations.SmoothHypersurfaceCharts.AlgebraicClosureValuationLeIff
+import P.ShafarevichVarieties.RegularPluriforms.Small
+set_option autoImplicit false
+namespace ProjectiveVarieties.K
+theorem topProjectiveVarietiesMap : SmoothHypersurfacesProjectiveData → SubalgebraIsFractionRingCondition_5 → CharZeroAdjoinCondition_2 := fun o optionEquivLeftEqPolynomial => LeAntisymmIffCompAlgebraMapTheory.top o optionEquivLeftEqPolynomial B.xMemCard.adjugateEqPerm
+end ProjectiveVarieties.K

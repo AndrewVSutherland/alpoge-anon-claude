@@ -1,0 +1,15 @@
+import Mathlib
+import P.EllipticTranscendence.PeriodLattices.ArithmeticAbelianHeights
+import P.EllipticTranscendence.PeriodLattices.CoeMcastModularForm
+import P.EllipticTranscendence.PeriodLattices.IdealCondition
+import P.EllipticTranscendence.PeriodLattices.OneMemStrictPeriodsSLDiscriminant
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace JInvariantUnlikelyIntersections.J
+
+theorem idealConditionHyNPos_2 : JInvariantUnlikelyIntersections.J.IdealConditionCondition_8 :=
+  ⟨JInvariantUnlikelyIntersections.J.mulIdentityOfReal, JInvariantUnlikelyIntersections.J.symOfApply, JInvariantUnlikelyIntersections.J.idealCondition_4, JInvariantUnlikelyIntersections.J.coeMcast_2, JInvariantUnlikelyIntersections.J.hyNPos_3⟩
+
+end JInvariantUnlikelyIntersections.J

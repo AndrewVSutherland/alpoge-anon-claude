@@ -1,0 +1,3 @@
+'PowerFreeBridge.fc_erdos_978_parts_ii_of_alpoge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFreeBridge.fc_erdos_978_sub_two_of_alpoge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFreeBridge.fc_erdos_978_parts_iii_of_alpoge' depends on axioms: [propext, Classical.choice, Quot.sound]

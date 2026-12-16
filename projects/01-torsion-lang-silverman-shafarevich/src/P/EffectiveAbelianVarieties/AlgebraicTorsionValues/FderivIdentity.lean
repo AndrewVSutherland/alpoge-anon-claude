@@ -1,0 +1,5 @@
+import P.EffectiveAbelianVarieties.AlgebraicTorsionValues.AckCondition
+import P.EffectiveAbelianVarieties.AlgebraicTorsionValues.SMemEval
+set_option autoImplicit false
+
+theorem CanonicalHeights.P.fderivIdentity : CanonicalHeights.IdealValuationSubringCondition := CanonicalHeights.P.IsWeightedHomogeneousWeightedTotal.sMemEval

@@ -1,0 +1,17 @@
+import P.AbcPolynomialMethod.TangentProximityBounds.ArithmeticCondition
+import P.AbcPolynomialMethod.Specialization.ArithmeticCondition
+
+section
+
+namespace ExplicitBounds.NumberFieldAbc.UniformEffectiveAlgebra
+open NumberFieldAbc.GrowthSteps
+
+def ArithmeticVariantsCondition_15 : Prop := IntermediateFieldSubmoduleMatrixData Arithmetic.V.EffectiveForm.NumberFieldQuotOfSizeCondition
+
+def LangCondition_8 : Prop := IntermediateFieldSubmoduleMatrixData Arithmetic.V.EffectiveForm.LangImpl.NumberFieldPolynomialCondition
+
+def ArithmeticVariantsCondition_6 : Prop := IntermediateFieldSubmoduleMatrixData MvPolynomialCardCondition_10
+
+def ArithmeticVariantsCondition_14 : Prop := IntermediateFieldSubmoduleMatrixData PolynomialMvPolynomialCondition_3
+
+end ExplicitBounds.NumberFieldAbc.UniformEffectiveAlgebra

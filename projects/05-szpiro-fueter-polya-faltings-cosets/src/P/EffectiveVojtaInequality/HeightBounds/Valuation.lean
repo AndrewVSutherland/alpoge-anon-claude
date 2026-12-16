@@ -1,0 +1,23 @@
+module
+public import P.EffectiveVojtaInequality.FunctionFieldDerivations.Arithmetic2
+public import P.EffectiveVojtaInequality.UltrafilterFrames.DualContractionCoordinateCompare
+public import P.EffectiveVojtaInequality.HeightBounds.OfBlowupDataOfSeq
+public import P.EffectiveVojtaInequality.HeightBounds.RhsLead
+public import P.EffectiveVojtaInequality.HeightBounds.HzeroSingle
+public import P.EffectiveVojtaInequality.HeightBounds.IntersectionComponents
+public import P.EffectiveVojtaInequality.HeightBounds.ExistsMulMemOfAlgebraMapMemMap
+public import P.EffectiveVojtaInequality.HeightBounds.ComponentsExit
+public import P.EffectiveVojtaInequality.HeightBounds.LeadCard
+public import P.EffectiveVojtaInequality.HeightBounds.Aeval
+public import P.EffectiveVojtaInequality.HeightBounds.ArithmeticValuation
+public import P.EffectiveVojtaInequality.HeightBounds.FramesRoot
+
+@[expose] public section
+
+namespace Arithmetic.V.valuationInProof
+
+theorem valuationInProof_82 (maxInProof_9 : ArithmeticCondition_64) (gate : UnivDualConditionCondition_2) : IsWeightedHomogeneousLogHeightTheory.valuationInProof :=
+  valuationInProof_8 maxInProof_9 DerivationCharZeroTheory.dualCondition DerivationCharZeroTheory.arithmeticInProof_78 gate CharZeroCondition.dualContractionCoordinateCompare explicitConstantsForm hruleMatrix hzeroSingle
+    intersectionComponents exit componentsExit leadCard univCondition_3 arithmeticValuation framesRoot
+
+end Arithmetic.V.valuationInProof

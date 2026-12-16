@@ -1,0 +1,23 @@
+import P.TranscendenceValuations.DescentWindows.SpecialisesMvPolynomialConditionMap
+import P.TranscendenceValuations.DescentWindows.DegAlgebraicClosure
+import P.TranscendenceValuations.DescentWindows.AevalBindIsHomogeneousX2
+import P.TranscendenceValuations.DescentWindows.SmulEvalRec
+import P.TranscendenceValuations.DescentWindows.IsHomogeneousXAevalBind
+import P.TranscendenceValuations.DescentWindows.SubfieldToRatAlgHom
+import P.TranscendenceValuations.DescentWindows.IffEmpty
+import P.TranscendenceValuations.DescentWindows.AMemIntermediateField
+import P.TranscendenceValuations.DescentWindows.LogHeightFinrankSelf
+import P.TranscendenceValuations.DescentWindows.NatDegreeNeEval2
+import P.TranscendenceValuations.DescentWindows.MvPolynomialEqAeval
+import P.TranscendenceValuations.DescentWindows.Nonnegative
+import P.TranscendenceValuations.DescentWindows.SubmoduleFgSpanIffFgSpanFinset
+import P.TranscendenceValuations.DescentWindows.AevalEqPolynomial
+set_option autoImplicit false
+
+namespace SmallPointsDescent.M
+open K
+theorem ptsMatrixSupport (ev : MvPolynomialCardCondition_5) (lin : CardCondition_2) (pt : SubmoduleCondition_6) : AlgebraicNumbersIsAlgebraicCondition :=
+  pts_5 EffectiveElimination.B.LtRootMultiplicityIffIsRootIterateTheory.aevalEqPolynomial_2 (MapsIsHomogeneousXPowTheory.existsMvPolynomialIdeal (AlgebraicIndependentXSumElimCompTheory.evalIffAeval (AlgebraicIndependentXSumElimCompTheory.mvPolynomialIdentity_8 matrixSupport_3) CardSubtypeLtZeroDvdIffTheory.vanishingIdealIff gen matrixSupport_3) TotalDegreeOneMemRangeSuccIffTheory.submoduleFgSpanIffFgSpanFinset pt lin ev matrixSupport_3) (MapsIsHomogeneousXPowTheory.hyqImpl matrixSupport_3) ClosureLeRangeSubsetIffTheory.mvPolynomialEqT
+    (hMap_17.hytImpl ClosureLeRangeSubsetIffTheory.pullIdentity matrixSupport_3) (MapBindKerTheory.aMemIntermediateField matrixSupport_3) P.pts
+theorem derivationEqTop : AlgebraicNumbersIsAlgebraicCondition := ptsMatrixSupport IrreducibleLocalTheory.ev IrreducibleLocalTheory.natDegreeNeEval IrreducibleLocalTheory.mvPolynomialEqAeval
+end SmallPointsDescent.M

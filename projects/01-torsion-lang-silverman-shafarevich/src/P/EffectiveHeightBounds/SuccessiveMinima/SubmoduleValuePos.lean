@@ -1,0 +1,16 @@
+import P.EffectiveHeightBounds.SuccessiveMinima.MatrixDetEqZeroOfColumnEqZero
+import P.EffectiveHeightBounds.SuccessiveMinima.AIdentityInlInr
+import P.EffectiveHeightBounds.SuccessiveMinima.AIdentityInfinitePlace
+import P.EffectiveHeightBounds.SuccessiveMinima.Submodule
+import P.EffectiveHeightBounds.SuccessiveMinima.ValuePos
+import P.EffectiveHeightBounds.SuccessiveMinima.HkkLinearIndependent
+import P.EffectiveHeightBounds.SuccessiveMinima.UnivHm
+import P.EffectiveHeightBounds.SuccessiveMinima.HclosureHoValuePos
+
+namespace Arithmetic.FixedDegree
+
+theorem submoduleValuePos : CardConditionLenConditionCondition_4 :=
+  matrixDetEqZeroOfColumnEqZero aIdentityInlInr aIdentityInfinitePlace submoduleInProof_233 valuePos_47
+    hkkLinearIndependent univHm hclosureHoValuePos
+
+end Arithmetic.FixedDegree

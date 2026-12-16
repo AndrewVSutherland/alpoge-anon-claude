@@ -1,0 +1,7 @@
+import P.ShafarevichVarieties.SmoothVarietyCounts.CompactnessRegSpecialise
+import P.ShafarevichVarieties.SmoothVarietyCounts.NNeValuation2
+
+namespace parameterInProof
+theorem projectiveVarietiesEffectiveCase : ProjectiveVarieties.EffectiveCaseImpl.TorsionImpl := ProjectiveVarieties.EffectiveCaseImpl.nNeValuation
+theorem projectiveVarietiesTorsion_2 : ProjectiveVarieties.SmoothCase.TorsionImpl := ProjectiveVarieties.SmoothCase.nNeValuation
+end parameterInProof

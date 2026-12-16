@@ -1,0 +1,19 @@
+import Mathlib
+import P.EllipticTranscendence.ModularGroupAction.IdealCondition2
+import P.EllipticTranscendence.ModularGroupAction.BallUniv
+import P.EllipticTranscendence.PeriodLattices.IdealCondition
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace JInvariantUnlikelyIntersections.P
+
+theorem periodPair_18 : NumberFieldCondition_12 := DistZeroRightEventuallyNhdsIffTheory.addGtPNat JInvariantUnlikelyIntersections.J.periodPair_11
+
+theorem periodPair_20 : NumberFieldIndepConditionCondition_2 := DistZeroRightEventuallyNhdsIffTheory.pNatNeZero JInvariantUnlikelyIntersections.J.periodPair_11
+
+theorem idealCondition_9 : ModelSpecCondition := idealCondition_21 JInvariantUnlikelyIntersections.J.idealCondition_4
+
+theorem idealCondition_5 : ModelSpecCondition_2 := ballUniv_2 JInvariantUnlikelyIntersections.J.mulIdentityOfReal JInvariantUnlikelyIntersections.J.symOfApply idealCondition_9
+
+end JInvariantUnlikelyIntersections.P

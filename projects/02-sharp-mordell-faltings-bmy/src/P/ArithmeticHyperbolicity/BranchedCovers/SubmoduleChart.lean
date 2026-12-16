@@ -1,0 +1,41 @@
+import P.ArithmeticHyperbolicity.AnalyticStepProofs.IsAlgebraicAdjoin
+import P.MilnorWoodMethod.NormalCrossingCharts.BGtLoc
+import P.ArithmeticHyperbolicity.BranchedCovers.CharZeroCharZeroOfInjectiveAlgebra
+import P.ArithmeticHyperbolicity.BranchedCovers.LogCondition
+import P.ArithmeticHyperbolicity.BranchedCovers.PowIffMemABound
+import P.ArithmeticHyperbolicity.BranchedCovers.FiniteTypeSubalgebra
+import P.ArithmeticHyperbolicity.BranchedCovers.IdealSpan
+import P.ArithmeticHyperbolicity.BranchedCovers.OpensAlgebraicGeometry
+import P.ArithmeticHyperbolicity.BranchedCovers.HcDerivationIdentity
+import P.ArithmeticHyperbolicity.BranchedCovers.BoundOneLeAbs
+import P.ArithmeticHyperbolicity.BranchedCovers.ElimSubsetAdjoin
+import P.ArithmeticHyperbolicity.BranchedCovers.ContainsSpecialLinear
+import P.ArithmeticHyperbolicity.BranchedCovers.MatrixCondition
+import P.ArithmeticHyperbolicity.BranchedCovers.QualitativeNaturalAbc
+import P.ArithmeticHyperbolicity.BranchedCovers.HrangeHdisc
+import P.ArithmeticHyperbolicity.BranchedCovers.MvPolynomialAeval
+import P.ArithmeticHyperbolicity.BranchedCovers.HrangeSubalgebra
+import P.ArithmeticHyperbolicity.BranchedCovers.PointsHrange
+import P.ArithmeticHyperbolicity.BranchedCovers.ConnectedComponentInUnivHopen
+import P.ArithmeticHyperbolicity.BranchedCovers.PreMvPolynomial
+import P.ArithmeticHyperbolicity.BranchedCovers.HSpaceHchart
+import P.ArithmeticHyperbolicity.BranchedCovers.KeyOpenPartialHomeomorph
+import P.ArithmeticHyperbolicity.BranchedCovers.MvPolynomialAlgebraMap
+import P.ArithmeticHyperbolicity.BranchedCovers.BGtFderivCondition
+import P.ArithmeticHyperbolicity.BranchedCovers.ConnectedSpace
+import P.ArithmeticHyperbolicity.BranchedCovers.InlIdentityExpBound
+import P.ArithmeticHyperbolicity.BranchedCovers.MvPolynomialIsHomogeneous
+import P.ArithmeticHyperbolicity.BranchedCovers.FormHeightCharZero
+
+namespace Arithmetic.MilnorWood.CoversAndRothBounds
+
+theorem submoduleChart_3 (bGt : ModelCondition) (point : TopologicalSpaceCharpolyIdentity) (positive : PositivityImpl) : MvPolynomialHomogeneousIsData :=
+  coverPoints isAlgebraicAdjoin
+    charZeroCharZeroOfInjectiveAlgebra_6 logCondition_8 powIffMemABound finiteTypeSubalgebra idealSpan_15 opensAlgebraicGeometry
+    hcDerivationIdentity boundOneLeAbs elimSubsetAdjoin containsSpecialLinear_3 matrixCondition_40 qualitativeNaturalAbc hrangeHdisc
+    mvPolynomialAeval_17 hrangeSubalgebra pointsHrange bGt_3 preMvPolynomial hSpaceHchart
+    keyOpenPartialHomeomorph mvPolynomialAlgebraMap_4 bGtFderivCondition connectedSpaceInProof inlIdentityExpBound mvPolynomialIsHomogeneous_7
+    formHeightCharZero_3 memClosureIffNhdsNotNonemptyIffEq (bGtHconn bGt) (bGtMod bGt) (bGtLoc bGt point) bGt
+    positive
+
+end Arithmetic.MilnorWood.CoversAndRothBounds

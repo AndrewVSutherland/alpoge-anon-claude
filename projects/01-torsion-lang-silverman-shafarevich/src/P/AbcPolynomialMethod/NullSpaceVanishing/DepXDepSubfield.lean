@@ -1,0 +1,33 @@
+import P.AbcPolynomialMethod.NullSpaceVanishing.LeTransCard
+import P.AbcPolynomialMethod.NullSpaceVanishing.MinGt
+import P.AbcPolynomialMethod.NullSpaceVanishing.DualAnnihilatorDualAnnihilatorInfEq
+import P.AbcPolynomialMethod.NullSpaceVanishing.DepSubfield
+import P.AbcPolynomialMethod.NullSpaceVanishing.DepCoeff
+import P.AbcPolynomialMethod.NullSpaceVanishing.MvPolynomialSubfield
+import P.AbcPolynomialMethod.NullSpaceVanishing.OneLeCastInl2
+import P.AbcPolynomialMethod.NullSpaceVanishing.Subfield
+import P.AbcPolynomialMethod.NullSpaceVanishing.SupIdentitySubfield
+import P.AbcPolynomialMethod.NullSpaceVanishing.SubmoduleSubfield2
+import P.AbcPolynomialMethod.NullSpaceVanishing.LenX2
+import P.AbcPolynomialMethod.NullSpaceVanishing.LeIffValLeVal2
+import P.AbcPolynomialMethod.NullSpaceVanishing.MemMapLengthMap2
+import P.AbcPolynomialMethod.NullSpaceVanishing.LeTransMulNonneg2
+import P.AbcPolynomialMethod.NullSpaceVanishing.CardConstantSizeC
+import P.AbcPolynomialMethod.NullSpaceVanishing.CastNeZeroNeZero
+import P.AbcPolynomialMethod.NullSpaceVanishing.ArithmeticConstantTuple
+import P.AbcPolynomialMethod.NullSpaceVanishing.LtOfLtOfLeUnfold
+import P.AbcPolynomialMethod.NullSpaceVanishing.OneLePow2
+import P.AbcPolynomialMethod.NullSpaceVanishing.TwoFamGenSymData2
+import P.AbcPolynomialMethod.NullSpaceVanishing.ConstantSizeCUnfold2
+
+open scoped NNReal BigOperators
+noncomputable section
+namespace Arithmetic.AllDegreesForm.MvPolynomialEvalCondition_2
+open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial NumberField ConstantTuple
+
+theorem depXDepSubfield (hT : NumberFieldLogCondition) : ConstantCConstantHCondition_2 :=
+  leTransCard hT depX depSubfield_2 depInProof_46 constantTuple (constantSizeCInProof_2 arithmeticConstantTuple_3) oneLePow_2
+    (cardHk depInProof_46 arithmeticConstantTuple_3 ltOfLtOfLeUnfold mvPolynomialSubfield_4 transLeSubgroup oneLeCastInl supIdentitySubfield) hspanValuePos leIffValLeVal arithmeticConstantTuple_3
+    E.ConstantHAbcStatementCondition.constantSizeCUnfold memMapLengthMap leTransMulNonneg_2 cardConstantSizeC castNeZeroNeZero
+
+end Arithmetic.AllDegreesForm.MvPolynomialEvalCondition_2

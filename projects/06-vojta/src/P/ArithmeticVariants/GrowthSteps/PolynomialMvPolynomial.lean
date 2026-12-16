@@ -1,0 +1,18 @@
+module
+public import P.ArithmeticVariants.GrowthSteps.AevalHMdet
+public import P.ArithmeticVariants.GrowthSteps.AdjugatePderiv
+public import P.ArithmeticVariants.GrowthSteps.MvPolynomial
+public import P.ArithmeticVariants.GrowthSteps.MvPolynomialRenameInjective
+public import P.ArithmeticVariants.GrowthSteps.MvPolynomialInductionOn
+public import P.ArithmeticVariants.GrowthSteps.HEvalMvPolynomial
+
+public section
+
+namespace Arithmetic.V.EffectiveForm.SizeCalculus
+
+theorem polynomialMvPolynomial_13 : PrimeCharPCondition_26 :=
+  Arithmetic.Variants.LogDerivativeLemmas.CardNatAbsCondition.hEvalMvPolynomial Arithmetic.Variants.LogDerivativeLemmas.CardNatAbsCondition.aevalHMdet
+    Arithmetic.Variants.LogDerivativeLemmas.CardNatAbsCondition.adjugatePderiv Arithmetic.Variants.LogDerivativeLemmas.CardNatAbsCondition.absurdMemSupportIff
+    Arithmetic.Variants.LogDerivativeLemmas.CardNatAbsCondition.mvPolynomialRenameInjective Arithmetic.Variants.LogDerivativeLemmas.CardNatAbsCondition.mvPolynomialInductionOn_6
+
+end Arithmetic.V.EffectiveForm.SizeCalculus

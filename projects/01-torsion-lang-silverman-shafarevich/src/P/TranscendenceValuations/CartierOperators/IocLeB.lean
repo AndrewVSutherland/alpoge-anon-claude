@@ -1,0 +1,26 @@
+import P.TranscendenceValuations.DualDerivationBases.Uniform
+import P.TranscendenceValuations.ReductionModPrimes.UncurryDel2
+import P.TranscendenceValuations.ReductionModPrimes.AlgebraicIndependentMemAdjoin
+import P.TranscendenceValuations.ReductionModPrimes.IsAlgebraicFieldDual
+import P.TranscendenceValuations.ReductionModPrimes.Move
+import P.TranscendenceValuations.CartierOperators.IsIntegralIdeal
+import P.TranscendenceValuations.CartierOperators.RatSec
+import P.TranscendenceValuations.CartierOperators.DifferentiableAtEqToP
+import P.TranscendenceValuations.CartierOperators.Image2MulLinearIndependentOption
+import P.TranscendenceValuations.CartierOperators.CenterInvariant2
+import P.TranscendenceValuations.CartierOperators.Module
+import P.TranscendenceValuations.PrimeReductionFilters.ValRevRev
+import P.TranscendenceValuations.CartierOperators.BasTow
+import P.TranscendenceValuations.CartierOperators.IndFinBasis
+import P.TranscendenceValuations.ReductionModPrimes.DualSep
+import P.TranscendenceValuations.CartierOperators.Fin
+import P.TranscendenceValuations.CartierOperators.EventuallyAllFinsetLin
+set_option autoImplicit false
+
+namespace UniformBoundedness
+open ReductionModP in
+theorem finInProof_2 : CharZeroFamCondition_3 := finTop fin
+  (ratSec charPOfInjectiveAlgebraMapAlgebra (ReductionModP.totalDegreeEqAeval charPOfInjectiveAlgebraMapAlgebra differentiableAtEqToP isMaximalIffAlgebraMap) freeAlgebraLePow isIntegralIdeal evalEqPow indFinBasis (subtypeEqIdeal evalEqPow) (isIntegralToSubring evalEqPow indFinBasis) (val evalEqPow indFinBasis charPOfInjectiveAlgebraMapAlgebra differentiableAtEqToP isMaximalIffAlgebraMap) aevalEqRange finValuation)
+theorem iocLeB : UniformImpl := uniformInProof finInProof_2
+
+end UniformBoundedness

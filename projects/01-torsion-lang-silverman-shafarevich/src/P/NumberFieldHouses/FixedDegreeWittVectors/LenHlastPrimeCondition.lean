@@ -1,0 +1,27 @@
+import P.NumberFieldHouses.FixedDegreeWittVectors.SpanLinear
+import P.NumberFieldHouses.FixedDegreeWittVectors.LenHlast
+import P.NumberFieldHouses.FixedDegreeWittVectors.MulLeMulDepBound
+import P.NumberFieldHouses.FixedDegreeWittVectors.WittVectorMatrix
+import P.NumberFieldHouses.FixedDegreeWittVectors.Matrix
+import P.NumberFieldHouses.FixedDegreeWittVectors.MemRestrictSupportIffPowPos
+import P.NumberFieldHouses.FixedDegreeWittVectors.PrimeCondition
+import P.NumberFieldHouses.FixedDegreeWittVectors.PrimeCondition2
+import P.NumberFieldHouses.FixedDegreeWittVectors.WittVectorLoc
+import P.NumberFieldHouses.FixedDegreeWittVectors.ElimInr
+import P.NumberFieldHouses.FixedDegreeWittVectors.BGtNormal
+import P.NumberFieldHouses.FixedDegreeWittVectors.CastGtHsize
+import P.NumberFieldHouses.FixedDegreeWittVectors.LinUnits
+import P.NumberFieldHouses.FixedDegreeWittVectors.LinAevalIdentity
+import P.NumberFieldHouses.FixedDegreeWittVectors.UnitsElements
+import P.NumberFieldHouses.FixedDegreeWittVectors.HclosureHkill
+import P.NumberFieldHouses.FixedDegreeWittVectors.Hkill
+import P.NumberFieldHouses.FixedDegreeWittVectors.HcomapEqSubmodule
+import P.NumberFieldHouses.FixedDegreeWittVectors.BGtDom
+import P.NumberFieldHouses.FixedDegreeWittVectors.ExistsIsIntegralFunctionField
+
+namespace Arithmetic.FixedDegree
+
+theorem lenHlastPrimeCondition : LenConditionCardConditionCondition :=
+  spanLinear lenHlast mulLeMulDepBound wittVectorMatrix matrixInProof_252 memRestrictSupportIffPowPos primeCondition_6 primeCondition_3 wittVectorCoeffCondition primeCondition_4 bGtNormal castGtHsize linUnits linAevalIdentity unitsElements hclosureHkill hkill_2 hcomapEqSubmodule bGtDom hbalanced_2
+
+end Arithmetic.FixedDegree

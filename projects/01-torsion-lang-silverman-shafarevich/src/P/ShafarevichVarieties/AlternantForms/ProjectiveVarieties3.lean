@@ -1,0 +1,5 @@
+import P.ShafarevichVarieties.AlternantForms.DeriveConstantRatioFlowData
+import P.ShafarevichVarieties.AlternantForms.CoeffPderivCMul
+namespace ProjectiveVarieties
+theorem projectiveVarieties_30 : ElimInrCoeffCondition := MatrixDetCondition.rangeEqIdeal
+end ProjectiveVarieties

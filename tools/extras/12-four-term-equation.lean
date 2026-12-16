@@ -1,0 +1,15 @@
+import P.DiophantineApplications.PlaneOcticHeights.FourTermBoundsAndFermatCurves
+import P.DiophantineApplications.PlaneOcticHeights.MixedExponentBounds
+
+#check @Arithmetic.PlaneOctic.lowGenusFermatCurves_classification
+#print axioms Arithmetic.PlaneOctic.lowGenusFermatCurves_classification
+#check @Arithmetic.PlaneOctic.octicEqualSums_finite
+#print axioms Arithmetic.PlaneOctic.octicEqualSums_finite
+#check @Arithmetic.PlaneOctic.planeOctic_geometry
+#print axioms Arithmetic.PlaneOctic.planeOctic_geometry
+#check @Arithmetic.PlaneOctic.sevenFullSums_infinite_iff
+#print axioms Arithmetic.PlaneOctic.sevenFullSums_infinite_iff
+#check @Arithmetic.PlaneOctic.sevenFull_isOnOctic_or_logHeight_le
+#print axioms Arithmetic.PlaneOctic.sevenFull_isOnOctic_or_logHeight_le
+#check @Arithmetic.SubIffFamCondition.fourTermMixedExponents_natAbs_le
+#print axioms Arithmetic.SubIffFamCondition.fourTermMixedExponents_natAbs_le

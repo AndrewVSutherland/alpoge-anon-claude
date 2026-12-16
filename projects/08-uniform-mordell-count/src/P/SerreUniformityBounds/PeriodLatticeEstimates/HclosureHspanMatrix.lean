@@ -1,0 +1,22 @@
+import P.SerreUniformityBounds.PeriodLatticeEstimates.Hclosure
+import P.SerreUniformityBounds.PeriodLatticeEstimates.IsOpenLattice
+import P.SerreUniformityBounds.PeriodLatticeEstimates.ExpBound
+import P.SerreUniformityBounds.PeriodLatticeEstimates.HspanMatrix
+import P.SerreUniformityBounds.PeriodLatticeEstimates.HdisjHdiag
+import P.SerreUniformityBounds.PeriodLatticeEstimates.SmulVecMulZeroVecMul
+import P.SerreUniformityBounds.PeriodLatticeEstimates.ZModHunit
+import P.SerreUniformityBounds.PeriodLatticeEstimates.ArithmeticAbelianHeights
+import P.SerreUniformityBounds.PeriodLatticeEstimates.NormPosIffOut
+import P.SerreUniformityBounds.PeriodLatticeEstimates.LeTransZMod
+import P.SerreUniformityBounds.PeriodLatticeEstimates.HcardHdisj
+
+namespace Corollaries.EllipticTranscendence
+
+open PeriodPairWeierstrassPTheory_2
+
+theorem hclosureHspanMatrix : CorollariesCondition_50 :=
+  hclosureInProof isOpenLattice neZeroOut_4
+    hspanMatrix hdisjHdiag zModWIdentity zModHunit
+    zModIndep_2 normPosIffOut leTransZMod hcardHdisj
+
+end Corollaries.EllipticTranscendence

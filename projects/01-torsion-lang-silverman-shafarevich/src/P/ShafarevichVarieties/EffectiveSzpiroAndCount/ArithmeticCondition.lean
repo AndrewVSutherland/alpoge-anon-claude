@@ -1,0 +1,8 @@
+import P.ShafarevichVarieties.EffectiveSzpiroAndCount.HeightTransfer
+import P.ArithmeticHyperbolicity.PluriformHeightBounds.Frames2
+
+namespace SmoothHypersurfaces.EffectiveFormImpl
+
+def ArithmeticCondition_455 : Prop := Arithmetic.BombieriLang.IsLocalRingValuationSubringCondition → Arithmetic.BombieriLang.ValuationSubringValuationCondition_2 → TopIntSmulSubData
+
+end SmoothHypersurfaces.EffectiveFormImpl

@@ -1,0 +1,6 @@
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.HImageDisjoint
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.ValuationBound
+
+set_option autoImplicit false
+
+theorem TorsionPoints.P.rel : TorsionPoints.MvPolynomialCardCondition := TorsionPoints.P.ValuationSubmonoidCondition.rangeEqIdeal

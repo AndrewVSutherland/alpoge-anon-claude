@@ -1,0 +1,25 @@
+import P.NumberFieldHouses.RestrictionOfScalars.BasisFinrankCharPrime
+import P.LocalDegreesAtPrimes.ImageDefectEstimates.MulOneStep
+import P.LocalDegreesAtPrimes.ImageDefectEstimates.RelGrpOver
+import P.LocalDegreesAtPrimes.ImageDefectEstimates.Matrix
+import P.LocalDegreesAtPrimes.ImageDefectEstimates.ValueNonnegUnit
+import P.LocalDegreesAtPrimes.ImageDefectEstimates.IdxSumRangeSucc
+import P.LocalDegreesAtPrimes.ImageDefectEstimates.MatrixMatrix
+import P.LocalDegreesAtPrimes.ImageDefectEstimates.IsEmptyOrNonemptyIsEmptyElim
+import P.LocalDegreesAtPrimes.ImageDefectEstimates.CardCondition
+import P.LocalDegreesAtPrimes.ImageDefectEstimates.SubNeZeroLog
+import P.LocalDegreesAtPrimes.ImageDefectEstimates.SubAnti
+import P.LocalDegreesAtPrimes.ImageDefectEstimates.Primes
+import P.LocalDegreesAtPrimes.ImageDefectEstimates.LogInsert
+import P.LocalDegreesAtPrimes.ImageDefectEstimates.DegLogStep
+import P.LocalDegreesAtPrimes.ImageDefectEstimates.LogLogNonneg
+import P.LocalDegreesAtPrimes.ImageDefectEstimates.SubStep
+
+namespace Arithmetic.AllDegreesForm.GaussianGeometryMethod.BoundedDegreeImpl
+
+theorem frobBGtSubAnti : NumberFieldCondition_14 :=
+  frobBGt basisFinrankCharPrime (cardCondition_21 degLogStep logLogNonneg
+    (logMulNonneg matrixMatrix_7 matrixCondition_33) (logInsert matrixMatrix_7) finInProof_8
+    (subNeZeroLog subAnti relGrpOver_8 subStep isEmptyOrNonemptyIsEmptyElim_2 mulOneStep finInProof_8) valueNonnegUnit_2)
+
+end Arithmetic.AllDegreesForm.GaussianGeometryMethod.BoundedDegreeImpl

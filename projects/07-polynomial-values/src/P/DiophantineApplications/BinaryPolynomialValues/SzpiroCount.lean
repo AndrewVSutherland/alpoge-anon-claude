@@ -1,0 +1,116 @@
+module
+public import P.DiophantineApplications.BinaryPolynomialValues.Step
+public import P.DiophantineApplications.BinaryPolynomialValues.MinHs
+public import P.DiophantineApplications.BinaryPolynomialValues.LogMax
+public import P.DiophantineApplications.BinaryPolynomialValues.IsCoprimeLogCondition
+public import P.DiophantineApplications.BinaryPolynomialValues.LamSupport
+public import P.DiophantineApplications.BinaryPolynomialValues.LamFinInf
+public import P.DiophantineApplications.BinaryPolynomialValues.LamPolynomialBound
+public import P.DiophantineApplications.BinaryPolynomialValues.LamHtop
+public import P.DiophantineApplications.BinaryPolynomialValues.HcaseExistsSupport
+public import P.DiophantineApplications.BinaryPolynomialValues.MvPolynomialDvdAeval
+public import P.DiophantineApplications.BinaryPolynomialValues.LamOdd
+public import P.DiophantineApplications.BinaryPolynomialValues.RpowNonneg
+public import P.DiophantineApplications.BinaryPolynomialValues.Slice
+public import P.DiophantineApplications.BinaryPolynomialValues.Corollaries
+public import P.DiophantineApplications.BinaryPolynomialValues.Single
+public import P.DiophantineApplications.BinaryPolynomialValues.NotExistsNotLt
+public import P.DiophantineApplications.BinaryPolynomialValues.CardCondition
+public import P.DiophantineApplications.BinaryPolynomialValues.HmultMulOne
+public import P.DiophantineApplications.BinaryPolynomialValues.HprodAlgebraMap
+public import P.DiophantineApplications.BinaryPolynomialValues.HsuppPoly
+public import P.DiophantineApplications.BinaryPolynomialValues.PderivFinsupp
+public import P.DiophantineApplications.BinaryPolynomialValues.HcentSumBound
+public import P.DiophantineApplications.BinaryPolynomialValues.MvPolynomialDvdAeval2
+public import P.DiophantineApplications.BinaryPolynomialValues.FrameConditionAdjoinCondition
+public import P.DiophantineApplications.BinaryPolynomialValues.LamHc
+public import P.DiophantineApplications.BinaryPolynomialValues.InjectiveIdentity
+public import P.DiophantineApplications.BinaryPolynomialValues.Small
+public import P.DiophantineApplications.BinaryPolynomialValues.MvPolynomial2
+public import P.DiophantineApplications.BinaryPolynomialValues.KeyCardGt
+public import P.DiophantineApplications.BinaryPolynomialValues.HcaseDen
+public import P.DiophantineApplications.BinaryPolynomialValues.BinaryPolynomial3
+public import P.DiophantineApplications.BinaryPolynomialValues.AevalIdentity
+public import P.DiophantineApplications.BinaryPolynomialValues.BinaryPolynomial5
+public import P.DiophantineApplications.BinaryPolynomialValues.BinaryPolynomial2
+public import P.DiophantineApplications.BinaryPolynomialValues.ExistsLocalRingValuationBound
+public import P.DiophantineApplications.BinaryPolynomialValues.Polynomial
+public import P.DiophantineApplications.BinaryPolynomialValues.NumberFieldMonicCondition
+public import P.DiophantineApplications.BinaryPolynomialValues.ArithmeticDeduction
+public import P.DiophantineApplications.BinaryPolynomialValues.DirichletCharacterNatAbs
+public import P.DiophantineApplications.BinaryPolynomialValues.ValuationCondition
+public import P.DiophantineApplications.BinaryPolynomialValues.ArithmeticAllDegreesForm
+public import P.DiophantineApplications.BinaryPolynomialValues.LandauFew
+public import P.DiophantineApplications.BinaryPolynomialValues.PushNot
+public import P.DiophantineApplications.BinaryPolynomialValues.HlowerEqLandauFew
+public import P.DiophantineApplications.BinaryPolynomialValues.BddBelowRange
+public import P.DiophantineApplications.BinaryPolynomialValues.HmissEvalCondition
+public import P.DiophantineApplications.BinaryPolynomialValues.ImageEval
+public import P.DiophantineApplications.BinaryPolynomialValues.HmapsHsurj
+public import P.DiophantineApplications.BinaryPolynomialValues.TotalDegreeInjOn
+public import P.DiophantineApplications.BinaryPolynomialValues.Exfalso
+public import P.DiophantineApplications.BinaryPolynomialValues.LtTrichotomyEquiv
+public import P.DiophantineApplications.BinaryPolynomialValues.Proj
+
+@[expose] public section
+
+namespace Arithmetic.Deduction.BinaryValues
+
+theorem filterInProof_2 : BirationalData where
+  addIdentity_54 := addIdentity_54
+  monoHs := monoHs
+  matrixInl := matrixInl
+  divNonnegRpowNonneg := divNonnegRpowNonneg
+  lamSupport := lamSupport
+  lamFinInf := lamFinInf
+  lamPolynomialBound := lamPolynomialBound
+  lamHtop := lamHtop
+  hcaseExistsSupport := hcaseExistsSupport
+  addSubgroupLaurentPolynomial := addSubgroupLaurentPolynomial
+  lamOdd := lamOdd
+  rpowNonneg := rpowNonneg
+  hEvenHdense := hEvenHdense
+  corollariesInProof_5 := corollariesInProof_5
+  finInfCoeff := finInfCoeff
+  notExistsNotLt := notExistsNotLt
+  cardCondition_11 := cardCondition_11
+  hmultMulOne := hmultMulOne
+  hprodAlgebraMap := hprodAlgebraMap
+  hsuppPoly := hsuppPoly
+  pderivFinsupp := pderivFinsupp
+  hcentSumBound := hcentSumBound
+  lamInProof_29 := lamInProof_29
+  lamNe := lamNe
+  lamHc := lamHc
+  transport := injectiveIdentity_2
+  lamLeOrGt := lamLeOrGt
+  dIdentityMvPolynomial := dIdentityMvPolynomial
+  keyCardGt := keyCardGt
+  hcaseDen := hcaseDen
+  hEvenLam := hEvenLam
+  lamLogBound := lamLogBound
+  inrDegreeOf := inrDegreeOf
+  keyUniv := keyUniv
+  parameter := existsLocalRingValuationBound
+  maxInProof_16 := maxInProof_16
+  submoduleBinaryPolynomial_2 := submoduleBinaryPolynomial_2
+  arithmeticDeduction_2 := arithmeticDeduction_2
+  valuationLtOne_11 := valuationLtOne_11
+  hgoodIocNonneg := hgoodIocNonneg
+  addNonnegLogNonneg := addNonnegLogNonneg
+  landauFew := landauFew
+  pushNotInProof_3 := pushNotInProof_3
+  hlowerEqLandauFew := hlowerEqLandauFew
+  bddBelowRange := bddBelowRange
+  hmissEvalCondition := hmissEvalCondition
+  imageEval := imageEval
+  hmapsHsurj := hmapsHsurj
+  totalDegreeInjOn_2 := totalDegreeInjOn_2
+  exfalsoInProof := exfalsoInProof
+  ltTrichotomyEquiv := ltTrichotomyEquiv
+  projectiveExistsDualEqOne := projectiveExistsDualEqOne
+
+theorem szpiroCount (J : matrixFderiv) (K : ArithmeticCondition_12) : NotOntoNat ∧ FewIfBelow ∧ PairingUnique ∧ NoIntPairing :=
+  filterInProof_2.szpiroCount J K
+
+end Arithmetic.Deduction.BinaryValues

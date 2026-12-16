@@ -1,0 +1,29 @@
+import P.NumberFieldHouses.WeightedWittVectors.HcertSubfield
+import P.NumberFieldHouses.WeightedWittVectors.AevalIdentity
+import P.NumberFieldHouses.WeightedWittVectors.HaveICharP2
+import P.NumberFieldHouses.WeightedWittVectors.Arithmetic
+import P.NumberFieldHouses.WeightedWittVectors.MvPolynomial
+import P.NumberFieldHouses.WeightedWittVectors.ValuationEqAlgebraMap
+import P.NumberFieldHouses.WeightedWittVectors.ZeroLeOneLeRfl
+import P.NumberFieldHouses.WeightedWittVectors.UnivFilter
+import P.NumberFieldHouses.WeightedWittVectors.SupportNonemptyWeightedHomogeneous
+import P.NumberFieldHouses.WeightedWittVectors.HRootZeroMem2
+import P.NumberFieldHouses.WeightedWittVectors.HcoeffHnorm2
+import P.NumberFieldHouses.WeightedWittVectors.DepVarsNeg
+import P.NumberFieldHouses.WeightedWittVectors.DepLam
+import P.NumberFieldHouses.WeightedWittVectors.WittVectorCoeff
+import P.NumberFieldHouses.WeightedWittVectors.KeySupport2
+import P.NumberFieldHouses.WeightedWittVectors.DepSubmodule
+import P.NumberFieldHouses.WeightedWittVectors.Bottom3
+import P.NumberFieldHouses.WeightedWittVectors.ElimInr2
+import P.NumberFieldHouses.WeightedWittVectors.HRootSubmodule
+import P.NumberFieldHouses.WeightedWittVectors.SubmoduleSpan
+
+namespace Arithmetic.BinaryForms.WittVectorWeights
+
+theorem arithmeticInProof_39 : CardPrimeCondition :=
+  hcertSubfield haveICharP arithmeticInProof_125 mvPolynomialTotalDegreeNeg hbasisApplyFinrankBound zeroLeOneLeRfl univFilter_28 supportNonemptyWeightedHomogeneous hRootZeroMem
+    hRootZeroLeOne depArithmetic depLam wittVectorCoeff keySupport depSubmodule primeCondition_2 injectiveElimInr mvPolynomialAevalIdentity_2
+    hRootSubmodule finrankBoundLeMulOfPosLeft
+
+end Arithmetic.BinaryForms.WittVectorWeights

@@ -1,0 +1,27 @@
+module
+public import P.ArithmeticVariants.ParameterDependence.Arithmetic
+public import P.ArithmeticVariants.ParameterDependence.HcardBoundedDegree
+public import P.ArithmeticVariants.ParameterDependence.ModByMonicEqZeroIffDvdAeval
+public import P.ArithmeticVariants.ParameterDependence.PolynomialMvPolynomial2
+public import P.ArithmeticVariants.ParameterDependence.ComputableGtEncodable
+public import P.ArithmeticVariants.ParameterDependence.EqnsSubst
+public import P.ArithmeticVariants.ParameterDependence.AevalDistinct
+public import P.ArithmeticVariants.ParameterDependence.PolynomialMvPolynomial
+public import P.ArithmeticVariants.ParameterDependence.IntegralAt
+public import P.ArithmeticVariants.ParameterDependence.BGtEncoding
+public import P.ArithmeticVariants.ParameterDependence.Guard
+public import P.ArithmeticVariants.ParameterDependence.HRootHsize
+
+@[expose] public section
+
+namespace Arithmetic.V.GrowthSteps
+
+theorem arithmeticVariants_11 : HeightTransferCondition_50 :=
+  Arithmetic.Variants.Toolkit.ParameterDependence.SystemValuationCondition.arithmeticInProof_192 Arithmetic.Variants.Toolkit.ParameterDependence.SystemValuationCondition.hcardBoundedDegree_2
+    Arithmetic.Variants.Toolkit.ParameterDependence.SystemValuationCondition.modByMonicEqZeroIffDvdAeval Arithmetic.Variants.Toolkit.ParameterDependence.SystemValuationCondition.polynomialMvPolynomial_53
+    Arithmetic.Variants.Toolkit.ParameterDependence.SystemValuationCondition.pushNotInProof_19 Arithmetic.Variants.Toolkit.ParameterDependence.SystemValuationCondition.haCard
+    Arithmetic.Variants.Toolkit.ParameterDependence.SystemValuationCondition.cardCardSum_2 Arithmetic.Variants.Toolkit.ParameterDependence.SystemValuationCondition.cardPos_7
+    Arithmetic.Variants.Toolkit.ParameterDependence.SystemValuationCondition.hsizeHmono Arithmetic.Variants.Toolkit.ParameterDependence.SystemValuationCondition.bGtEncoding
+    Arithmetic.Variants.Toolkit.ParameterDependence.SystemValuationCondition.hWSized Arithmetic.Variants.Toolkit.ParameterDependence.SystemValuationCondition.hRootHsize
+
+end Arithmetic.V.GrowthSteps

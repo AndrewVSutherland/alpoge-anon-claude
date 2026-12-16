@@ -1,0 +1,54 @@
+import P.ArithmeticMiyaokaYau.WronskianConditions.ValDual
+import P.ArithmeticMiyaokaYau.WronskianConditions.MeanIsAlgClosed
+import P.ArithmeticMiyaokaYau.WronskianConditions.LocFill3
+import P.ArithmeticMiyaokaYau.WronskianConditions.AlgebraMapAdjoin
+import P.ArithmeticMiyaokaYau.WronskianConditions.DerivIdealSheafIteratePowLe
+import P.ArithmeticMiyaokaYau.WronskianConditions.PreIdealIdentity
+import P.ArithmeticMiyaokaYau.WronskianConditions.ZeroLeTransLt
+import P.ArithmeticMiyaokaYau.WronskianConditions.HMRangeBound
+import P.ArithmeticMiyaokaYau.WronskianConditions.IntegerArithmeticCondition
+import P.ArithmeticMiyaokaYau.WronskianConditions.FormLoc
+import P.ArithmeticMiyaokaYau.WronskianConditions.LocLocal
+import P.ArithmeticMiyaokaYau.WronskianConditions.ZeroMem
+import P.ArithmeticMiyaokaYau.WronskianConditions.TwoOut
+import P.ArithmeticMiyaokaYau.WronskianConditions.HWHspan
+import P.ArithmeticMiyaokaYau.WronskianConditions.PreMemFilter
+import P.ArithmeticMiyaokaYau.WronskianConditions.IdealMvPolynomial
+import P.ArithmeticMiyaokaYau.WronskianConditions.Submonoid
+import P.ArithmeticMiyaokaYau.WronskianConditions.SupApplyErase
+import P.ArithmeticMiyaokaYau.WronskianConditions.HballTailGt
+import P.ArithmeticMiyaokaYau.WronskianConditions.LocSkel3
+import P.ArithmeticMiyaokaYau.WronskianConditions.FamilyEmptySubset
+import P.ArithmeticMiyaokaYau.WronskianConditions.PointsCondition
+import P.ArithmeticMiyaokaYau.WronskianConditions.AevalIdentityUniv
+import P.ArithmeticMiyaokaYau.WronskianConditions.GenusExactModCas
+import P.ArithmeticMiyaokaYau.WronskianConditions.LocFill2
+import P.ArithmeticMiyaokaYau.WronskianConditions.MapPowPowLeOne
+import P.ArithmeticMiyaokaYau.WronskianConditions.ModelPre
+import P.ArithmeticMiyaokaYau.WronskianConditions.PreLoc
+import P.ArithmeticMiyaokaYau.WronskianConditions.Arithmetic
+import P.ArithmeticMiyaokaYau.WronskianConditions.MvPolynomialHMdef
+import P.ArithmeticMiyaokaYau.WronskianConditions.ModelSkel
+import P.ArithmeticMiyaokaYau.WronskianConditions.LocSkel4
+import P.ArithmeticMiyaokaYau.WronskianConditions.LocSkel2
+import P.ArithmeticMiyaokaYau.WronskianConditions.DropOut
+import P.ArithmeticMiyaokaYau.WronskianConditions.LocSkel
+import P.ArithmeticMiyaokaYau.WronskianConditions.FinrankGenus
+import P.ArithmeticMiyaokaYau.WronskianConditions.HcardMvPolynomial
+import P.ArithmeticMiyaokaYau.WronskianConditions.HGGHspan
+import P.ArithmeticMiyaokaYau.WronskianConditions.HgPre
+import P.ArithmeticMiyaokaYau.WronskianConditions.PrimrecSuccSpanRange
+import P.ArithmeticMiyaokaYau.WronskianConditions.SpanRangeMean
+import P.ArithmeticMiyaokaYau.WronskianConditions.CharZeroValuation
+import P.ArithmeticMiyaokaYau.WronskianConditions.ValuationSubringIsLocalRing
+import P.ArithmeticMiyaokaYau.WronskianConditions.LocFill
+
+namespace Arithmetic.Parshin.Loc
+
+theorem done : BallEtaleSizedIteratesData → LocalImpl :=
+  valDual aevalIdentityUniv_2 mvPolynomialHMdef univInProof_7 valuationSubringIsLocalRing hWHspan meanIsAlgClosed locFill idealMvPolynomial_20 pointsCondition zeroMem formLoc locLocal
+    locFill_2 locSkel_3 locSkel_2 modelSkel locSkel_4 preMemFilter locSkel twoOut dropOut finrankGenus hMRangeBound zeroLeTransLt
+    integerArithmeticCondition spanRangeMean primrecSuccSpanRange preIdealIdentity preLoc hcardMvPolynomial submonoidInProof_15 hGGHspan hgPre algebraMapAdjoin mapPowPowLeOne locFill_3
+    hballTailGt charZeroValuation modelPre arithmeticInProof_25 hprodDerivIdealSheafIteratePowLe familyEmptySubset genusExactModCas
+
+end Arithmetic.Parshin.Loc

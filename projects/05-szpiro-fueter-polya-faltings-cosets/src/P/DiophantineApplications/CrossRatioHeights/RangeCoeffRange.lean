@@ -1,0 +1,62 @@
+import P.DiophantineApplications.CrossRatioHeights.KeyLift
+import P.DiophantineApplications.CrossRatioHeights.LiftCondition
+import P.DiophantineApplications.CrossRatioHeights.LiftCondition2
+import P.DiophantineApplications.CrossRatioHeights.MatrixUnits
+import P.DiophantineApplications.CrossRatioHeights.UnfoldLiftCondition2
+import P.DiophantineApplications.CrossRatioHeights.Projectivization
+import P.DiophantineApplications.CrossRatioHeights.MvPolynomial
+import P.DiophantineApplications.CrossRatioHeights.Matrix
+import P.DiophantineApplications.CrossRatioHeights.FinrankImage
+import P.DiophantineApplications.CrossRatioHeights.HtransProjectivization
+import P.DiophantineApplications.CrossRatioHeights.MaxLeTrans
+import P.DiophantineApplications.CrossRatioHeights.PNeTotalDegree
+import P.DiophantineApplications.CrossRatioHeights.FormHomogeneous
+import P.DiophantineApplications.CrossRatioHeights.HomogeneousDvdOfDvdMulRight
+import P.DiophantineApplications.CrossRatioHeights.MulVecUniformPoints
+import P.DiophantineApplications.CrossRatioHeights.PiFinsetIcc2
+import P.DiophantineApplications.CrossRatioHeights.ComapAlgebraMap
+import P.DiophantineApplications.CrossRatioHeights.EquivHeightOneSpectrum
+import P.DiophantineApplications.CrossRatioHeights.EqOrNeLogHeightZero
+import P.DiophantineApplications.CrossRatioHeights.FormCoeffCMul
+import P.DiophantineApplications.CrossRatioHeights.UnfoldLiftCondition
+import P.DiophantineApplications.CrossRatioHeights.Projectivization2
+import P.DiophantineApplications.CrossRatioHeights.IffUnfoldHg
+import P.DiophantineApplications.CrossRatioHeights.VarArithmeticHouse
+import P.DiophantineApplications.CrossRatioHeights.FinrankIntermediateField
+import P.DiophantineApplications.CrossRatioHeights.HcardAbsurd
+import P.DiophantineApplications.CrossRatioHeights.PrimitiveElementIffAlgHomEqOfEval
+import P.DiophantineApplications.CrossRatioHeights.FinrankCard
+import P.DiophantineApplications.CrossRatioHeights.BasisFinrank
+import P.DiophantineApplications.CrossRatioHeights.FinrankEquivFinOfCardEq
+import P.DiophantineApplications.CrossRatioHeights.LogHTcard
+
+namespace Arithmetic.PreperiodicPoints
+
+theorem arithmeticCondition_93 : ArithmeticCondition_136 := projectivizationLiftCondition unfoldLiftCondition keyLift
+
+theorem matrixDetKeyLift : LiftConditionCondition_14 := matrixDet_23 matrixGeneralLinearGroup_5 unfoldLiftCondition keyLift
+
+theorem finrankImageMatrixUnits : NumberFieldSizeConditionCondition := htransProjectivization finrankImage matrixDetKeyLift matrixUnits
+
+theorem arithmeticCondition_149 : NumberFieldSizeConditionCondition_3 := maxLeTrans_4 arithmeticCondition_93 finrankImageMatrixUnits
+
+theorem formHomogeneous_3 : MvPolynomialIsHomogeneousCondition_74 := homogeneousDvdOfDvdMulRight formHomogeneous
+
+theorem liftConditionUnivFilter : SubfieldLiftConditionCondition :=
+  hcountLiftCondition liftCondition_99 liftCondition_187 univFilter_49 formHomogeneous_3 mulVecUniformPoints
+
+theorem arithmeticInProof_307 : NumberFieldIntermediateField_9 := eqOrNeLogHeightZero comapAlgebraMap_7 equivHeightOneSpectrumInProof
+
+theorem keyLift_2 : CharZeroIntermediateFieldCondition_36 := keyLiftCondition unfoldLiftCondition_2 keyLift
+
+theorem arithmeticInProof_180 : NumberFieldIntermediateField_12 := iffUnfoldHg unfoldLiftCondition_2 matrixGeneralLinearGroup_5 arithmeticInProof_307
+
+theorem mvPolynomialValuation : NumberFieldFinrankCondition :=
+  varArithmeticHouse arithmeticCondition_93 finrankImageMatrixUnits liftConditionUnivFilter formCoeffCMul keyLift_2 arithmeticInProof_180
+
+theorem charZeroCharZeroOfInjectiveAlgebra_9 : CharZeroTranscendentalCondition_9 := finrankCard_4 hcardAbsurd primitiveElementIffAlgHomEqOfEval
+
+theorem rangeCoeffRange : NumberFieldFinrankCondition_15 :=
+  logHTcard finrankIntermediateField_2 charZeroCharZeroOfInjectiveAlgebra_9 basisFinrank_4 finrankEquivFinOfCardEq
+
+end Arithmetic.PreperiodicPoints

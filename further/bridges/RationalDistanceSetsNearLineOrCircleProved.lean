@@ -1,0 +1,14 @@
+import Statements.RationalDistanceSetsNearLineOrCircle
+import P.DiophantineApplications.CurveAndDistanceBounds.UniformBounds
+
+namespace RationalDistanceSetsNearLineOrCircleProof
+
+theorem IsRationalDistanceSet_agree :
+    @RationalDistanceSetsNearLineOrCircle.IsRationalDistanceSet = @Corollaries.IsRationalDistanceSet := rfl
+
+theorem RationalDistanceNearLineOrCircle_agree : @RationalDistanceSetsNearLineOrCircle.RationalDistanceNearLineOrCircle = @Corollaries.IsSquareCosphericalTheory.RationalDistanceNearLineOrCircle := rfl
+
+theorem theoremProved : RationalDistanceSetsNearLineOrCircle.Statement :=
+  (congrFun RationalDistanceNearLineOrCircle_agree (ack 12 5)).mpr Arithmetic.CurveAndDistanceBounds.rationalDistance_nearLineOrCircle
+
+end RationalDistanceSetsNearLineOrCircleProof

@@ -1,0 +1,34 @@
+import P.AbcRelativeForms.FinitePlaceNorms.BelowHsupp
+import P.AbcRelativeForms.FinitePlaceNorms.BelowFinrank
+import P.AbcRelativeForms.FinitePlaceNorms.MatrixDetApply
+import P.AbcRelativeForms.FinitePlaceNorms.BelowAlgebraMap
+import P.AbcRelativeForms.FinitePlaceNorms.NumberFieldProdAbsEqOne
+import P.AbcRelativeForms.FinitePlaceNorms.FinitePlaceHasFiniteMulSupport
+import P.AbcRelativeForms.FinitePlaceNorms.EmbeddingMapMatrix
+import P.AbcRelativeForms.FinitePlaceNorms.LogHentry
+import P.AbcRelativeForms.FinitePlaceNorms.IdealIdentityIdealBound
+import P.AbcRelativeForms.FinitePlaceNorms.FinitePlace
+import P.AbcRelativeForms.FinitePlaceNorms.FinitePlaceNormLtOneIffMem
+import P.AbcRelativeForms.FinitePlaceNorms.AlgebraMapFinitePlace
+import P.AbcRelativeForms.FinitePlaceNorms.IdealAbsNorm
+import P.AbcRelativeForms.FinitePlaceNorms.FinrankPosFintypeCardLeFinran
+import P.AbcRelativeForms.FinitePlaceNorms.EqZeroOrPosFactorial
+import P.AbcRelativeForms.FinitePlaceNorms.FilterFactorial
+import P.AbcRelativeForms.FinitePlaceNorms.RangeFilter
+import P.AbcRelativeForms.FinitePlaceNorms.HtermEquiv
+import P.AbcRelativeForms.FinitePlaceNorms.LevelsConclusion
+import P.AbcRelativeForms.FinitePlaceNorms.ScaleDenominator2
+import P.AbcRelativeForms.FinitePlaceNorms.MonoLeRfl
+
+namespace Arithmetic.RelativeForm.ClsPrimesCondition
+
+theorem levelsConclusionScaleDenominator : ExplicitInequalitiesEffectiveForm := levelsConclusion monoLeRfl_5 scaleDenominator_2
+
+theorem finitePlaceRangeFilter : ArithmeticRelativeFormCondition_12 := fun normLeEval fibreInProof =>
+  algebraMapFinitePlace finitePlace_3 idealIdentityIdealBound finitePlaceNormLtOneIffMem (idealAbsNorm_7 normLeEval idealIdentityIdealBound) rangeFilter_20 (filterFactorial fibreInProof) (finitePlaceHasFiniteMulSupport_2 fibreInProof)
+
+theorem linearPlace : ArithmeticRelativeFormCondition_11 := fun normLeEval minor maximalIdealEqLog wittVectorRangeBound row =>
+  finrankPosFintypeCardLeFinran minor maximalIdealEqLog row (logHentry matrixDetApply_3 finitePlace_3) (embeddingMapMatrix normLeEval Variants.Toolkit.SymbolBound.htermEquiv)
+    (belowAlgebraMap maximalIdealEqLog numberFieldProdAbsEqOne belowHsupp) (belowFinrank maximalIdealEqLog belowHsupp wittVectorRangeBound) eqZeroOrPosFactorial
+
+end Arithmetic.RelativeForm.ClsPrimesCondition

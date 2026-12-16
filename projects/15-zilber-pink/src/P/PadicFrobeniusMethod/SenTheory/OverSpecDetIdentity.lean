@@ -1,0 +1,29 @@
+import P.PadicFrobeniusMethod.SenTheory.IsIntegralToSubring
+import P.PadicFrobeniusMethod.SenTheory.MulEqSubring
+import P.PadicFrobeniusMethod.SenTheory.IntermediateFieldEqTrdeg
+import P.PadicFrobeniusMethod.SenTheory.AffineHeightEqLogHeight
+import P.PadicFrobeniusMethod.SenTheory.IdealLeRfl
+import P.PadicFrobeniusMethod.SenTheory.Deep
+import P.PadicFrobeniusMethod.SenTheory.ComapAlgebraMap
+import P.PadicFrobeniusMethod.SenTheory.CompletionNormCoe
+import P.PadicFrobeniusMethod.SenTheory.VEqAlgebraicIndependent
+import P.PadicFrobeniusMethod.SenTheory.ProveClosedDistanceConstraints
+import P.PadicFrobeniusMethod.SenTheory.AlgMemSingletonSelf
+import P.PadicFrobeniusMethod.SenTheory.Matrix
+import P.PadicFrobeniusMethod.SenTheory.Gen
+import P.PadicFrobeniusMethod.SenTheory.LinearIndependentEvalCondition
+import P.PadicFrobeniusMethod.SenTheory.MinpolySeparable
+import P.PadicFrobeniusMethod.SenTheory.Term
+import P.PadicFrobeniusMethod.SenTheory.OverSpec
+import P.PadicFrobeniusMethod.SenTheory.DenOdd
+import P.PadicFrobeniusMethod.SenTheory.BallLtDim
+import P.PadicFrobeniusMethod.SenTheory.Subring
+
+namespace PureShimura.SenOperators
+theorem denOddOverSpec : MatrixSubmoduleCondition_9 := X.intermediateFieldEqTrdeg (CountGeneralPositionCondition.denOdd X.idealLeRfl) X.affineHeightEqLogHeight X.mulEqSubring X.idealLeRfl
+theorem denOddOverSpec_2 : MatrixConditionMatrixCondition := X.contDiffAtEqFderiv_2 (CountGeneralPositionCondition.denOdd X.idealLeRfl)
+theorem overSpecLoc : CompleteSpaceRangeCondition := PrimeValuationSubringCondition_3.finrankIdentitySubIdentity G.tendstoGtCompletion MatrixDetCondition.overSpec G.vEqAlgebraicIndependent (G.overSpecPowPos MatrixDetCondition.overSpec) (IsPrimeMvPolynomialCondition.idealEqLog (G.overSpecPowPos MatrixDetCondition.overSpec) G.vEqAlgebraicIndependent) G.mvPolynomialEqT MatrixDetCondition.valuationBoundTransEq G.valuationLtOne_6
+theorem locOverSpec : PadicPlaces.PrimeMvPolynomialCondition_10 := J.detMatrixInlCondition denOddOverSpec denOddOverSpec_2 (X.comapAlgebraMap_2 denOddOverSpec_2) (X.isIntegralToSubring denOddOverSpec denOddOverSpec_2) X.toAffinePoint X.singleEqDiagonal
+  (G.locInProof_21 denOddOverSpec denOddOverSpec_2) MatrixDetCondition.overSpec MatrixDetCondition.detIdentity_2 PureShimura.PadicPlaces.U.valuationBound_15 overSpecLoc
+theorem overSpecDetIdentity : PadicPlaces.PrimeMvPolynomialCondition_5 := CountGeneralPositionCondition.ballLtDim X.idealLeRfl MatrixDetCondition.overSpec MatrixDetCondition.detIdentity_2
+end PureShimura.SenOperators

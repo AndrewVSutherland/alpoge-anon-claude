@@ -1,0 +1,23 @@
+import P.ResidueGeometry.WittVectorReduction.LimUniq
+import P.ResidueGeometry.WittVectorReduction.SuccWittVector
+import P.ResidueGeometry.WittVectorReduction.SubZeroLeAntisymm
+import P.ResidueGeometry.WittVectorReduction.AevalIdentityTop
+import P.ResidueGeometry.WittVectorReduction.LimOut
+import P.ResidueGeometry.WittVectorReduction.SubmoduleSubfieldSubfield
+import P.ResidueGeometry.WittVectorReduction.WordSubAddSubCancel
+import P.ResidueGeometry.WittVectorReduction.ZModSubmoduleSubfield
+import P.ResidueGeometry.WittVectorReduction.OverLineLaw
+import P.ResidueGeometry.WittVectorReduction.LimCancel
+import P.ResidueGeometry.WittVectorReduction.SumSingleMapFinsuppSum
+import P.ResidueGeometry.WittVectorReduction.SubtypeLinearEquiv
+import P.ResidueGeometry.WittVectorReduction.CommSubgroupSub
+import P.ResidueGeometry.WittVectorReduction.DifferentiableOnIccCondition
+
+namespace Arithmetic.AllDegreesForm
+open ModFibreTransportBotData ModFibreTransportBotData.IsAlgClosedCharZeroCondition
+
+theorem limOutWord : ArithmeticAllDegreesFormCondition_17 :=
+  limUniq succWittVector subZeroLeAntisymm aevalIdentityTop limOut supportToList_2 wordInProof_3 zModSubmoduleSubfield overLineLaw limCancel
+    inlInProof_23 subtypeLinearEquiv commSubgroupSub hclosureHcong
+
+end Arithmetic.AllDegreesForm

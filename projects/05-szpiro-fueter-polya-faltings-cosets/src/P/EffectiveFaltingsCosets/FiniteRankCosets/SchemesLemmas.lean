@@ -1,0 +1,73 @@
+import P.EffectiveFaltingsCosets.GroupSchemeLogForms.AbelianSetting3
+import P.EffectiveFaltingsCosets.AdditionLawLogForms.HgenMvPolynomial
+import P.EffectiveFaltingsCosets.GenericPointSpecialisation.PointZeroMem
+import P.EffectiveFaltingsCosets.FiniteRankCosets.HlengthHpreimageSub
+import P.EffectiveFaltingsCosets.GenericPointSpecialisation.BindElim
+import P.EffectiveFaltingsCosets.GenericPointSpecialisation.HaveICharZero
+import P.EffectiveFaltingsCosets.FiniteRankCosets.HdenseHc
+import P.EffectiveFaltingsCosets.TorsionFrobeniusBounds.Subfield
+import P.EffectiveFaltingsCosets.FiniteRankCosets.HaveIOfFinite
+import P.EffectiveFaltingsCosets.GaloisActionOnPoints.ConjHomogeneous
+import P.EffectiveFaltingsCosets.FiniteRankCosets.LawHaveI
+import P.EffectiveFaltingsCosets.FiniteRankCosets.LetIFilter
+import P.EffectiveFaltingsCosets.FiniteRankCosets.EvalEqZero2
+import P.EffectiveFaltingsCosets.FiniteRankCosets.Approx
+import P.EffectiveFaltingsCosets.FiniteRankCosets.AevalElim
+import P.EffectiveFaltingsCosets.FiniteRankCosets.CutPresentation
+import P.EffectiveFaltingsCosets.FiniteRankCosets.AlgebraMapHA
+import P.ExplicitAbelianVarieties.AbelianVarietyFoundations.ValuationSubring
+import P.EffectiveFaltingsCosets.FiniteRankCosets.LawPolynomial
+import P.EffectiveFaltingsCosets.FiniteRankCosets.LawNatDegree
+import P.EffectiveFaltingsCosets.FiniteRankCosets.AbsurdSubNeZero
+import P.EffectiveFaltingsCosets.FiniteRankCosets.AddSubgroupOfSub
+import P.EffectiveFaltingsCosets.AdditionLawLogForms.ArithmeticCondition
+import P.EffectiveFaltingsCosets.GenericPointSpecialisation.Derivation
+import P.EffectiveFaltingsCosets.FiniteRankCosets.MvPolynomial2
+import P.EffectiveFaltingsCosets.GroupSchemeLogForms.MatrixIdentityLetI
+import P.EffectiveFaltingsCosets.GenericPointSpecialisation.ConstSupportMatrix
+import P.EffectiveFaltingsCosets.GenericPointSpecialisation.HcHomogeneous
+import P.EffectiveFaltingsCosets.GenericPointSpecialisation.CardSubmoduleCondition
+
+namespace Arithmetic.AckermannBounds.LogCotangentImpl
+
+open Corollaries.LogCotangent
+
+theorem pointHomogeneousSubfield : PointPrimeConditionCondition :=
+  hlengthHpreimageSub pointHomogeneous pointZeroMem constSupportMatrix subfieldInProof_26 pointRange pointRep
+    addSubgroupOfSub lawInProof_3 NumberFieldIsAlgClosureCondition.charZeroCharZeroOfInjectiveAlgebra_15
+    (PolynomialConditionCondition.lawHaveI pointHomogeneous pointZeroMem addSubgroupOfSub
+      (lawNatDegree (lawPolynomial haveIOfFinite_2)))
+    (boxBlock pointZeroMem constSupportMatrix
+      (arithmeticCondition_127 (haveICharZero charZeroCharZeroOfInjectiveAlgebra) traceInProof (lamHaveI_2 haveIIsDomain) hcHomogeneous hgenMvPolynomial)
+      addSubgroupOfSub lawInProof_3)
+    absurdSubNeZero
+
+theorem cutPresentationSubfield : NumberFieldMvPolynomialCondition_71 :=
+  cutPresentation_2 (hdenseHc pointZeroMem constSupportMatrix subfieldInProof_26 hcHomogeneous pointRep
+    addSubgroupOfSub pointHomogeneousSubfield
+    (CorollariesLogCotangentCondition_2.haveIIsAlgebraic subfieldInProof_26 hcHomogeneous hgenMvPolynomial lamHaveI letIFilter
+      algebraMapHA)
+    (haveICharZero_7 (haveICharZero_9 (haveICharZero charZeroCharZeroOfInjectiveAlgebra) traceMvPolynomial_2 valuationDistinctUniv
+      lamHstatSuccTranscendental subfieldInProof_26)))
+
+end Arithmetic.AckermannBounds.LogCotangentImpl
+
+namespace AbelianSetting
+
+open Corollaries.LogCotangent
+
+theorem cutPresentationSubfield : AbelianSetting.NumberFieldMvPolynomialCondition_71 :=
+  cutPresentation_2 listsSoundGood additivePointAddEquiv mvPolynomialAevalIdentity (hgoodMono originRedHringSecond derivationRelativeInequalityAt equivFinCard)
+    Arithmetic.AckermannBounds.LogCotangentImpl.cutPresentationSubfield
+
+namespace GrpOverSpecDomainData
+
+theorem cutPresentationSubfield : GrpOverSpecDomainData.NumberFieldMvPolynomialCondition_71 :=
+  cutPresentation_2 (baseExistsEqAddOneOfNeZero listsSoundGood) (corollariesLogCotangent_4 originRedHringSecond)
+    (mvPolynomialCast_2 originRedHringSecond derivationRelativeInequalityAt equivFinCard) iffInProof mvPolynomialInProof_503
+    Arithmetic.AckermannBounds.LogCotangentImpl.cutPresentationSubfield
+
+theorem conclusionInProof_14 : DimConditionCondition_2 := matrixIdentityLetI cutPresentationSubfield
+
+end GrpOverSpecDomainData
+end AbelianSetting

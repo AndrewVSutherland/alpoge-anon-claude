@@ -1,0 +1,34 @@
+import P.LocalDegreesAtPrimes.ImageDefectBasics.ToFunTail
+import P.LocalDegreesAtPrimes.ImageDefectBasics.FinCoeInjective
+import P.LocalDegreesAtPrimes.ImageDefectBasics.SubDirectSumSubmodules
+import P.LocalDegreesAtPrimes.ImageDefectBasics.InjInjective
+import P.LocalDegreesAtPrimes.ImageDefectBasics.OneBoundOneLePow
+import P.LocalDegreesAtPrimes.ImageDefectBasics.SubNonnegTransGe
+import P.LocalDegreesAtPrimes.ImageDefectBasics.ImageSubsetLhs
+import P.LocalDegreesAtPrimes.ImageDefectBasics.GamSumEmpty
+import P.LocalDegreesAtPrimes.ImageDefectBasics.SubIdentity
+import P.LocalDegreesAtPrimes.ImageDefectBasics.MatrixSubCondition
+import P.LocalDegreesAtPrimes.ImageDefectBasics.SubmoduleSystemSub
+
+namespace Arithmetic.AllDegreesForm.GaussianGeometryEstimates.SubBigOperatorsTheory
+
+theorem subIdentityGrpOver : MatrixSubCondition :=
+  hqNatCastNeZero (ElimConditionValuationCondition.divisorsBoundMatrixIdentity (ElimConditionValuationCondition.grpOverSubmoduleSystem ElimConditionValuationCondition.subIdentity_23)) (ElimConditionValuationCondition.evalDistinctMulLeMulOfNonnegLeft ElimConditionValuationCondition.degIdentityEquivFin)
+    (ElimConditionValuationCondition.cutDirectSumSubmodules ElimConditionValuationCondition.degIdentityEquivFin)
+    (ElimConditionValuationCondition.submoduleSystemSub_15 (ElimConditionValuationCondition.matrixGrpOver ElimConditionValuationCondition.subIdentity_23)
+        (ElimConditionValuationCondition.castRingHomMatrix ElimConditionValuationCondition.subIdentity_23) ElimConditionValuationCondition.degIdentityEquivFin)
+    (ElimConditionValuationCondition.unfoldTsumCongrMap (ElimConditionValuationCondition.grpOver_4 ElimConditionValuationCondition.subIdentity_23))
+
+theorem arithmeticAllDegreesForm_18 : PrimesLogCondition_2 := oneBoundOneLePow (subDirectSumSubmodules_2 subIdentityGrpOver submoduleSystemInf_2) lamDegIdentity
+
+theorem arithmeticAllDegreesForm_27 : PadicValIntENNRealTheory.LogDegCondition_2 := PadicValIntENNRealTheory.gamSumEmpty arithmeticAllDegreesForm_18
+
+theorem arithmeticAllDegreesForm_32 : InjectiveSupportMonomialCondition := detCastDet
+
+theorem finInProof_9 : LogFinrankLogCondition :=
+  fiberSumMap finInProof_10 integralFinsetSumIntegrable submoduleSystemSub_10 matrixFinCases logLogBound arithmeticAllDegreesForm_18
+
+theorem injInjective_4 : PrimesBelowCondition :=
+  valueNonnegUnit pairwiseSubDivisibility subNonnegTransGe distLeRange injInjective_2 arithmeticAllDegreesForm_18
+
+end Arithmetic.AllDegreesForm.GaussianGeometryEstimates.SubBigOperatorsTheory

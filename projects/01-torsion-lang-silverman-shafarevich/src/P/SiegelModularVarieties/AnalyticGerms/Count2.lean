@@ -1,0 +1,12 @@
+import P.SiegelModularVarieties.AnalyticGerms.OnePosMvPolynomial
+import P.SiegelModularVarieties.PureShimuraAssembly.HpMkQ
+import P.SiegelModularVarieties.AnalyticGerms.TAddSubmonoid
+import P.SiegelModularVarieties.AnalyticGerms.LtOfLeOfLtNormNonneg
+
+set_option autoImplicit false
+
+namespace SiegelModularVarieties.CountImpl
+
+theorem countInProof_9 : SiegelModularVarieties.IsAlgClosedIdealCondition := onePosMvPolynomial keyNotExists existsNatGtMax ltOfLeOfLtNormNonneg
+
+end SiegelModularVarieties.CountImpl

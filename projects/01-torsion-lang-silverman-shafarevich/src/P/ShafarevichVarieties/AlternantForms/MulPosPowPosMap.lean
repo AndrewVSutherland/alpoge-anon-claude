@@ -1,0 +1,9 @@
+import P.ShafarevichVarieties.AlternantForms.DeriveConstantRatioFlowData
+import P.ShafarevichVarieties.AlternantForms.Lift
+
+set_option autoImplicit false
+namespace ProjectiveVarieties
+
+theorem mulPosPowPosMap : SmoothHypersurfaces.PairSpaceCondition → IsOpenAnalyticOnNhdCondition_2 → AddSubmonoidEuclideanSpaceCondition_2 → ValuationStrictCondition := IsSymmMatrixCondition.bound
+
+end ProjectiveVarieties

@@ -1,0 +1,23 @@
+import P.BombieriLangHeights.DivisorialModels.BoundCondition
+import P.PointedCurveHeights.RootDifferenceHeights.SizeAlgebraMap
+import P.PointedCurveHeights.RootDifferenceHeights.MaxPowNonneg
+import P.PointedCurveHeights.RootDifferenceHeights.MvPolynomialAeval
+import P.PointedCurveHeights.RootDifferenceHeights.UnivIdentitySumsHSfin
+import P.PointedCurveHeights.RootDifferenceHeights.TorsionPointsSums
+import P.PointedCurveHeights.RootDifferenceHeights.TorsionPointsOneDivLeOneDivOfLe
+import P.PointedCurveHeights.RootDifferenceHeights.LeadingCoeffDiscr
+import P.PointedCurveHeights.RootDifferenceHeights.TorsionPointsHdisc
+import P.PointedCurveHeights.RootDifferenceHeights.TorsionPointsHdisc2
+import P.PointedCurveHeights.RootDifferenceHeights.HsizeTorsionPoints
+import P.PointedCurveHeights.RootDifferenceHeights.HsizeHlift
+import P.PointedCurveHeights.RootDifferenceHeights.TorsionPointsLeOfDvd
+import P.PointedCurveHeights.RootDifferenceHeights.MulRpowRpowNonneg
+
+namespace Arithmetic.MilnorWood.TupleHeightInequality
+
+theorem finiteDimensionalLeDegree : BoundCondition :=
+  ⟨sizeAlgebraMap, maxPowNonneg, mvPolynomialAeval_39, univIdentitySumsHSfin, torsionPointsSums,
+    torsionPointsOneDivLeOneDivOfLe, torsionPointsSmoothHypersurfaces, torsionPointsHdisc, torsionPointsHdisc_2, hsizeTorsionPoints,
+    hsizeHlift, torsionPointsLeOfDvd, torsionPointsKey⟩
+
+end Arithmetic.MilnorWood.TupleHeightInequality

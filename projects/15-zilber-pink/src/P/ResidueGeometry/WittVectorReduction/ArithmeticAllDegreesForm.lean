@@ -1,0 +1,32 @@
+import P.ResidueGeometry.WittVectorReduction.HyPos
+import P.ResidueGeometry.WittVectorReduction.MatrixCondition
+import P.ResidueGeometry.WittVectorReduction.MatrixWittVector
+import P.ResidueGeometry.WittVectorReduction.Subfield
+import P.ResidueGeometry.WittVectorReduction.NilEventually
+import P.ResidueGeometry.WittVectorReduction.Epsilon
+import P.ResidueGeometry.WittVectorReduction.LimOutWord
+import P.ResidueGeometry.WittVectorReduction.FixLineLamHa
+import P.ResidueGeometry.WittLinearExtensions.LamHZ2
+import P.ResidueGeometry.TeichmullerMatrices.LamCondition
+import P.ResidueGeometry.TeichmullerMatrices.GramNormalLimRule
+import P.ResidueGeometry.WittVectorReduction.LimRule2
+import P.ResidueGeometry.WittLinearExtensions.LamCondition3
+import P.ResidueGeometry.WittVectorReduction.LamHZ
+import P.ResidueGeometry.WittLinearExtensions.LamFull2
+import P.ResidueGeometry.FibreBounds.TopBotLimRule
+import P.ResidueGeometry.FibreBounds.HunitDistKeyMatrix
+import P.ResidueGeometry.WittVectorReduction.SupportIdentityHN
+import P.ResidueGeometry.WittVectorReduction.CoreExpBound
+
+noncomputable section
+namespace Arithmetic.AllDegreesForm.ModFibreTransportBotData
+open Arithmetic.AllDegreesForm
+
+theorem hcongMatrixLamHZ : PrimeNeZeroCondition_72 :=
+  lamOdd_2 hyPos hcongMatrix matrixWittVector_3 huToFinset nilEventually limEpsilon limOutWord
+    fixLineLamHa lamHZ lamCondition_2 gramNormalLimRule limRule_3 lamCondition_4 lamHZ_3 lamFull_2 topBotLimRule
+    hunitDistKeyMatrix torInProof_2
+
+theorem arithmeticAllDegreesForm_15 : PrimeNeZeroCondition_61 := coreExpBound hcongMatrixLamHZ
+
+end Arithmetic.AllDegreesForm.ModFibreTransportBotData

@@ -1,0 +1,14 @@
+import P.TranscendenceValuations.BoundedComplexityLifts.Grp
+import P.TranscendenceValuations.ProjectiveEndomorphisms.ContainsSpecialLinear
+import P.TranscendenceValuations.ProjectiveEndomorphisms.Den
+import P.TranscendenceValuations.ProjectiveEndomorphisms.MvPolynomialTotalDegreeCondition2
+import P.TranscendenceValuations.ProjectiveEndomorphisms.DisjointUnion
+import P.ArithmeticDynamics.UniformPreperiodicity.ProjectiveLineStatements
+set_option autoImplicit false
+
+namespace EffectiveElimination
+open EffectiveEliminationInputs.EffectiveForm
+theorem fromBlocksIdentity : MvPolynomialBoundedDegreeCondition := boundedDegree_2
+open EffectiveEliminationInputs.PolynomialElimination in
+theorem uNeFinrank : CharZeroIsAlgClosedCondition_29 := boundedDegreeMvPolynomial_14 (hlocNoethHzero existsEquivFinRange systemInProof)
+end EffectiveElimination

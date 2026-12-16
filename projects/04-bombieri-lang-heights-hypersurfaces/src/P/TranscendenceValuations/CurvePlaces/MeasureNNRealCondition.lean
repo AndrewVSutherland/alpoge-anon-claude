@@ -1,0 +1,8 @@
+import P.TranscendenceValuations.UncountableBaseFields.UncountableOver
+import P.TranscendenceValuations.BoundedComplexityLifts.GroundNumberFieldCondition
+import P.TranscendenceValuations.BoundedComplexityLifts.PowBoundAckBound
+
+set_option autoImplicit false
+namespace UniformPoints.W
+def MeasureNNRealCondition_2 : Prop := BoundedComplexity.UncountableLogDetCondition → IntermediateFieldGeneralType
+end UniformPoints.W

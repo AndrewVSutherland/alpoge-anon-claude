@@ -1,0 +1,239 @@
+module
+public import P.SerreUniformityBounds.PeriodLatticeEstimates.CorollariesCondition2
+
+@[expose] public section
+
+namespace Corollaries.EllipticTranscendence.PeriodPairWeierstrassPTheory_2
+
+open AbcStatement Real Module Matrix Complex
+open scoped Classical
+
+namespace PrimePeriodPairCondition_5
+
+noncomputable def toAffinePoint_3 (Λ : PeriodPair) (v : Fin 2 → ℤ) : ℂ := (v 0 : ℂ) * Λ.ω₁ + (v 1 : ℂ) * Λ.ω₂
+
+def arithmeticAbelianHeights_75 {p : ℕ} (a : Fin 2 → ZMod p) (m : Fin 2 → ℤ) : Fin 2 → ℤ := fun i => ((a i).val : ℤ) - p * m i
+
+theorem memOfPredEqMatrixEq {p : ℕ} [Fact p.Prime] (ν : Fin 2 → ZMod p) {t : ZMod p} (ht : t ≠ 0) :
+    matrixZMod_6 (t • ν) = matrixZMod_6 ν := by
+  ext a
+  simp only [matrixZMod_6, Set.mem_ofPred_eq, Matrix.smul_vecMul]
+  constructor
+  · rintro ⟨s, hs⟩
+    refine ⟨s, ?_⟩
+    have h2 : t • (ν ᵥ* a) = t • (s • ν) := by rw [hs, smul_comm]
+    exact smul_right_injective _ ht h2
+  · rintro ⟨s, hs⟩
+    exact ⟨s, by rw [hs, smul_comm]⟩
+
+theorem zModIdentity_329 {p : ℕ} :
+    (fun i => ((Pi.single 0 1 : Fin 2 → ℤ) i : ZMod p)) = zMod_55 p := by
+  funext i; fin_cases i <;> simp [zMod_55]
+
+theorem normBoundInProof_235 {p : ℕ} [Fact p.Prime] {ν : Fin 2 → ZMod p} (hp : 10 ^ 8 ≤ p)
+    (hEqInProof_42 : ∀ μ : Fin 2 → ℤ, (fun i => (μ i : ZMod p)) ≠ 0 →
+      matrixZMod_6 ν = matrixZMod_6 (fun i => (μ i : ZMod p)) → p < max (μ 0).natAbs (μ 1).natAbs ^ 4)
+    {v : Fin 2 → ℤ} (hvImpl : (fun i => (v i : ZMod p)) ∈ zMod_95 (zMod_55 p) ν)
+    (hNeInProof : v ≠ Pi.single 0 1) : (100 : ℝ) ≤ ‖v‖ := by
+  set μ : Fin 2 → ℤ := v - Pi.single 0 1 with hμ
+  have hμ0 : μ ≠ 0 := sub_ne_zero.mpr hNeInProof
+  obtain ⟨t, ht⟩ := (Finset.mem_filter.mp hvImpl).2
+  have hcast : (fun i => (μ i : ZMod p)) = t • ν := by
+    have h1 := congrFun ht
+    funext i
+    have h2 := congrFun (zModIdentity_329 (p := p)) i
+    simp only [hμ, Pi.sub_apply, Int.cast_sub, Pi.add_apply, Pi.smul_apply] at h1 h2 ⊢
+    rw [h1 i, h2]; ring
+  have hM : 101 ≤ max (μ 0).natAbs (μ 1).natAbs := by
+    by_cases h0 : (fun i => (μ i : ZMod p)) = 0
+    · obtain ⟨i, hi⟩ : ∃ i, μ i ≠ 0 := by
+        by_contra h; push Not at h; exact hμ0 (funext h)
+      have hdvd : (p : ℤ) ∣ μ i := (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp (congrFun h0 i)
+      have hle : p ≤ (μ i).natAbs :=
+        Nat.le_of_dvd (Int.natAbs_pos.mpr hi) (Int.natCast_dvd.mp hdvd)
+      fin_cases i <;> simp at hle <;> omega
+    · have htne : t ≠ 0 := by rintro rfl; exact h0 (by rw [hcast, zero_smul])
+      have hb : matrixZMod_6 ν = matrixZMod_6 (fun i => (μ i : ZMod p)) := by rw [hcast, memOfPredEqMatrixEq ν htne]
+      have hlt := hEqInProof_42 μ h0 hb
+      by_contra hle
+      push Not at hle
+      have : max (μ 0).natAbs (μ 1).natAbs ^ 4 ≤ 100 ^ 4 := Nat.pow_le_pow_left (by omega) 4
+      omega
+  have key : ∀ i, 101 ≤ (μ i).natAbs → (100 : ℝ) ≤ ‖v‖ := by
+    intro i hi
+    have hviImpl : v i = μ i + (Pi.single 0 1 : Fin 2 → ℤ) i := by simp [hμ]
+    have hs : |(Pi.single 0 1 : Fin 2 → ℤ) i| ≤ 1 := by fin_cases i <;> simp
+    have hai : (101 : ℤ) ≤ |μ i| := by rw [← Int.natCast_natAbs]; exact_mod_cast hi
+    have hmarkedImpl : (100 : ℤ) ≤ |v i| := by
+      rw [hviImpl]
+      have := abs_sub_abs_le_abs_sub (μ i) (-(Pi.single 0 1 : Fin 2 → ℤ) i)
+      rw [abs_neg, sub_neg_eq_add] at this
+      linarith
+    calc (100 : ℝ) ≤ |((v i : ℤ) : ℝ)| := by exact_mod_cast hmarkedImpl
+      _ = ‖v i‖ := (Int.norm_eq_abs _).symm
+      _ ≤ ‖v‖ := norm_le_pi_norm v i
+  rcases le_max_iff.mp hM with h | h
+  · exact key 0 h
+  · exact key 1 h
+
+theorem zModEqA_10 {p : ℕ} [NeZero p] (a : Fin 2 → ZMod p) (m : Fin 2 → ℤ) :
+    (fun i => (arithmeticAbelianHeights_75 a m i : ZMod p)) = a := by
+  funext i; simp [arithmeticAbelianHeights_75]
+
+theorem injectiveInProof_208 {p : ℕ} [NeZero p] (a : Fin 2 → ZMod p) :
+    Function.Injective (arithmeticAbelianHeights_75 a) := by
+  intro m m' h
+  funext i
+  have h1 := congrFun h i
+  simp only [arithmeticAbelianHeights_75, sub_right_inj] at h1
+  exact mul_left_cancel₀ (by exact_mod_cast NeZero.ne p) h1
+
+theorem elimCexpIdentity_3 {p : ℕ} [NeZero p] (Λ : PeriodPair) (a : Fin 2 → ZMod p) (m : Fin 2 → ℤ) :
+    elimCexp Λ a - toAffinePoint_3 Λ m = toAffinePoint_3 Λ (arithmeticAbelianHeights_75 a m) / p := by
+  have hp : (p : ℂ) ≠ 0 := by exact_mod_cast NeZero.ne p
+  simp only [elimCexp, toAffinePoint_3, arithmeticAbelianHeights_75]
+  push_cast
+  field_simp
+  ring
+
+theorem vEqZero_29 (Λ : PeriodPair) {v : Fin 2 → ℤ} (h : toAffinePoint_3 Λ v = 0) : v = 0 := by
+  have := LinearIndependent.pair_iff.mp Λ.indep (v 0) (v 1) (by
+    simp only [Complex.real_smul]; push_cast; exact h)
+  funext i; fin_cases i
+  · exact_mod_cast this.1
+  · exact_mod_cast this.2
+
+theorem normGt_13 (Λ : PeriodPair) : Summable fun v : Fin 2 → ℤ => ‖toAffinePoint_3 Λ v‖⁻¹ ^ 4 := by
+  let e : (Fin 2 → ℤ) ≃ Λ.lattice := (finTwoArrowEquiv ℤ).trans Λ.latticeEquivProd.symm.toEquiv
+  have he : ∀ v, ((e v : Λ.lattice) : ℂ) = toAffinePoint_3 Λ v := fun v => by
+    simp [e, toAffinePoint_3, PeriodPair.latticeEquiv_symm_apply]
+  have hs := ZLattice.summable_norm_pow_inv Λ.lattice 4 (by simp)
+  have := (e.summable_iff (f := fun z : Λ.lattice => ‖(z : ℂ)‖⁻¹ ^ 4)).mpr hs
+  simpa [Function.comp_def, he] using this
+
+theorem weierstrassPGt (weierstrassPInProof_13 : PeriodPairLatticeCondition_7) (Λ : PeriodPair) {z : ℂ} (hz : z ∉ Λ.lattice) :
+    HasSum (fun m : Fin 2 → ℤ => 6 / (z - toAffinePoint_3 Λ m) ^ 4) (6 * Λ.weierstrassP z ^ 2 - Λ.g₂ / 2) := by
+  let e : (Fin 2 → ℤ) ≃ Λ.lattice := (finTwoArrowEquiv ℤ).trans Λ.latticeEquivProd.symm.toEquiv
+  have he : ∀ v, ((e v : Λ.lattice) : ℂ) = toAffinePoint_3 Λ v := fun v => by
+    simp [e, toAffinePoint_3, PeriodPair.latticeEquiv_symm_apply]
+  have := (e.hasSum_iff (f := fun ω : Λ.lattice => 6 / (z - ω) ^ 4)).mpr (weierstrassPInProof_13 Λ z hz)
+  simpa [Function.comp_def, he] using this
+
+theorem zModEqSingle {p : ℕ} [Fact p.Prime] :
+    arithmeticAbelianHeights_75 (zMod_55 p) 0 = Pi.single 0 1 := by
+  have : Fact (1 < p) := ⟨(Fact.out : p.Prime).one_lt⟩
+  funext i; fin_cases i <;> simp [arithmeticAbelianHeights_75, zMod_55, ZMod.val_one]
+
+end PrimePeriodPairCondition_5
+
+open PrimePeriodPairCondition_5 in
+theorem zModIndep_2 : CorollariesCondition_142 := by
+  intro argumentInProof_13 weierstrassPInProof_13 p _ Λ ν hp hred _ hEqInProof_42
+  set s := zMod_95 (zMod_55 p) ν with hs
+  have hω : Λ.ω₁ ≠ 0 := by simpa using Λ.indep.ne_zero 0
+  have hfarImpl : ∀ a ∈ s, ∀ m, arithmeticAbelianHeights_75 a m ≠ Pi.single 0 1 → (100 : ℝ) ≤ ‖arithmeticAbelianHeights_75 a m‖ :=
+    fun a ha m hNeInProof => normBoundInProof_235 hp hEqInProof_42 (by rw [zModEqA_10]; exact ha) hNeInProof
+  have hat : ∀ a m, arithmeticAbelianHeights_75 a m = Pi.single 0 1 → a = zMod_55 p ∧ m = 0 := by
+    intro a m h
+    have ha : a = zMod_55 p := by rw [← zModEqA_10 a m, h, zModIdentity_329]
+    subst ha
+    exact ⟨rfl, injectiveInProof_208 _ (h.trans zModEqSingle.symm)⟩
+  have hnot : ∀ a ∈ s, elimCexp Λ a ∉ Λ.lattice := by
+    intro a ha hmem
+    obtain ⟨m0, n0, h⟩ := PeriodPair.mem_lattice.mp hmem
+    have h0 : toAffinePoint_3 Λ (arithmeticAbelianHeights_75 a ![m0, n0]) = 0 := by
+      have h1 := elimCexpIdentity_3 Λ a ![m0, n0]
+      have h2 : toAffinePoint_3 Λ ![m0, n0] = elimCexp Λ a := by simp [toAffinePoint_3, h]
+      rw [h2, sub_self, eq_comm, div_eq_zero_iff] at h1
+      exact h1.resolve_right (by exact_mod_cast NeZero.ne p)
+    have hz := vEqZero_29 Λ h0
+    by_cases hw : arithmeticAbelianHeights_75 a ![m0, n0] = Pi.single 0 1
+    · have := congrFun (hz.symm.trans hw) 0
+      simp at this
+    · have := hfarImpl a ha _ hw
+      rw [hz, norm_zero] at this
+      norm_num at this
+  set g : (Fin 2 → ℤ) → ℝ := fun v =>
+    6 * p ^ 4 * (if (100 : ℝ) ≤ ‖v‖ then ‖toAffinePoint_3 Λ v‖⁻¹ ^ 4 else 0) with hg
+  have hg0 : ∀ v, 0 ≤ g v := fun v => by simp only [hg]; split_ifs <;> positivity
+  have hgs : Summable g := by
+    refine Summable.mul_left _ ((normGt_13 Λ).of_nonneg_of_le (fun v => ?_) (fun v => ?_))
+    · split_ifs <;> positivity
+    · split_ifs
+      · exact le_rfl
+      · positivity
+  set c : (Fin 2 → ZMod p) → ℂ := fun a => if a = zMod_55 p then 6 * p ^ 4 / Λ.ω₁ ^ 4 else 0 with hc
+  have htermImpl : ∀ (a : Fin 2 → ZMod p) (m : Fin 2 → ℤ), 6 / (elimCexp Λ a - toAffinePoint_3 Λ m) ^ 4 =
+      6 * p ^ 4 / toAffinePoint_3 Λ (arithmeticAbelianHeights_75 a m) ^ 4 := by
+    intro a m; rw [elimCexpIdentity_3, div_pow, div_div_eq_mul_div]
+  have honeImpl : ∀ a ∈ s, ‖(6 * Λ.weierstrassP (elimCexp Λ a) ^ 2 - Λ.g₂ / 2) - c a‖ ≤
+      ∑' m, g (arithmeticAbelianHeights_75 a m) := by
+    intro a ha
+    have hH := (weierstrassPGt weierstrassPInProof_13 Λ (hnot a ha)).sub (hasSum_ite_eq (0 : Fin 2 → ℤ) (c a))
+    refine hH.norm_le_of_bounded (hgs.comp_injective (injectiveInProof_208 a)).hasSum ?_
+    intro m
+    by_cases hw : arithmeticAbelianHeights_75 a m = Pi.single 0 1
+    · obtain ⟨rfl, rfl⟩ := hat a m hw
+      have h1 : toAffinePoint_3 Λ (arithmeticAbelianHeights_75 (zMod_55 p) 0) = Λ.ω₁ := by
+        rw [zModEqSingle]; simp [toAffinePoint_3]
+      simp only [hc, htermImpl, h1, ↓reduceIte, sub_self, norm_zero]
+      exact hg0 _
+    · have hmarkedImpl := hfarImpl a ha m hw
+      have hAevalIdentity_34 : (if m = 0 then c a else 0) = 0 := by
+        split_ifs with hm
+        · subst hm
+          simp only [hc]
+          split_ifs with ha'
+          · subst ha'; exact absurd zModEqSingle hw
+          · rfl
+        · rfl
+      rw [hAevalIdentity_34, sub_zero, htermImpl]
+      simp only [Function.comp_apply, hg, hmarkedImpl, ↓reduceIte]
+      rw [norm_div, norm_mul, norm_pow, norm_pow, inv_pow, div_eq_mul_inv]
+      simp
+  have hOneBound_24 : zMod_55 p ∈ s := Finset.mem_filter.mpr ⟨Finset.mem_univ _, 0, by simp⟩
+  have hSumEqPow_2 : ∑ a ∈ s, c a = 6 * p ^ 4 / Λ.ω₁ ^ 4 := by
+    simp only [hc]; rw [Finset.sum_ite_eq' s (zMod_55 p)]; simp [hOneBound_24]
+  set ψ : (Fin 2 → ZMod p) → (Fin 2 → ℤ) → ℝ := fun a v =>
+    if (fun i => (v i : ZMod p)) = a then g v else 0 with hψ
+  have hψs : ∀ a, Summable (ψ a) := fun a =>
+    hgs.of_nonneg_of_le (fun v => by simp only [hψ]; split_ifs <;> [exact hg0 v; exact le_rfl])
+      (fun v => by simp only [hψ]; split_ifs <;> [exact le_rfl; exact hg0 v])
+  have hrestImpl : ‖weierstrassPElimCexp Λ s - 6 * p ^ 4 / Λ.ω₁ ^ 4‖ ≤ ∑' v, g v := by
+    rw [← hSumEqPow_2, weierstrassPElimCexp, ← Finset.sum_sub_distrib]
+    calc _ ≤ ∑ a ∈ s, ‖(6 * Λ.weierstrassP (elimCexp Λ a) ^ 2 - Λ.g₂ / 2) - c a‖ := norm_sum_le _ _
+      _ ≤ ∑ a ∈ s, ∑' m, g (arithmeticAbelianHeights_75 a m) := Finset.sum_le_sum honeImpl
+      _ ≤ ∑ a ∈ s, ∑' v, ψ a v := by
+        refine Finset.sum_le_sum fun a _ => ?_
+        have h1 : ∀ m, g (arithmeticAbelianHeights_75 a m) = ψ a (arithmeticAbelianHeights_75 a m) := fun m => by
+          simp only [hψ, zModEqA_10, ↓reduceIte]
+        simp only [h1]
+        exact tsum_comp_le_tsum_of_inj (hψs a)
+          (fun v => by simp only [hψ]; split_ifs <;> [exact hg0 v; exact le_rfl]) (injectiveInProof_208 a)
+      _ = ∑' v, ∑ a ∈ s, ψ a v := (Summable.tsum_finsetSum fun a _ => hψs a).symm
+      _ ≤ ∑' v, g v := by
+        refine Summable.tsum_le_tsum (fun v => ?_) (summable_sum fun a _ => hψs a) hgs
+        simp only [hψ]
+        rw [Finset.sum_ite_eq]
+        split_ifs <;> [exact le_rfl; exact hg0 v]
+  have submoduleSpanInProof_52 := (argumentInProof_13 Λ hred).2 100 (by norm_num)
+  have hPrimesLog : ∑' v, g v = 6 * p ^ 4 *
+      ∑' v : Fin 2 → ℤ, (if (100 : ℝ) ≤ ‖v‖ then ‖(v 0 : ℂ) * Λ.ω₁ + (v 1 : ℂ) * Λ.ω₂‖⁻¹ ^ 4 else 0) := by
+    simp only [hg, toAffinePoint_3]; exact tsum_mul_left
+  have hF : ‖6 * (p : ℂ) ^ 4 / Λ.ω₁ ^ 4‖ = 6 * p ^ 4 / ‖Λ.ω₁‖ ^ 4 := by simp
+  have htriImpl := norm_sub_norm_le (6 * (p : ℂ) ^ 4 / Λ.ω₁ ^ 4) (weierstrassPElimCexp Λ s)
+  rw [norm_sub_rev, hF] at htriImpl
+  have hA : 0 < ‖Λ.ω₁‖ ^ 4 := by positivity
+  have hX : 0 ≤ (p : ℝ) ^ 4 / ‖Λ.ω₁‖ ^ 4 := by positivity
+  have hB : 6 * (p : ℝ) ^ 4 * (30 / (100 ^ 2 * ‖Λ.ω₁‖ ^ 4)) = 18 / 1000 * ((p : ℝ) ^ 4 / ‖Λ.ω₁‖ ^ 4) := by
+    field_simp; ring
+  have hC : 6 * (p : ℝ) ^ 4 / ‖Λ.ω₁‖ ^ 4 = 6 * ((p : ℝ) ^ 4 / ‖Λ.ω₁‖ ^ 4) := by ring
+  have hD : 5 * (p : ℝ) ^ 4 / ‖Λ.ω₁‖ ^ 4 = 5 * ((p : ℝ) ^ 4 / ‖Λ.ω₁‖ ^ 4) := by ring
+  have h6Impl : (0 : ℝ) ≤ 6 * p ^ 4 := by positivity
+  have hmul := mul_le_mul_of_nonneg_left submoduleSpanInProof_52 h6Impl
+  rw [hD]
+  rw [hC] at htriImpl
+  rw [hB] at hmul
+  linarith [hrestImpl, hPrimesLog]
+
+end Corollaries.EllipticTranscendence.PeriodPairWeierstrassPTheory_2

@@ -1,0 +1,17 @@
+module
+public import P.FaltingsHeightBounds.GoodReduction.HindepHspan
+public import P.FaltingsHeightBounds.GoodReduction.HaveIEssFiniteType
+public import P.FaltingsHeightBounds.GoodReduction.AlgebraMapToAlgebra
+public import P.FaltingsHeightBounds.GoodReduction.EvalIdentityHaveI
+public import P.FaltingsHeightBounds.GoodReduction.AsIdealAlgebraMap
+public import P.FaltingsHeightBounds.GoodReduction.ToAlgebraAlgebraMapLinear
+
+@[expose] public section
+
+namespace Arithmetic.AbelianHeights.Neron
+
+public theorem hindepHspan : NumberFieldSubalgebraCondition_2 :=
+  NumberFieldSubalgebraCondition_2.hindepHspan_2 NumberFieldSubalgebraCondition_2.haveIEssFiniteType_3 NumberFieldSubalgebraCondition_2.letIHaveI_2 NumberFieldSubalgebraCondition_2.evalIdentityHaveI
+    NumberFieldSubalgebraCondition_2.asIdealAlgebraMap NumberFieldSubalgebraCondition_2.toAlgebraAlgebraMapLinear
+
+end Arithmetic.AbelianHeights.Neron

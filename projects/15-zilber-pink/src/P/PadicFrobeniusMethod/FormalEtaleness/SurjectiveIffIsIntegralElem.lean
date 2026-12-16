@@ -1,0 +1,6 @@
+import P.PadicFrobeniusMethod.FormalEtaleness.MvPowerSeriesIsRegular
+import P.PadicFrobeniusMethod.FormalEtaleness.AdicCompletionIsPrecomplete
+set_option autoImplicit false
+namespace PureShimura.PadicEtaleCharts.MvPolynomialTotalDegreeCondition_10
+theorem surjectiveIffIsIntegralElem : IsAlgClosedLaurentSeriesCondition := fun _ K _ _ _ _ _ _ => algebraMapIff_14 K
+end PureShimura.PadicEtaleCharts.MvPolynomialTotalDegreeCondition_10

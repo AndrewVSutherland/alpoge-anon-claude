@@ -1,0 +1,16 @@
+import Mathlib
+import P.EllipticTranscendence.ModularGroupAction.LamHgoodPolynomial
+import P.EllipticTranscendence.PeriodLattices.OneMemStrictPeriodsSLDiscriminant
+import P.EllipticTranscendence.ModularGroupAction.IdealCondition
+import P.EllipticTranscendence.ModularGroupAction.IffHu
+import P.EllipticTranscendence.ModularGroupAction.Count
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace JInvariantUnlikelyIntersections.I
+
+theorem maxSynthPendingDepthInProof_9 : JInvariantUnlikelyIntersections.I.IndepConditionOverCondition :=
+  JInvariantUnlikelyIntersections.I.oneMulModularGroup JInvariantUnlikelyIntersections.J.mulIdentityOfReal JInvariantUnlikelyIntersections.P.periodPair_20 JInvariantUnlikelyIntersections.I.valuationConditionCountable JInvariantUnlikelyIntersections.I.countInProof_16
+
+end JInvariantUnlikelyIntersections.I

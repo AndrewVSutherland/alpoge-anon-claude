@@ -1,0 +1,15 @@
+Arithmetic.ComputableAckLeAckTheory.integralPoints_card_le : Corollaries.EncardCoprimeTwoLeftTheory.IntegralPointsBound
+  (Arithmetic.ComputableAckLeAckTheory.ackBound14 0)
+'Arithmetic.ComputableAckLeAckTheory.integralPoints_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Arithmetic.ComputableAckLeAckTheory.sIntegralPoints_card_le : Corollaries.Integral.SIntegralPointsBound
+  (Arithmetic.ComputableAckLeAckTheory.ackBound14 0)
+'Arithmetic.ComputableAckLeAckTheory.sIntegralPoints_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+freyMazurOverNumberFields : FreyMazurOverNumberFields
+'freyMazurOverNumberFields' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Arithmetic.SubTranscendentalCondition.ToBlocksCondition.serreAndFreyMazurRatAbove : ∀ {k l : ℕ},
+  12 * 5 + 90 = k → k + 11 = l → SerreUniformityRatAbove (2 ^ 2 ^ l) ∧ FreyMazurRatAbove (2 ^ 2 ^ l)
+'Arithmetic.SubTranscendentalCondition.ToBlocksCondition.serreAndFreyMazurRatAbove' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+freyMazurRatAbove : FreyMazurRatAbove (2 ^ 2 ^ 161)
+'freyMazurRatAbove' depends on axioms: [propext, Classical.choice, Quot.sound]

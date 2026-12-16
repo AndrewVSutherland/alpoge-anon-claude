@@ -1,0 +1,4 @@
+import P.SpecialClosureComplexity.HilbertFunctionBounds.AddBound2
+import P.SpecialClosureComplexity.HilbertFunctionBounds.CanonicalHeightsSubgroupZMod
+
+theorem PureShimuraBounds.SubgroupEquivSubCondition.addBound_229 : PureShimuraBounds.ValInvImpTheory.AddBoundEvalGtCondition := fun _ => PureShimuraBounds.SubgroupEquivSubCondition.addBound_120

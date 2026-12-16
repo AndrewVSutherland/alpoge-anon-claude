@@ -1,0 +1,14 @@
+import Mathlib
+import P.EllipticTranscendence.HolomorphicPointCounting.ToF
+import P.EllipticTranscendence.HolomorphicPointCounting.CardBound
+import P.EllipticTranscendence.HolomorphicPointCounting.FinsuppAntidiagIffDegree
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace JInvariantUnlikelyIntersections.H
+
+theorem polynomialEval_6 : JInvariantUnlikelyIntersections.H.CharZeroIsAlgClosedCondition_2 :=
+  JInvariantUnlikelyIntersections.H.sumNonnegAddNonneg JInvariantUnlikelyIntersections.H.cardCondition_28 JInvariantUnlikelyIntersections.H.cardBound_128 JInvariantUnlikelyIntersections.H.affineHeightLog
+
+end JInvariantUnlikelyIntersections.H

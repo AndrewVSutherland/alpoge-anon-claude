@@ -1,0 +1,27 @@
+import P.AbcPolynomialMethod.AllDegreesAbc.Arithmetic2
+import P.AbcPolynomialMethod.AllDegreesAbc.CardCondition
+import P.AbcPolynomialMethod.AllDegreesAbc.LogNonneg
+import P.AbcPolynomialMethod.AllDegreesAbc.ToNatSqrt
+import P.AbcPolynomialMethod.AllDegreesAbc.LeMulOfPosLeftLeSucc
+import P.AbcPolynomialMethod.AllDegreesAbc.ToFunSupportMonomial
+import P.AbcPolynomialMethod.AllDegreesAbc.InductionLinearWeight
+import P.AbcPolynomialMethod.AllDegreesAbc.RestrictSupportToAddSubgroup
+import P.AbcPolynomialMethod.AllDegreesAbc.Arithmetic
+import P.AbcPolynomialMethod.AllDegreesAbc.WittVectorSubfield
+import P.AbcPolynomialMethod.AllDegreesAbc.WeightedHomogeneousSubmoduleMemWeightedHomogeneousSubmodule
+import P.AbcPolynomialMethod.AllDegreesAbc.DetNeZMod
+import P.AbcPolynomialMethod.AllDegreesAbc.HaveICharP
+import P.AbcPolynomialMethod.AllDegreesAbc.TransLeCeilLe
+import P.AbcPolynomialMethod.AllDegreesAbc.HaveICharP2
+import P.AbcPolynomialMethod.AllDegreesAbc.ValueNonnegMulNonneg
+import P.AbcPolynomialMethod.AllDegreesAbc.PowNeZeroCastNeZero
+import P.AbcPolynomialMethod.AllDegreesAbc.WittVectorTeichmuller
+import P.AbcPolynomialMethod.AllDegreesAbc.HzeroZMODHkill
+
+namespace Arithmetic.E.ConstantHAbcStatementCondition
+
+theorem evalDistinct_2 : Arithmetic.E.ConstantHAbcStatementCondition :=
+  arithmeticInProof_218 cardCondition logNonneg_4 hVa leMulOfPosLeftLeSucc exa castPosOut leRflSupportIff hsuppWittVector_2 wittVectorSubfield_8 keyDep
+    phiInProof_3 haveICharP_2 transLeCeilLe haveICharP_3 valueNonnegMulNonneg powNeZeroCastNeZero_2 hzeroZMOD hzeroZMODHkill
+
+end Arithmetic.E.ConstantHAbcStatementCondition

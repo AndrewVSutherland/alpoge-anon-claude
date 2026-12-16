@@ -1,0 +1,14 @@
+import P.TranscendenceValuations.PrimeReductionFilters.ValRevRev
+import P.TranscendenceValuations.CartierOperators.DifferentiableAtEqToP
+import P.TranscendenceValuations.CartierOperators.CenterInvariant2
+import P.TranscendenceValuations.CartierOperators.IsIntegralIdeal
+import P.TranscendenceValuations.CartierOperators.Image2MulLinearIndependentOption
+import P.TranscendenceValuations.CartierOperators.BasTow
+import P.TranscendenceValuations.CartierOperators.Module
+import P.TranscendenceValuations.CartierOperators.EventuallyAllFinsetLin
+import P.TranscendenceValuations.CartierOperators.Fin
+import P.TranscendenceValuations.CartierOperators.RatSec
+
+namespace UniformBoundedness.ReductionModP
+theorem finValuationFrame : FullCondition_3 := ratSec charPOfInjectiveAlgebraMapAlgebra (totalDegreeEqAeval charPOfInjectiveAlgebraMapAlgebra differentiableAtEqToP isMaximalIffAlgebraMap) freeAlgebraLePow isIntegralIdeal evalEqPow indFinBasis (subtypeEqIdeal evalEqPow) (isIntegralToSubring evalEqPow indFinBasis) (val evalEqPow indFinBasis charPOfInjectiveAlgebraMapAlgebra differentiableAtEqToP isMaximalIffAlgebraMap) aevalEqRange finValuation
+end UniformBoundedness.ReductionModP

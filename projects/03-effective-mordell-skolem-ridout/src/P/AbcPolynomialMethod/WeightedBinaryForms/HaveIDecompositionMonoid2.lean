@@ -1,0 +1,102 @@
+module
+public import P.AbcPolynomialMethod.WeightedBinaryForms.PrimeCoprimeCondition
+
+@[expose] public section
+
+noncomputable section
+namespace Arithmetic.Roth.WittDerivationOperator
+open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
+
+theorem powDvdPderiv {R : Type*} [CommRing R] {h x : MvPolynomial (Fin 2) R} (m : ℕ)
+    (hx : h ^ (m + 1) ∣ x) : h ^ m ∣ pderiv 0 x := by
+  obtain ⟨e, rfl⟩ := hx
+  have : pderiv 0 (h ^ (m + 1) * e) = h ^ m * (h * pderiv 0 e + ((m : MvPolynomial (Fin 2) R) + 1) * pderiv 0 h * e) := by
+    rw [Derivation.leibniz, Derivation.leibniz_pow]
+    simp only [smul_eq_mul, nsmul_eq_mul, Nat.add_sub_cancel]
+    push_cast
+    ring
+  rw [this]
+  exact dvd_mul_right _ _
+
+theorem haveIDecompositionMonoid_3 (isWeightedHomogeneous_35 : PrimeNatDegreeCondition) : PrimeCondition_21 := by
+  intro p _ a b r h om Q hG hI
+  obtain ⟨s, w, n, c, hs, hsh, hc, hQ⟩ := hI
+  obtain ⟨u, v, g, w', -, -, -, hom⟩ := hG
+  haveI : DecompositionMonoid (intermediateFieldFrame p) := by
+    first
+      | exact inferInstance
+      | (letI := UniqueFactorizationMonoid.toGCDMonoid (intermediateFieldFrame p); exact inferInstance)
+      | (letI := UniqueFactorizationMonoid.toNormalizedGCDMonoid (intermediateFieldFrame p); exact inferInstance)
+  have hL : ∀ f g : submoduleBinaryPolynomial p, sumPolynomialInProof p b (f * g) = sumPolynomialInProof p b f * g + f * sumPolynomialInProof p b g :=
+    fun f g => (isWeightedHomogeneous_35 p a b 0 f g).2.2.1
+  let MulIdentityElimBoundCondition : submoduleBinaryPolynomial p →+ submoduleBinaryPolynomial p := AddMonoidHom.mk' (sumPolynomialInProof p b) (fun f g => (isWeightedHomogeneous_35 p a b 0 f g).2.2.2)
+  have hNCImpl : ∀ x : intermediateFieldFrame p, sumPolynomialInProof p b (Polynomial.C x) = Polynomial.C (pderiv 0 x) := by
+    intro x
+    simp [sumPolynomialInProof, Polynomial.sum_C_index, Polynomial.monomial_zero_left]
+  have hN1 : sumPolynomialInProof p b 1 = 0 := by simpa using hNCImpl 1
+  have hExpEqBy_7 : ∀ j : ℕ, sumPolynomialInProof p b (om ^ (j + 1)) = ((j : submoduleBinaryPolynomial p) + 1) * om ^ j * sumPolynomialInProof p b om := by
+    intro j
+    induction j with
+    | zero => simp
+    | succ k ih =>
+      rw [pow_succ, hL, ih]
+      push_cast
+      ring
+  set c0 : ℕ → intermediateFieldFrame p := fun j => if j ≤ n then c j else 0 with matroidInProof_15
+  have hcnImpl : c0 (n + 1) = 0 := by simp [matroidInProof_15]
+  have hc0 : ∀ j, h ^ (r - p * j) ∣ c0 j := by
+    intro j
+    by_cases hj : j ≤ n
+    · simp only [matroidInProof_15, hj, if_true]; exact hc j
+    · simp only [matroidInProof_15, hj, if_false]; exact dvd_zero _
+  have hAevalGtElim : Polynomial.C s * Q = ∑ j ∈ Finset.range (n + 1), Polynomial.C (c0 j) * om ^ j := by
+    rw [hQ]
+    refine Finset.sum_congr rfl fun j hj => ?_
+    have : j ≤ n := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
+    simp only [matroidInProof_15, this, if_true]
+  have hSumBoundLePow : sumPolynomialInProof p b (∑ j ∈ Finset.range (n + 1), Polynomial.C (c0 j) * om ^ j) =
+      ∑ j ∈ Finset.range (n + 1), (Polynomial.C (pderiv 0 (c0 j)) * om ^ j +
+        Polynomial.C (c0 (j + 1)) * ((j : submoduleBinaryPolynomial p) + 1) * om ^ j * sumPolynomialInProof p b om) := by
+    change MulIdentityElimBoundCondition _ = _
+    rw [map_sum]
+    simp only [MulIdentityElimBoundCondition, AddMonoidHom.mk'_apply, hL, hNCImpl]
+    rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
+    congr 1
+    rw [Finset.sum_range_succ', Finset.sum_range_succ, pow_zero, hN1, hcnImpl]
+    simp only [mul_zero, add_zero, map_zero, zero_mul]
+    exact Finset.sum_congr rfl fun j _ => by rw [hExpEqBy_7]; ring
+  refine ⟨s * s, w + w, n, fun j => s * pderiv 0 (c0 j) - pderiv 0 s * c0 j +
+    s * (((j : intermediateFieldFrame p) + 1) * c0 (j + 1) * (h ^ (p - 1) * g)), hs.mul hs, hsh.mul_left hsh, ?_, ?_⟩
+  · intro j
+    refine dvd_add (dvd_sub (Dvd.dvd.mul_left ?_ _) (Dvd.dvd.mul_left
+      (dvd_trans (pow_dvd_pow h (by omega)) (hc0 j)) _)) ?_
+    · by_cases hm : r - p * j = 0
+      · rw [show r - 1 - p * j = 0 by omega, pow_zero]; exact one_dvd _
+      · apply powDvdPderiv
+        rw [show r - 1 - p * j + 1 = r - p * j by omega]
+        exact hc0 j
+    · have hd : h ^ (r - 1 - p * j) ∣ c0 (j + 1) * h ^ (p - 1) := by
+        refine dvd_trans ?_ (mul_dvd_mul_right (hc0 (j + 1)) _)
+        rw [← pow_add]
+        apply pow_dvd_pow
+        rw [mul_add, mul_one]
+        generalize p * j = q
+        omega
+      have e : s * (((j : intermediateFieldFrame p) + 1) * c0 (j + 1) * (h ^ (p - 1) * g)) =
+          (s * ((j : intermediateFieldFrame p) + 1) * g) * (c0 (j + 1) * h ^ (p - 1)) := by ring
+      rw [e]
+      exact Dvd.dvd.mul_left hd _
+  · calc Polynomial.C (s * s) * sumPolynomialInProof p b Q
+        = Polynomial.C s * sumPolynomialInProof p b (Polynomial.C s * Q) -
+            Polynomial.C (pderiv 0 s) * (Polynomial.C s * Q) := by
+          rw [hL, hNCImpl, map_mul]; ring
+      _ = Polynomial.C s * sumPolynomialInProof p b (∑ j ∈ Finset.range (n + 1), Polynomial.C (c0 j) * om ^ j) -
+            Polynomial.C (pderiv 0 s) * ∑ j ∈ Finset.range (n + 1), Polynomial.C (c0 j) * om ^ j := by
+          rw [hAevalGtElim]
+      _ = _ := by
+          rw [hSumBoundLePow, hom, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib]
+          refine Finset.sum_congr rfl fun j _ => ?_
+          simp only [map_add, map_sub, map_mul, map_pow, map_natCast, map_one]
+          ring
+
+end Arithmetic.Roth.WittDerivationOperator

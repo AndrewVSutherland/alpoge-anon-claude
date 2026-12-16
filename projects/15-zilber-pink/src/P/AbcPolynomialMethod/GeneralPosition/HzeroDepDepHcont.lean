@@ -1,0 +1,20 @@
+import P.AbcPolynomialMethod.GeneralPosition.ArithmeticAllDegreesForm
+import P.AbcPolynomialMethod.RankDimensionComparison.DepConstantFamily
+import P.AbcPolynomialMethod.GeneralPosition.DepHmarked
+import P.AbcPolynomialMethod.GeneralPosition.EndDep
+import P.AbcPolynomialMethod.GeneralPosition.DepWeight
+import P.AbcPolynomialMethod.GeneralPosition.DepRep
+import P.AbcPolynomialMethod.GeneralPosition.DepHcont
+import P.AbcPolynomialMethod.GeneralPosition.DepValuationIdentity
+import P.AbcPolynomialMethod.GeneralPosition.DepElimInr
+import P.AbcPolynomialMethod.GeneralPosition.DepHcont2
+import P.AbcPolynomialMethod.GeneralPosition.DepMemFilter
+import P.AbcPolynomialMethod.GeneralPosition.HzeroDep
+
+namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFrobeniusTheory
+
+theorem hzeroDepDepHcont : ArithmeticCondition_53 :=
+  arithmeticAllDegreesForm_50 depConstantFamily depHmarked hzeroDep depHcont_2 depKey depWeight depMemFilter
+    depRep depHcont depValuationIdentity depElimInr
+
+end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFrobeniusTheory

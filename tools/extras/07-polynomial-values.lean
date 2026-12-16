@@ -1,0 +1,14 @@
+import P.DiophantineApplications.CurveFunctionFields.JumpBaseBound
+import P.EllipticGaloisImages.SerreUniformityAndFreyMazur.NumberFieldTheorem
+import P.EllipticGaloisImages.SerreUniformityAndFreyMazur.RationalTheorems
+
+#check @Arithmetic.ComputableAckLeAckTheory.integralPoints_card_le
+#print axioms Arithmetic.ComputableAckLeAckTheory.integralPoints_card_le
+#check @Arithmetic.ComputableAckLeAckTheory.sIntegralPoints_card_le
+#print axioms Arithmetic.ComputableAckLeAckTheory.sIntegralPoints_card_le
+#check @freyMazurOverNumberFields
+#print axioms freyMazurOverNumberFields
+#check @Arithmetic.SubTranscendentalCondition.ToBlocksCondition.serreAndFreyMazurRatAbove
+#print axioms Arithmetic.SubTranscendentalCondition.ToBlocksCondition.serreAndFreyMazurRatAbove
+#check @freyMazurRatAbove
+#print axioms freyMazurRatAbove

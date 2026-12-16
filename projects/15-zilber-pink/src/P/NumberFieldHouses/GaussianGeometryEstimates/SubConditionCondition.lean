@@ -1,0 +1,8 @@
+import P.NumberFieldHouses.GaussianGeometryEstimates.SubBelowCondition
+import P.NumberFieldHouses.GaussianGeometryEstimates.SubStepCondition
+
+namespace Arithmetic.AllDegreesForm.GaussianGeometryEstimates.Box
+
+def SubConditionCondition_3 : Prop := SummableNeTopOfTsumNeTopTheory.SubCondition_5 ∧ SummableNeTopOfTsumNeTopTheory.SubSummableCondition ∧ SubBelowCondition_2
+
+end Arithmetic.AllDegreesForm.GaussianGeometryEstimates.Box

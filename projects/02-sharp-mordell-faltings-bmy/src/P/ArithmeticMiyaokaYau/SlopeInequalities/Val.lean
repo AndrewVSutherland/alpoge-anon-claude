@@ -1,0 +1,30 @@
+import P.ArithmeticMiyaokaYau.SlopeInequalities.Arithmetic
+import P.ArithmeticMiyaokaYau.SlopeInequalities.ValCondition10
+import P.ArithmeticMiyaokaYau.SlopeInequalities.ValCondition3
+import P.ArithmeticMiyaokaYau.SlopeInequalities.ArithmeticCondition158Low
+import P.ArithmeticMiyaokaYau.SlopeInequalities.RationalPointHi
+import P.ArithmeticMiyaokaYau.SlopeInequalities.ValCondition6
+import P.ArithmeticMiyaokaYau.SlopeInequalities.FinrankDimPowIff
+import P.ArithmeticMiyaokaYau.SlopeInequalities.ValCondition9
+import P.ArithmeticMiyaokaYau.SlopeInequalities.ValCondition7
+import P.ArithmeticMiyaokaYau.SlopeInequalities.ValCondition2
+import P.ArithmeticMiyaokaYau.SlopeInequalities.ValCondition
+import P.ArithmeticMiyaokaYau.SlopeInequalities.AdjoinSimpleAevalAlgHomApply
+import P.ArithmeticMiyaokaYau.SlopeInequalities.ApplyNatCastLeOneNotGe
+import P.ArithmeticMiyaokaYau.SlopeInequalities.ExistsMinSqrtPos
+import P.ArithmeticMiyaokaYau.SlopeInequalities.DivLeOneCastNonneg
+import P.ArithmeticMiyaokaYau.SlopeInequalities.ValCondition5
+import P.ArithmeticMiyaokaYau.SlopeInequalities.Coeff
+import P.ArithmeticMiyaokaYau.SlopeInequalities.ValCondition4
+import P.ArithmeticMiyaokaYau.SlopeInequalities.ValCondition8
+import P.ArithmeticMiyaokaYau.SlopeInequalities.RationalPoint
+import P.ArithmeticMiyaokaYau.SlopeInequalities.EqZeroOrPosRange
+import P.ArithmeticMiyaokaYau.SlopeInequalities.ValCondition11
+
+namespace Arithmetic.Parshin.PluricanonicalDegree
+
+theorem valInProof_11 : FunctionFieldCurves.CardInjectiveSupportMonomialPrimes → NumberFieldPlaceCondition → Val.ModelCondition → Val.FiniteDimensionalCharZeroCondition → AbsoluteValueMvPolynomialCondition → FormInfFinDimData :=
+  arithmeticInProof_220 coeffInProof_12 valCondition_11 valCondition_12 finrankDimPowIff rationalPoint_6 eqZeroOrPosRange valCondition_19 divLeOneCastNonneg_3 existsMinSqrtPos valCondition_14
+    applyNatCastLeOneNotGe valCondition_7 valCondition_2 valCondition_10 arithmeticCondition_103 valCondition_9 valCondition_13 rationalPointHi valCondition_8 valCondition_18 valCondition_6
+
+end Arithmetic.Parshin.PluricanonicalDegree

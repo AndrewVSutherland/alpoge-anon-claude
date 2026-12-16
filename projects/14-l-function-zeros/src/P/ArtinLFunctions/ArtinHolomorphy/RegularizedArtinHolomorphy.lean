@@ -1,0 +1,16 @@
+import P.ArtinLFunctions.ArtinHolomorphy.ArtinHolomorphy
+import P.ResidueBoxFamilies.ParameterRegimes.HcomapMaxCutOutInWeight
+import P.GaloisGaussianGeometry.BaseGeometryExistence.GaloisPrimeEstimateInputs
+
+namespace ArtinLSeries.Unconditional
+
+theorem regularizedArtinHolomorphy : RegularizedArtinHolomorphy :=
+  ArtinLSeries.ArithmeticCondition_6.regularizedArtinHolomorphy ZeroFreeHalfPlane.Field.QuantitativeImpl.galoisPrimeEstimateInputs hcomapMaxCutOutInWeight
+
+theorem regularizedArtinGRH : RegularizedArtinGRH :=
+  ArtinLSeries.ArithmeticCondition_6.regularizedArtinGRH ZeroFreeHalfPlane.Field.QuantitativeImpl.galoisPrimeEstimateInputs hcomapMaxCutOutInWeight
+
+theorem artinHolomorphy : ArtinConjectureImpl :=
+  ArtinLSeries.ArithmeticCondition_6.artinHolomorphy ZeroFreeHalfPlane.Field.QuantitativeImpl.galoisPrimeEstimateInputs hcomapMaxCutOutInWeight
+
+end ArtinLSeries.Unconditional

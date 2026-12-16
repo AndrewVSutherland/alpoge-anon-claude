@@ -1,0 +1,18 @@
+import P.TranscendenceValuations.CartierOperators.FinValuationFrame
+import P.TranscendenceValuations.ReductionModPrimes.AlgebraicIndependentMemAdjoin
+import P.TranscendenceValuations.ResidueMaps.IsIntegralIdeal
+import P.TranscendenceValuations.ResidueMaps.Image2MulLinearIndependentOption
+import P.TranscendenceValuations.ReductionModPrimes.TowBas
+import P.TranscendenceValuations.ReductionModPrimes.Module
+import P.TranscendenceValuations.ReductionModPrimes.EventuallyAllFinsetAnd
+import P.TranscendenceValuations.ReductionModPrimes.FinValuation
+import P.TranscendenceValuations.ResidueMaps.RatSec
+import P.TranscendenceValuations.ReductionModPrimes.AlgebraicClosureMemAlgebraicClosureIff
+import P.TranscendenceValuations.ReductionModPrimes.UncurryDel
+
+namespace UniformBoundedness.RelativeReductionModP
+open ReductionModP (charPOfInjectiveAlgebraMapAlgebra differentiableAtEqToP isMaximalIffAlgebraMap)
+theorem ratSecFrame : CharZeroFullCondition := matrixAlgebraMap_6 fun k _ _ _ => ratSec charPOfInjectiveAlgebraMapAlgebra (ReductionModP.totalDegreeEqAeval charPOfInjectiveAlgebraMapAlgebra differentiableAtEqToP isMaximalIffAlgebraMap) ReductionModP.freeAlgebraLePow isIntegralIdeal evalEqPow indFinBasis (subtypeEqIdeal evalEqPow) (isIntegralToSubring evalEqPow indFinBasis)
+  (val k evalEqPow indFinBasis charPOfInjectiveAlgebraMapAlgebra differentiableAtEqToP isMaximalIffAlgebraMap) aevalEqRange (finValuation k)
+theorem finInProof_2 : S.CharZeroFamCondition_3 := ReductionModP.N.K.finTop ReductionModP.isAlgebraicFieldDual ReductionModP.N.K.matrixEqExp ReductionModP.spanBound ReductionModP.algebraicIndependentMemAdjoin ReductionModP.fin ratSecFrame
+end UniformBoundedness.RelativeReductionModP

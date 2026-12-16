@@ -1,0 +1,10 @@
+import P.AbcPolynomialMethod.ExplicitRoth.LamH
+import P.AbcPolynomialMethod.ExplicitRoth.WittStructureIntIsWeightedHomogeneous
+
+section
+
+namespace ExplicitBounds.RothTheorem
+
+theorem explicitBoundsRothTheorem_3 : PrimeMvPolynomialCondition_36 := lamH0 submoduleDepMemRestrictSupportIff
+
+end ExplicitBounds.RothTheorem

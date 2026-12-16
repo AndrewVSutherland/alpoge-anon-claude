@@ -1,0 +1,30 @@
+import P.GaussianGeometryEstimates.ShearFamilies.Arithmetic
+import P.GaussianGeometryEstimates.PrimeResidueTransfer.ArithmeticArithmeticFilter
+import P.GaussianGeometryEstimates.ShearFamilies.FormMonic
+import P.GaussianGeometryEstimates.ShearFamilies.CompletionIdentityGoodReduction
+import P.GaussianGeometryEstimates.ShearFamilies.ArithmeticFilter2
+import P.GaussianGeometryEstimates.ShearFamilies.OffData2
+import P.GaussianGeometryEstimates.ShearFamilies.ArithmeticFilter4
+import P.GaussianGeometryEstimates.ShearFamilies.ArithmeticFilter
+import P.GaussianGeometryEstimates.ShearFamilies.ArithmeticFilter3
+import P.GaussianGeometryEstimates.ShearFamilies.ArithmeticCondition3
+
+namespace Arithmetic.E.PminBigOperatorsTheory
+open Arithmetic.E.InlCondition
+
+theorem offDataArithmetic : SubmoduleConditionCondition :=
+  offData_2 arithmeticElimInr arithmeticInProof_83 arithmeticFilter_2
+    filterInProof.BaseRedAlgebraMapOnFunData.arithmeticFilter_4
+    filterInProof.BaseRedAlgebraMapOnFunData.castInProof_25
+    filterInProof.SubmoduleSupportMonomialCondition.arithmeticFilter_8
+    filterInProof.SubmoduleSupportMonomialCondition.offData_3
+    filterInProof.MassSqrtSqTheory.arithmeticFilter_5
+    filterInProof.SubmodulePrimesCondition.arithmeticFilter_7
+    filterInProof.NumberFieldFinrankCondition_14.formMonic
+    filterInProof.SubmodulePminCondition.completionIdentityGoodReduction
+    filterInProof.SubmoduleLocCondition_3.arithmeticFilter_6
+
+theorem arithmeticInProof_71 : ArithmeticCondition_74 :=
+  arithmeticInProof_149 arithmeticElimInr arithmeticInProof_83 arithmeticFilter_2 offDataArithmetic filterInProof.CastNonnegBigOperatorsTheory.arithmeticCondition_56
+
+end Arithmetic.E.PminBigOperatorsTheory

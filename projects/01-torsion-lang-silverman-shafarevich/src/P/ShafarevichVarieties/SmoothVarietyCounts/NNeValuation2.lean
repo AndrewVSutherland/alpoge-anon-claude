@@ -1,0 +1,4 @@
+import P.ShafarevichVarieties.FlatIntegralModels.SzpiroCount
+import P.ShafarevichVarieties.EffectiveSzpiroAndCount.NNeValuation
+
+theorem ProjectiveVarieties.SmoothCase.nNeValuation : ProjectiveVarieties.SmoothCase.TorsionImpl := ProjectiveVarieties.W.szpiroCount.1 ProjectiveVarieties.EffectiveCaseImpl.nNeValuation

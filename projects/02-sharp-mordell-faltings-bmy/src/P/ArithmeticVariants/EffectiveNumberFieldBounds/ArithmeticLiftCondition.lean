@@ -1,0 +1,14 @@
+module
+public import P.ArithmeticVariants.EffectiveNumberFieldBounds.PolynomialMvPolynomial
+public import P.ArithmeticVariants.EffectiveNumberFieldBounds.NatDegreeBoundedDegreeCondition
+public import P.ArithmeticVariants.EffectiveNumberFieldBounds.FinsuppSingle
+public import P.ArithmeticVariants.EffectiveNumberFieldBounds.ArithmeticCondition2
+
+@[expose] public section
+
+namespace Arithmetic.Variants.Toolkit.ParameterDependence.AlgebraicClosureTotalDegreePowTheory
+
+theorem arithmeticLiftCondition : Arithmetic.PolynomialElimination.LiftCondition_19 :=
+  fun hR => arithmeticCondition_61 (hstepUniv (arithmeticCondition_65 hR)) aevalToRingHom_6
+
+end Arithmetic.Variants.Toolkit.ParameterDependence.AlgebraicClosureTotalDegreePowTheory

@@ -1,0 +1,15 @@
+import P.EffectiveAbelianVarieties.ComputableUniformBounds.SizeInrMemDisjSum
+import P.EffectiveAbelianVarieties.ComputableUniformBounds.Dense
+import P.EffectiveAbelianVarieties.QExpansionSystems.FactorialComputable
+import P.EffectiveAbelianVarieties.ComputableUniformBounds.BoundRange
+import P.EffectiveAbelianVarieties.ComputableUniformBounds.KeyEval
+import P.EffectiveAbelianVarieties.ComputableUniformBounds.LeftNeZeroOfMulRightNeZeroOfMul
+import P.EffectiveAbelianVarieties.ComputableUniformBounds.RootInfinitePlace
+
+namespace ExplicitAbelianVarieties
+
+theorem soundGood : CMFieldPropertiesRangeSumCondition :=
+  boundRange_2 computableInProof_3 factorialComputable leftNeZeroOfMulRightNeZeroOfMul rootInfinitePlace keyEval
+    (leAddLeftFree leftNeZeroOfMulRightNeZeroOfMul rootInfinitePlace keyEval) algebraicIndependentGtIdeal
+
+end ExplicitAbelianVarieties
