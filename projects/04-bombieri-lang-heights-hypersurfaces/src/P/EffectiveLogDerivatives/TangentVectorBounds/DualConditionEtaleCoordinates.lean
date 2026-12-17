@@ -37,7 +37,7 @@ def elimInl_4 (X : EtaleCoordinates) {τ : Type} (S : MvPolynomialSmallAevalIsLe
   Sum.elim (inlInProof_34 S x') (elimAlgebraMap_2 X S x')
 
 def EtaleCoordinatesRelativeInequality : Prop := ∀ (X : EtaleCoordinates) (τ : Type) [Fintype τ] (ω : τ → ℚ) (S : MvPolynomialSmallAevalIsLeftData (Fin X.s ⊕ τ)) (c : S.γ → ℚ)
-  (a : Fin X.m ↪ S.γ), S.RelativeInequalityAt c (Sum.elim (X.z.val ∘ X.T) ω) → (∀ i, Sum.inl i ∈ S.T) →
+  (a : Fin X.m ↪ S.γ), S.EtaleParamsAndPoint c (Sum.elim (X.z.val ∘ X.T) ω) → (∀ i, Sum.inl i ∈ S.T) →
   (∀ k, a k ∈ S.U ∧ c (a k) = X.z.val (X.c (X.j k))) →
     AevalPderivCondition (mvPolynomialElimInr X S a) (fun i => subst (X.z.val ∘ X.y) (mvPolynomialInProof_183 X S a i)) (Sum.elim c ω)
 
@@ -46,7 +46,7 @@ def EtaleCoordinatesSubfieldCondition : Prop := ∀ (X : EtaleCoordinates) (g : 
 def EtaleCoordinatesCharZeroCondition_5 : Prop := Field.MvPolynomialSpecialisesCondition → ∀ (G : ℕ → ℕ), SizeCalculus.CharZeroMvPolynomialCondition_2 G → ∀ (X : EtaleCoordinates) (g : ℕ) (τ : Type)
   [Fintype τ] (ω : τ → ℚ) (S : MvPolynomialSmallAevalIsLeftData (Fin X.s ⊕ τ)) (c : S.γ → ℚ) (a : Fin X.m ↪ S.γ) (K' : Type) [Field K']
   [CharZero K'] [Algebra X.K K'] (x' : S.γ ⊕ τ → K') (z' : PointImpl K' ℚ), X.s + card τ ≤ 2 * g → S.CardNatAbsCondition g →
-  S.RelativeInequalityAt c (Sum.elim (X.z.val ∘ X.T) ω) → (∀ i, Sum.inl i ∈ S.T) →
+  S.EtaleParamsAndPoint c (Sum.elim (X.z.val ∘ X.T) ω) → (∀ i, Sum.inl i ∈ S.T) →
   (∀ k, a k ∈ S.U ∧ c (a k) = X.z.val (X.c (X.j k))) →
   (∀ f ∈ X.z.A, algebraMap X.K K' f ∈ z'.A ∧ z'.val (algebraMap X.K K' f) = X.z.val f) →
   (∀ i, x' i ∈ z'.A ∧ z'.val (x' i) = Sum.elim c ω i) →

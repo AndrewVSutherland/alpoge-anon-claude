@@ -12,14 +12,14 @@ attribute [local irreducible] finrankEqSubmodule
 variable {R R' : ℕ} {V V' : ValuationSubring ℂ} {κ ι : Type}
 section
 variable {α β γ : Type} [LstSubgroupCondition ℂ α] [LstSubgroupCondition ℂ β] [LstSubgroupCondition ℂ γ] {a a' : α}
-def RelativeInequalityAt (V : ValuationSubring ℂ) (a : α) (V' : ValuationSubring ℂ) (a' : α) : Prop := ∀ i j : Option (LstSubgroupCondition.ι ℂ α),
+def SameValuationOrdering (V : ValuationSubring ℂ) (a : α) (V' : ValuationSubring ℂ) (a' : α) : Prop := ∀ i j : Option (LstSubgroupCondition.ι ℂ α),
   V.valuation (i.elim 1 (LstSubgroupCondition.e a)) ≤ V.valuation (j.elim 1 (LstSubgroupCondition.e a)) ↔ V'.valuation (i.elim 1 (LstSubgroupCondition.e a')) ≤ V'.valuation (j.elim 1 (LstSubgroupCondition.e a'))
 def idealInProof_3 (χ : Finset (κ →₀ ℕ)) (V : ValuationSubring ℂ) (w : κ → ℂ) : Prop := (∀ i, V.valuation (w i) ≤ V.valuation 1) ∧
   ∃ c ∈ χ, ∀ i ∈ c.support, V.valuation 1 ≤ V.valuation (w i)
-theorem RelativeInequalityAt.evalIdentity_12 (h : RelativeInequalityAt V a V' a') (χ : Finset (κ →₀ ℕ)) (k : κ → LstSubgroupCondition.ι ℂ α) : idealInProof_3 χ V (LstSubgroupCondition.e a ∘ k) ↔ idealInProof_3 χ V' (LstSubgroupCondition.e a' ∘ k) :=
+theorem SameValuationOrdering.evalIdentity_12 (h : SameValuationOrdering V a V' a') (χ : Finset (κ →₀ ℕ)) (k : κ → LstSubgroupCondition.ι ℂ α) : idealInProof_3 χ V (LstSubgroupCondition.e a ∘ k) ↔ idealInProof_3 χ V' (LstSubgroupCondition.e a' ∘ k) :=
   (forall_congr' fun i => h (some (k i)) none).and (exists_congr fun _ => and_congr_right' (forall₂_congr fun i _ => h none (some (k i))))
 theorem algebraicIndependentEqZero (b : ContainsSpecialLinearImpl R) (c : contDiffAtEqFderiv ℂ α ≤ R) {G : α → Prop} (g : ElimCardValuationSubringCondition R G) {Φ : ValuationSubring ℂ → α → Prop}
-    (φ : ∀ V a V' a', RelativeInequalityAt V a V' a' → Φ V a → Φ V' a') (h : PrimeValuationSubringCondition fun _ V => ∀ a, G a → Φ V a) : Ab (A 2 R) fun _ V => ∀ a, G a → Φ V a := by
+    (φ : ∀ V a V' a', SameValuationOrdering V a V' a' → Φ V a → Φ V' a') (h : PrimeValuationSubringCondition fun _ V => ∀ a, G a → Φ V a) : Ab (A 2 R) fun _ V => ∀ a, G a → Φ V a := by
   have l := rBound_3 1 R
   have b' : 65536 ≤ R := b
   refine K.ForAllDataInProof.valuationEqOne_9 _ (fun V _ => ∀ a, G a → Φ V a) (b'.trans (rBound_3 2 R)) (fun w _ w' _ e s a' u => ?_) fun n => ?_
@@ -82,7 +82,7 @@ include g
 theorem relIntermediateField (j : ℕ) (x : ℕ) (h : j ≤ 9 := by omega) : A j x ≤ F x := (monotoneInProof_5 h x).trans (g.le x)
 theorem rangeIdentity_2 (j : ℕ) (h : j ≤ 99 := by omega) : F^[j] R ≤ casesZero F R := Function.monotone_iterate_of_id_le (relIntermediateField g 0) h R
 theorem grImpl (subInProof_11 : AddSubgroupMatrixCondition_2 F) (h : modelInProof_2 m R) [Fintype ι] (u : ι → T.R) (c : Fintype.card ι ≤ R) (s : ∀ i, SubringMonoCondition m R (u i))
-    (Φ : ValuationSubring ℂ → (m.κ → ℂ) × (ι → ℂ) → Prop) (φ : ∀ V a V' a', RelativeInequalityAt V a V' a' → Φ V a → Φ V' a')
+    (Φ : ValuationSubring ℂ → (m.κ → ℂ) × (ι → ℂ) → Prop) (φ : ∀ V a V' a', SameValuationOrdering V a V' a' → Φ V a → Φ V' a')
     (a : PrimeValuationSubringCondition fun _ V => ∀ x, Φ V (inlEqPow m x, fun i => T.ev x (u i))) : Ab (F (F R)) fun _ V => ∀ x, Φ V (inlEqPow m x, fun i => T.ev x (u i)) :=
   fun p b d V e x => transLtSubgroup (algebraicIndependentEqZero (le_trans h.1 (relIntermediateField g 0 R)) ((cardIdentity_32 h.2.1 c).trans (relIntermediateField g 1 R)) (subInProof_11 T m R h ι u c s) φ
     (ValuationMapSumLtTheory.isAlgebraicAdjoin_8 a fun _ _ k => Set.forall_mem_range.2 k)) (relIntermediateField g 2 _) p b d V e _ ⟨x, rfl⟩

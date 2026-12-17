@@ -71,8 +71,8 @@ theorem mIdentity_41 (h : m.IsSymm) (h' : m'.IsSymm) (e : subMemSubmodule ρ m =
     rw [u, sIdentity_22, neg_inj] at this
     exact congrArg OptimalSubvarieties.eeImpl this)
 include a
-theorem isSymmRelativeInequalityAt (h : RelativeInequalityAt ρ T μ) (u : s ∈ grImpl D.L D.w ℂ 2) :
-    (constantCoeffEqAdd (finrankLeMinpoly ρ ℂ s)).IsSymm ∧ RelativeInequalityAt ρ (T + distBound_6 g (constantCoeffEqAdd (finrankLeMinpoly ρ ℂ s))) (isUnitIffEval D s *ᵥ μ) := by
+theorem isSymmRelativeInequalityAt (h : ComplexStructureMatchesParam ρ T μ) (u : s ∈ grImpl D.L D.w ℂ 2) :
+    (constantCoeffEqAdd (finrankLeMinpoly ρ ℂ s)).IsSymm ∧ ComplexStructureMatchesParam ρ (T + distBound_6 g (constantCoeffEqAdd (finrankLeMinpoly ρ ℂ s))) (isUnitIffEval D s *ᵥ μ) := by
   obtain ⟨-, b2Impl, b3Impl, -, -, phiInProof⟩ := toAffinePoint n g r 𝔲 D ρ pb ℂ
   have m1 := (a.l.extInProof_7 g r).1 ℂ
   obtain ⟨S, e⟩ := (phiInProof s).1 u
@@ -95,8 +95,8 @@ theorem isSymmRelativeInequalityAt (h : RelativeInequalityAt ρ T μ) (u : s ∈
   · simp
   · module
 theorem matrixGt_7 (nlImpl : ValuationSubringVolumeCondition) {t : FrameMatrix D μ₀ → Fin (g + r) → Fin (g + r) → ℂ} (subIsSymm : ∀ F, (Matrix.of (t F)).IsSymm)
-    (pt : ∀ μ, μ ∈ hermitianDomain D μ₀ ↔ ∃ T, RelativeInequalityAt ρ T μ) (ht : ∀ T μ, RelativeInequalityAt ρ T μ → ∀ F, IsFrame D μ₀ μ F → Matrix.of (t F) = T ∧ AnalyticAt ℂ t F)
-    (tr : ∀ a, ArithmeticActionCondition_2 D μ₀ a → ∀ T μ T', RelativeInequalityAt ρ T μ → RelativeInequalityAt ρ T' (a.map ofReal *ᵥ μ) → (ssImpl T').map im = (ssImpl T).map im)
+    (pt : ∀ μ, μ ∈ hermitianDomain D μ₀ ↔ ∃ T, ComplexStructureMatchesParam ρ T μ) (ht : ∀ T μ, ComplexStructureMatchesParam ρ T μ → ∀ F, IsFrame D μ₀ μ F → Matrix.of (t F) = T ∧ AnalyticAt ℂ t F)
+    (tr : ∀ a, ArithmeticActionCondition_2 D μ₀ a → ∀ T μ T', ComplexStructureMatchesParam ρ T μ → ComplexStructureMatchesParam ρ T' (a.map ofReal *ᵥ μ) → (ssImpl T').map im = (ssImpl T).map im)
     (auImpl : ∀ μ ∈ hermitianDomain D μ₀, ∃ (C : ℝ) (N : ℕ), ∀ a, ArithmeticActionCondition_2 D μ₀ a → ∀ i j, |a i j| + |a⁻¹ i j| ≤ C * (1 + ‖a.map ofReal *ᵥ μ‖) ^ N)
     (w : valuationSubringInProof_5 M k m f) : FrameAnalyticOnDetBijOnData D μ₀ 0 (subMemSubmodule ρ m) fun F => f (Matrix.of (t F)) := by
   refine ⟨fun F ⟨μ, h⟩ => ?_, fun μ F h b d => ?_, fun s u μ F h => ?_, fun μ F h => ?_⟩ <;> obtain ⟨T, hT⟩ := (pt μ).1 h.1 <;>
@@ -163,7 +163,7 @@ theorem coeffIdentity_3 (a : SubmoduleFrameSubalgebraEmbGraphData) (toAffinePoin
   have inj : Set.InjOn (subMemSubmodule ρ) u.support := fun x b y b' => mIdentity_41 toAffinePoint pb (q x b).1 (q y b').1
   have li := inj.leftInvOn_invFunOn
   choose! P hP using fun μ => (pt μ).1
-  have un : ∀ T μ, RelativeInequalityAt ρ T μ → P μ = T := fun T μ h =>
+  have un : ∀ T μ, ComplexStructureMatchesParam ρ T μ → P μ = T := fun T μ h =>
     ((ht _ μ (hP μ ((pt μ).2 ⟨T, h⟩))).2.1 _ (ht T μ h).1).1.symm.trans ((ht T μ h).2.1 _ (ht T μ h).1).1
   refine ⟨fun μ => (∑ x ∈ u.support, u x) (P μ), ⟨0, u.support.image (subMemSubmodule ρ),
     fun χ F => u (Function.invFunOn (subMemSubmodule ρ) u.support χ) (Matrix.of (t F)), Finset.forall_mem_image.2 fun x b => ⟨?_,

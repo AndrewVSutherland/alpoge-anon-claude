@@ -13,12 +13,12 @@ open Fintype (card)
 variable (a : ℕ) (G : ℕ → ℕ)
 
 def NumberFieldCardCondition_18 : Prop := ∀ (σ : Type) [Fintype σ] [DecidableEq σ] (r g : ℕ) (𝓛 : IsAlgClosedCharZeroCondition_2 σ r) (x : σ ⊕ Fin r → ℚ) V A
-  (h : ℝ), card σ ≤ a → 𝓛.CardNatAbsCondition g → 𝓛.RelativeInequalityAt x V A → (MvPolynomialAevalCondition_2 g h fun i => x (.inl (𝓛.e i))) →
-    ∃ (renameInProof_8 : IsAlgClosedCharZeroCondition_2 σ r) (A' : _), renameInProof_8.CardNatAbsCondition (G g) ∧ renameInProof_8.RelativeInequalityAt x V A' ∧ renameInProof_8.s < 𝓛.s ∧ renameInProof_8.heightImpl ≤ 𝓛.heightImpl + G g * h ∧
+  (h : ℝ), card σ ≤ a → 𝓛.CardNatAbsCondition g → 𝓛.EtalePointTangentFrames x V A → (MvPolynomialAevalCondition_2 g h fun i => x (.inl (𝓛.e i))) →
+    ∃ (renameInProof_8 : IsAlgClosedCharZeroCondition_2 σ r) (A' : _), renameInProof_8.CardNatAbsCondition (G g) ∧ renameInProof_8.EtalePointTangentFrames x V A' ∧ renameInProof_8.s < 𝓛.s ∧ renameInProof_8.heightImpl ≤ 𝓛.heightImpl + G g * h ∧
       ∀ i f, 𝓛.ρ i = rename .inr f → renameInProof_8.ρ i = rename .inr f
 
 def NumberFieldCardCondition_24 : Prop := ∀ (σ : Type) [Fintype σ] [DecidableEq σ] (r g : ℕ) (𝓛 : IsAlgClosedCharZeroCondition_2 σ r) (x : σ ⊕ Fin r → ℚ) V A,
-  card σ + r ≤ a → 𝓛.CardNatAbsCondition g → 𝓛.RelativeInequalityAt x V A → 𝓛.s = 0 → ∑ l, logHeight₁ (x l) ≤ G g * 𝓛.heightImpl
+  card σ + r ≤ a → 𝓛.CardNatAbsCondition g → 𝓛.EtalePointTangentFrames x V A → 𝓛.s = 0 → ∑ l, logHeight₁ (x l) ≤ G g * 𝓛.heightImpl
 
 def NumberFieldMvPolynomialCondition_115 : Prop := ∀ (σ : Type) [Fintype σ] [DecidableEq σ] (r K k δ l y g : ℕ)
   (ρ : Fin r → MvPolynomial (σ ⊕ Fin r) ℤ) (x : σ ⊕ Fin r → ℚ) (v : σ → σ ⊕ Fin r → ℚ), 0 < r → 0 < k → card σ + r ≤ K →

@@ -1,7 +1,7 @@
 import P.AbcPolynomialMethod.ArtinHasseExponentials.RangeWittVector
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepWittVectorTheory_2
+namespace Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepWittVectorTheory_2
 open ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials.RestrictSupportMonomialMemRestrictTheory
   ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials.ProdEqOneDepTheory MvPolynomial
 
@@ -81,4 +81,4 @@ def PrimeDepCondition_31 : Prop := ∀ (p : ℕ) [Fact p.Prime] {ι : Type} [Fin
         ∃ J ∈ iteratedPreimage p K t (fun w => ∀ β, w β ≤ 2 * p ^ (D + β.1.2)),
           ϱ (depInProof_26 dep c K y) - val t x * J ∈ iteratedPreimage p K t fun w => (p : ℝ) ≤ ∑ β, (w β : ℝ) / (p : ℝ) ^ (D + β.1.2)
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepWittVectorTheory_2
+end Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepWittVectorTheory_2

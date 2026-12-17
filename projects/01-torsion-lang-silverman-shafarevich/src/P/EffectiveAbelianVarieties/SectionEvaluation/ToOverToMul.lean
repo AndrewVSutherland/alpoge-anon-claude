@@ -12,7 +12,7 @@ open Arithmetic.AbelianHeights (AbelianVariety)
 open Arithmetic.AbelianHeights.AbelianVariety (sectionValue)
 theorem mvPolynomialInProof_9 {R : Type} [CommRing R] {Y : Scheme} (P : Spec (.of R) ⟶ Y) (U : Y.Opens) (s : Γ(Y, U)) : sectionValue P U s = AllData.ev P U s := rfl
 variable {K : Ground} {A : AbelianVariety K} {ι G : Type} (c : OverSpecOpensData A.toOver ι)
-theorem comapIdentity_2 {R : Type} [Field R] {P : Spec (.of R) ⟶ A.toOver.left} {j : ι} (h : ⊤ ≤ P ⁻¹ᵁ c.U j) : c.RelativeInequalityAt P fun i => AllData.ev P (c.U j) (c.t j i) :=
+theorem comapIdentity_2 {R : Type} [Field R] {P : Spec (.of R) ⟶ A.toOver.left} {j : ι} (h : ⊤ ≤ P ⁻¹ᵁ c.U j) : c.IsHomogeneousCoordsOf P fun i => AllData.ev P (c.U j) (c.t j i) :=
   have o : AllData.ev P (c.U j) (c.t j j) = 1 := by rw [c.one, ← mvPolynomialInProof_9, DerivationIsTranscendenceBasisDual.sectionValueIdentity_10 P h, map_one]
   ⟨j, h, (congrArg IsUnit o).mpr isUnit_one, fun i => ((congrArg (· * AllData.ev P (c.U j) (c.t j i)) o).trans (one_mul _)).symm⟩
 def supIdentity {m : ℕ} (σ : Fin m ≃ ι) : Embedding A m where
@@ -24,20 +24,20 @@ def supIdentity {m : ℕ} (σ : Fin m ≃ ι) : Embedding A m where
   mul R _ _ P i j k h h' := c.mul R (toMul P).left (σ i) (σ j) (σ k) h h'
   inj R _ e P P' j h h' q := by
     have w : (fun i => AllData.ev (toMul P).left (c.U (σ j)) (c.t (σ j) i)) = fun i => AllData.ev (toMul P').left (c.U (σ j)) (c.t (σ j) i) := funext (σ.surjective.forall.2 q)
-    exact OverSpecOpensData.RelativeInequalityAt.ext (c := c) (e := e) (P := toMul P) (Q := toMul P') (comapIdentity_2 c h) ((congrArg (c.RelativeInequalityAt (toMul P').left) w).mpr (comapIdentity_2 c h'))
-variable [AddCommGroup G] {x : G → ι → Q} (θ : MatrixMvPolynomialMatrixZeroLocus A ≃+ G) (co : ∀ P : MatrixMvPolynomialMatrixZeroLocus A, c.RelativeInequalityAt P.xIdentity_2 (x (θ P)))
+    exact OverSpecOpensData.IsHomogeneousCoordsOf.ext (c := c) (e := e) (P := toMul P) (Q := toMul P') (comapIdentity_2 c h) ((congrArg (c.IsHomogeneousCoordsOf (toMul P').left) w).mpr (comapIdentity_2 c h'))
+variable [AddCommGroup G] {x : G → ι → Q} (θ : MatrixMvPolynomialMatrixZeroLocus A ≃+ G) (co : ∀ P : MatrixMvPolynomialMatrixZeroLocus A, c.IsHomogeneousCoordsOf P.xIdentity_2 (x (θ P)))
 include co
 theorem evalIffAeval {m : ℕ} (σ : Fin m ≃ ι) (y : MatrixMvPolynomialMatrixZeroLocus A → Fin m → Q) (hy : DerivationIsTranscendenceBasisDual (supIdentity c σ) y) (P : MatrixMvPolynomialMatrixZeroLocus A) : IdealIndRenameBindData (y P) (x (θ P) ∘ σ) := by
   obtain ⟨j, m, e⟩ := hy P
-  have ch := OverSpecOpensData.RelativeInequalityAt.chartImpl (c := c) (co P) (σ j)
+  have ch := OverSpecOpensData.IsHomogeneousCoordsOf.chartImpl (c := c) (co P) (σ j)
   have u := ch.1.1 m
   exact ⟨(x (θ P) (σ j))⁻¹, inv_ne_zero u.ne_zero, e.trans (funext fun i => (eq_inv_mul_iff_mul_eq₀ u.ne_zero).2 (ch.2 u (σ i)).symm)⟩
 theorem totalDegreeEqAeval (a : G) (h : subringMvPolynomial_3 K (x a)) : ∃ P, θ (up A P) = a := by
   obtain ⟨y, isIntegralZMod, r, tendstoGtAtTop, e⟩ := h
   have h := co (θ.symm a)
   rw [θ.apply_symm_apply] at h
-  have h' := (OverSpecOpensData.RelativeInequalityAt.smul (c := c) (y := y) h).2 ⟨(Units.mk0 r tendstoGtAtTop)⁻¹, eq_inv_smul_iff.2 e.symm⟩
-  obtain ⟨P, -, w⟩ := OverSpecOpensData.RelativeInequalityAt.sizeBound (c := c) (RingHom.id K) (algebraMap K Q) (P := (θ.symm a).hom) (x := fun i => ⟨y i, isIntegralZMod i⟩) h'
+  have h' := (OverSpecOpensData.IsHomogeneousCoordsOf.smul (c := c) (y := y) h).2 ⟨(Units.mk0 r tendstoGtAtTop)⁻¹, eq_inv_smul_iff.2 e.symm⟩
+  obtain ⟨P, -, w⟩ := OverSpecOpensData.IsHomogeneousCoordsOf.sizeBound (c := c) (RingHom.id K) (algebraMap K Q) (P := (θ.symm a).hom) (x := fun i => ⟨y i, isIntegralZMod i⟩) h'
   exact ⟨ofMul P, θ.eq_symm_apply.1 (AllData.Pt.ext w)⟩
 theorem den [Fintype ι] (S : Set (RationalPointInProof A)) (hS : ∀ b, b ∈ isAlgClosedIsLocalRing x (θ '' (up A '' S))) (O : A.toOver.left.Opens) (n : Nonempty O) : ∃ P ∈ S, SubalgebraCondition P O := by
   obtain ⟨z, matrixMembership_4⟩ := n
@@ -47,7 +47,7 @@ theorem den [Fintype ι] (S : Set (RationalPointInProof A)) (hS : ∀ b, b ∈ i
   obtain ⟨p, hp⟩ := c.gen j s
   obtain ⟨e, q, hq⟩ := natDegreeIdentity (MvPolynomial.map (algebraMap K Q) p) j
   have key : ∀ P : MatrixMvPolynomialMatrixZeroLocus A, q ⬝ᵥ optionEquivLeftEqZero e (x (θ P)) ≠ 0 ↔ ⊤ ≤ P.xIdentity_2 ⁻¹ᵁ A.toOver.left.basicOpen s := fun P => by
-    have ch := OverSpecOpensData.RelativeInequalityAt.chartImpl (c := c) (co P) j
+    have ch := OverSpecOpensData.IsHomogeneousCoordsOf.chartImpl (c := c) (co P) j
     have w : ⊤ ≤ P.xIdentity_2 ⁻¹ᵁ c.U j → (q ⬝ᵥ optionEquivLeftEqZero e (x (θ P)) ≠ 0 ↔ ⊤ ≤ P.xIdentity_2 ⁻¹ᵁ A.toOver.left.basicOpen s) := fun m =>
       ((hq _).2 _ (ch.1.1 m).ne_zero (ch.2 (ch.1.1 m))).trans ((Eq.congr_left ((MvPolynomial.eval_map _ _ p).trans (hp Q _ P.hom m).symm)).not.trans
         (isUnit_iff_ne_zero.symm.trans (IsIntegralHomIsFiniteIffLocallyOfTheory.valuationIffCoeff m s).symm))

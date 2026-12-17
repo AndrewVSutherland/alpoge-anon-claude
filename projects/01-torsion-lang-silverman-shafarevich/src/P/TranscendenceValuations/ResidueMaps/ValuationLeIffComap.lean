@@ -10,7 +10,7 @@ theorem subringInProof_366 {z : σ → K} {D : σ → Derivation k K K} (h : sub
   ⟨h.fg, (isTranscendenceBasis_equiv e).2 h.tb, fun a b => by simp [h.dual]⟩
 
 theorem relativeInequalityAt_31 {D : σ → Derivation k K K} (e : σ' ≃ σ) {O : ValuationSubring K} {m : ℕ} {g : K} {γ : O.ValueGroup}
-    (h : RelativeInequalityAt (D ∘ e) O m g γ) : RelativeInequalityAt D O m g γ := by
+    (h : BoundedByJacobianPower (D ∘ e) O m g γ) : BoundedByJacobianPower D O m g γ := by
   obtain ⟨u, hu, le⟩ := h
   refine ⟨u ∘ e.symm, fun i => hu _, ?_⟩
   have : evalInProof D (u ∘ e.symm) = evalInProof (D ∘ e) u := by

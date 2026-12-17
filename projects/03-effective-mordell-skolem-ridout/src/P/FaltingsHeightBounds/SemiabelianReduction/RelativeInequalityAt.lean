@@ -79,13 +79,13 @@ theorem KillingFormToSubmoduleCondition.add (h : KillingFormToSubmoduleCondition
   have := ((h.xRepIdentity_2 hφ (h'.shift hφ) (by simpa using valueNeZero_551)).shift hφ).shift hφ
   simpa only [add_assoc, addIdentity_1097, neg_add_cancel, add_zero] using this
 
-def RelativeInequalityAt (r : Ideal R) (P : Pt a φ) : Prop := ∃ z : Fin 3 → R, P.point = ⟦φ ∘ z⟧ ∧ ∃ i, z i ∉ r
+def HasPrimitiveRepModIdeal (r : Ideal R) (P : Pt a φ) : Prop := ∃ z : Fin 3 → R, P.point = ⟦φ ∘ z⟧ ∧ ∃ i, z i ∉ r
 variable (hΔ : IsUnit (comapIffValuation a).Δ) [r.IsPrime]
 include hΔ
 theorem polynomialIdentity (h : P.point = ⟦φ ∘ z⟧) {i} (m : z i ∉ r) :
     ∃ P' : Pt a (algebraMap R r.ResidueField), P'.point = ⟦algebraMap R _ ∘ z⟧ :=
   cDistinct hΔ ((map_equation _ hφ z).1 (algebraMapNeZero_6 h).2) fun q => m (Ideal.algebraMap_residueField_eq_zero.1 (congrFun q i))
-theorem RelativeInequalityAt.intermediateFieldGt : RelativeInequalityAt r P → RelativeInequalityAt r Q → RelativeInequalityAt r (P - Q) := by
+theorem HasPrimitiveRepModIdeal.intermediateFieldGt : HasPrimitiveRepModIdeal r P → HasPrimitiveRepModIdeal r Q → HasPrimitiveRepModIdeal r (P - Q) := by
   rintro ⟨y, h, _, m⟩ ⟨z, e, _, n⟩
   obtain ⟨_, h'⟩ := polynomialIdentity hφ hΔ h m
   obtain ⟨_, e'⟩ := polynomialIdentity hφ hΔ e n

@@ -13,7 +13,7 @@ private theorem arithmeticEq_18 {R R' R'' : Type} [CommRing R] [CommRing R'] [Co
   simp only [MvPolynomialPolynomialConstBallData.map]
   congr 1
 
-private def abc_and_logarithmicRadicalBound {F : Type} [Field F] [NumberField F] (w : FinitePlace F) : Subring F where
+private def unitBallSubring {F : Type} [Field F] [NumberField F] (w : FinitePlace F) : Subring F where
   carrier := {a | w a ≤ 1}
   mul_mem' {a b} ha hb := by
     change w a ≤ 1 at ha
@@ -29,13 +29,13 @@ private def abc_and_logarithmicRadicalBound {F : Type} [Field F] [NumberField F]
     rw [map_neg_eq_map]
     exact ha
 
-private theorem isUnitInProof_35 {F : Type} [Field F] [NumberField F] (w : FinitePlace F) (a : abc_and_logarithmicRadicalBound w)
+private theorem isUnitInProof_35 {F : Type} [Field F] [NumberField F] (w : FinitePlace F) (a : unitBallSubring w)
     (ha : w (a : F) = 1) : IsUnit a := by
   have h0 : (a : F) ≠ 0 := by
     intro h
     rw [h, map_zero] at ha
     exact zero_ne_one ha
-  have hinv : (a : F)⁻¹ ∈ abc_and_logarithmicRadicalBound w := by
+  have hinv : (a : F)⁻¹ ∈ unitBallSubring w := by
     change w (a : F)⁻¹ ≤ 1
     rw [map_inv₀, ha, inv_one]
   have h : a * ⟨_, hinv⟩ = 1 := Subtype.ext (mul_inv_cancel₀ h0)
@@ -416,7 +416,7 @@ theorem genusCondition_3 : GenusCondition_13 := by
     · exact Or.inr h
   have hSmallEqHcomp : w (small g : F) = 1 := honeImpl _ hSmallDistinct (Or.inl rfl)
   have hInrIdentity_20 : w ((δ l : S) : F) = 1 := honeImpl _ hl (Or.inr (Or.inl rfl))
-  have hSO : S ≤ abc_and_logarithmicRadicalBound w := by
+  have hSO : S ≤ unitBallSubring w := by
     rw [hS, Subring.closure_le]
     rintro x (rfl | ⟨p, hp, rfl⟩)
     · change w (small g : F)⁻¹ ≤ 1
@@ -426,13 +426,13 @@ theorem genusCondition_3 : GenusCondition_13 := by
       · simp [h0]
       · exact (honeImpl _ h0 (Or.inr (Or.inr ⟨p, hp, rfl⟩))).le
   set j := Subring.inclusion hSO with hj
-  have hsub : (abc_and_logarithmicRadicalBound w).subtype.comp j = S.subtype := by
+  have hsub : (unitBallSubring w).subtype.comp j = S.subtype := by
     ext x
     rfl
-  have hD := (cells.rootIff.genusInProof S g C₀ hIsAdmissibleIdentity).2.2.2.2.2.1 (abc_and_logarithmicRadicalBound w) j
-  have nextCoeffInProof : (C₀.map j).map (abc_and_logarithmicRadicalBound w).subtype = C := by
+  have hD := (cells.rootIff.genusInProof S g C₀ hIsAdmissibleIdentity).2.2.2.2.2.1 (unitBallSubring w) j
+  have nextCoeffInProof : (C₀.map j).map (unitBallSubring w).subtype = C := by
     rw [← arithmeticEq_18, hsub, hExtra]
-  refine ⟨_, abc_and_logarithmicRadicalBound w, adjoinInProof_10 (C₀.map j) pointedInProof cells.rootIff.genusInProof A w.1 Φ T hg
+  refine ⟨_, unitBallSubring w, adjoinInProof_10 (C₀.map j) pointedInProof cells.rootIff.genusInProof A w.1 Φ T hg
     (fun a => Iff.rfl) hSmallEqHcomp hD.1 ?_ hΦ ?_ ?_⟩
   · intro L _ _ ρ
     constructor

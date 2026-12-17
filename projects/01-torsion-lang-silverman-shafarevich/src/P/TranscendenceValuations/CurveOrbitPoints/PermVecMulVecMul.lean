@@ -81,13 +81,13 @@ theorem Lift.bijectiveGtSmoothCurve (l : Lift F x φ) (h : EncPrimrecCondition d
   have le : adjoin k (Set.range x) ≤ φ.fieldRange := adjoin_le_iff.2 (by
     rintro _ ⟨i, rfl⟩
     obtain ⟨p, p1, p2⟩ := h.fin.1 (X i)
-    refine proveClosedDistanceConstraints φ.toRingHom ⟨p.map (aeval x).toRingHom, p1.map _, ?_⟩
+    refine integralElemMemRangeOfAlgClosed φ.toRingHom ⟨p.map (aeval x).toRingHom, p1.map _, ?_⟩
     rw [Polynomial.eval₂_map, show φ.toRingHom.comp (aeval x).toRingHom = (aeval x).toRingHom.comp (bind₁ F).toRingHom from
       RingHom.ext l.ev, ← aeval_X (R := k) x i]
     exact (Polynomial.hom_eval₂ p _ (aeval x).toRingHom _).symm.trans (by rw [p2, map_zero]))
   refine ⟨φ.injective, fun a => ?_⟩
   obtain ⟨p, p1, p2⟩ := (l.alg a).isIntegral
-  exact proveClosedDistanceConstraints φ.toRingHom ⟨p.map ((AlgEquiv.ofInjectiveField φ).symm.toAlgHom.comp (inclusion le)).toRingHom, p1.map _,
+  exact integralElemMemRangeOfAlgClosed φ.toRingHom ⟨p.map ((AlgEquiv.ofInjectiveField φ).symm.toAlgHom.comp (inclusion le)).toRingHom, p1.map _,
     (Polynomial.eval₂_map _ _ _).trans ((congrArg (p.eval₂ · a) (RingHom.ext fun c => congrArg Subtype.val
       ((AlgEquiv.ofInjectiveField φ).apply_symm_apply (inclusion le c)))).trans p2)⟩
 omit [IsAlgClosed Ω] in

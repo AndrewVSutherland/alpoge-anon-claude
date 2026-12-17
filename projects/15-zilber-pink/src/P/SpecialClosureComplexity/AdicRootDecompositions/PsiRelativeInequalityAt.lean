@@ -18,29 +18,29 @@ theorem psiRelativeInequalityAt [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.Si
   obtain ⟨c₁, cardEqNatDegree⟩ := cardEqNatDegree D sD
   obtain ⟨c₂, vEqZero_5⟩ := vEqZero_5 D
   obtain ⟨c₃, H₀, F₀, g₀, f₀, t₀, psi⟩ := psi D D'
-  have i₀ := PureShimuraBounds.T.RelativeInequalityAt.differentiableOnGtEval g₀.1
-  have i₁ := PureShimuraBounds.T.RelativeInequalityAt.differentiableOnGtEval subgroupInProof_72.1
+  have i₀ := PureShimuraBounds.T.IteratedSizeBoundAt.differentiableOnGtEval g₀.1
+  have i₁ := PureShimuraBounds.T.IteratedSizeBoundAt.differentiableOnGtEval subgroupInProof_72.1
   obtain ⟨c₄, mvPolynomialInProof_5⟩ := mvPolynomialInProof_5
   obtain ⟨d, hd⟩ : ∃ d, d = (D.n + 1) ^ D.n := ⟨_, rfl⟩
-  have hRelativeInequalityAtIdentity_17 := PureShimuraBounds.T.RelativeInequalityAt.differentiableOnGtEval hd.le
+  have hRelativeInequalityAtIdentity_17 := PureShimuraBounds.T.IteratedSizeBoundAt.differentiableOnGtEval hd.le
   obtain ⟨d', hd'⟩ : ∃ x, x = d * finrank ℚ ℚ⟮Complex.I⟯ * finrank ℚ F₀ := ⟨_, rfl⟩
-  have hRelativeInequalityAtIdentity_14 := PureShimuraBounds.T.RelativeInequalityAt.differentiableOnGtEval hd'.le
+  have hRelativeInequalityAtIdentity_14 := PureShimuraBounds.T.IteratedSizeBoundAt.differentiableOnGtEval hd'.le
   refine ⟨D.n + D'.n + 2 + d' * d + d' * c₄, fun c hc f => ?_⟩
   obtain ⟨H', F', g', f', hf, t', mvPolynomialInProof_5⟩ := mvPolynomialInProof_5 f
-  have i₂ := PureShimuraBounds.T.RelativeInequalityAt.differentiableOnGtEval g'.1
+  have i₂ := PureShimuraBounds.T.IteratedSizeBoundAt.differentiableOnGtEval g'.1
   have := adjoin.finiteDimensional (K := ℚ) isIntegralInProof_73.tower_top
   obtain ⟨H, hIntegrableOnIdentity, -, hH⟩ : ∃ H, H ≤ 5 * (H₀ * H' + (H₀ + H')) + (5 + (H₀ * H' + (H₀ + H'))) ∧ subgroupInProof_3 H _ :=
     ⟨_, le_rfl, subgroupInProof_72.submoduleEqTop (g₀.submoduleEqTop g')⟩
-  replace hIntegrableOnIdentity := PureShimuraBounds.T.RelativeInequalityAt.differentiableOnGtEval hIntegrableOnIdentity
+  replace hIntegrableOnIdentity := PureShimuraBounds.T.IteratedSizeBoundAt.differentiableOnGtEval hIntegrableOnIdentity
   obtain ⟨diagonalInProof_6, valuationBound_5⟩ := valuationBound_5 (d' * finrank ℚ F')
   obtain ⟨k, hk⟩ : ∃ x, x = (2 * c).factorial * (isKillingDistinct D.L ℤ).det.natAbs := ⟨_, rfl⟩
-  have hRelativeInequalityAtIdentity_2 := PureShimuraBounds.T.RelativeInequalityAt.differentiableOnGtEval hk.le
+  have hRelativeInequalityAtIdentity_2 := PureShimuraBounds.T.IteratedSizeBoundAt.differentiableOnGtEval hk.le
   obtain ⟨k', hk'⟩ : ∃ x, x = (2 * c).factorial * (isKillingDistinct D'.L ℤ).det.natAbs := ⟨_, rfl⟩
-  have hRelativeInequalityAtIdentity_15 := PureShimuraBounds.T.RelativeInequalityAt.differentiableOnGtEval hk'.le
+  have hRelativeInequalityAtIdentity_15 := PureShimuraBounds.T.IteratedSizeBoundAt.differentiableOnGtEval hk'.le
   obtain ⟨a₁, h₁⟩ : ∃ x, x = (c₁ + (H + 2) + 1) * diagonalInProof_6 := ⟨_, rfl⟩
-  have hRelativeInequalityAtIdentity_6 := PureShimuraBounds.T.RelativeInequalityAt.differentiableOnGtEval h₁.le
+  have hRelativeInequalityAtIdentity_6 := PureShimuraBounds.T.IteratedSizeBoundAt.differentiableOnGtEval h₁.le
   obtain ⟨a₂, h₂⟩ : ∃ x, x = c₁ + (c₁ + 1 + 1) * c₂ + (c₃ + 3) + k + k' + 5 + (a₁ + a₁ + 1) := ⟨_, rfl⟩
-  have hRelativeInequalityAtIdentity_13 := PureShimuraBounds.T.RelativeInequalityAt.differentiableOnGtEval h₂.le
+  have hRelativeInequalityAtIdentity_13 := PureShimuraBounds.T.IteratedSizeBoundAt.differentiableOnGtEval h₂.le
   refine ⟨(d' + 1) * finrank ℚ F', a₂ * 11, fun P => ?_⟩
   by_cases hP : P.natDegree ≤ D.n
   swap

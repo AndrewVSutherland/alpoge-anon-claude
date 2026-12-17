@@ -194,13 +194,13 @@ section
 variable {A : OverSpecGrpGaloisData K} {c : OverSpecOpensData A.X ι} {x : MatrixMvPolynomialMatrixZeroLocus A → ι → AlgebraicNumbers} {u : E → Pt A (e.comp (algebraMap K AlgebraicNumbers))}
 
 omit [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E] [Fintype ι] in
-theorem pIdentity_86 (hu : ∀ z, c.RelativeInequalityAt (u z).xIdentity_2 (f z)) {P : Pt A (e.comp (algebraMap K AlgebraicNumbers))} {y : ι → ℂ}
-    {a : ℂ} {z : E} (k : c.RelativeInequalityAt P.xIdentity_2 y) (r : y = a • f z) : P = u z := by
+theorem pIdentity_86 (hu : ∀ z, c.IsHomogeneousCoordsOf (u z).xIdentity_2 (f z)) {P : Pt A (e.comp (algebraMap K AlgebraicNumbers))} {y : ι → ℂ}
+    {a : ℂ} {z : E} (k : c.IsHomogeneousCoordsOf P.xIdentity_2 y) (r : y = a • f z) : P = u z := by
   have a0 : a ≠ 0 := by
     rintro rfl
     obtain ⟨j, -, n, -⟩ := k
     simp [r] at n
-  exact OverSpecOpensData.RelativeInequalityAt.ext c k ((OverSpecOpensData.RelativeInequalityAt.smul c (hu z)).2 ⟨Units.mk0 a a0, r⟩)
+  exact OverSpecOpensData.IsHomogeneousCoordsOf.ext c k ((OverSpecOpensData.IsHomogeneousCoordsOf.smul c (hu z)).2 ⟨Units.mk0 a a0, r⟩)
 
 omit [NormedSpace ℂ E] [FiniteDimensional ℂ E] [Fintype ι] in
 theorem evalEqZero_161 (fl : ∀ P Q, ∃ z w, ∀ j : Fin 3, ∃ a : ℂ,
@@ -217,9 +217,9 @@ theorem evalEqZero_161 (fl : ∀ P Q, ∃ z w, ∀ j : Fin 3, ∃ a : ℂ,
   ext s
   exact congrFun (ha s.1) s.2
 
-variable (h : DimFinrankCondition e Λ f) (t2 : ∀ P, c.RelativeInequalityAt P.xIdentity_2 (x P))
+variable (h : DimFinrankCondition e Λ f) (t2 : ∀ P, c.IsHomogeneousCoordsOf P.xIdentity_2 (x P))
   (fl : ∀ P Q, ∃ z w, ∀ j : Fin 3, ∃ a : ℂ, (fun i => e (x (![P, Q, P + Q] j) i)) = a • f (![z, w, z + w] j))
-  (hu : ∀ z, c.RelativeInequalityAt (u z).xIdentity_2 (f z))
+  (hu : ∀ z, c.IsHomogeneousCoordsOf (u z).xIdentity_2 (f z))
 include h t2 fl hu
 
 theorem addIdentity_680 (z w : E) : u (z + w) = u z + u w := by
@@ -256,7 +256,7 @@ theorem addIdentity_680 (z w : E) : u (z + w) = u z + u w := by
     rw [eval₂_sub, eval₂_mul, eval₂_mul, this, this, eval₂_X, eval₂_X, congrFun ha i,
       congrFun ha j]
     rfl
-  have aevalEqCoeff_2 : ∀ j, c.RelativeInequalityAt (![u z, u w, u z + u w] j).xIdentity_2 (![f z, f w, y] j) := fun j => by
+  have aevalEqCoeff_2 : ∀ j, c.IsHomogeneousCoordsOf (![u z, u w, u z + u w] j).xIdentity_2 (![f z, f w, y] j) := fun j => by
     fin_cases j
     exacts [hu z, hu w, hy]
   have r := fun i j => evalEqZero_100 c t2 (hq' i j) (evalEqZero_161 fl (hq' i j) fun z w => by
@@ -299,7 +299,7 @@ theorem existsAlgebraMapAlgebraicNumbers_3 : ∃ u : E →+ Pt A (e.comp (algebr
   · rw [AddMonoidHom.mem_ker, ← map_zero (AddMonoidHom.mk' u add), ← sub_zero z, ← h.inj, sub_zero]
     refine ⟨fun k => ?_, fun ⟨a, r⟩ => pIdentity_86 hu (hu z) r⟩
     replace k : u z = u 0 := k
-    obtain ⟨a, r⟩ := (OverSpecOpensData.RelativeInequalityAt.smul c (hu 0)).1 (k ▸ hu z)
+    obtain ⟨a, r⟩ := (OverSpecOpensData.IsHomogeneousCoordsOf.smul c (hu 0)).1 (k ▸ hu z)
     exact ⟨a, r⟩
 
 end

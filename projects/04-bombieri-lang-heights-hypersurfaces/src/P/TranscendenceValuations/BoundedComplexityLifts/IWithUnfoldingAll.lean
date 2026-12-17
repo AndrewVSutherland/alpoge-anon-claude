@@ -53,7 +53,7 @@ theorem matrixInProof_2.zModIff {a : AlgebraicNumbersImpl} (h : matrixInProof_2 
 theorem adjoinMonoLe (e : g ≤ g') : intermediateFieldAlgebraicNumbers_2 g ≤ intermediateFieldAlgebraicNumbers_2 g' := adjoin.mono _ _ _ fun _ h => matrixInProof_2.mono h e
 theorem TotalDegreeCondition.mono {Ω τ : Type} [Field Ω] [Fintype τ] {y : τ → Ω} {u : Ω} (h : TotalDegreeCondition y g u) (e : g ≤ g') : TotalDegreeCondition y g' u :=
   ⟨h.1.trans e, monotoneInProof_8 e h.2⟩
-theorem proveClosedDistanceConstraintsIff {Ω : Type} [Field Ω] [Algebra AlgebraicNumbersImpl Ω] {s : Set Ω} {u : Ω} : u ∈ proveClosedDistanceConstraints s ↔ IsAlgebraic (adjoin AlgebraicNumbersImpl s) u :=
+theorem proveClosedDistanceConstraintsIff {Ω : Type} [Field Ω] [Algebra AlgebraicNumbersImpl Ω] {s : Set Ω} {u : Ω} : u ∈ relativeAlgClosureOfSet s ↔ IsAlgebraic (adjoin AlgebraicNumbersImpl s) u :=
   mem_algebraicClosure_iff (F := adjoin AlgebraicNumbersImpl s)
 section
 end

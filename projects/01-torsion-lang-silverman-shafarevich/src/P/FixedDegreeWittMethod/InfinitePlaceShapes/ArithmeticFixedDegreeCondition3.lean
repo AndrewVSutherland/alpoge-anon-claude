@@ -14,7 +14,7 @@ def NumberFieldMatrixCondition_11 : Prop := ∀ (F : Type) [Field F] [NumberFiel
 
 def NumberFieldRelativeInequalityAt_2 : Prop := MonotoneConditionCondition → NumberFieldAbcStatementCondition → NumberFieldQuotOfSizeCondition (existsLogCard 0 1) →
   ∀ (F : Type) [Field F] [NumberField F] (k s r g : ℕ) (𝓛 : IsAlgClosedCharZeroCondition_2 (Fin s) r) (c : 𝓛.γ → F)
-    (x : Fin s ⊕ Fin r → F) V A (J : ℝ), 0 < k → 0 < s → k ≤ g → s + r ≤ g → RelativeInequalityAt 𝓛 c x V A →
+    (x : Fin s ⊕ Fin r → F) V A (J : ℝ), 0 < k → 0 < s → k ≤ g → s + r ≤ g → EtalePointTangentFrames 𝓛 c x V A →
     (∀ a l, QuotOfSize ((g + 1) ^ 3) (Sum.elim c x) (V a l)) →
     (existsLogCard 0 2 g : ℝ) * (heightImpl c + cfInProof_2 F) ≤ J → ¬ MatrixVecMulCondition_2 x V (J / k) →
     ∃ l, J ≤ existsLogCard 0 2 g * ht (x l)

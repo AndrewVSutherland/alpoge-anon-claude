@@ -160,7 +160,7 @@ theorem uniformPointsNat : MvPolynomialTopCondition_150 := fun _ _ _ lx uniformP
     exact ⟨⟨m, z, fun j => v j ▸ Subtype.property _, g.aevalIdentity_3.imp fun T b => ⟨b.1, fun j m => v j ▸
       (e.w.V.valuation_eq_one_iff _).1 ((b.2 j m).map (x.comp ι))⟩⟩, v⟩
   have nb : ∀ ev : PowerSeries e.w.V →ₐ[e.w.V] e.w.V, (∃ Q, ElimInrCondition_2 P h ((ev .X).1 • morGt e ((p : e.w.V) • Z)) Q) ∧
-      ∀ Q, ElimInrCondition_2 P h ((ev .X).1 • morGt e ((p : e.w.V) • Z)) Q → ∃ h', RelativeInequalityAt Q c (ev.toRingHom.comp ψ) h' := fun ev => by
+      ∀ Q, ElimInrCondition_2 P h ((ev .X).1 • morGt e ((p : e.w.V) • Z)) Q → ∃ h', PresentedInChartBy Q c (ev.toRingHom.comp ψ) h' := fun ev => by
     obtain ⟨Y, y, f'⟩ := hEvalIdentity_13 ev
     rw [show (ev .X).1 • morGt e ((p : e.w.V) • Z) = morGt e ((ev .X * p) • Z) from funext fun _ => (mul_assoc _ _ _).symm]
     exact (E.mk' (contDiffAtGtFderiv t _) i a f u y (insertDistinctDetMul (by

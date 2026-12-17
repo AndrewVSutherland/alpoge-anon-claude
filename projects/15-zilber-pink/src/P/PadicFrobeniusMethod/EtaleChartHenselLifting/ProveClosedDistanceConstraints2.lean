@@ -98,7 +98,7 @@ theorem rep {A T B κ : Type} [CommRing A] [CommRing T] [CommRing B] [Algebra A 
     exact ⟨K, N * C (x i), fun D _ ζ e he => by
       rw [eval₂_mul, eval₂_C, ← h D ζ e he, MvPolynomial.eval₂_mul, MvPolynomial.eval₂_X, mul_assoc]; rfl⟩
 
-theorem proveClosedDistanceConstraints (el : IdealIsAdicCompleteCondition) : ValuationSubringCondition_2 := fun p W _ m U w κ O _ y v 𝒪 i valuationBound H F hF => by
+theorem etaleChartCongruenceTransfer (el : IdealIsAdicCompleteCondition) : ValuationSubringCondition_2 := fun p W _ m U w κ O _ y v 𝒪 i valuationBound H F hF => by
   obtain ⟨T, _, _, _, φ, mvPolynomialAeval_74, mvPolynomialInProof_1022⟩ := cardIdentity U.pad U.etaleLam
   have ap : ∀ (k : ℕ) r, ∃ z, (p : U.S) ^ k ∣ r - φ z := fun k => by
     induction k with

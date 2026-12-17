@@ -10,12 +10,12 @@ open scoped Classical
 def rangeEqTop {k : Type} [Field k] (r : ℕ) (x : ℕ → k) (i j u : ℕ) : k :=
   if u % 2 = 0 then aevalEqRange r x u / x (2 * i) else logGtRec 1 (aevalEqRange r x) (u / 2) / logGtRec 1 x j
 
-def RelativeInequalityAt {k : Type} [Field k] (r : ℕ) (x : ℕ → k) (m n N : ℕ) (f : k) : Prop :=
+def ChartRatiosSmallRelation {k : Type} [Field k] (r : ℕ) (x : ℕ → k) (m n N : ℕ) (f : k) : Prop :=
   ∀ i < r, ∀ j ≤ 2 * r, ∀ l < r, x (2 * i) * logGtRec 1 x j = 0 ∨
     MonicCondition N (f * x (2 * l + 1) ^ (m * n + 1) / (x (2 * i) ^ (m * n) * logGtRec 1 x j ^ n)) (rangeEqTop r x i j)
 
 theorem linearIndependentIff_3 {k : Type} [Field k] {r : ℕ} {x : ℕ → k} {m n N : ℕ} :
-    ElimInrCondition_2 r x m n N ↔ ∃ f ≠ (0 : k), RelativeInequalityAt r x m n N f := Iff.rfl
+    ElimInrCondition_2 r x m n N ↔ ∃ f ≠ (0 : k), ChartRatiosSmallRelation r x m n N f := Iff.rfl
 
 section
 variable {k k' : Type} [Field k] [Field k'] (σ : k →+* k') {r : ℕ} {x : ℕ → k} {x' : ℕ → k'}
@@ -44,7 +44,7 @@ theorem mapDivDetIdentityEq (h : ∀ u < 2 * r, x' u = σ (x u)) {i j : ℕ} (hi
     | succ j => exact detIdentity_32 σ h j
 
 theorem relativeInequalityAtIff_2 (hC : MonoMonicConditionCharZeroProjData) (h : ∀ u < 2 * r, x' u = σ (x u)) {m n N : ℕ} {f : k} :
-    RelativeInequalityAt r x' m n N (σ f) ↔ RelativeInequalityAt r x m n N f := by
+    ChartRatiosSmallRelation r x' m n N (σ f) ↔ ChartRatiosSmallRelation r x m n N f := by
   refine forall₂_congr fun i hi => forall₂_congr fun j hj => forall₂_congr fun l hl => ?_
   rw [mapDivDetIdentityEq σ h hi hj, arithmeticEffectiveFormEq σ h hj, h (2 * i) (by omega), h (2 * l + 1) (by omega), ← hC.map σ, ← map_mul,
     map_eq_zero]

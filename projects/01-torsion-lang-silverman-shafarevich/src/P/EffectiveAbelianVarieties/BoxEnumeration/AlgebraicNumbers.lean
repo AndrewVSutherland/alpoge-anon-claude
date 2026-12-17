@@ -26,7 +26,7 @@ noncomputable def matrixEqAeval {R : Type} [CommRing R] (l : List (List R)) : Mv
   ∑ j ∈ Finset.range l.length, ∑ i ∈ Finset.range (l.getD j []).length,
     C ((l.getD j []).getD i 0) * X 0 ^ i * X 1 ^ j
 
-def RelativeInequalityAt (n c : ℕ) : Prop := ∀ a b : ℕ, a ≠ 0 → b ≠ 0 → a.Coprime b →
+def NaturalAbcPowerForm (n c : ℕ) : Prop := ∀ a b : ℕ, a ≠ 0 → b ≠ 0 → a.Coprime b →
   (a + b) ^ n ≤ c * (∏ p ∈ (a * b * (a + b)).primeFactors, p) ^ (n + 1)
 
 noncomputable def idealMembership {K : Type} [Field K] [NumberField K] (x : K) : ℝ :=
@@ -42,7 +42,7 @@ def ValuationCondition [Primcodable AlgebraicNumbers] : Prop := (Computable₂ f
 
 def PartrecComputableCondition : Prop :=
   ∃ (E : List (List ℤ) →. ℕ) (B : ℕ → ℕ), Partrec E ∧ Computable B ∧
-    ∀ g, HasLargeHeightImpl (map (Int.castRingHom AlgebraicNumbers) (matrixEqAeval g)) → ∃ n ∈ E g, 0 < n ∧ ∀ c, RelativeInequalityAt n c →
+    ∀ g, HasLargeHeightImpl (map (Int.castRingHom AlgebraicNumbers) (matrixEqAeval g)) → ∃ n ∈ E g, 0 < n ∧ ∀ c, NaturalAbcPowerForm n c →
       ∀ x y : ℚ, aeval ![x, y] (matrixEqAeval g) = 0 → mulHeight₁ x ≤ B (n + c) ∧ mulHeight₁ y ≤ B (n + c)
 
 def SubNilIsEmptyNilCases : Prop :=
@@ -51,7 +51,7 @@ def SubNilIsEmptyNilCases : Prop :=
       e ≤ n → MatrixDerivationCondition n K → ValuationConditionConjCondition K (2 * n + 1) c →
         ∀ x y : K, eval ![i x, i y] (matrixEqAeval l) = 0 → mulHeight₁ x ≤ B (n + c) ∧ mulHeight₁ y ≤ B (n + c)
 
-def ComputableRelativeInequalityAt : Prop := ∃ C : ℕ → ℕ, Computable C ∧ ∀ n, 0 < n → RelativeInequalityAt n (C n)
+def ComputableRelativeInequalityAt : Prop := ∃ C : ℕ → ℕ, Computable C ∧ ∀ n, 0 < n → NaturalAbcPowerForm n (C n)
 
 def ExplicitBoundsImpl : Prop := ∃ C : ℕ → ℕ, Computable C ∧
   ∀ (n : ℕ) (K : Type) [Field K] [NumberField K], MatrixDerivationCondition n K → ValuationConditionConjCondition K n (C n)

@@ -87,7 +87,7 @@ def UltrafilterFilterCondition : Prop := CharZeroCondition_5 fun Ω R _ _ _ => (
   ∀ (ι : Type) [Fintype ι] (y : ι → R) (f : R), (∀ O, Over Ω O → O.valuation f ≤ valueGroupInProof O y) →
     ∃ T : Finset Ω, ∀ O : ValuationSubring R, O.valuation f ≤ UniformBounds.ht (fun c : T => algebraMap Ω R c) O * valueGroupInProof O y
 def UniformBoundsOverCondition : Prop := MvPolynomialTotalDegreeCondition_13 fun Ω R _ _ _ _ _ D => ∀ m > 0, ∀ (ι : Type) [Fintype ι] (s : ι → R) c g, TwoFamGenSymData D m (fun O => UniformBounds.ht s O ^ c) g →
-  ∀ O, Over Ω O → (∀ i, s i ∈ O) → RelativeInequalityAt D O m g 1
+  ∀ O, Over Ω O → (∀ i, s i ∈ O) → BoundedByJacobianPower D O m g 1
 def ValuationSubringCondition_4 (q : ∀ (Ω R ι α : Type) [Field Ω] [Field R] [Algebra Ω R] [Fintype ι] [Fintype α] (n : ℕ), (Fin n → R) → (Fin n → Derivation Ω R R) → Set ι → (ι → R) → ι →
     ℕ → (α → R) → Prop) : Prop := MvPolynomialTotalDegreeCondition_13 fun Ω R _ _ _ n z D => ∀ (ι α : Type) [Fintype ι] [Fintype α] J x j₀, j₀ ∈ J → x j₀ ≠ 0 → ∀ m > 0, ∀ a ≠ 0, q Ω R ι α n z D J x j₀ m a
 def LogOverCondition : Prop := ValuationSubringCondition_4 fun Ω R _ _ _ _ _ _ _ n _ D J x j₀ m a => ∀ f, LogImpl D J x m a f → ∀ A > 0, ∀ O, Over Ω O → ∃ u : Fin n → R, aevalInProof_3 D u ≠ 0 ∧

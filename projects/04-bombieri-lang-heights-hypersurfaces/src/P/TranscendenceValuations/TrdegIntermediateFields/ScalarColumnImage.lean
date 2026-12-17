@@ -107,7 +107,7 @@ theorem addGtCard [CharZero k] (vEqZero : MatrixIsHomogeneousCondition) (valuati
       (x b ^ (c + 4 * Fintype.card σ) * evalInProof D y ^ (m + 1) * evalInProof D (Function.update u i (g / (x b ^ c * evalInProof D y ^ m)))) := by
   refine forall_and.1 fun O => imp_and.1 fun o => ?_
   rcases valuationIff k K f.fg σ z D f O o with t | ⟨v, j, d, p⟩
-  · have : ∀ a, RelativeInequalityAt D O (m + 2) a (ht x O ^ (c + 4 * Fintype.card σ)) := fun a => by
+  · have : ∀ a, BoundedByJacobianPower D O (m + 2) a (ht x O ^ (c + 4 * Fintype.card σ)) := fun a => by
       have := ((t 1).pow (m + 1)).mul (t a)
       simp only [one_pow, one_mul, mul_one] at this
       exact this.mono (one_le_pow_of_one_le' (oneBound_2 _ _) _)
@@ -117,7 +117,7 @@ theorem addGtCard [CharZero k] (vEqZero : MatrixIsHomogeneousCondition) (valuati
   obtain ⟨X, -, xNeZeroIsHomogeneousXNotMem, hX⟩ := valuationDistinct x O
   have elimInr_10 : 0 < O.valuation X := (Valuation.pos_iff _).2 xNeZeroIsHomogeneousXNotMem
   have gMemIdeal : ∀ l, x l / X ∈ O := fun l => (O.valuation_le_one_iff _).1 (by rw [map_div₀, div_le_one₀ elimInr_10, hX]; exact heightBound _ _ l)
-  have key : ∀ m c g, RelativeInequalityAt D O m g (ht x O ^ c) ↔ g / (X ^ c * evalInProof D v ^ m) ∈ O := fun m c g => by
+  have key : ∀ m c g, BoundedByJacobianPower D O m g (ht x O ^ c) ↔ g / (X ^ c * evalInProof D v ^ m) ∈ O := fun m c g => by
     rw [polynomialInProof, ← O.valuation_le_one_iff, map_div₀, div_le_one₀ ((Valuation.pos_iff _).2 (mul_ne_zero (pow_ne_zero _ xNeZeroIsHomogeneousXNotMem) (pow_ne_zero _ submoduleInProof_24))), map_mul, map_pow, map_pow, hX]
   obtain ⟨η, hη⟩ : ∃ η, η = x b / X := ⟨_, rfl⟩
   have hValuePos_3 : η ≠ 0 := hη ▸ div_ne_zero b0Impl xNeZeroIsHomogeneousXNotMem

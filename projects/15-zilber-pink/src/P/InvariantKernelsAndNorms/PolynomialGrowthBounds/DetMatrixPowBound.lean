@@ -38,7 +38,7 @@ theorem detMatrixPowBound (cn : BasisAevalIdentityCondition) (addBound_2 : Monod
   obtain ⟨⟨c₀, _, -, h0⟩, c₂, h2⟩ := rangeLeStar D₀ y₀ t₀ C n, detMatrix D₀ C.existsMvPolynomialIdeal.1 n
   obtain ⟨⟨c₃, _, -, h3⟩, c₁, _, -, h1⟩ := subringEqOne D₀ y₀ t₀ C n, existsCastSubmatrix η hValuePos_3 D₀ y₀ t₀ C n
   obtain ⟨a₁, a₂, a₃, p0, p1, p2, p3Impl⟩ := powBoundInProof_1944 c₀ c₁ c₂ c₃ n _ rfl
-  have b₀ : PureShimuraBounds.SizeBounds.RelativeInequalityAt ((PureShimuraBounds.SizeBounds.ZcImpl D₀ y₀ t₀).depGt ((PureShimuraBounds.SizeBounds.subringInProof_5 n).depGt (PureShimuraBounds.SizeBounds.idealMvPolynomial_2 η)))
+  have b₀ : PureShimuraBounds.SizeBounds.IteratedSizeBoundAt ((PureShimuraBounds.SizeBounds.ZcImpl D₀ y₀ t₀).depGt ((PureShimuraBounds.SizeBounds.subringInProof_5 n).depGt (PureShimuraBounds.SizeBounds.idealMvPolynomial_2 η)))
     (PureShimuraBounds.SizeBounds.subringInProof_5 ((c₀ + c₁ + c₂ + c₃ + n + 9) * (c₀ + c₁ + c₂ + c₃ + n + 9))) (PureShimuraBounds.SizeBounds.mvPolynomialInProof_3 80) := inferInstance
   refine .intro (a₁ + c₁ + a₃ + 1) (b := ⟨fun R s => Nat.le_trans p0 (b₀.le R s)⟩)
     ⟨(), trivial, fun D ι X t s hn b E Γ Y B k β F L hB hValuePos_27 hF => ?_⟩

@@ -6,7 +6,7 @@ set_option maxSynthPendingDepth 3
 noncomputable section
 namespace PureShimura.MBImpl
 open PureShimura.AdelicGaloisAction hiding k
-open Matrix PureShimura.L PureShimura.AdelicGaloisAction.SubmoduleSystem PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof PureShimura.GradedRingModels.subgroupInProof.AlgebraicNumbersMatrixIntermediate
+open Matrix PureShimura.L PureShimura.AdelicGaloisAction.ShimuraDatumOperations PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof PureShimura.GradedRingModels.subgroupInProof.AlgebraicNumbersMatrixIntermediate
 variable {T : subgroupInProof} {a : Fin (T.n + 1) → T.R} {J : T.R}
 
 def MatrixSuccCondition (a : Fin (T.n + 1) → T.R) (J : T.R) : Prop := (∀ b, T.matrixInProof_16 1 (a b)) ∧ ∀ t : Fin T.n → T.F,

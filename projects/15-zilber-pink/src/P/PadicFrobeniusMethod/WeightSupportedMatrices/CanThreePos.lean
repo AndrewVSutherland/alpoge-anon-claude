@@ -24,7 +24,7 @@ theorem vanishingIdealIff (auImpl : SiegelModularVarieties.F.SubfieldCountableCo
   have n := (C.base 3 three_pos dvd_rfl).1.model.ne y cm.1
   obtain ⟨j, hj⟩ := Function.ne_iff.1 n
   choose a a0 ha using fun i => ((IsFractionRing.isAlgebraic_iff ℤ ℚ ℂ).2 (mem_algebraicClosure_iff.1
-    (AdelicGaloisAction.SubmoduleSystem.existsSubfieldClosure auImpl lieClosure mkHu C three_pos dvd_rfl cm i j))).exists_integral_multiple
+    (AdelicGaloisAction.ShimuraDatumOperations.existsSubfieldClosure auImpl lieClosure mkHu C three_pos dvd_rfl cm i j))).exists_integral_multiple
   choose B hB using fun i => aevalIdentity_353 (a := (∏ i, a i : ℤ) / C.θ 3 y j * C.θ 3 y i) (by
     obtain ⟨c, e⟩ := Finset.dvd_prod_of_mem a (Finset.mem_univ i)
     convert (ha i).zsmul c using 1

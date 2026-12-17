@@ -146,7 +146,7 @@ theorem fieldIdentity_20 (η : s.ArithmeticCarrierCarrier) : (C.fieldIdentity η
     exact Nat.le_add_left _ _
 
 theorem fieldIdentityMembership {l : HeightOneSpectrum (𝓞 X.F)} {η : s.ArithmeticCarrierCarrier}
-    (hη : η ∈ inrInProof_6 (C.finitePlace_5 l)) : C.inlInr_31 η ∈ (C.fieldIdentity η).abc_and_logarithmicRadicalBound l := by
+    (hη : η ∈ inrInProof_6 (C.finitePlace_5 l)) : C.inlInr_31 η ∈ (C.fieldIdentity η).integralClosureAtPlace l := by
   obtain ⟨w, hw, rfl⟩ := hη
   have hC (c : X.F) (hc : l.valuation X.F c ≤ 1) : Polynomial.C c ∈ lifts (l.valuation X.F).integer.subtype :=
     (mem_lifts _).2 ⟨Polynomial.C ⟨c, hc⟩, by simp⟩

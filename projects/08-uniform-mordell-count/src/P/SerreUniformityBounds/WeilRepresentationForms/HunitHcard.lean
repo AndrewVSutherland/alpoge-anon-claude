@@ -11,7 +11,7 @@ namespace AbsoluteValueIsNonarchimedean_7
 
 variable {L : Type*} [Field L] {v : AbsoluteValue L ℝ}
 
-private def abc_and_logarithmicRadicalBound (hvImpl : IsNonarchimedean v) : Subring L where
+private def unitBallSubring (hvImpl : IsNonarchimedean v) : Subring L where
   carrier := {x | v x ≤ 1}
   mul_mem' {a b} ha hb := by
     simp only [Set.mem_ofPred_eq, map_mul] at *
@@ -43,9 +43,9 @@ private theorem sumLtOne_15 (hvImpl : IsNonarchimedean v) {m : ℕ} (t : Fin m �
     rw [map_prod]
     exact Finset.prod_eq_one fun j hj => hd j i (Finset.mem_Ioi.mp hj).ne'
   have hadj : ∀ k i, v (V.adjugate k i) ≤ 1 := by
-    let N : Matrix (Fin m) (Fin m) (abc_and_logarithmicRadicalBound hvImpl) := fun i k =>
+    let N : Matrix (Fin m) (Fin m) (unitBallSubring hvImpl) := fun i k =>
       ⟨t i ^ (k : ℕ), Subring.pow_mem _ (ht i) _⟩
-    have hN : (abc_and_logarithmicRadicalBound hvImpl).subtype.mapMatrix N = V := by
+    have hN : (unitBallSubring hvImpl).subtype.mapMatrix N = V := by
       ext i k
       rfl
     intro k i

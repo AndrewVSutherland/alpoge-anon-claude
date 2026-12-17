@@ -19,10 +19,10 @@ variable {l : ℕ} {Λ Λ' : Type}
 
 def submoduleInProof_381 (V : Val) (φ : @MatrixOverCondition V) (u : @NumberFieldFinrankCondition_4 V → submoduleInProof_6 l) : submoduleInProof_3 := ∏ p, @MatrixOverCondition.ev V φ fun r => u r p
 
-def RelativeInequalityAtSubmodule (𝓜 : IntermediateFieldBaseSubmoduleSum l) (V : Val) : Prop := ∀ φ : @MatrixOverCondition V, 𝓜.RelativeInequalityAt (@NumberFieldFinrankCondition_4 V) (submoduleInProof_381 V φ)
+def RelativeInequalityAtSubmodule (𝓜 : IntermediateFieldBaseSubmoduleSum l) (V : Val) : Prop := ∀ φ : @MatrixOverCondition V, 𝓜.IsShiftedBaseInstance (@NumberFieldFinrankCondition_4 V) (submoduleInProof_381 V φ)
 
-lemma relativeInequalityAtGtElim {𝓜 : IntermediateFieldBaseSubmoduleSum l} {f : (Λ → submoduleInProof_6 l) → submoduleInProof_3} (h : 𝓜.RelativeInequalityAt Λ f) (r : Λ → Option Λ') (t : Λ → zMod l) :
-    𝓜.RelativeInequalityAt Λ' fun a => f fun i p => (r i).elim 0 a (p + t i) := by
+lemma relativeInequalityAtGtElim {𝓜 : IntermediateFieldBaseSubmoduleSum l} {f : (Λ → submoduleInProof_6 l) → submoduleInProof_3} (h : 𝓜.IsShiftedBaseInstance Λ f) (r : Λ → Option Λ') (t : Λ → zMod l) :
+    𝓜.IsShiftedBaseInstance Λ' fun a => f fun i p => (r i).elim 0 a (p + t i) := by
   obtain ⟨k, arg, sh, h⟩ := h
   refine ⟨k, fun i => (arg i).bind r, fun i => sh i + (arg i).elim 0 t, fun a => (h _).trans ?_⟩
   congr 1
@@ -32,7 +32,7 @@ lemma relativeInequalityAtGtElim {𝓜 : IntermediateFieldBaseSubmoduleSum l} {f
   | none => rfl
   | some j => simp [add_assoc]
 
-lemma relativeInequalityAtBase (𝓜 : IntermediateFieldBaseSubmoduleSum l) (k : 𝓜.intermediateFieldInProof_6) : 𝓜.RelativeInequalityAt (𝓜.NumberFieldFinrankCondition_4 k) (𝓜.base k) := ⟨k, some, fun _ => 0, fun a => by simp⟩
+lemma relativeInequalityAtBase (𝓜 : IntermediateFieldBaseSubmoduleSum l) (k : 𝓜.intermediateFieldInProof_6) : 𝓜.IsShiftedBaseInstance (𝓜.NumberFieldFinrankCondition_4 k) (𝓜.base k) := ⟨k, some, fun _ => 0, fun a => by simp⟩
 
 lemma submoduleInProof_353 (V : Val) (φ : @MatrixOverCondition V) : @submoduleBinaryPolynomial V _ l (2 ^ l) (submoduleInProof_381 V φ) := by
   refine ⟨Empty, zMod l, inferInstance, inferInstance, fun p r => .inl (r, p), fun _ => φ, by simp, by simp,
@@ -40,7 +40,7 @@ lemma submoduleInProof_353 (V : Val) (φ : @MatrixOverCondition V) : @submoduleB
   simp [submoduleInProof_381]
 
 lemma RelativeInequalityAtSubmodule.starIdentity {𝓜 : IntermediateFieldBaseSubmoduleSum l} {V : Val} (h : RelativeInequalityAtSubmodule 𝓜 V) (q : F → F → Prop) (i j : Option Λ) :
-    𝓜.RelativeInequalityAt Λ fun a => adjoinEqTop (∀ p, q (i.elim 0 a p) (j.elim 0 a p)) := by
+    𝓜.IsShiftedBaseInstance Λ fun a => adjoinEqTop (∀ p, q (i.elim 0 a p) (j.elim 0 a p)) := by
   have := relativeInequalityAtGtElim (h (.inl fun w => if q (w 0) (w 1) then 1 else 0)) (Sum.elim ![i, j, none] fun _ => none) 0
   convert this using 2 with a
   simp only [submoduleInProof_381, MatrixOverCondition.ev, ← prodIdentity, Sum.elim_inl, Pi.zero_apply, add_zero]
@@ -48,7 +48,7 @@ lemma RelativeInequalityAtSubmodule.starIdentity {𝓜 : IntermediateFieldBaseSu
   by_cases e : q (i.elim 0 a p) (j.elim 0 a p) <;> simp [e]
 
 def RelativeInequalityAtCondition_3 (𝓜 : IntermediateFieldBaseSubmoduleSum l) (D finsuppAntidiagIffDegree i : ℕ) (Λ : Type) (f : (Λ → submoduleInProof_6 l) → submoduleInProof_3) : Prop :=
-  (f = 1 ∨ 𝓜.RelativeInequalityAt Λ f) ∧ (∀ a, CoeffSupportCondition 0 i (f a)) ∧ ∀ a, idealEqLog D (f a) ≤ 2 ^ finsuppAntidiagIffDegree
+  (f = 1 ∨ 𝓜.IsShiftedBaseInstance Λ f) ∧ (∀ a, CoeffSupportCondition 0 i (f a)) ∧ ∀ a, idealEqLog D (f a) ≤ 2 ^ finsuppAntidiagIffDegree
 
 section
 variable {𝓜 : IntermediateFieldBaseSubmoduleSum l} {D finsuppAntidiagIffDegree i : ℕ} {V : Val}
@@ -56,7 +56,7 @@ lemma RelativeInequalityAtCondition_3.supportEqAlgebraMap {f : (Λ → submodule
     RelativeInequalityAtCondition_3 𝓜 D finsuppAntidiagIffDegree i Λ' fun a => f fun j => (r j).elim 0 a := by
   refine ⟨h.1.imp (fun e => by rw [e]; rfl) fun h => ?_, fun a => h.2.1 _, fun a => h.2.2 _⟩
   simpa using relativeInequalityAtGtElim h r 0
-lemma RelativeInequalityAtCondition_3.iccBound {f : (Λ → submoduleInProof_6 l) → submoduleInProof_3} (h : f = 1 ∨ 𝓜.RelativeInequalityAt Λ f) (hs : ∀ a, SignTypeExactsCondition (f a)) : RelativeInequalityAtCondition_3 𝓜 D finsuppAntidiagIffDegree i Λ f :=
+lemma RelativeInequalityAtCondition_3.iccBound {f : (Λ → submoduleInProof_6 l) → submoduleInProof_3} (h : f = 1 ∨ 𝓜.IsShiftedBaseInstance Λ f) (hs : ∀ a, SignTypeExactsCondition (f a)) : RelativeInequalityAtCondition_3 𝓜 D finsuppAntidiagIffDegree i Λ f :=
   ⟨h, fun a => (hs a).maxWronskianRatio, fun a => (hs a).filterLeB.trans (one_le_pow₀ one_le_two)⟩
 lemma RelativeInequalityAtCondition_3.ackMembership : RelativeInequalityAtCondition_3 𝓜 D finsuppAntidiagIffDegree i Λ 1 := .iccBound (.inl rfl) fun _ => .ackMembership
 lemma RelativeInequalityAtCondition_3.eq (h : RelativeInequalityAtSubmodule 𝓜 V) (j k : Λ) : RelativeInequalityAtCondition_3 𝓜 D finsuppAntidiagIffDegree i Λ fun a => adjoinEqTop (a j = a k) :=

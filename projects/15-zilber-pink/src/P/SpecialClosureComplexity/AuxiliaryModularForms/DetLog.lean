@@ -10,7 +10,7 @@ open W (PrimeMatrixCondition aevalIff_2 IsStarProjectionCondition)
 open Algebra (adjoin)
 section
 variable {F : Type} [Field F] [NumberField F] {D₀ D : Dt} {l : ℕ} [Fact l.Prime] {ι : submoduleInProof_31 D₀ D} {ω : F →+* FlipCondition D.n ℚ} {e : FlipCondition D₀.n F}
-  {P : PrimrecConstCondition D₀.n D.n F} {i : F →+* intermediateFieldInProof_12 l} {ε T : FlipCondition D.n ℚ_[l]} {T₀ : FlipCondition D₀.n (intermediateFieldInProof_12 l)} {𝔩 : adjoinFiniteDimensional D₀.n ℚ_[l]} (h : PrImpl ι ω e P) (t : RelativeInequalityAt P i ε)
+  {P : PrimrecConstCondition D₀.n D.n F} {i : F →+* intermediateFieldInProof_12 l} {ε T : FlipCondition D.n ℚ_[l]} {T₀ : FlipCondition D₀.n (intermediateFieldInProof_12 l)} {𝔩 : adjoinFiniteDimensional D₀.n ℚ_[l]} (h : PrImpl ι ω e P) (t : IdempotentMatchingKernel P i ε)
 include h t
 theorem PrImpl.evalEqFderiv (u : IsUnit T) (u' : T ∈ isHomogeneousMemAlgebraMap D.L ℚ_[l]) (q : ∀ b, mulIdentity_5 P i (T *ᵥ b) = T₀ *ᵥ mulIdentity_5 P i b)
     (k : ∀ v ∈ algebraMapMemV (e.map i) 𝔩, T₀ *ᵥ v ∈ algebraMapMemV (e.map i) 𝔩) (n : ¬ ∀ v, (T₀ - 1) *ᵥ e.map i *ᵥ v ∈ inlEqMvPolynomial D₀.L (algebraMapMemV (e.map i) 𝔩)) {𝔥}

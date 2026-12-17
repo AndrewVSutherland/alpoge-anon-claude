@@ -139,7 +139,7 @@ theorem BirationalData.fderivEqMul (s : BirationalData) : PrimeAlgebraicNumbersP
     (s.momentInProof_6 (s.momentInProof_9 s.birationalInProof_3 d (s.momentInProof_18 (s.shortPrimes s.momentInProof_22 (s.momentInProof_4 s.valuationDistinct_2))
       (s.momentInProof_10 s.birationalInProof_3) (s.momentInProof_3 s.birationalInProof_3 d (s.momentInProof_11 s.valuationDistinct_2))))))
 
-theorem BirationalData.szpiroCount (s : BirationalData) (bGt : ValuationConditionJumpCondition) (sizes : MvPolynomialBoundedDegreeCondition) {G : ℕ → ℕ} (h : ValuationCondition G)
+theorem BirationalData.circleLatticeMomentBounds (s : BirationalData) (bGt : ValuationConditionJumpCondition) (sizes : MvPolynomialBoundedDegreeCondition) {G : ℕ → ℕ} (h : ValuationCondition G)
     (frames : MvPolynomialCardCondition_7 G G) :
     CorollariesCondition_432 (jump G) ∧ ExpCondition_30 (jump G) ∧ LinearIndependentContDiffCondition (jump G) := by
   have ballDetIdentity := s.momentInProof_17 bGt s.finrankFinrankPos_2 s.momentInProof_5 s.embed s.transfer s.fderivEqMul G h

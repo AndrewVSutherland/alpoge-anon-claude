@@ -18,7 +18,7 @@ theorem comapIffValuation_5 (φ : K →+* L) (O : ValuationSubring L) {a b : K} 
   exact mul_le_of_le_one_left' ((O.valuation_le_one_iff _).2 c.2)
 theorem relativeInequalityAt_9 [Fintype σ] [DecidableEq σ] [Fintype ι] {z : σ → K} {D : σ → Derivation k K K} {D' : σ → Derivation F L L} (φ : K →+* L)
     (hc : ∀ c, ∃ c', φ (algebraMap k K c) = algebraMap F L c') (f : subringInProof_4 z D) (cm : ∀ a x, D' a (φ x) = φ (D a x)) (x : ι → K) (c : ℤ) {m : ℕ} {g : K}
-    (h : ∀ O, KillKillData k O → RelativeInequalityAt D O m g (ht x O ^ c)) (O : ValuationSubring L) (comapInProof : KillKillData F O) : RelativeInequalityAt D' O m (φ g) (ht (φ ∘ x) O ^ c) := by
+    (h : ∀ O, KillKillData k O → BoundedByJacobianPower D O m g (ht x O ^ c)) (O : ValuationSubring L) (comapInProof : KillKillData F O) : BoundedByJacobianPower D' O m (φ g) (ht (φ ∘ x) O ^ c) := by
   have := comapInProof.1
   rcases topInProof_67.sumMemSubmodule_2 φ O with t | t
   · refine ⟨φ ∘ z, fun _ => t _, ?_⟩

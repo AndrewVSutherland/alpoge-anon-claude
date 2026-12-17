@@ -80,7 +80,7 @@ theorem lawAlgebraMap : NumberFieldAlgebraicNumbersCondition_9 := by
     ext z
     exact E.above z
   obtain ⟨T, _, rfl, hT⟩ :=
-    isLocalRingEqComap ψ ⟨e, fun _ => rfl⟩ (S := abc_and_logarithmicRadicalBound E.e) hR (Subring.ext fun z =>
+    isLocalRingEqComap ψ ⟨e, fun _ => rfl⟩ (S := padicEmbeddingValuationSubring E.e) hR (Subring.ext fun z =>
     (PlaceImpl.valuationIffNorm (E.e.comp (algebraMap K AlgebraicClosureCarrier))).symm.trans (hw ▸ .rfl))
   exact .comapSubmodule _ (ψ.comp_algebraMap.symm ▸ law T hT)
 

@@ -10,14 +10,14 @@ noncomputable section
 namespace PureShimuraBounds.SizeBounds.ValuationAlgebraMapCondition
 open SiegelModularVarieties.N
 variable [Sc]
-theorem traceEqCoeffGt (g : ℕ) : RelativeInequalityAt (subringInProof_5 g) (subringInProof_5 (polynomialIdentity g)) 9999 := by unfold polynomialIdentity; infer_instance
-theorem varAtlas (g : ℕ) : RelativeInequalityAt (subringInProof_5 g) (subringInProof_5 (SiegelOptimalBounds.subMembership g)) (mvPolynomialInProof_3 1) := by
-  have b : RelativeInequalityAt (subringInProof_5 g) (subringInProof_5 (g + 99)) 99 := inferInstance
-  have : RelativeInequalityAt (subringInProof_5 g) (subringInProof_5 (ack 5 (g + 99))) 100 := ⟨fun R s => (ack_le_ack (by omega) (b.le R s)).trans ((Sc.le _).trans_eq (addIdentity_45 1 99 R).symm)⟩
+theorem traceEqCoeffGt (g : ℕ) : IteratedSizeBoundAt (subringInProof_5 g) (subringInProof_5 (polynomialIdentity g)) 9999 := by unfold polynomialIdentity; infer_instance
+theorem varAtlas (g : ℕ) : IteratedSizeBoundAt (subringInProof_5 g) (subringInProof_5 (SiegelOptimalBounds.subMembership g)) (mvPolynomialInProof_3 1) := by
+  have b : IteratedSizeBoundAt (subringInProof_5 g) (subringInProof_5 (g + 99)) 99 := inferInstance
+  have : IteratedSizeBoundAt (subringInProof_5 g) (subringInProof_5 (ack 5 (g + 99))) 100 := ⟨fun R s => (ack_le_ack (by omega) (b.le R s)).trans ((Sc.le _).trans_eq (addIdentity_45 1 99 R).symm)⟩
   unfold SiegelOptimalBounds.subMembership
   generalize ack 5 (g + 99) = x at this
   infer_instance
-theorem relativeInequalityAtSubring_4 (g n : ℕ) : RelativeInequalityAt ((subringInProof_5 g).depGt (subringInProof_5 n)) (subringInProof_5 (relInProof_3 g n)) (mvPolynomialInProof_3 1) := by
+theorem relativeInequalityAtSubring_4 (g n : ℕ) : IteratedSizeBoundAt ((subringInProof_5 g).depGt (subringInProof_5 n)) (subringInProof_5 (relInProof_3 g n)) (mvPolynomialInProof_3 1) := by
   have r := traceEqCoeffGt g
   unfold relInProof_3 polynomialIdentityFactorial_2 xLeJ submonoidEnd_5 polynomialIdentityFactorial tsumLeOfSumLe_2 tsumLeOfSumLe
   generalize polynomialIdentity g = x at r

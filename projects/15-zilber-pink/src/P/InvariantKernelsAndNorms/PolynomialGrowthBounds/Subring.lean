@@ -43,7 +43,7 @@ theorem subringInProof_300 : AutomorphicForms.BasisAevalIdentityCondition → In
     unfold existsFderivContDiff complexDimension
     exact le_trans (Nat.div_le_self _ _) (le_trans (Matrix.rank_le_width _) hn)
   obtain ⟨d₀, hd₀⟩ : ∃ d₀, d₀ = (X + 2) ^ countableMvPolynomial * Y * (k₀ + k + 1) ^ existsFderivContDiff D := ⟨_, rfl⟩
-  try have hRelativeInequalityAtIdentity := PureShimuraBounds.SizeBounds.RelativeInequalityAt.eq hd₀
+  try have hRelativeInequalityAtIdentity := PureShimuraBounds.SizeBounds.IteratedSizeBoundAt.eq hd₀
   have hPowEqBy_275 : d₀ ≤ (X + Y + k + k₀ + 2) ^ (countableMvPolynomial + n + 1) := by
     rw [hd₀]
     have a1 : (X + 2) ^ countableMvPolynomial ≤ (X + Y + k + k₀ + 2) ^ countableMvPolynomial := Nat.pow_le_pow_left (by omega) countableMvPolynomial
@@ -54,13 +54,13 @@ theorem subringInProof_300 : AutomorphicForms.BasisAevalIdentityCondition → In
           (X + Y + k + k₀ + 2) ^ n := Nat.mul_le_mul (Nat.mul_le_mul a1 a2) a3
       _ = (X + Y + k + k₀ + 2) ^ (countableMvPolynomial + n + 1) := by ring
   obtain ⟨P, hP⟩ : ∃ P : ℝ, P = ((k₀ : ℝ) + k + Real.log (B + Y + 2) + 2) ^ algebraMapInProof := ⟨_, rfl⟩
-  try have hRelativeInequalityAtIdentity := PureShimuraBounds.SizeBounds.RelativeInequalityAt.eq hP
+  try have hRelativeInequalityAtIdentity := PureShimuraBounds.SizeBounds.IteratedSizeBoundAt.eq hP
   have hBoundedContinuousFunction : (1 : ℝ) ≤ B := by exact_mod_cast hB1
   have hP0 : 0 ≤ P := by
     rw [hP]; have := Real.log_nonneg (by linarith : (1 : ℝ) ≤ B + Y + 2); positivity
   have hLogEqBy : 0 ≤ Real.log ((d₀ : ℝ) + 2) := Real.log_nonneg (by linarith [(Nat.cast_nonneg d₀ : (0:ℝ) ≤ d₀)])
   obtain ⟨κ, hκ⟩ : ∃ κ : ℕ, κ = ⌈P + Real.log ((d₀ : ℝ) + 2)⌉₊ := ⟨_, rfl⟩
-  try have hRelativeInequalityAtIdentity := PureShimuraBounds.SizeBounds.RelativeInequalityAt.eq hκ
+  try have hRelativeInequalityAtIdentity := PureShimuraBounds.SizeBounds.IteratedSizeBoundAt.eq hκ
   have hOneStrictBound_3 : P + Real.log ((d₀ : ℝ) + 2) ≤ κ := by rw [hκ]; exact Nat.le_ceil _
   have hCardBound_13 : (κ : ℝ) ≤ (((k₀ + k : ℕ) : ℝ) + Real.log ((B : ℝ) + Y + 2) + 2) ^ algebraMapInProof + Real.log ((d₀ : ℝ) + 2) + 1 := by
     have := Nat.ceil_lt_add_one (add_nonneg hP0 hLogEqBy)

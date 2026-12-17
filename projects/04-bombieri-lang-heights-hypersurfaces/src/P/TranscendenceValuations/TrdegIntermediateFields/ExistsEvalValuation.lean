@@ -13,7 +13,7 @@ theorem existsEvalValuation (uniformBounds : UniformBounds.UpdateSubringConditio
     (n0 : 0 < n) (finrankIdentity_2 : r % n = 1 % n) {γ : σ' →₀ ℕ} (hγ : γ ∈ P.support) (hg : mvPowerSeries φ g ((A * ∏ i, v i) ^ n))
     (hη : mvPowerSeries φ (u i * η) ((A * ∏ i, v i) ^ r * MvPolynomial.aeval v P / (∏ i, v i ^ (γ i + 1)) * evalInProof Δ v)) :
     ∃ m, mvPowerSeries φ (u i * m) (A * evalInProof Δ v) ∧ ∀ U, KillKillData AlgebraicClosureCarrier U → ∀ β ≠ (0 : L), U.valuation g < U.valuation β ^ n ∨
-      U.valuation g ≤ U.valuation β ^ n ∧ RelativeInequalityAt E U 1 η (U.valuation β ^ r) → RelativeInequalityAt E U 1 m (U.valuation β) := by
+      U.valuation g ≤ U.valuation β ^ n ∧ BoundedByJacobianPower E U 1 η (U.valuation β ^ r) → BoundedByJacobianPower E U 1 m (U.valuation β) := by
   obtain ⟨W, red⟩ := UniformBoundedness.RelativeReductionModP.isIntegralIdeal (k := AlgebraicClosureCarrier)
   have := coeffIffRange f.fg
   have := coeffIffRange f'.fg
@@ -38,7 +38,7 @@ theorem existsEvalValuation (uniformBounds : UniformBounds.UpdateSubringConditio
     (fun b ⟨a, ⟨m, q, e⟩, e'⟩ => (hN b).2 ⟨m, q, spanInProof_21 m q, (congrArg φ (Subtype.ext e)).trans e'⟩)
     (valuationCondition_30 ε relativeInequalityAtValuation) z n0 finrankIdentity_2 hγ (subset_span ⟨⟨g, hg.1⟩, mem_span_singleton_self g, hg.2⟩)
     (subset_span ⟨⟨_, hη.1⟩, ⟨η, mem_span_singleton_self η, rfl⟩, hη.2⟩))
-  have z0 : ∀ (U : ValuationSubring L) (γ : U.ValueGroup), U.valuation g ≤ γ → RelativeInequalityAt E U (n * 0) g γ := fun U γ x =>
+  have z0 : ∀ (U : ValuationSubring L) (γ : U.ValueGroup), U.valuation g ≤ γ → BoundedByJacobianPower E U (n * 0) g γ := fun U γ x =>
     ⟨0, fun _ => zero_mem U, by rwa [mul_zero, pow_zero, mul_one]⟩
   exact ⟨m, e, fun U logDetGt β hValuePos_27 x => l U logDetGt 0 β hValuePos_27 (x.imp (fun x => ⟨_, x, aevalEqSpan (z0 U _ le_rfl) logDetGt.2⟩)
     fun x => ⟨aevalEqSpan (z0 U _ x.1) logDetGt.2, aevalEqSpan x.2 logDetGt.2⟩) m q⟩

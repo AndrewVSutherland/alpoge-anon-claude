@@ -33,7 +33,7 @@ theorem lNeCard (f : ∀ b, (Set.range (ρ · b)).Finite) (s : Finset B) : ∃ g
   simpa [Pi.single_apply] using congrArg (MvPolynomial.eval (Pi.single ⟨b, q⟩ 1)) h
 end
 variable {E Ω : Type} [Field E] [Field Ω] [Algebra E Ω]
-theorem proveClosedDistanceConstraints [Algebra.IsIntegral E Ω] (x : Ω) {Z : Set (Ω ≃ₐ[E] Ω)} (h : ∀ g ∈ Z, ∀ k : Ω ≃ₐ[E] Ω, k x = g x → k ∈ Z) : IsClosed Z :=
+theorem isClosedOfValueAtSaturated [Algebra.IsIntegral E Ω] (x : Ω) {Z : Set (Ω ≃ₐ[E] Ω)} (h : ∀ g ∈ Z, ∀ k : Ω ≃ₐ[E] Ω, k x = g x → k ∈ Z) : IsClosed Z :=
   isOpen_compl_iff.1 (isOpen_iff_forall_mem_open.2 fun g n => ⟨_, fun k q z => n (h k z g ((congrArg g q).symm.trans (g.apply_symm_apply _))),
     (stabilizer_isOpen_of_isIntegral x).preimage (continuous_const_mul g⁻¹), g.symm_apply_apply x⟩)
 theorem up (valuationSubringRatFunc_4 : ValuationSubring E) : ∃ O : ValuationSubring Ω, O.comap (algebraMap E Ω) = valuationSubringRatFunc_4 := by
@@ -98,7 +98,7 @@ theorem rangeEqIdeal [IsGalois E Ω] (O : ValuationSubring Ω) (σ : Ω →+* Ω
     rwa [sub_add_cancel] at this
   have r : ∀ x y : O, IsLocalRing.residue O x = IsLocalRing.residue O y ↔ O.valuation (x.1 - y.1) < 1 := fun x y => Ideal.Quotient.eq.trans (O.valuation_lt_one_iff _)
   obtain ⟨g, -, q⟩ := isCompact_univ.inter_iInter_nonempty (fun b : B => {g : Ω ≃ₐ[E] Ω | O.valuation (σ (g b) - b) < 1})
-    (fun b => proveClosedDistanceConstraints b.1 fun g m k e => by rwa [Set.mem_setOf_eq, e]) fun s => by
+    (fun b => isClosedOfValueAtSaturated b.1 fun g m k e => by rwa [Set.mem_setOf_eq, e]) fun s => by
       obtain ⟨g, q⟩ := lNeCard ρ (fun _ => rfl) (fun _ _ _ => rfl) (φ := (IsLocalRing.residue O).comp φ) (ψ := (IsLocalRing.residue O).comp ψ) (fun b i => by
         obtain ⟨a, e⟩ := (InfiniteGalois.mem_range_algebraMap_iff_fixed b.1).2 fun g => congrArg Subtype.val (i g)
         refine ((r (ψ b) (φ b)).2 ?_).symm

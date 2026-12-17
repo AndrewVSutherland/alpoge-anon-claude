@@ -21,9 +21,9 @@ section
 variable (h3 : 3 < p) (up : matrixInProof_3.LieFinrankCondition e.𝒜)
 include h3 up
 end
-def MvPolynomialTopCondition_185 : Prop := SubgroupTopCondition (naturalInProof_36 := (PureShimuraBounds.Y.mvPolynomialInProof_3 11)) (Sₜ := PureShimuraBounds.Y.EncArrTopEncData.top) fun {D _ p _} e _ => (∀ N α y β β' α', TwoFamGenSymData e N α y → SubmoduleSystem D p β → SubmoduleSystem D p β' → α' * β = β' * α →
+def MvPolynomialTopCondition_185 : Prop := SubgroupTopCondition (naturalInProof_36 := (PureShimuraBounds.Y.mvPolynomialInProof_3 11)) (Sₜ := PureShimuraBounds.Y.EncArrTopEncData.top) fun {D _ p _} e _ => (∀ N α y β β' α', TwoFamGenSymData e N α y → PIntegralAutomorphism D p β → PIntegralAutomorphism D p β' → α' * β = β' * α →
     DenEqvCondition D D (p ^ (2 * N)) α' → matrixInProof_3.Eqv p 3 α' 1 → TwoFamGenSymData e N α' (algebraicIndependentEqZero β y)) ∧
-  ∀ N α β y, TwoFamGenSymData e N α (algebraicIndependentEqZero β y) → SubmoduleSystem D p β → ∃ β' α₀, SubmoduleSystem D p β' ∧ β' * α₀ = α * β ∧ TwoFamGenSymData e N α₀ y
+  ∀ N α β y, TwoFamGenSymData e N α (algebraicIndependentEqZero β y) → PIntegralAutomorphism D p β → ∃ β' α₀, PIntegralAutomorphism D p β' ∧ β' * α₀ = α * β ∧ TwoFamGenSymData e N α₀ y
 theorem coprimeOneLeftObta (existsSubalgebraIsAlgebraic : MvPolynomialTopCondition_85) (gp : MvPolynomialTopCondition_7) : MvPolynomialTopCondition_185 := PureShimura.PadicFrobenius.SubgroupTopCondition.up ( mvPolynomialDepGt existsSubalgebraIsAlgebraic <| mvPolynomialDepGt gp <| mvPolynomialTop fun D C p _ e _ h3 _ gp _ existsSubalgebraIsAlgebraic => by
   refine (fun h k => ⟨h, k h⟩ : _ → (_ → _) → _) (fun N α y β β' α' g k k' q h v => ?_) fun t N α β y g k => ?_
   · have c := Nat.coprime_one_left p
@@ -35,7 +35,7 @@ theorem coprimeOneLeftObta (existsSubalgebraIsAlgebraic : MvPolynomialTopConditi
   have h := (matrixMemExistsSingle_4 g).1
   have b := k.choose_spec.2
   obtain ⟨-, d, β', c, b', u⟩ := gp.2.2.1 _ (matrixMemSubgroupZMod (mulApplyOfRealAdd h b))
-  have k' : SubmoduleSystem D p β' := ⟨d, c, b'⟩
+  have k' : PIntegralAutomorphism D p β' := ⟨d, c, b'⟩
   rw [matrixIdentity_45 b', ← matrixIdentity_17] at u
   have := t N α _ _ _ (β'⁻¹ * (α * β)) g (submoduleSystem_8 k) (submoduleSystem_8 k') (by rw [mul_assoc, mul_assoc, mulEqOne_3 b, mul_one])
     (existsCoprime e.w (mulApplyOfRealAdd (addIff b') (mulApplyOfRealAdd h b)) u (by
@@ -139,7 +139,7 @@ theorem injectiveIdentity_17 (w : SubringCountableCondition) (existsCastSubmatri
         rw [pow_succ, matrixIdentity_17]; exact mulMemExistsSingle ih (matrixMemExistsSingle e.oneLtLog.mulEqPow_2.1.choose_spec e.oneLtLog.mulEqPow_2.2.2.1))) (by rwa [z, mulIdentity_33 _ F])
     exact y ▸ tr.1 N _ _ β₁ _ α (A1 n (sl n.2)) ⟨d, cd, hb⟩ (submoduleSystem_4 ⟨d, cd, hb'⟩ (submoduleSystem_13 m)) (by rw [powBoundInProof_18, i, mul_assoc]) k v
   have T : ∀ {α M} {b : MvPolynomialTotalDegreeCondition e (3 * M)} {ξ E}, TwoFamGenSymData e N α (matrixInProof_3.algebraicIndependentEqZero β D.y₀) → M.Coprime p → b ∈ e.𝒜 _ → b.subringInProof_3 ξ (matrixInProof_3.algebraicIndependentEqZero α (matrixInProof_3.algebraicIndependentEqZero β D.y₀)) E →
-      ∃ n ∈ s, ∃ β', SubmoduleSystem D p β' ∧ β' * A n = α * β ∧ subalgebraInProof_9 e.w.V (padicIntDistinct e n * (t * padicIntDistinct e F)) ((p : ℂ) ^ (2 * N) • (E * idealEqFinrank α * idealEqFinrank β)) :=
+      ∃ n ∈ s, ∃ β', PIntegralAutomorphism D p β' ∧ β' * A n = α * β ∧ subalgebraInProof_9 e.w.V (padicIntDistinct e n * (t * padicIntDistinct e F)) ((p : ℂ) ^ (2 * N) • (E * idealEqFinrank α * idealEqFinrank β)) :=
     fun {α M b ξ E} g c m o => by
       obtain ⟨β', α₀, k', r, g⟩ := tr.2 N α β _ g hAddBoundIdentity
       obtain ⟨n, a⟩ := B _ g

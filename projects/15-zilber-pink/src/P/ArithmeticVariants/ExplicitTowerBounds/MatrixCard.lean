@@ -7,7 +7,7 @@ open Arithmetic.V Arithmetic.V.GrowthSteps Arithmetic.AllDegreesForm Arithmetic.
 open MvPolynomial Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveForm.MvPolynomialBoundedDegreeCondition AbcStatement Height
 open Arithmetic.V.EffectiveLogDerivatives.TopologicalSpaceENNRealCondition (subst)
 open Fintype (card)
-open Arithmetic.RelativeForm (RelativeInequalityAt DerivationPderivCondition heightImpl)
+open Arithmetic.RelativeForm (EtalePointTangentFrames DerivationPderivCondition heightImpl)
 variable {F : Type} [Field F]
 
 namespace LangRelativeFormCondition
@@ -52,7 +52,7 @@ theorem boundedDegreeMatrixCard {𝓛 : IsAlgClosedCharZeroCondition_2 σ r} {g 
   · exact h.2.2 j
 
 theorem algebraMapGt_7 {𝓛 : IsAlgClosedCharZeroCondition_2 σ r} {c₀ : 𝓛.γ → F}
-    {x : σ ⊕ Fin r → F} {V A} (h : RelativeInequalityAt 𝓛 c₀ x V A) (hs : 𝓛.s = 0) :
+    {x : σ ⊕ Fin r → F} {V A} (h : EtalePointTangentFrames 𝓛 c₀ x V A) (hs : 𝓛.s = 0) :
     AevalPderivCondition (∅ : Finset (σ ⊕ Fin r)) (fun i => subst c₀ (matrixCard 𝓛 i)) x := by
   have hT : ∀ i, i ∉ Finset.univ.map 𝓛.e := fun i hi => by
     obtain ⟨j, -, -⟩ := Finset.mem_map.1 hi
@@ -108,7 +108,7 @@ theorem bLePow {a : ℕ} {G : ℕ → ℕ} (hG : MonotoneCondition a G) (n b : �
 theorem heightLogHeight [NumberField F] {a : ℕ} {G : ℕ → ℕ} (hG : MonotoneCondition a G) (oneLeExpExp : LangImpl.NumberFieldPolynomialCondition G)
     (hparImpl : CharZeroMvPolynomialCondition_4 a G) {g : ℕ} {𝓛 : IsAlgClosedCharZeroCondition_2 σ r} {c₀ : 𝓛.γ → F}
     {x : σ ⊕ Fin r → F} {V A} (hcard : card σ + r ≤ a)
-    (hsize : 𝓛.CardNatAbsCondition g) (h : RelativeInequalityAt 𝓛 c₀ x V A) (hs : 𝓛.s = 0) (l : σ ⊕ Fin r) :
+    (hsize : 𝓛.CardNatAbsCondition g) (h : EtalePointTangentFrames 𝓛 c₀ x V A) (hs : 𝓛.s = 0) (l : σ ⊕ Fin r) :
     ht (x l) ≤ G (G (G g)) * heightImpl c₀ := by
   have hg : 1 ≤ G g := by
     have hpos : 0 < arithmeticInProof a g := by unfold arithmeticInProof; positivity

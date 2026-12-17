@@ -57,7 +57,7 @@ theorem eNNRealIdentity {S : Type} [Fintype S] {P : S → ValuationSubring K} (i
   exact ⟨_, by simp only [map_pow, map_prod, a, Finset.prod_const_one, one_pow], fun s' e => q ⟨s', e⟩⟩
 variable [Fintype σ] [DecidableEq σ] {z : σ → K} {D : σ → Derivation k K K} {μ : ValuationSubring K → ℕ} {ν m : ℕ} {g g' : K} {γ γ' : O.ValueGroup}
 variable (D ν O m g γ) in
-def subringInProof_2 : Prop := ∀ π, IooCarrierCondition O π → RelativeInequalityAt D O m (g * π ^ ν) γ
+def subringInProof_2 : Prop := ∀ π, IooCarrierCondition O π → BoundedByJacobianPower D O m (g * π ^ ν) γ
 omit [CharZero k] in
 theorem subringInProof_2.smul (a : subringInProof_2 O D ν m g γ) (l : O.valuation h * γ ≤ γ') (e : g' = h * g) : subringInProof_2 O D ν m g' γ' := fun π u => by
   rw [e, mul_assoc]

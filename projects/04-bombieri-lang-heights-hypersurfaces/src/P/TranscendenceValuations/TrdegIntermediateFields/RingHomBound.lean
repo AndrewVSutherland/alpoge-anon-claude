@@ -9,7 +9,7 @@ noncomputable section
 namespace UniformPoints.RelCardinalTheory.C
 open Set UniformBounds UniformPoints.C
 theorem prodMemF {k F M σ τ ι ι' κ κ' : Type} [Field k] [Field F] [Field M] [Algebra k M] [Algebra F M] [Fintype σ] [DecidableEq σ] [Fintype τ] [DecidableEq τ] {E : σ → Derivation k M M}
-    {E' : τ → Derivation F M M} {Θ carrierInProof : M} {b : ι → M} {b' : ι' → M} {m : ℕ} {f : κ → M} (ε : κ' → κ) (h : ValuationMatrixCondition E' F carrierInProof b' m f) (a : ∀ O, KillKillData F O → ∀ x, RelativeInequalityAt E' O m (x * carrierInProof ^ m) 1 → RelativeInequalityAt E O m (x * Θ ^ m) 1)
+    {E' : τ → Derivation F M M} {Θ carrierInProof : M} {b : ι → M} {b' : ι' → M} {m : ℕ} {f : κ → M} (ε : κ' → κ) (h : ValuationMatrixCondition E' F carrierInProof b' m f) (a : ∀ O, KillKillData F O → ∀ x, BoundedByJacobianPower E' O m (x * carrierInProof ^ m) 1 → BoundedByJacobianPower E O m (x * Θ ^ m) 1)
     (c : ∀ O, KillKillData F O → (∀ i, b i ∈ O) → ∀ i, b' i ∈ O) : ValuationMatrixCondition E F Θ b m (f ∘ ε) := fun O d j l => ⟨fun π u => by
   have := (h O d (ε j) l).1 π u
   rw [mul_right_comm] at this ⊢

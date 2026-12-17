@@ -5,7 +5,7 @@ import P.AbcPolynomialMethod.GradedOperatorSlices.MaxIdentity
 open Filter
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFactTheory_2
+namespace Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepFactTheory_2
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits ArithmeticProofFramework.PrimePowerModules ArithmeticProofFramework.PrimePowerModules.WittCellGeometry Arithmetic.AllDegreesForm RadialMetricAction
 open FiniteMassSubmoduleSystem SubmoduleSystem ArithmeticProofFramework.ResidueGeometry
 
@@ -146,4 +146,4 @@ theorem castNonnegConst : PrimeNeZeroCondition_77 := by
   exact (congrArg _ (d.cellIff_2.hCellEqProdIdentity β a)).trans_le
     ((overCard_2 u hc ξ ε β a).trans_eq (d.cellIff_2.hCellEqProdIdentity β _).symm)
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFactTheory_2
+end Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepFactTheory_2

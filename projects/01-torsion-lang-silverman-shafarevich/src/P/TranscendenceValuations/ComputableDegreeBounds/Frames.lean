@@ -8,7 +8,7 @@ section
 open IntermediateField GT ValuationHeightToolkit UniformBoundedness.ReductionModP.J Set Filter UniformBounds
 
 theorem frames {k K σ ι : Type} [Field k] [Field K] [Algebra k K] [Fintype σ] [DecidableEq σ] [Finite ι] (D : σ → Derivation k K K)
-    {m : ℕ} (hm : 0 < m) (g : ι → K) (i₀ : ι) (h0 : g i₀ ≠ 0) (h : ∀ i O, Over k O → RelativeInequalityAt D O m (g i) 1) :
+    {m : ℕ} (hm : 0 < m) (g : ι → K) (i₀ : ι) (h0 : g i₀ ≠ 0) (h : ∀ i O, Over k O → BoundedByJacobianPower D O m (g i) 1) :
     ∃ U : Finset (σ → K), (∀ u ∈ U, evalInProof D u ≠ 0 ∧ ∀ j, u j ≠ 0) ∧ ∀ O : ValuationSubring K, Over k O →
       ∃ u ∈ U, (∀ j, u j ∈ O ∧ (u j)⁻¹ ∈ O) ∧ ∀ i, g i / evalInProof D u ^ m ∈ O := by
   classical

@@ -14,14 +14,14 @@ namespace ChartsAndUniformization
 open CategoryTheory AlgebraicGeometry Limits MvPolynomial AlgebraicNumberSetting AllData MonoidalCategory CartesianMonoidalCategory
 section
 variable {k Ω G ι : Type} [Field k] [Field Ω] {e : k →+* Ω} [AddCommGroup G] {x : G → ι → Ω}
-  {X : Over (Spec (.of k))} {c : OverSpecOpensData X ι} {θ : (spec e ⟶ X) ≃ G} (h₁ : ∀ P, c.RelativeInequalityAt P.left (x (θ P)))
+  {X : Over (Spec (.of k))} {c : OverSpecOpensData X ι} {θ : (spec e ⟶ X) ≃ G} (h₁ : ∀ P, c.IsHomogeneousCoordsOf P.left (x (θ P)))
 include h₁
 
 end
 
 section
 variable {k : snocLast} {G ι : Type} [AddCommGroup G] {x : G → ι → AlgebraicNumbers} {X : Over (Spec (.of k))}
-  {c : OverSpecOpensData X ι} {θ : (spec (algebraMap k AlgebraicNumbers) ⟶ X) ≃ G} (h₁ : ∀ P, c.RelativeInequalityAt P.left (x (θ P)))
+  {c : OverSpecOpensData X ι} {θ : (spec (algebraMap k AlgebraicNumbers) ⟶ X) ≃ G} (h₁ : ∀ P, c.IsHomogeneousCoordsOf P.left (x (θ P)))
 include h₁
 
 theorem toUnitEqZero_2 (h0 : x 0 ≠ 0)
@@ -37,7 +37,7 @@ theorem toUnitEqZero_2 (h0 : x 0 ≠ 0)
     exact (congrArg₂ (· / ·) (congrFun hu i) (congrFun hu j)).trans (mul_div_mul_left _ _ u0)
   have a := h₁ (θ.symm 0)
   rw [Equiv.apply_symm_apply] at a
-  obtain ⟨Q, -, hQ⟩ := OverSpecOpensData.RelativeInequalityAt.sizeBound c (RingHom.id k) (algebraMap k AlgebraicNumbers) (P := θ.symm 0)
+  obtain ⟨Q, -, hQ⟩ := OverSpecOpensData.IsHomogeneousCoordsOf.sizeBound c (RingHom.id k) (algebraMap k AlgebraicNumbers) (P := θ.symm 0)
     (x := fun i => ⟨_, m i⟩) (a.smul.2 ⟨(Units.mk0 _ hj)⁻¹, funext fun i => by
       simp [div_eq_inv_mul, Units.smul_def]⟩)
   have w : Q.left ≫ X.hom = 𝟙 _ := (Over.w Q).trans (Spec.map_id _)
@@ -51,12 +51,12 @@ theorem MulActionAlgebraicNumbersInjAddData.addBound_34 {k : snocLast} {G ι : T
     {x : G → ι → AlgebraicNumbers} (h : MulActionAlgebraicNumbersInjAddData k x)
     (law : ModelCondition (RingHom.id AlgebraicNumbers) (fun (a : G × G) (j : Fin 2) => x (![a.1, a.2] j))
       fun a => x (a.1 - a.2)) : ∃ (A : OverSpecGrpGaloisData k) (c : OverSpecOpensData A.X ι) (θ : MatrixMvPolynomialMatrixZeroLocus A ≃+ G),
-      (∀ (g : DualCondition k) P, θ (g • P) = g • θ P) ∧ (∀ P, c.RelativeInequalityAt P.xIdentity_2 (x (θ P))) ∧
+      (∀ (g : DualCondition k) P, θ (g • P) = g • θ P) ∧ (∀ P, c.IsHomogeneousCoordsOf P.xIdentity_2 (x (θ P))) ∧
       ∀ (R : Type) [CommRing R] (e : k →+* R) (y : ι → R),
-        (∃ j, IsUnit (y j)) → ((∃ P : Pt A e, c.RelativeInequalityAt P.xIdentity_2 y) ↔ ∀ (p : MvPolynomial ι k) d,
+        (∃ j, IsUnit (y j)) → ((∃ P : Pt A e, c.IsHomogeneousCoordsOf P.xIdentity_2 y) ↔ ∀ (p : MvPolynomial ι k) d,
           p.IsHomogeneous d → (∀ a, eval₂ (algebraMap k AlgebraicNumbers) (x a) p = 0) → eval₂ e y p = 0) := by
   obtain ⟨X, _, _, c, θ, h₁, h₂⟩ := h.evalIdentity_253
-  have key : ∀ (P : spec (algebraMap k AlgebraicNumbers) ⟶ X) a, c.RelativeInequalityAt P.left (x a) → θ P = a := fun P a ha => by
+  have key : ∀ (P : spec (algebraMap k AlgebraicNumbers) ⟶ X) a, c.IsHomogeneousCoordsOf P.left (x a) → θ P = a := fun P a ha => by
     obtain ⟨u, hu⟩ := ha.smul.1 (h₁ P)
     exact h.inj _ _ u hu
   have smImpl : ∀ (g : DualCondition k) a, ∃ u : AlgebraicNumbers, u ≠ 0 ∧ (fun i => g.1 (x a i)) = u • x (g • a) :=

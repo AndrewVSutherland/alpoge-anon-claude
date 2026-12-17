@@ -1,7 +1,7 @@
 import P.AbcPolynomialMethod.WittExtensionAxioms.ArithmeticAllDegreesFormCondition
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFactTheory_2
+namespace Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepFactTheory_2
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules Arithmetic.AllDegreesForm
 
 namespace PrimeDepCondition_16
@@ -47,4 +47,4 @@ theorem depKey_2 : PrimeDepCondition_16 := by
   rw [← key] at h
   exact h
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFactTheory_2
+end Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepFactTheory_2

@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 namespace UniformPoints.P
 open MvPolynomial IntermediateField Set Module
-open UniformBounds (CharZeroCondition_5 DerivationSubringCondition FrameElimCondition_2 subringInProof_4 RelativeInequalityAt subalgebraInProof_8 KillKillData IsTranscendenceBasisValuation IooCarrierCondition ht)
+open UniformBounds (CharZeroCondition_5 DerivationSubringCondition FrameElimCondition_2 subringInProof_4 BoundedByJacobianPower subalgebraInProof_8 KillKillData IsTranscendenceBasisValuation IooCarrierCondition ht)
 open UniformPoints.W (TrdegOverCondition subalgebraInProof Pa)
 open SmoothHypersurfaces.EffectiveFormImpl (affineHeightIdeal)
 open ValuationHeightToolkit (colLeSpan Over)
@@ -23,7 +23,7 @@ def genSubgroupEquiv (z : ι → K) (p : K) (Ξ : Set K) : Prop := ∀ O : Valua
 def BallEvalCondition_3 (O : ValuationSubring K) (h : σ → K) : Prop := ∃ (i : σ) (y : σ → K), IsTranscendenceBasisValuation k O y i ∧ y i = h i ∧ ∀ j ≠ i, y j = h j ^ primrecSucc O (h i) / h i ^ primrecSucc O (h j)
 def submoduleCompletion (n s : ℕ) (Λ : ℕ → Submodule k K) (x : ι → K) : Prop := (∀ i j, Λ i * Λ j ≤ Λ (i + j)) ∧ (∃ u ≠ 0, ∀ i, u * x i ∈ Λ 1) ∧ 1 ∈ Λ 0 ∧ ∀ j > 0, (Λ j).FG ∧ finrank k (Λ j) ≤ (s * j) ^ n
 variable {k} (D : σ → Derivation k K K) (μ : ValuationSubring K → ℕ)
-def matrixInProof_19 (O : ValuationSubring K) (m : ℕ) (g : K) (γ : O.ValueGroup) : Prop := ∀ π, IooCarrierCondition O π → RelativeInequalityAt D O m (g * π ^ (m - m ⌈/⌉ μ O)) γ
+def matrixInProof_19 (O : ValuationSubring K) (m : ℕ) (g : K) (γ : O.ValueGroup) : Prop := ∀ π, IooCarrierCondition O π → BoundedByJacobianPower D O m (g * π ^ (m - m ⌈/⌉ μ O)) γ
 def freeAlgebraLePow (z : ι → K) (m c : ℕ) : Submodule k K := Submodule.span k {g | subalgebraInProof_8 D μ m (fun O => ht z O ^ c) g}
 def ValuationSubringRelativeInequality (c : ℕ) (z : ι → K) : Prop := ∀ m > 0, freeAlgebraLePow D μ z m c ≠ ⊥
 def ContainsSpecialLinearImpl (l : ℕ) (z : ι → K) : Prop := 0 < l ∧ ∃ u ≠ 0, subalgebraInProof_8 D μ l (fun O => (ht z O)⁻¹) u

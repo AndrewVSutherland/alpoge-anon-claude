@@ -100,7 +100,7 @@ theorem isAlgebraicInProof_107 (K E : IntermediateField k Ω) (hle : K ≤ E) (y
   simp [h4, p0] at h3
 attribute [local instance] MvPolynomial.algebraMvPolynomial in
 theorem proveClosedDistanceConstraints_3 [Fintype ι] (E : IntermediateField k Ω) (y : ι → Ω) :
-    {J | ∃ y' : ι → Ω, colLeSpan E y' = colLeSpan E y ∧ J = colLeSpan (proveClosedDistanceConstraints E) y'}.Finite := by
+    {J | ∃ y' : ι → Ω, colLeSpan E y' = colLeSpan E y ∧ J = colLeSpan (relativeAlgClosure E) y'}.Finite := by
   show {J : Ideal (MvPolynomial ι (algebraicClosure E Ω)) |
     ∃ y' : ι → Ω, colLeSpan E y' = colLeSpan E y ∧ J = colLeSpan (algebraicClosure E Ω) y'}.Finite
   refine (Ideal.finite_minimalPrimes_of_isNoetherianRing _ ((colLeSpan E y).map (algebraMap _ _))).subset ?_
@@ -168,20 +168,20 @@ theorem aevalBound_5 {ι' : Type} (E : IntermediateField k Ω) (F : ι' → MvPo
   ext P
   have := SetLike.ext_iff.1 h (bind₁ (fun i => MvPolynomial.map (algebraMap k E) (F i)) P)
   simpa only [colLeSpan, RingHom.mem_ker, aeval_bind₁, aeval_map_algebraMap] using this
-theorem proveClosedDistanceConstraints_6 {E : IntermediateField k Ω} {τ : Ω ≃ₐ[k] Ω} (h : BelowValuationSubringCondition τ E) : BelowValuationSubringCondition τ (proveClosedDistanceConstraints E) := by
-  have H : ∀ (τ : Ω ≃ₐ[k] Ω), (∀ a ∈ E, τ a ∈ E) → ∀ a ∈ proveClosedDistanceConstraints E, τ a ∈ proveClosedDistanceConstraints E := fun τ h1 a ha => proveClosedDistanceConstraintsIff.2
+theorem proveClosedDistanceConstraints_6 {E : IntermediateField k Ω} {τ : Ω ≃ₐ[k] Ω} (h : BelowValuationSubringCondition τ E) : BelowValuationSubringCondition τ (relativeAlgClosure E) := by
+  have H : ∀ (τ : Ω ≃ₐ[k] Ω), (∀ a ∈ E, τ a ∈ E) → ∀ a ∈ relativeAlgClosure E, τ a ∈ relativeAlgClosure E := fun τ h1 a ha => proveClosedDistanceConstraintsIff.2
     (IsAlgebraic.ringHom_of_comp_eq (f := ((τ : Ω →+* Ω).comp (algebraMap E Ω)).codRestrict E fun x => h1 _ x.2)
       (g := (τ : Ω →+* Ω)) (proveClosedDistanceConstraintsIff.1 ha) (RingHom.injective _) (by ext; rfl))
   refine fun a => ⟨fun ha => ?_, H τ (fun a ha => (h a).2 ha) a⟩
   simpa using H τ.symm (fun a ha => (h _).1 (by simpa using ha)) _ ha
-theorem proveClosedDistanceConstraints_5 {K E : IntermediateField k Ω} (hle : K ≤ E) (h : ∀ a ∈ E, IsAlgebraic K a) : proveClosedDistanceConstraints K = proveClosedDistanceConstraints E := by
+theorem proveClosedDistanceConstraints_5 {K E : IntermediateField k Ω} (hle : K ≤ E) (h : ∀ a ∈ E, IsAlgebraic K a) : relativeAlgClosure K = relativeAlgClosure E := by
   ext a
   rw [proveClosedDistanceConstraintsIff, proveClosedDistanceConstraintsIff]
   exact ⟨isAlgebraicInProof_28 hle, isAlgebraicIntermediateField_2 h⟩
-theorem isAlgClosedLeProveClosedDistance [IsAlgClosed Ω] (E : IntermediateField k Ω) : IsAlgClosed (proveClosedDistanceConstraints E) ∧ E ≤ proveClosedDistanceConstraints E := 
+theorem isAlgClosedLeProveClosedDistance [IsAlgClosed Ω] (E : IntermediateField k Ω) : IsAlgClosed (relativeAlgClosure E) ∧ E ≤ relativeAlgClosure E := 
   ⟨(IsAlgClosure.isAlgClosed E : IsAlgClosed (algebraicClosure E Ω)), fun _ h => proveClosedDistanceConstraintsIff.2 (isAlgebraicIffAlgebraicClosure h)⟩
 theorem rangeEqProveClosedDistance [Fintype ι] (E : IntermediateField k Ω) (y : ι → Ω) :
-    ∃ m : ℕ, algebraicIndependentEqZero E (Set.range y) = m ∧ algebraicIndependentEqZero (proveClosedDistanceConstraints E) (Set.range y) = m := by
+    ∃ m : ℕ, algebraicIndependentEqZero E (Set.range y) = m ∧ algebraicIndependentEqZero (relativeAlgClosure E) (Set.range y) = m := by
   obtain ⟨t, h1, h2, h3, h4⟩ := submoduleEqLinearMap E (Set.range y)
   obtain ⟨m, hm⟩ := Cardinal.lt_aleph0.1 (((Set.finite_range y).subset h1).lt_aleph0)
   refine ⟨m, h4.trans hm, ?_⟩

@@ -83,7 +83,7 @@ theorem torsionBoundLeJump (g : ℕ) :
 theorem countingFieldsBoundsAllCountsWith_4 {G G' : ℕ → ℕ} (hf : ∀ g, lamIdentity_6 G g ≤ G' g)
     (ht : ∀ g, torsionBoundImpl (lamIdentity_6 G) g ≤ G' g) (core : AtMostFinrankCondition G) :
         CountingFieldsBounds.AllCountsWith G' := by
-  obtain ⟨h₁, h₂, h₃, h₄, h₅⟩ := CountingFieldsBounds.ArithmeticCondition_3.szpiroCount core
+  obtain ⟨h₁, h₂, h₃, h₄, h₅⟩ := CountingFieldsBounds.ArithmeticCondition_3.fieldCountAndTorsionBounds core
   exact ⟨fun g d hd m hm => CountingFieldsBounds.ArithmeticCondition_3.atMost (h₁ g d hd m hm) subset_rfl
     (CountingFieldsBounds.powBoundInProof_156 (hf g) (Nat.cast_nonneg m) _), fun g d hd D hD =>
     CountingFieldsBounds.ArithmeticCondition_3.atMost (h₂ g d hd D hD) subset_rfl (CountingFieldsBounds.powBoundInProof_156 (hf g)

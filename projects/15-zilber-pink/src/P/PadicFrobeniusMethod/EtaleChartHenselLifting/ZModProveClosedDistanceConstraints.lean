@@ -39,7 +39,7 @@ theorem zModProveClosedDistanceConstraints (w : SubringCountableCondition) (ty :
   have e3Impl := padEtaleLam_3 analyticAtIdentity
   have o := zMod_11 analyticAtIdentity padEtaleLam_2
   have un := MvPolynomialTotalDegreeCondition_10.existsMvPolynomialTotalDegree analyticAtIdentity ex
-  have cl := MvPowerSeriesSliceCondition.proveClosedDistanceConstraints analyticAtIdentity
+  have cl := MvPowerSeriesSliceCondition.etaleChartCongruenceTransfer analyticAtIdentity
   have cn := IsOpenConvexCondition.xIdentity_101 analyticAtIdentity e3Impl
   have nb := N.matrixSubringElimBound_3 w analyticAtIdentity toAffinePoint inlEqOne padEtaleLam_2 e2 e3Impl (GMemOfEqOfMemTheory.twoInProof_6 aut) cn (GMemOfEqOfMemTheory.valuationSubringInProof_85 aut logLeNatAbs ex analyticAtIdentity toAffinePoint cn padEtaleLam_2 e3Impl fb)
   have sp := N.matrixSubringElimBound_5 w toAffinePoint padEtaleLam_2 e3Impl

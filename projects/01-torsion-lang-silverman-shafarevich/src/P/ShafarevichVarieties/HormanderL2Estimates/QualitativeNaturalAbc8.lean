@@ -45,7 +45,7 @@ def SpacePtsCondition_3 : Prop := SubalgebraDerivationCondition_3 fun _ _ _ p _ 
     (∀ U t, Z.IsOpenDifferentiableOnCondition U t → IsOpenDifferentiableOnCondition τ U fun w => ev (w, t w)) ∧ (∀ φ : A →ₐ[ℂ] ℂ, φ g₁ ≠ 0 → ∃ q ∈ Z.pts, ev q = φ) ∧
     ∀ S, ∃ f g : A, g ≠ 0 ∧ (∀ q ∈ Z.pts, ev q f = ev q g * derivationInProof_2 S q) ∧ (f = 0 → ∀ q ∈ Z.pts, derivationInProof_2 S q = 0)
 
-structure QualitativeNaturalAbc : Prop extends SmoothHypersurfaces.ExplicitBoundsImpl where
+structure ExplicitBoundsAndL2Inputs : Prop extends SmoothHypersurfaces.ExplicitBoundsImpl where
   birationalInProof_8 : SpaceIsOpenCondition_4
   birationalInProof_20 : EuclideanSpaceUpperSemicontinuous
   birationalInProof_14 : SpaceDifferentiableOnCondition_2
@@ -55,18 +55,18 @@ structure QualitativeNaturalAbc : Prop extends SmoothHypersurfaces.ExplicitBound
   submonoidCondition_2 : SmoothHypersurfaces.SubalgebraIsFractionRingCondition_3
 
 structure ResolveQualitativeNaturalAbcData : Prop where
-  resolve : QualitativeNaturalAbc → CharZeroIntermediateFieldCondition_19
-  projectiveVarieties_6 : QualitativeNaturalAbc → SmoothHypersurfaces.CharZeroIsAlgebraicCondition → CharZeroIntermediateFieldCondition_4
-  qualitativeNaturalAbc_5 : QualitativeNaturalAbc → SpaceContDiffAtCondition_3
-  qualitativeNaturalAbc_7 : QualitativeNaturalAbc → CompletionCondition → SpaceContDiffAtCondition_3 → MvPolynomialEvalCondition_21
-  qualitativeNaturalAbc_3 : QualitativeNaturalAbc → SpaceClosedBallCondition_3
-  qualitativeNaturalAbc_6 : QualitativeNaturalAbc → SpaceNNRealCondition_3
-  arithmeticInProof_45 : QualitativeNaturalAbc → SpaceClosedBallCondition_3 → SpaceNNRealCondition_3 → SpaceNNRealCondition_2
-  qualitativeNaturalAbc_2 : QualitativeNaturalAbc → SpaceNNRealCondition_2 → SpacePtsCondition_5
-  qualitativeNaturalAbc_4 : QualitativeNaturalAbc → SpacePtsCondition_3
+  resolve : ExplicitBoundsAndL2Inputs → CharZeroIntermediateFieldCondition_19
+  projectiveVarieties_6 : ExplicitBoundsAndL2Inputs → SmoothHypersurfaces.CharZeroIsAlgebraicCondition → CharZeroIntermediateFieldCondition_4
+  qualitativeNaturalAbc_5 : ExplicitBoundsAndL2Inputs → SpaceContDiffAtCondition_3
+  qualitativeNaturalAbc_7 : ExplicitBoundsAndL2Inputs → CompletionCondition → SpaceContDiffAtCondition_3 → MvPolynomialEvalCondition_21
+  qualitativeNaturalAbc_3 : ExplicitBoundsAndL2Inputs → SpaceClosedBallCondition_3
+  qualitativeNaturalAbc_6 : ExplicitBoundsAndL2Inputs → SpaceNNRealCondition_3
+  arithmeticInProof_45 : ExplicitBoundsAndL2Inputs → SpaceClosedBallCondition_3 → SpaceNNRealCondition_3 → SpaceNNRealCondition_2
+  qualitativeNaturalAbc_2 : ExplicitBoundsAndL2Inputs → SpaceNNRealCondition_2 → SpacePtsCondition_5
+  qualitativeNaturalAbc_4 : ExplicitBoundsAndL2Inputs → SpacePtsCondition_3
   hMap_152 : FieldRangeSubfieldCondition → ProjectiveVarietiesCondition_12 → SpaceContDiffAtCondition_3 → SpacePtsCondition_5 → SpacePtsCondition_3 → ContinuousAtCondition
 
-theorem ringsPatchesResolve (o : CramerGeneratesSolutionsGlobalData) (u : UniformBoundsValuationIffUniformData) (q : RingsPatchesGlobalData) (hvImpl : ArithmeticUnivCondition) (z : QualitativeNaturalAbc) (y : ResolveQualitativeNaturalAbcData) : CharZeroValuationSubringCondition_4 ∧ CharZeroIdealCondition_5 :=
+theorem ringsPatchesResolve (o : CramerGeneratesSolutionsGlobalData) (u : UniformBoundsValuationIffUniformData) (q : RingsPatchesGlobalData) (hvImpl : ArithmeticUnivCondition) (z : ExplicitBoundsAndL2Inputs) (y : ResolveQualitativeNaturalAbcData) : CharZeroValuationSubringCondition_4 ∧ CharZeroIdealCondition_5 :=
   ringsPatches o u q hvImpl (y.resolve z) (y.qualitativeNaturalAbc_7 z (q.null o) (y.qualitativeNaturalAbc_5 z)) (y.hMap_152 (q.hMap_50 o) (q.hMap_92 o)
     (y.qualitativeNaturalAbc_5 z) (y.qualitativeNaturalAbc_2 z (y.arithmeticInProof_45 z (y.qualitativeNaturalAbc_3 z) (y.qualitativeNaturalAbc_6 z))) (y.qualitativeNaturalAbc_4 z))
     (y.projectiveVarieties_6 z o.smoothHypersurfaces)

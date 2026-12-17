@@ -6,7 +6,7 @@ import P.AbcPolynomialMethod.RankDimensionComparison.CardMulNonneg
 open Filter MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFrobeniusTheory
+namespace Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepFrobeniusTheory
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits ArithmeticProofFramework.PrimePowerModules ArithmeticProofFramework.PrimePowerModules.WittCellGeometry Arithmetic.AllDegreesForm
 
 theorem depConstantFamily : ConstantFamilyComparisonConstant := by
@@ -60,4 +60,4 @@ theorem depConstantFamily : ConstantFamilyComparisonConstant := by
           (E.ConstantFamily.maxMaxSqrt (E.ConstantFamily.subgroupEquivEval dep) n (E.ConstantFamily.minMax_2 (E.ConstantFamily.subgroupEquivEval dep) k) / 2) := hFInProof_2
       _ ≤ E.ConstantFamily.comparisonConstantDiagonal k * _ := mul_le_mul hmono hl (by positivity) (Nat.cast_nonneg _)
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFrobeniusTheory
+end Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepFrobeniusTheory

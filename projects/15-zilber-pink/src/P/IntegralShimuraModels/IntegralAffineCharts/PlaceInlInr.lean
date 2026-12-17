@@ -13,7 +13,7 @@ variable (A : W.FinFiniteDimensionalAlgebraicData H N) (P : W.PrimeSubgroupEquiv
 include A P
 theorem evalEqZero_3 [Fact p.Prime] (mvPolynomialEval_4 : IsNoetherianRingFiniteTypeCondition) (cmp : IntermediateFieldGeneralType) (algebraizeAlgebraMap : RangeEtaleCondition) (residueEqZero_2 : EtaleValuationSubringCondition) (evalEqFderiv : SubringCharZeroCondition) (subMembership : SubringSubCondition) {𝒢} (G : W.IsAlgClosedSubringCondition_2 N 𝒢) (L : PrimesPminLogPminData M)
     (c : M.Coprime p) (j) : ∃ (ι : Type) (_ : Finite ι) (R : ι → Type) (_ : ∀ a, CommRing (R a)) (δ : ∀ a, W.CardSubMembershipCondition v M (R a)),
-      (∀ a, j = (δ a).j) ∧ ∀ (ε : W.S j →+* v.V) y, W.Pt y (comapIffValuation_3 v ε) → ∃ a x, (δ a).RelativeInequalityAt x y := by
+      (∀ a, j = (δ a).j) ∧ ∀ (ε : W.S j →+* v.V) y, W.Pt y (comapIffValuation_3 v ε) → ∃ a x, (δ a).PointOfChartSpecialization x y := by
   obtain ⟨S, r, le, -⟩ := subMembership D C s K W l H N A p v P M j ∅ L c (by simp)
   obtain ⟨ι, _, Q, _, μ, q, f⟩ := zeroMulIsHomogeneousOne mvPolynomialEval_4 cmp algebraizeAlgebraMap residueEqZero_2 evalEqFderiv (A.etaleLam j).1 r.etaleLam P.pr.1 v (fun _ _ φ => ∃ g, IntegralLieConnections.subsemiringDep (W.P j) W.𝒬 φ g)
     (fun _ _ _ _ _ η ⟨_, h⟩ => ⟨_, existsSubsemiringDepUnits h η⟩) fun k _ _ x => let ⟨a, _, φ, g, y, h, e⟩ := G.2.2 j k x; ⟨a.R, _, φ, y, h.etaleLam.1, ⟨g, h.etaleLam.2⟩, e⟩
@@ -39,7 +39,7 @@ theorem placeInlInr (mvPolynomialEval_4 : IsNoetherianRingFiniteTypeCondition) (
   refine ⟨n, fun a => R _ (f.symm a).2, inferInstance, fun a => δ _ (f.symm a).2, fun y i => ?_, fun j k _ _ ξ z => ?_⟩
   · obtain ⟨j, ε, t⟩ := existsSubringToSubring A P i
     obtain ⟨a, q⟩ := h j ε y t
-    exact (f.symm.surjective.exists (p := fun a => ∃ x, (δ _ a.2).RelativeInequalityAt x y)).1 ⟨⟨j, a⟩, q⟩
+    exact (f.symm.surjective.exists (p := fun a => ∃ x, (δ _ a.2).PointOfChartSpecialization x y)).1 ⟨⟨j, a⟩, q⟩
   choose φ etaleLam e1 e2 using fun a => existsMatrixTrace A mvPolynomialEval_4 (δ j a) (e j a)
   obtain ⟨E, hE⟩ := (evalEqFderiv _ _ _ φ etaleLam).2 (((maximalIdeal v.V).comap (kV A v.V)).map (codRestrictDual A j)) fun 𝔪 m le => by
     obtain ⟨ε, y, t, rfl⟩ := polynomialIdentity A P mvPolynomialEval_4 residueEqZero_2 pt 𝔪 (Ideal.map_le_iff_le_comap.1 le)

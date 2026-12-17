@@ -6,7 +6,7 @@ import P.PureShimuraVarieties.ShimuraDatumOperations.MulIdentityAndCongrRight
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.FixedLocusForms.sourceInProof
-open Matrix Finset SubmoduleSystem PureShimura.L PureShimura.Top.U
+open Matrix Finset TraceFormEmbeddings PureShimura.L PureShimura.Top.U
 open W (aevalIff_2 matrixInProof_6 TrdegOverCondition_2 IsStarProjectionCondition Pair)
 open InvariantKernel (instValuationSubringMax)
 open E.TraceCompCommExtIffMulVecTheory (prodGt mvPolynomialIff_2)

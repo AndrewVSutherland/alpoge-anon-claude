@@ -8,7 +8,7 @@ set_option maxSynthPendingDepth 3
 noncomputable section
 namespace PureShimura.HeckeFrobenius.Q
 open Matrix PureShimura.L PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof
-open PureShimura.AdelicGaloisAction.SubmoduleSystem (mulIdentity_7 injectiveInProof_5)
+open PureShimura.AdelicGaloisAction.ShimuraDatumOperations (mulIdentity_7 injectiveInProof_5)
 open PureShimura.AdelicGaloisAction (PrimrecConstCondition isAlgebraicIff mapMatrixIdentity_8 expSym_3 isSymmInProof expSym_2 expSym_5 expSym_4 linExpSym matrixEqZero_4 subMembershipLePow)
 open PureShimura.matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv subalgebraMvPolynomial DimFinrankCondition ContainsSpecialLinearImpl idealEqFinrank algebraicIndependentEqZero mvPolynomialInProof_3 ActValidCondition MvPolynomialIsHomogeneousCondition_4 submoduleAddSubmonoid)
 variable {D : Dt} {p d M N j n : ℕ} {v : valuationSubringInProof p} {V : ValuationSubring ℂ}

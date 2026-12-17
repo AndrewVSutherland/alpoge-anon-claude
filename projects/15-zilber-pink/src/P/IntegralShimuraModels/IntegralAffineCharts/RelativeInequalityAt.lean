@@ -129,7 +129,7 @@ structure CardSubMembershipCondition (M : ℕ) (R : Type) [CommRing R] where
   pt : ∃ (x : R →+* v.V) (y : _), W.Pt y ((comapIffValuation_3 v x).comp lam)
 variable {W v} {M M' : ℕ} {R R' : Type} [CommRing R] [CommRing R']
 abbrev CardSubMembershipCondition.φ (δ : W.CardSubMembershipCondition v M R) : W.S δ.j →+* R := δ.lam.comp (inclusion δ.mulMemToSubmodule.le)
-abbrev CardSubMembershipCondition.RelativeInequalityAt (δ : W.CardSubMembershipCondition v M R) (x : R →+* v.V) (y : MatrixMvPolynomialCondition D.n ℝ) : Prop := W.Pt y ((comapIffValuation_3 v x).comp δ.lam)
+abbrev CardSubMembershipCondition.PointOfChartSpecialization (δ : W.CardSubMembershipCondition v M R) (x : R →+* v.V) (y : MatrixMvPolynomialCondition D.n ℝ) : Prop := W.Pt y ((comapIffValuation_3 v x).comp δ.lam)
 def CardSubMembershipCondition.EncPrimrecCondition (δ : W.CardSubMembershipCondition v M R) (δ' : W.CardSubMembershipCondition v M' R') (α : FlipCondition D.n ℚ) (η : R' →+* R) : Prop := (∃ d, DenEqvCondition D D d α) ∧
   (∀ a : δ'.S, ∃ h : W.π α a ∈ δ.S, η (δ'.lam a) = δ.lam ⟨_, h⟩) ∧ ∀ a b, (W.c δ.j δ'.j α)⁻¹ a b ∈ δ.S ∧ W.c δ.j δ'.j α a b ∈ δ.S
 def CardSubMembershipCondition.subringInProof_5 (δ : W.CardSubMembershipCondition v M R) (δ' : W.CardSubMembershipCondition v M' R') (η : R' →+* R) : Prop := ∃ e : δ'.j = δ.j, δ'.g.map η = δ.g ∧
@@ -138,7 +138,7 @@ variable [Fact p.Prime]
 structure SrcCompatAevalIffTgtData (a : EtaleCoordinates v C s M) (δ : W.CardSubMembershipCondition v M R) (ι : R →+* a.R) : Prop where
   cp : affineHeightIdeal p ι
   t : ∀ b, a.t b = ι (δ.φ ((W.P δ.j).t b)) ∧ addSubgroupLam (W.P δ.j) (ι.comp δ.φ) (δ.g.map ι) (a.d b) (a.A b)
-  on : ∀ x y E, a.subringInProof_3 x y E ↔ δ.RelativeInequalityAt (x.comp ι) y ∧ E = δ.g.map (comapIffValuation_3 v (x.comp ι)) * W.E δ.j y
+  on : ∀ x y E, a.subringInProof_3 x y E ↔ δ.PointOfChartSpecialization (x.comp ι) y ∧ E = δ.g.map (comapIffValuation_3 v (x.comp ι)) * W.E δ.j y
 variable (W v)
 def etaleCoordinates_2 (M : ℕ) : Set (EtaleCoordinates v C s M) := {a | ∃ (R : Type) (_ : CommRing R) (δ : W.CardSubMembershipCondition v M R), ∃ ι, SrcCompatAevalIffTgtData a δ ι}
 structure EtaleLamEtaleSubsemiringDepToData {N : ℕ} (a : DomIsDomainIsUnitSubringData C s K N) (j : Fin W.n) (φ : W.S j →+* a.R) (g : FlipCondition s.N a.R) : Prop where

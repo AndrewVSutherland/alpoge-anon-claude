@@ -4,7 +4,7 @@ import P.PureShimuraVarieties.ShimuraDatumOperations.FwdE
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 noncomputable section
-namespace PureShimura.AdelicGaloisAction.SubmoduleSystem
+namespace PureShimura.AdelicGaloisAction.ShimuraDatumOperations
 open Matrix Module MvPolynomial PureShimura.L PureShimura.Dt
 open SiegelModularVarieties (IdealIndRenameBindData)
 open SiegelModularVarieties.F (isHomogeneousIdentity evalDistinct)
@@ -186,4 +186,4 @@ theorem evalIdentity_12 (pd : divisorsImageImage) (pm : submonoidInProof_3) (bas
   rw [mulIdentity_345, mulIdentity_345]
   exact neIffMulNeZeroIff ((a' s (C.wf _ _ _ _ r1).1).2 t u' r1 r2) ((b' s' (C'.wf _ _ _ _ addBound).1).2 t' v' addBound zMod_4)
 
-end PureShimura.AdelicGaloisAction.SubmoduleSystem
+end PureShimura.AdelicGaloisAction.ShimuraDatumOperations

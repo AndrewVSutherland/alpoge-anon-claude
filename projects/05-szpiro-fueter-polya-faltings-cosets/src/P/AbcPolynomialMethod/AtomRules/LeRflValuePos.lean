@@ -34,9 +34,9 @@ theorem leRflValuePos : ArithmeticCondition_189 := by
     nlinarith [mul_nonneg h0 (sub_nonneg.2 h2)]
   have hAStrictBound : 1 ≤ m := by exact_mod_cast hm1
   have injRingHom := hH.k
-  have hForAllDataIdentity_4 : (up T s true r.S).ForAllDataInProof (fun a => RelativeInequalityAt.SubringLamCondition T m a ∧ RelativeInequalityAt.relativeInequalityAt_2 T (some r.z) a) :=
+  have hForAllDataIdentity_4 : (up T s true r.S).ForAllDataInProof (fun a => TaggedWeightedPoint.SubringLamCondition T m a ∧ TaggedWeightedPoint.relativeInequalityAt_2 T (some r.z) a) :=
     hZInProof T s m hH r.z r.T r.θ (hH.wf.rule r hr).1
-  have hForAllDataIdentity : (up T s false (r.K T.o)).ForAllDataInProof (fun a => RelativeInequalityAt.SubringLamCondition T m a ∧ RelativeInequalityAt.relativeInequalityAt_2 T none a) :=
+  have hForAllDataIdentity : (up T s false (r.K T.o)).ForAllDataInProof (fun a => TaggedWeightedPoint.SubringLamCondition T m a ∧ TaggedWeightedPoint.relativeInequalityAt_2 T none a) :=
     hValuationIdentity_2 T s m hH (r.K T.o) (hH.wf.rule r hr).2.1
   have hPowEqBy_10 : subalgebraMvPolynomial_2 (up T s true r.S) ≤ 7 * m ^ 2 := by
     simpa [Arithmetic.SubmoduleAtomRulesData.S, subalgebraMvPolynomial_2] using hWs T s m hH true r.S
@@ -50,8 +50,8 @@ theorem leRflValuePos : ArithmeticCondition_189 := by
   have heightLeFinrank : subalgebraMvPolynomial_2 (up T s true r.S) + subalgebraMvPolynomial_2 (up T s false (r.K T.o)) ≤ w := by omega
   have hCutEqMin : ((up T s true r.S).eval L.val ⊔ (up T s false (r.K T.o)).eval L.val) ⊓
       L.val (G.UltrafilterTendstoAtTopRepData.aevalEqRange T.dep s r.ω r.γ) ≤ (up T s false (r.K T.o)).eval L.val := by
-    have hc : ((G.UltrafilterTendstoAtTopRepData.M T.dep s : submoduleInProof_6 (RelativeInequalityAt T)).eval L.val ⊓ L.val (G.UltrafilterTendstoAtTopRepData.aevalEqRange T.dep s r.ω r.γ)) ⊔
-        (G.UltrafilterTendstoAtTopRepData.idealMvPowerSeries T.dep s : submoduleInProof_6 (RelativeInequalityAt T)).eval L.val ≤ (up T s false (r.K T.o)).eval L.val :=
+    have hc : ((G.UltrafilterTendstoAtTopRepData.M T.dep s : submoduleInProof_6 (TaggedWeightedPoint T)).eval L.val ⊓ L.val (G.UltrafilterTendstoAtTopRepData.aevalEqRange T.dep s r.ω r.γ)) ⊔
+        (G.UltrafilterTendstoAtTopRepData.idealMvPowerSeries T.dep s : submoduleInProof_6 (TaggedWeightedPoint T)).eval L.val ≤ (up T s false (r.K T.o)).eval L.val :=
       (ruleInProof_2 T s L.val r).1
     exact (inf_le_inf_right _ (sup_le (hUp T s L.val true r.S) (hUp T s L.val false (r.K T.o)))).trans
       (le_sup_left.trans hc)

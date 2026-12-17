@@ -35,19 +35,19 @@ theorem normIffMulPos_2 (l2Impl : SiegelModularVarieties.TendstoFilterCondition)
   obtain ⟨⟨isUnitComap, up⟩, c₂, detMatrix⟩ := up n g q, detMatrix D₀ C.existsMvPolynomialIdeal.1 n
   obtain ⟨⟨cs, _, -, subringEqOne⟩, cc, _, -, factorialBound_4⟩ := subringEqOne D₀ y₀ t₀ C n, factorialBound_4 1 one_pos D₀ y₀ t₀ C n
   obtain ⟨a₁, hPowBound_169, p1⟩ := powBoundInProof_1297 (f := fun W => W * (W + 6 * M ^ 2) ^ isUnitComap) fun W w => mulLePow_96 (wLePow W) (powBoundInProof_1784 (addLePow_184 w (wLePow W) (cLePow_8 w)))
-  have := PureShimuraBounds.SizeBounds.RelativeInequalityAt.eq hPowBound_169
+  have := PureShimuraBounds.SizeBounds.IteratedSizeBoundAt.eq hPowBound_169
   obtain ⟨a₂, hPowBoundLeRfl_3, p2⟩ := powBoundInProof_1297 (f := fun W => W ^ c₂ * W ^ a₁ * p ^ n) fun W w => mulLePow_96 (mulLePow_96 le_rfl le_rfl) (powBoundInProof_1784 (cLePow_8 w))
-  have := PureShimuraBounds.SizeBounds.RelativeInequalityAt.eq hPowBoundLeRfl_3
+  have := PureShimuraBounds.SizeBounds.IteratedSizeBoundAt.eq hPowBoundLeRfl_3
   obtain ⟨a₃, hPowBoundLeRfl, p3Impl⟩ := powBoundInProof_1297 (f := fun W => (p * W + 2 * W) ^ cc + (W + W ^ a₁ + ((p * W + 2 * W) ^ cc + p * (W ^ a₂ + W) ^ cr)) ^ cs) fun W w => addLePow_184 w (powBoundInProof_1784 (addLePow_184 w (mulLePow_96 (cLePow_8 w) (wLePow W)) (mulLePow_96 (cLePow_8 w) (wLePow W)))) (powBoundInProof_1784 (addLePow_184 w (addLePow_184 w (wLePow W) le_rfl) (addLePow_184 w (powBoundInProof_1784 (addLePow_184 w (mulLePow_96 (cLePow_8 w) (wLePow W)) (mulLePow_96 (cLePow_8 w) (wLePow W)))) (mulLePow_96 (cLePow_8 w) (powBoundInProof_1784 (addLePow_184 w le_rfl (wLePow W)))))))
-  have := PureShimuraBounds.SizeBounds.RelativeInequalityAt.eq hPowBoundLeRfl
+  have := PureShimuraBounds.SizeBounds.IteratedSizeBoundAt.eq hPowBoundLeRfl
   obtain ⟨a₄, hPowBoundLeRfl_2, primrecGtPair⟩ := powBoundInProof_1297 (f := fun W => W * (W + W ^ a₃ + (W ^ a₃) ^ cc) ^ c₁) fun W w => mulLePow_96 (wLePow W) (powBoundInProof_1784 (addLePow_184 w (addLePow_184 w (wLePow W) le_rfl) (powBoundInProof_1784 le_rfl)))
-  have := PureShimuraBounds.SizeBounds.RelativeInequalityAt.eq hPowBoundLeRfl_2
+  have := PureShimuraBounds.SizeBounds.IteratedSizeBoundAt.eq hPowBoundLeRfl_2
   obtain ⟨a₅, hPrimrecGtPowBound, primrecGt⟩ := powBoundInProof_1297 (f := fun W => W * (W ^ a₄ + (W ^ a₃ + W ^ a₄ + 2) ^ cc)) fun W w => mulLePow_96 (wLePow W) (addLePow_184 w le_rfl (powBoundInProof_1784 (addLePow_184 w (addLePow_184 w le_rfl le_rfl) (cLePow_8 w))))
-  have := PureShimuraBounds.SizeBounds.RelativeInequalityAt.eq hPrimrecGtPowBound
+  have := PureShimuraBounds.SizeBounds.IteratedSizeBoundAt.eq hPrimrecGtPowBound
   obtain ⟨a₆, hPowBoundCard, mulVecAddMulVecSmul⟩ := powBoundInProof_1297 (f := fun W => (W ^ a₂ + W + Fintype.card (SiegelModularVarieties.toLexInProof g M) + W ^ a₅) ^ cr + W * W ^ c₁ + W ^ a₂ * W ^ n) fun W w => addLePow_184 w (addLePow_184 w (powBoundInProof_1784 (addLePow_184 w (addLePow_184 w (addLePow_184 w le_rfl (wLePow W)) (cLePow_8 w)) le_rfl)) (mulLePow_96 (wLePow W) le_rfl)) (mulLePow_96 le_rfl le_rfl)
-  have := PureShimuraBounds.SizeBounds.RelativeInequalityAt.eq hPowBoundCard
+  have := PureShimuraBounds.SizeBounds.IteratedSizeBoundAt.eq hPowBoundCard
   beta_reduce at p1 p2 p3Impl primrecGtPair primrecGt mulVecAddMulVecSmul
-  have := PureShimuraBounds.SizeBounds.RelativeInequalityAt.differentiableOnGtEval (show Fintype.card (SiegelModularVarieties.toLexInProof g M) ≤ M ^ (g + g) by simp)
+  have := PureShimuraBounds.SizeBounds.IteratedSizeBoundAt.differentiableOnGtEval (show Fintype.card (SiegelModularVarieties.toLexInProof g M) ≤ M ^ (g + g) by simp)
   refine ⟨a₆, (), trivial, fun D ι B t s hn toAffinePoint E r τ 𝒥 Γ k comapIffValuation polynomialMvPolynomial L fr bs => ?_⟩
   obtain ⟨b1Impl, b2Impl⟩ := normIff M M0 ((Dvd.intro_left _ rfl).trans d) D r τ B q p b 𝒥 s comapIffValuation polynomialMvPolynomial
   obtain ⟨Γ₁, L₁, u⟩ := up D 1 r τ B hn s toAffinePoint.2.2.2.2.1 comapIffValuation rfl (6 * M ^ 2) (by positivity)

@@ -27,8 +27,8 @@ theorem finsuppMembership (h : DescendProjectiveData) {m : ℕ} (σ : LocLocValu
   rintro F _ P E _ _ _ τ ⟨φ⟩
   obtain ⟨t, i, sq, hi⟩ := h.projectiveInProof_5 σ.K σ.L m σ.Q σ.d 16 σ.A S σ.ne (by norm_num) σ.j σ.mem E τ.C _ f φ hf
   obtain ⟨u, hu, hu'⟩ := presImpl ((τ.x.1 ≫ i) (IsLocalRing.closedPoint E))
-  obtain ⟨a, ha⟩ := (NodalFamilyLemmas.szpiroCount.restrictInProof_111 _ E _ (τ.x.1 ≫ i) s).1.2 ⟨_, hu⟩
-  obtain ⟨b, hb⟩ := (NodalFamilyLemmas.szpiroCount.restrictInProof_111 _ E _ (τ.x.1 ≫ i) r).1.2 ⟨_, hu'⟩
+  obtain ⟨a, ha⟩ := (NodalFamilyLemmas.nodalFamilyFacts.restrictInProof_111 _ E _ (τ.x.1 ≫ i) s).1.2 ⟨_, hu⟩
+  obtain ⟨b, hb⟩ := (NodalFamilyLemmas.nodalFamilyFacts.restrictInProof_111 _ E _ (τ.x.1 ≫ i) r).1.2 ⟨_, hu'⟩
   refine ⟨_, E, _, inferInstance, _, τ, t, i, a, b, sq, ?_, ha, hb, rfl⟩
   obtain ⟨-, e, he⟩ := submoduleSubfield_10.dimensionInProof_2 E τ.C
   rw [τ.divisor]

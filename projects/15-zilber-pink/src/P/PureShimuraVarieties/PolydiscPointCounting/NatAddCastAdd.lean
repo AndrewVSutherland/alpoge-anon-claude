@@ -5,7 +5,7 @@ import P.MixedShimuraVarieties.MixedShimuraData.ToBlocksFromBlocksN
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimuraBounds.AppendBijTheory.RelativeInequalityAt
+namespace PureShimuraBounds.AppendBijTheory.NormalizedChartAtlas
 open Matrix MvPolynomial PureShimura PureShimura.Dt PolydiscPointCounting Filter Topology
 open SiegelModularVarieties (IdealIndRenameBindData)
 variable {D : Dt} {r r' s b b' M : ℕ} {ζ : V s}
@@ -163,4 +163,4 @@ theorem varAtlas (minpolyIdentity : MonodromyFramework.CharZeroCardCondition) (l
     rw [norm_inv]; exact (inv_le_iff_one_le_mul₀ (norm_pos_iff.2 t0)).2 t1
   · exact (congrArg _ (e1 l)).trans_le ((norm_le_pi_norm _ _).trans (le_mul_of_one_le_left (norm_nonneg _) p))
 
-end PureShimuraBounds.AppendBijTheory.RelativeInequalityAt
+end PureShimuraBounds.AppendBijTheory.NormalizedChartAtlas

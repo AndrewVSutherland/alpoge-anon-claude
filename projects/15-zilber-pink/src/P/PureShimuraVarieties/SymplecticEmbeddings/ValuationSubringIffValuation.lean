@@ -8,7 +8,7 @@ noncomputable section
 namespace PureShimura.AdelicGaloisAction.arithmeticActionSubring
 open Matrix SymplecticEmbeddingZilberPink.B Module
 open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2 submoduleAddSubmonoid SubringIsHomogeneousOneData pNeEval ofRealIdentity derivationInProof toR CoreCondition)
-open SubmoduleSystem in
+open ShimuraDatumOperations in
 theorem mvPolynomialIffMatrix (f3Impl : hscalarImpl) (addBound_3 : F.LieSubmoduleCondition) (m0 : modelInProof_2) (k : K) (addBound_2 : TorsionValuationSubringCondition) (canonicalHeights_4 : TypCondition) {D D' : Dt} {T : ExpSymYData D} {T' : ExpSymYData D'} {σ U α y u y₁ v}
     (pa : Pair T T') (r : subalgebraInProof_9 D D' U α y y₁) (m : T.SrcTgtCoreConditionToRData σ y y u) (m' : T'.SrcTgtCoreConditionToRData σ y₁ y₁ v) : MatrixCastCondition_2 u v U α α := by
   obtain ⟨E, e, P, h, i, co⟩ := pa

@@ -33,7 +33,7 @@ def NumberFieldIrreducibleCondition : Prop := ∀ (K : snocLast) [NumberField K]
   (c : MatrixLinearIndependentCondition A.X ι) π, Irreducible π → CountableIsDomainCondition c (localRingImpl w).toSubring π → GrpOverCondition_4 A w
 
 def NumberFieldAlgebraicNumbersCondition_9 : Prop := ∀ (K : snocLast) [NumberField K] (A : OverSpecGrpGaloisData K) (w : MatrixSubmoduleArithmeticAction K) (E : RankMatrixCondition w) (e : AlgebraicNumbers →+* ℂ)
-  (ι : Type) (c : MatrixLinearIndependentCondition A.X ι) π, (∀ (R : Subring ℂ) [IsLocalRing R], R.comap e = (abc_and_logarithmicRadicalBound E.e).toSubring →
+  (ι : Type) (c : MatrixLinearIndependentCondition A.X ι) π, (∀ (R : Subring ℂ) [IsLocalRing R], R.comap e = (padicEmbeddingValuationSubring E.e).toSubring →
     SubringGeneratesReducedActionData c (localRingImpl w).toSubring π (e.comp (algebraMap K AlgebraicNumbers)) R) → CountableIsDomainCondition c (localRingImpl w).toSubring π
 
 def NumberFieldIsomorphicCondition : Prop := ∀ (K : snocLast) [NumberField K] (A B : OverSpecGrpGaloisData K) (w : MatrixSubmoduleArithmeticAction K), IsomorphicImpl A B →
@@ -89,20 +89,20 @@ def NumberFieldAlgebraicNumbersCondition_7 (r : ℕ) : Prop := ∀ (K : snocLast
   (X : SubgroupRingAutMatrixActionData g k (submoduleMatrix_2 (e '' K))) (p : ℕ) [Fact p.Prime] (ι : AlgebraicNumbers →+* PadicAlgCl p), ¬ p ∣ r →
   X.RingAutAlgebraicNumbersCondition r e ι → X.AlgebraicNumbersActionCondition e →
   ∃ (W : Matrix (Fin (8 * g)) _ ℂ) (N Q' Q q n κ : _), X.MatrixMatrixConditionRetractAction W N Q' Q q n ∧
-    GeneratesIntermediateFieldCondition r W κ ((abc_and_logarithmicRadicalBound ι).toSubring.map e)
+    GeneratesIntermediateFieldCondition r W κ ((padicEmbeddingValuationSubring ι).toSubring.map e)
 
 def NumberFieldAlgebraicNumbersCondition_11 : Prop := ∀ (K : snocLast) [NumberField K] (e : AlgebraicNumbers →+* ℂ) g k (X : SubgroupRingAutMatrixActionData g k (submoduleMatrix_2 (e '' K)))
   (w : MatrixSubmoduleArithmeticAction K) (E : RankMatrixCondition w) (r s : ℕ) (π : (localRingImpl w).toSubring), 2 ≤ r → s ≠ 0 → Even s → Irreducible π →
   X.RingAutAlgebraicNumbersCondition r e E.e → X.AlgebraicNumbersActionCondition e →
-  (∃ κ ≠ 0, ∀ a, κ * intermediateFieldInProof X.Ω (existsEncArr a) ∈ (abc_and_logarithmicRadicalBound E.e).toSubring.map e) →
-  (∃ (m : ℕ) (ψ : Fin m → V (Fin g) → ℂ), X.SubringFormLatticeActionData r (s ^ 2) ((abc_and_logarithmicRadicalBound E.e).toSubring.map e) ψ ∧
+  (∃ κ ≠ 0, ∀ a, κ * intermediateFieldInProof X.Ω (existsEncArr a) ∈ (padicEmbeddingValuationSubring E.e).toSubring.map e) →
+  (∃ (m : ℕ) (ψ : Fin m → V (Fin g) → ℂ), X.SubringFormLatticeActionData r (s ^ 2) ((padicEmbeddingValuationSubring E.e).toSubring.map e) ψ ∧
     ∀ σ i, ActionCondition_2 σ.1 (X.action σ) (ψ i) (ψ i)) ∧ ∀ d F, Even d → ActionCondition X.Ω X.lattice d F →
       (∀ σ, ActionCondition_2 σ.1 (X.action σ) F F) → ∀ (j : ℕ) a, r ^ j • a ∈ X.lattice → ∀ z, F (existsEncArr a) = e z →
-        ‖E.e z‖ < 1 → F (existsEncArr a) / e (π : K) ∈ (abc_and_logarithmicRadicalBound E.e).toSubring.map e
+        ‖E.e z‖ < 1 → F (existsEncArr a) / e (π : K) ∈ (padicEmbeddingValuationSubring E.e).toSubring.map e
 
 def NumberFieldAlgebraicNumbersCondition_12 (r : ℕ) : Prop := ∀ (K : snocLast) [NumberField K] (e : AlgebraicNumbers →+* ℂ) g k
   (X : SubgroupRingAutMatrixActionData g k (submoduleMatrix_2 (e '' K))) (p : ℕ) [Fact p.Prime] (ι : AlgebraicNumbers →+* PadicAlgCl p), ¬ p ∣ r →
-  X.RingAutAlgebraicNumbersCondition r e ι → X.AlgebraicNumbersActionCondition e → ∃ κ, GeneratesIntermediateFieldCondition r X.Ω κ ((abc_and_logarithmicRadicalBound ι).toSubring.map e)
+  X.RingAutAlgebraicNumbersCondition r e ι → X.AlgebraicNumbersActionCondition e → ∃ κ, GeneratesIntermediateFieldCondition r X.Ω κ ((padicEmbeddingValuationSubring ι).toSubring.map e)
 
 def NumberFieldAlgebraicNumbersCondition_8 : Prop := ∀ (K : snocLast) [NumberField K] (A : OverSpecGrpGaloisData K) (e : AlgebraicNumbers →+* ℂ),
   ∃ (k : ℕ) (X : SubgroupRingAutMatrixActionData (dim A) k (submoduleMatrix_2 (e '' K))), X.AlgebraicNumbersActionCondition e ∧

@@ -19,7 +19,7 @@ theorem swapElim_2 [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl Dt] [
   · exact ⟨0, 0, fun _ _ => ⟨0, fun _ _ s => (sD s.hy.1).elim⟩⟩
   obtain ⟨cbImpl, topInProof_19⟩ := topInProof_19 D sD f
   obtain ⟨c₁, hc⟩ : ∃ x, x = cbImpl + c + f + 2 := ⟨_, rfl⟩
-  have hRelativeInequalityAtIdentity_12 := PureShimuraBounds.T.RelativeInequalityAt.differentiableOnGtEval hc.le
+  have hRelativeInequalityAtIdentity_12 := PureShimuraBounds.T.IteratedSizeBoundAt.differentiableOnGtEval hc.le
   obtain ⟨MatrixConditionCondition, pullIdentity⟩ := pullIdentity c₁
   obtain ⟨Cb, logBound_4⟩ := logBound_4 c₁
   obtain ⟨a₁, la⟩ := la c₁
@@ -30,9 +30,9 @@ theorem swapElim_2 [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl Dt] [
   obtain ⟨x₂, lb⟩ := lb C (by omega)
   obtain ⟨x₃, factorizationInProof_4⟩ := factorizationInProof_4 C (by omega)
   obtain ⟨e₁, h₁⟩ : ∃ x, x = 1 + (2 * c₁).factorial + cbImpl := ⟨_, rfl⟩
-  have hRelativeInequalityAtIdentity_3 := PureShimuraBounds.T.RelativeInequalityAt.differentiableOnGtEval h₁.le
+  have hRelativeInequalityAtIdentity_3 := PureShimuraBounds.T.IteratedSizeBoundAt.differentiableOnGtEval h₁.le
   obtain ⟨C', hC'⟩ : ∃ x, x = x₁ + x₂ + 4 * C + 1 + (e₁ + (e₁ + 1 + 1) * Cb) * (MatrixConditionCondition + Cb + 1) := ⟨_, rfl⟩
-  have hRelativeInequalityAtIdentity_4 := PureShimuraBounds.T.RelativeInequalityAt.differentiableOnGtEval hC'.le
+  have hRelativeInequalityAtIdentity_4 := PureShimuraBounds.T.IteratedSizeBoundAt.differentiableOnGtEval hC'.le
   refine ⟨C', fun i q s τ hf => ?_⟩
   obtain ⟨hLamEqLamSubmodule, _, natStarIdentityGt⟩ := s.fl.2.2.2.2.2.2
   obtain ⟨D₁, rNeEval, n1, hqb, ⟨b₀⟩⟩ := topInProof_19 i.F s.ε s.fl.1 hf (fun x y => (s.fl.2.2.2.1 x y).2) s.detBound.1.fa.1 (fun z =>

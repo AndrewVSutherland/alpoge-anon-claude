@@ -92,7 +92,7 @@ theorem isKillingDistinct (uniformPointsSucc : CharZeroIsAlgebraicCondition) [Ch
   simp only [((uniformPointsSucc k R).2.2 E).2 q x δ b hδ D y, h, mul_zero, Finset.sum_const_zero]
 end
 
-theorem proveClosedDistanceConstraints {R : Type} [Field R] [CharZero R] {S : Set R} {y : R} (h : IsAlgebraic (adjoin ℚ S) y) : IsAlgebraic (Subring.closure S) y := by
+theorem isAlgebraicOverSubringClosure {R : Type} [Field R] [CharZero R] {S : Set R} {y : R} (h : IsAlgebraic (adjoin ℚ S) y) : IsAlgebraic (Subring.closure S) y := by
   have e : ∀ a, a ∈ adjoin ℚ S ↔ a ∈ Subfield.closure S := fun a =>
     ⟨fun m => (show adjoin ℚ S ≤ (Subfield.closure S).toIntermediateField fun q => SubfieldClass.ratCast_mem _ q from adjoin_le_iff.2 Subfield.subset_closure) m,
       fun m => Subfield.closure_le (t := (adjoin ℚ S).toSubfield).2 (subset_adjoin ℚ S) m⟩
@@ -170,7 +170,7 @@ theorem normLePadicAlgCl (uniformPointsSucc : CharZeroIsAlgebraicCondition) (sub
       rw [← mul_div_mul_left _ _ (inv_ne_zero hl)]
       exact div_mem (subset_adjoin _ _ ⟨i, rfl⟩) (subset_adjoin _ _ ⟨j, rfl⟩))))⟩
   obtain ⟨S, ι, κ, -, u, v⟩ := submoduleInProof_54 N n 0 0 e d E R J (algebraMap E R) G γ l w f.1 c w1Impl w2Impl
-  refine le q (K.val ∘ s) ⟨N, w, w ∘ S, submoduleExpSym, fun i => proveClosedDistanceConstraints (((uniformPointsSucc ℚ R).1 _ _).2 fun D' z => ?_)⟩
+  refine le q (K.val ∘ s) ⟨N, w, w ∘ S, submoduleExpSym, fun i => isAlgebraicOverSubringClosure (((uniformPointsSucc ℚ R).1 _ _).2 fun D' z => ?_)⟩
   have z1Impl : ∀ i ∉ Set.range κ, D' (w i) = 0 := fun i m => by
     rw [v, not_and_or, not_not, not_not] at m
     rcases m with rfl | ⟨a, rfl⟩

@@ -55,7 +55,7 @@ structure filterInProof_5 : Prop where
   submoduleFgSpanIffFgSpanFinset : ∀ i, σ.SubalgebraCondition b (σ.subalgebraMatrix b i)
 def Ab : Prop := ∀ (L : Type) [Field L] [IsAlgClosed L] [Algebra K L], σ.filterInProof_5 (algebraMap K L ∘ b)
 def idealMvPolynomial_6 (I : Ideal (subringInProof_4 M K)) : Prop := Hom I ∧ ∀ P m, P.IsHomogeneous m → (P ∈ I ↔ σ.SubalgebraCondition b P)
-def RelativeInequalityAt (z : Fin (M + 1) → K) : Prop := ∃ w, eval w (detIsHomogeneous (σ.H b)) = 0 ∧ eval w (detIsHomogeneous (σ.A b (σ.e 0))) ≠ 0 ∧
+def ImageOfHypersurfacePoint (z : Fin (M + 1) → K) : Prop := ∃ w, eval w (detIsHomogeneous (σ.H b)) = 0 ∧ eval w (detIsHomogeneous (σ.A b (σ.e 0))) ≠ 0 ∧
   ∀ i, eval w (detIsHomogeneous (σ.A b i)) = eval w (detIsHomogeneous (σ.A b (σ.e 0))) * z i
 end submoduleInProof_7
 
@@ -90,7 +90,7 @@ structure SubmoduleParSubalgebraMatrixBindData {M κ δ : ℕ} (D : IsSymmSubCon
 def SubmoduleFilterCondition : Prop := DerivationSubringCondition fun {M κ δ} D k G => T 40 k ≤ G → ∀ U : ℝ, 1 ≤ U → D.SubmoduleCondition 1 U → ∃ (σ : submoduleInProof_7 M κ δ) (b : Fin σ.s → NumberFieldFinrankCarrier),
   σ.Le (T 30 k) ∧ idealMvPolynomial_2 ((T 40 k : ℕ) * U) b ∧ SubmoduleParSubalgebraMatrixBindData D σ fun i => b i
 def FilterIsHomogeneousCondition : Prop := ∀ M κ δ (D : IsSymmSubCondition M κ δ) σ b, SubmoduleParSubalgebraMatrixBindData D σ b → σ.filterInProof_5 b ∧ (σ.π b (σ.A b (σ.e 0))).IsHomogeneous σ.d ∧
-  ∀ z, D.I ≤ colLeSpan AlgebraicClosureCarrier z → z (σ.e 0) = 1 → eval z (σ.π b (σ.A b (σ.e 0))) ≠ 0 → σ.RelativeInequalityAt b z
+  ∀ z, D.I ≤ colLeSpan AlgebraicClosureCarrier z → z (σ.e 0) = 1 → eval z (σ.π b (σ.A b (σ.e 0))) ≠ 0 → σ.ImageOfHypersurfacePoint b z
 
 def SpecialisesMvPolynomialCondition {ι K F : Type} [Field K] [Field F] (g : ℕ) (β : ι → K) (b : ι → F) : Prop :=
   Specialises β b ∧ ∀ R : MvPolynomial ι ℤ, Bounded g R → aeval b R = 0 → aeval β R = 0
@@ -112,7 +112,7 @@ def FamIsAlgClosedCondition : Prop := SubmoduleCharZeroCondition fun {M κ _} σ
   ∃ (L : Type) (_ : Field L) (_ : IsAlgClosed L) (_ : CharZero L) (_ : Algebra Ω L) (x : Fin m → Fin (M + 1) → L), AlgebraicIndependentIntermediate I κ x ∧
     (∀ i, x i (σ.e 0) = 1) ∧ IsTranscendenceBasis Ω (fun p : Fin m × Fin κ => x p.1 (σ.e p.2.succ)) ∧
     (∀ i l, AlgOfSize (T 25 j) (Sum.elim (algebraMap Ω L ∘ β ∘ S) fun p : Fin κ => x i (σ.e p.succ)) (x i l)) ∧
-    ∀ (b : Fin σ.s → AlgebraicClosureCarrier) (z : Fin m → SubmoduleSubringCarrier M), Specialises β b → (∀ i, σ.RelativeInequalityAt b (z i)) →
+    ∀ (b : Fin σ.s → AlgebraicClosureCarrier) (z : Fin m → SubmoduleSubringCarrier M), Specialises β b → (∀ i, σ.ImageOfHypersurfacePoint b (z i)) →
       Specialises (Sum.elim (algebraMap Ω L ∘ β) x.uncurry) (Sum.elim b z.uncurry)
 def SubmoduleCondition_51 : Prop := B.MonotoneCharZeroCondition → SubmoduleFilterCondition → FilterIsHomogeneousCondition → CardAlgOfSizeCondition → SubmoduleCharZeroCondition_7 → IdealMvPolynomialCondition_8 → FamIsAlgClosedCondition → AlgebraicNumbersIsAlgebraicCondition
 

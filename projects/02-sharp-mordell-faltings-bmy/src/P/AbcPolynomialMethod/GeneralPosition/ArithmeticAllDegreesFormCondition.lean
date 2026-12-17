@@ -4,7 +4,7 @@ import P.AbcPolynomialMethod.GeneralPosition.DepEx
 open Filter MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFrobeniusTheory
+namespace Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepFrobeniusTheory
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits ArithmeticProofFramework.PrimePowerModules ArithmeticProofFramework.PrimePowerModules.WittCellGeometry ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials Arithmetic.AllDegreesForm
 open ArithmeticProofFramework.ResidueGeometry (PrimeFieldClosure ResidueGaussianGeometry)
 
@@ -80,4 +80,4 @@ def DepPrimeCondition_5 : Prop := ∀ {ι : Type} [Fintype ι] [DecidableEq ι] 
 
 def ArithmeticAllDegreesFormCondition_80 : Prop := DepPrimeCondition_8 → DepPrimeCondition → DepPrimeCondition_3 → DepPrimeCondition_5 → DepDepConditionCondition_5 → DepConstantFamilyCondition_2
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFrobeniusTheory
+end Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepFrobeniusTheory

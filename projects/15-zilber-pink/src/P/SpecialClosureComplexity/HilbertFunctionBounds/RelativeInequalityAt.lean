@@ -78,16 +78,16 @@ def mulIdentity_5 : MatrixMvPolynomialCondition D.n ℚ_[l] →ₗ[ℚ_[l]] Matr
 omit [NumberField F] in
 theorem mulIdentityEqAckBound (b : MatrixMvPolynomialCondition D.n ℚ_[l]) : mulIdentity_5 P i b = P.map i *ᵥ (ackBound_6 l ∘ b) := rfl
 variable (P) in
-structure RelativeInequalityAt (ε : FlipCondition D.n ℚ_[l]) : Prop where
+structure IdempotentMatchingKernel (ε : FlipCondition D.n ℚ_[l]) : Prop where
   c : ε ∈ prodGt D.L ℚ_[l]
   id : ε * ε = ε
   ker : ∀ b, mulIdentity_5 P i b = 0 ↔ ε *ᵥ b = 0
 variable {i} {ε : FlipCondition D.n ℚ_[l]} {a b : MatrixMvPolynomialCondition D.n ℚ_[l]} {V : adjoinFiniteDimensional D.n ℚ_[l]}
 omit [NumberField F] in
-theorem RelativeInequalityAt.aevalEqU (t : RelativeInequalityAt P i ε) (b : MatrixMvPolynomialCondition D.n ℚ_[l]) : mulIdentity_5 P i (ε *ᵥ b) = mulIdentity_5 P i b :=
+theorem IdempotentMatchingKernel.aevalEqU (t : IdempotentMatchingKernel P i ε) (b : MatrixMvPolynomialCondition D.n ℚ_[l]) : mulIdentity_5 P i (ε *ᵥ b) = mulIdentity_5 P i b :=
   sub_eq_zero.1 ((map_sub _ _ _).symm.trans ((t.ker _).2 (by rw [mulVec_sub, mulVec_mulVec, t.id, sub_self])))
 omit [NumberField F] in
-theorem RelativeInequalityAt.inj (t : RelativeInequalityAt P i ε) (u : ε *ᵥ a = a) (v : ε *ᵥ b = b) (h : mulIdentity_5 P i a = mulIdentity_5 P i b) : a = b := by
+theorem IdempotentMatchingKernel.inj (t : IdempotentMatchingKernel P i ε) (u : ε *ᵥ a = a) (v : ε *ᵥ b = b) (h : mulIdentity_5 P i a = mulIdentity_5 P i b) : a = b := by
   have := (t.ker (a - b)).1 (by rw [map_sub, h, sub_self])
   rwa [mulVec_sub, u, v, sub_eq_zero] at this
 namespace PrImpl
@@ -125,7 +125,7 @@ theorem top {N : adjoinFiniteDimensional D₀.n (intermediateFieldInProof_12 l)}
   yMemV (V := N.comap (e.map i).mulVecLin) (fun v => by
     rw [Submodule.mem_comap, mulVecLin_apply, ← mapRatCastCoeffIdentityEq (ackBound_6 l), ← h.productSubmodules]; exact u _) x
 variable (i) in
-theorem existsRelativeInequalityAt_3 : ∃ ε, RelativeInequalityAt P i ε := by
+theorem existsRelativeInequalityAt_3 : ∃ ε, IdempotentMatchingKernel P i ε := by
   obtain ⟨ε, c, d, r⟩ := continuousLinearMapProj D.mem (N := LinearMap.ker (mulIdentity_5 P i)) (submoduleInfEqRight.2 fun x b u => by
     rw [LinearMap.mem_ker, h.colIdentity, LinearMap.mem_ker.1 u, mulVec_zero])
   refine ⟨1 - ε, sub_mem (one_mem _) c, IsIdempotentElem.one_sub d, fun b => ?_⟩
@@ -137,7 +137,7 @@ theorem adjoinLeSubmodule (s : ∀ f, ∀ v ∈ V, mvPolynomialInProof_5 ℚ_[l]
   | algebraMap c => exact fun w u => by rw [algebraMap_smul]; exact Submodule.smul_mem _ c u
   | add a b _ _ p q => exact fun w u => by rw [add_smul]; exact add_mem (p w u) (q w u)
   | mul a b _ _ p q => exact fun w u => by rw [mul_smul]; exact p _ (q w u)
-theorem centerInvariant (t : RelativeInequalityAt P i ε) (s : ∀ f, ∀ v ∈ V, mvPolynomialInProof_5 ℚ_[l] (ω f) *ᵥ v ∈ V) (m : mulIdentity_5 P i b ∈ Submodule.span (intermediateFieldInProof_12 l) (mulIdentity_5 P i '' (V : Set _))) :
+theorem centerInvariant (t : IdempotentMatchingKernel P i ε) (s : ∀ f, ∀ v ∈ V, mvPolynomialInProof_5 ℚ_[l] (ω f) *ᵥ v ∈ V) (m : mulIdentity_5 P i b ∈ Submodule.span (intermediateFieldInProof_12 l) (mulIdentity_5 P i '' (V : Set _))) :
     ε *ᵥ b ∈ V := by
   let A := Algebra.adjoin ℚ_[l] (Set.range i)
   let E := A.toIntermediateField fun x u => A.inv_mem_of_algebraic (x := ⟨x, u⟩) (Algebra.IsAlgebraic.isAlgebraic x)
@@ -157,7 +157,7 @@ theorem centerInvariant (t : RelativeInequalityAt P i ε) (s : ∀ f, ∀ v ∈ 
   rw [en, show φ 1 = 1 from LinearMap.congr_fun q 1, OneMemClass.coe_one, one_smul, ← sub_eq_zero, ← map_sub, t.ker, mulVec_sub,
     sub_eq_zero] at r
   exact r ▸ vMembership_11 (fun X c => (h.cenImpl.ge (mvPolynomialIff_2.1 c)).elim fun f q => q ▸ s f) t.c v u
-theorem lift (t : RelativeInequalityAt P i ε) {w} (u : ∀ k, w k ∈ Submodule.span ℚ_[l] (Set.range i)) (v : e.map i *ᵥ w = w) :
+theorem lift (t : IdempotentMatchingKernel P i ε) {w} (u : ∀ k, w k ∈ Submodule.span ℚ_[l] (Set.range i)) (v : e.map i *ᵥ w = w) :
     ∃ b, ε *ᵥ b = b ∧ mulIdentity_5 P i b = w := by
   obtain ⟨b, -, q⟩ : w ∈ (⊤ : adjoinFiniteDimensional D.n ℚ_[l]).map (mulIdentity_5 P i) := by
     rw [← v, pi_eq_sum_univ' w, mulVec_sum]
@@ -168,7 +168,7 @@ theorem lift (t : RelativeInequalityAt P i ε) {w} (u : ∀ k, w k ∈ Submodule
 theorem finrankEqProd (u : a ∈ inlEqMvPolynomial D.L V) : mulIdentity_5 P i a ∈ inlEqMvPolynomial D₀.L (Submodule.span (intermediateFieldInProof_12 l) (mulIdentity_5 P i '' (V : Set _))) :=
   subDepIff.2 ((Submodule.span_le (p := (Submodule.span (intermediateFieldInProof_12 l) (mulIdentity_5 P i '' (V : Set _))).comap (ad D₀.L _ (mulIdentity_5 P i a)).mulVecLin)).2
     fun _ ⟨v, w, q⟩ => Submodule.subset_span ⟨_, subDepIff.1 u v w, q ▸ h.colIdentity a v⟩)
-theorem natDegreeNeEval_2 (idealBound : NumberFieldPrimeCondition_18) (t : RelativeInequalityAt P i ε) (d : IsComplToBilinCondition D₀.L (LinearMap.range (e.map i).mulVecLin)) : valuationSubringInProof D ε := by
+theorem natDegreeNeEval_2 (idealBound : NumberFieldPrimeCondition_18) (t : IdempotentMatchingKernel P i ε) (d : IsComplToBilinCondition D₀.L (LinearMap.range (e.map i).mulVecLin)) : valuationSubringInProof D ε := by
   refine ⟨⟨t.id, mvPolynomialIff_2.1 t.c, ⟨fun z => d.1.1 (eq_bot_iff.2 fun _ ⟨x, q⟩ => q ▸ h.top (N := ⊥) (fun b => (t.ker b).2 (z.le ⟨b, rfl⟩)) x),
     submoduleInfEqRight.2 fun x _ ⟨b, q⟩ => ⟨_, (polynomialIdentity_9 t.c x b).trans (congrArg _ q)⟩⟩, fun V ⟨z, n⟩ le _ ⟨b, q⟩ => ?_⟩,
     idealBound F _ ω l ε h.int (xMemS_2 (fun X c => Submodule.subset_span ⟨X, h.cenImpl.ge (mvPolynomialIff_2.1 c), rfl⟩) t.c) t.id⟩
@@ -181,7 +181,7 @@ theorem natDegreeNeEval_2 (idealBound : NumberFieldPrimeCondition_18) (t : Relat
   obtain ⟨x, rfl⟩ := r.ge m
   exact r.le ⟨mvPolynomialInProof_5 _ (ω f) *ᵥ x, by simp only [mulVecLin_apply, mulVec_mulVec, mulIdentity_40 D.mem c (mvPolynomialMemProdGt (h.optionEquivLeftEqPolynomial f))]⟩
 open Polynomial in
-theorem supportIdentity (t : RelativeInequalityAt P i ε) {i' : F →+* intermediateFieldInProof_12 l} (d : ∃ a, ‖i a‖ ≠ ‖i' a‖) (b) : mulIdentity_5 P i' (ε *ᵥ b) = 0 := by
+theorem supportIdentity (t : IdempotentMatchingKernel P i ε) {i' : F →+* intermediateFieldInProof_12 l} (d : ∃ a, ‖i a‖ ≠ ‖i' a‖) (b) : mulIdentity_5 P i' (ε *ᵥ b) = 0 := by
   obtain ⟨a, d⟩ := d
   have q : ∀ (j : F →+* intermediateFieldInProof_12 l) (Q : ℚ_[l][X]) b, mulIdentity_5 P j (aeval (mvPolynomialInProof_5 ℚ_[l] (ω a)) Q *ᵥ b) = aeval (j a) Q • mulIdentity_5 P j b := fun j Q => by
     induction Q using Polynomial.induction_on with

@@ -57,7 +57,7 @@ theorem congruenceLiouville : DepConditionLiouvilleCondition_7 := by
     (liouvilleInProof_27 a hN hsh V) (congruence a hK hsh V) (liouville a hN hsh V)
   refine ⟨L, ?_⟩
   obtain ⟨hw, hsum, -⟩ := varArithmetic.uniformMordellCountSharpEqRoot T s m hT
-  let g : AtomRulesTheory.RelativeInequalityAt T → G.DepTightData T.dep (T.ι → ℤ) :=
+  let g : AtomRulesTheory.TaggedWeightedPoint T → G.DepTightData T.dep (T.ι → ℤ) :=
     G.DepTightData.map fun v : AtomRulesTheory.Pt T => polynomialMvPolynomial_4 a.q a.PrimrecConstCondition y e v.1
   have hok : ∀ x ∈ (AtomRulesTheory.uniformMordellCountSharpEqRoot T s).map (fun x => x.map g), x.ForAllDataInProof a.SubringLamCondition := by
     intro x hx
@@ -66,7 +66,7 @@ theorem congruenceLiouville : DepConditionLiouvilleCondition_7 := by
       ((hw x₀ hx₀).1.mono fun i hi => ⟨hadm i.y.1, ⟨hi.1, hi.2.1⟩⟩)
   have heightLeFinrank : (((AtomRulesTheory.uniformMordellCountSharpEqRoot T s).map fun x => x.map g).map subalgebraMvPolynomial_2).sum ≤ K.Q := by
     rw [List.map_map]
-    have hf : (subalgebraMvPolynomial_2 ∘ fun x : submoduleInProof_6 (AtomRulesTheory.RelativeInequalityAt T) => x.map g) = subalgebraMvPolynomial_2 := funext fun x => atomSupEq g x
+    have hf : (subalgebraMvPolynomial_2 ∘ fun x : submoduleInProof_6 (AtomRulesTheory.TaggedWeightedPoint T) => x.map g) = subalgebraMvPolynomial_2 := funext fun x => atomSupEq g x
     rw [hf, hQ]
     exact hsum.trans (Nat.mul_le_mul_right _ (by norm_num))
   obtain ⟨P, hPW, realInProof_31, hPowBound_76, E', hEImpl, hred⟩ :=

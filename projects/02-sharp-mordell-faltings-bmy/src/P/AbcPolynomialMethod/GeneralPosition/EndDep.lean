@@ -2,7 +2,7 @@ import P.AbcPolynomialMethod.GeneralPosition.ArithmeticAllDegreesFormCondition
 
 open scoped NNReal
 noncomputable section
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFrobeniusTheory
+namespace Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepFrobeniusTheory
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits ArithmeticProofFramework.PrimePowerModules Arithmetic.AllDegreesForm
 open ArithmeticProofFramework.ResidueGeometry (ResidueGaussianGeometry)
 
@@ -79,4 +79,4 @@ theorem depKey : DepPrimeCondition := by
   · simp only [relDep_2, G.relDep, hM, hO]
   · rw [← depInProof_107 dep s (ι → WittVectorSubfieldCarrier p), ← depInProof_107 dep s (ι → ZMod (p ^ n)), submoduleInProof_6.evalIdentity_17, submoduleInProof_6.evalIdentity_17, key]
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFrobeniusTheory
+end Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepFrobeniusTheory

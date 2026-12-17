@@ -31,21 +31,21 @@ def CanonicalHeightsImpl : Prop := SubmonoidEndCondition fun D C ζ => ∀ m n, 
       SubmoduleLiftCondition T (G.K T ξ) (T 0 * aeval T J) ∧ SiegelModularVarieties.IntegralClosureBounds.Over (mvPolynomialInProof_8 T) (MvPolynomial.X 0) O ∧
       (I.t → ∀ σ : L ≃ₐ[submoduleMatrix_5 T] L, O.valuation (σ (ξ I.z)) < 1 → ∃ g, ValuationSubmonoidCondition Λ G.U (SiegelModularVarieties.GaloisOrbitLemmas.natDegreeNeEval_2 O σ) g) ∧
       ∀ v', ∃ B : Finset (G.K T ξ →ₐ[submoduleMatrix_5 T] L), B.card * K ≤ c * Module.finrank (submoduleMatrix_5 T) (G.K T ξ) ∧ IsSaturatedImpl O B ∧
-        ∀ σ : L ≃ₐ[submoduleMatrix_5 T] L, O.valuation (σ (ξ I.z)) < 1 → SubmoduleSystem Λ (fractionRingAlgebraMap l w) v' ξ G.U (SiegelModularVarieties.GaloisOrbitLemmas.natDegreeNeEval_2 O σ) I.t → finrankBound (G.K T ξ) σ ∈ B
+        ∀ σ : L ≃ₐ[submoduleMatrix_5 T] L, O.valuation (σ (ξ I.z)) < 1 → ConjugateOrCentralizeCase Λ (fractionRingAlgebraMap l w) v' ξ G.U (SiegelModularVarieties.GaloisOrbitLemmas.natDegreeNeEval_2 O σ) I.t → finrankBound (G.K T ξ) σ ∈ B
 def PrimeValuationCondition {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {m : ℕ} (I : CardZModCondition C m) (ζ : ℂ) (m₀ c₁ P : ℕ) (x : Bool → MatrixMvPolynomialCondition D.n ℝ) {k : snocLast} (y : Fin m → k) (𝒬 : valuationSubringInProof) : Prop :=
   (∀ O, 𝒬 O → (∀ i, (y i : ℂ) ∈ O) ∧ O.valuation (y I.z : ℂ) < 1) ∧
   ∀ l Y (Λ : Ls C ζ m₀ l Y), l.Prime → P < l → 2 ≤ Y → ∃ N₁ : ℕ, 0 < N₁ ∧ N₁ ≤ 2 ^ (P + Y) ^ c₁ ∧ ∀ v, TwoNegPosLieSubalgebraData C (x false) v → ∃ v',
     ∀ O O' : ValuationSubring ℂ, 𝒬 O → (∃ p : ℕ, p.Prime ∧ O.valuation (p : ℂ) < 1) → O.valuation (N₁ : ℂ) = 1 →
       O'.comap (algebraMap k ℂ) = O.comap (algebraMap k ℂ) → subalgebraInProof_6 I Λ (fractionRingAlgebraMap l v) v' P x (fun i => y i) O' I.t
 def SubringNumberFieldCondition : Prop := SubmonoidEndCondition fun D C ζ => ∀ m₀ m c₁, SubalgebraSubIffCondition C → CanonicalHeightsCondition_2 C ζ m₀ → ExpSymCharZeroCondition C → ∃ c : ℕ, ∀ (I : CardZModCondition C m) x (k : snocLast) [NumberField k]
-  (y : Fin m → k) (P : ℕ) 𝒬, RelativeInequalityAt I ζ x (fun i => y i) → Is I P y → y I.z ≠ 0 → 2 ≤ P → PrimeValuationCondition I ζ m₀ c₁ P x y 𝒬 →
+  (y : Fin m → k) (P : ℕ) 𝒬, PairThetaRatioTuple I ζ x (fun i => y i) → Is I P y → y I.z ≠ 0 → 2 ≤ P → PrimeValuationCondition I ζ m₀ c₁ P x y 𝒬 →
   MatrixDerivationCondition D (x false) (P ^ c) ∨ submoduleInProof_3 k 𝒬 (ht y / P + P ^ c)
 open Classical in
 def FrameConditionCondition : Prop := SubmonoidEndCondition fun D C ζ => ∀ (m₀ n N e M : ℕ) (K : Type) [Field K] [CharZero K] [IsAlgClosed K] (j : K →+* ℂ)
   (Ψ : Finset K) (t : Fin n → K) (b : Option (Fin (C.r 3)) → K) c₀, ∀ p ∈ D.X, 0 < N → 0 < e → 0 < M → C.θ 3 p c₀ ≠ 0 →
   IsTranscendenceBasis ℚ t → (∀ o, b o ∈ insert 0 Ψ ∧ j (b o) = M * o.elim ζ (totalDegreeEqAeval (C.θ 3) c₀ p)) → ∃ c : ℕ,
   ∀ a m (I : CardZModCondition C m) (s : K → Fin m) (s' : Fin n → Fin m) x (k : snocLast) [NumberField k] (y : Fin m → k) (P : ℕ) (𝒬 : valuationSubringInProof),
-    DepCondition Ψ N e a t → I.c₀ = c₀ → ¬ I.t → RelativeInequalityAt I ζ x (fun i => y i) → c ≤ P → y I.z ≠ 0 →
+    DepCondition Ψ N e a t → I.c₀ = c₀ → ¬ I.t → PairThetaRatioTuple I ζ x (fun i => y i) → c ≤ P → y I.z ≠ 0 →
     (∀ f : MvPolynomial ↥(insert 0 Ψ) ℤ, aeval Subtype.val f = 0 → aeval (fun ψ => y (s ψ.1)) f = 0) →
     (∀ o, y (s (b o)) = M * y (o.elim I.ζ (I.u false))) → (∀ i, y (s (t i)) = y I.z ^ a (t i) * y (s' i)) →
     (∀ O, 𝒬 O → let w := O.comap (algebraMap k ℂ); (∀ i, y i ∈ w) ∧
@@ -55,7 +55,7 @@ def FrameConditionCondition : Prop := SubmonoidEndCondition fun D C ζ => ∀ (m
 def arithmeticActionSubring (t : Bool) : Prop := SubmonoidEndCondition fun D C ζ => ∀ m₀, ∃ m c : ℕ, ∀ y y' (k : snocLast) [NumberField k] ξ (P : ℕ), SubalgebraNumberFieldCondition_2 C y k ξ → C.subalgebraInProof k y' → 2 ≤ P →
   ∃ ℱ : Finset valuationSubringInProof, ℱ.card ≤ P ^ c ∧ submoduleInProof_3 k (fun O => (notInPrime C y O ↔ ¬ t) ∧
       (t → NotInPrimeSubalgebraCondition (rtImpl (C.θ 3 y)) (rtImpl (C.θ 3 y')) O ∧ y' ∉ fixedFieldMemIcc (D.subMembership 3) {y}) ∧ ∀ 𝒬 ∈ ℱ, ¬ 𝒬 O) (ht ξ / P + P ^ c) ∧
-    ∀ 𝒬 ∈ ℱ, ∃ (I : CardZModCondition C m) (x : _) (k' : snocLast) (_ : NumberField k') (η : Fin m → k'), k ≤ k' ∧ x false = y ∧ RelativeInequalityAt I ζ x (fun i => η i) ∧
+    ∀ 𝒬 ∈ ℱ, ∃ (I : CardZModCondition C m) (x : _) (k' : snocLast) (_ : NumberField k') (η : Fin m → k'), k ≤ k' ∧ x false = y ∧ PairThetaRatioTuple I ζ x (fun i => η i) ∧
       η I.z ≠ 0 ∧ Module.finrank ℚ k' ≤ P ^ c * Module.finrank ℚ k ∧ ht η ≤ P ^ c * (ht ξ + 1) ∧
       ∀ P', P ^ c ≤ P' → Is I P' η ∧ PrimeValuationCondition I ζ m₀ c P' x η 𝒬
 def UniqCondition : Prop := SubgroupSubalgebraStabCondition → IdealMvPolynomialCondition_8

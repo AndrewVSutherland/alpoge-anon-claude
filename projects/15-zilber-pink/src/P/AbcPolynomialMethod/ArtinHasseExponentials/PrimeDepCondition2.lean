@@ -2,7 +2,7 @@ import P.AbcPolynomialMethod.ArtinHasseExponentials.PrimeDepCondition
 import P.AbcPolynomialMethod.ArtinHasseExponentials.ArithmeticCondition
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepWittVectorTheory_2
+namespace Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepWittVectorTheory_2
 open ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials Arithmetic.AllDegreesForm
 
 def PrimeDepCondition_27 : Prop := ∀ (p : ℕ) [Fact p.Prime] {ι : Type} [Fintype ι] [DecidableEq ι] (dep : ι → ℕ)
@@ -10,4 +10,4 @@ def PrimeDepCondition_27 : Prop := ∀ (p : ℕ) [Fact p.Prime] {ι : Type} [Fin
     DepSurjSurjectiveDepData p dep (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) π (depInProof_23 p dep c (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p)) ∧
       ∀ y : ι → WittVectorSubfieldCarrier p, MvPolynomialConstantCoeffCondition π (depInProof_26 dep c (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) y) y
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepWittVectorTheory_2
+end Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepWittVectorTheory_2

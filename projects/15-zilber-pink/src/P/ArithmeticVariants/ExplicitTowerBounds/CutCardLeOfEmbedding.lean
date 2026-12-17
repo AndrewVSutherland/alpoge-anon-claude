@@ -7,7 +7,7 @@ open Arithmetic.V Arithmetic.V.GrowthSteps Arithmetic.AllDegreesForm Arithmetic.
 open MvPolynomial NumberField AbcStatement Height Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveForm.EvaluationFoldrAppendTheory
 open Arithmetic.V.EffectiveLogDerivatives.TopologicalSpaceENNRealCondition (subst)
 open Fintype (card)
-open Arithmetic.RelativeForm (RelativeInequalityAt DerivationPderivCondition heightImpl)
+open Arithmetic.RelativeForm (EtalePointTangentFrames DerivationPderivCondition heightImpl)
 variable {F : Type} [Field F]
 
 private def kindInProof {s g : ℕ} (E : Fin s → Fin (g + 1)) : Fin s →₀ ℕ :=
@@ -130,7 +130,7 @@ private theorem sumIdentity_624 {ι κ : Type} [Fintype ι] (w : ι → F) (u v 
 private theorem existsRelativeInequalityAt_10 {σ : Type} [Fintype σ] [DecidableEq σ] {r : ℕ} {𝓛 renameInProof_8 : IsAlgClosedCharZeroCondition_2 σ r}
     {c₀ : 𝓛.γ → F} {c' : renameInProof_8.γ → F}
     {x : σ ⊕ Fin r → F} {V : Matrix σ (σ ⊕ Fin r) F} {A : Matrix (Fin 𝓛.s) (σ ⊕ Fin r) F}
-    (isIntegralInProof_181 : RelativeInequalityAt 𝓛 c₀ x V A) (j₀ : Fin 𝓛.s) (index : Fin renameInProof_8.s → Fin 𝓛.s) (injectiveIndex_3 : Function.Injective index)
+    (isIntegralInProof_181 : EtalePointTangentFrames 𝓛 c₀ x V A) (j₀ : Fin 𝓛.s) (index : Fin renameInProof_8.s → Fin 𝓛.s) (injectiveIndex_3 : Function.Injective index)
     (hNeInProof : ∀ k, index k ≠ j₀) (he : ∀ k, renameInProof_8.e k = 𝓛.e (index k)) (hcover : ∀ k, k ≠ j₀ → ∃ k', index k' = k)
     (hzeroImpl : ∀ i, derivationInProof_2 c' x (renameInProof_8.ρ i) = derivationInProof_2 c₀ x (𝓛.ρ i))
     (hGt_18 : (fun i => subst c' (renameInProof_8.ρ i)) = fun i => subst c₀ (𝓛.ρ i))
@@ -138,7 +138,7 @@ private theorem existsRelativeInequalityAt_10 {σ : Type} [Fintype σ] [Decidabl
     (hetale : AevalPderivCondition (Finset.univ.map renameInProof_8.e) (fun i => subst c' (renameInProof_8.R i)) (x ∘ Sum.inl))
     (mulLeAdd : ∀ i, i ≠ 𝓛.e j₀ → ∀ l, derivationInProof_2 c' (x ∘ Sum.inl) (pderiv (Sum.inr l) (renameInProof_8.R i)) =
       derivationInProof_2 c₀ (x ∘ Sum.inl) (pderiv (Sum.inr l) (𝓛.R i))) :
-    ∃ A', RelativeInequalityAt renameInProof_8 c' x V A' := by
+    ∃ A', EtalePointTangentFrames renameInProof_8 c' x V A' := by
   classical
   set L : (σ ⊕ Fin r → F) → F := fun v =>
     ∑ l, derivationInProof_2 c' (x ∘ Sum.inl) (pderiv (Sum.inr l) (renameInProof_8.R (𝓛.e j₀))) * v (Sum.inl l)

@@ -135,7 +135,7 @@ theorem aevalAevalIdentity_28 (x y w : B) (G h : A[X][Y]) (hG : ∀ p, aevalAeva
       span_range_relation_eq_ker := by
         rw [Algebra.Generators.ker_eq_ker_aeval_val]
         exact idealEqRingHom x y w G h hG hw }
-  obtain ⟨δ, hδ⟩ := (NodalFamilyLemmas.szpiroCount.integralInProof_5 A B).1 2 P
+  obtain ⟨δ, hδ⟩ := (NodalFamilyLemmas.nodalFamilyFacts.integralInProof_5 A B).1 2 P
   have e : ∀ p, δ (MvPolynomial.aeval ![x, y, w] p) =
     MvPolynomial.aeval ![x, y, w] (jacobianWith ![up G, .X 2 * up h - 1] p) := hδ
   have e0 := e (.X 0)

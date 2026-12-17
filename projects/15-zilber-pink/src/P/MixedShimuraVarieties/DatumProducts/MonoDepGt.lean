@@ -174,7 +174,7 @@ theorem monoDepGt_5 (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonical
     ((continuous_fst.matrix_submatrix _ _).prodMk (by fun_prop))) (commuteRefl _ _ B₂ M c₂ fderivGtValuationBound hg₂ _ _ ((mapDomainEqDegree _ _).2 t)) fun Z h => ?_
   obtain ⟨w, i, rfl, -⟩ := sp Z (((ad _ ((mapDomainEqDegree _ _).2 t)).2 Z).1 h.1)
   have j := toSubringMembership i
-  obtain ⟨c1, c2⟩ := (SubmoduleSystem.iffForallAndAndAndAndComm valuationLtOne_3).1 h.2.2
+  obtain ⟨c1, c2⟩ := (ShimuraDatumOperations.iffForallAndAndAndAndComm valuationLtOne_3).1 h.2.2
   have q := fun i j => le (h.2.1 i j)
   rw [subringInProof_20 w j] at q
   obtain ⟨v, hvImpl⟩ := (submoduleInProof_8.off _ j.1.1).2 none

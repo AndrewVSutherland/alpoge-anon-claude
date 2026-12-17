@@ -2,7 +2,7 @@ import P.AbcPolynomialMethod.GeneralPosition.ArithmeticAllDegreesFormCondition
 
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFrobeniusTheory
+namespace Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepFrobeniusTheory
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules ArithmeticProofFramework.PrimePowerModules.WittCellGeometry ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials Arithmetic.AllDegreesForm
 open ArithmeticProofFramework.ResidueGeometry (PrimeFieldClosure)
 
@@ -19,4 +19,4 @@ theorem depRep : DepPrimeCondition_7 := by
     ((hd.ker P.N hN).trans (congrArg (MvPolynomial.restrictSupport _) (Set.ext fun a => (not_lt (b := P.N)).symm)))
   exact ⟨⟨π, e, ϱ, μ, hd, (funext hμ).symm ▸ hν, b, hb⟩, χ, hENNRealEqBy, htrImpl⟩
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFrobeniusTheory
+end Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepFrobeniusTheory

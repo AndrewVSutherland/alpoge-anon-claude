@@ -41,7 +41,7 @@ theorem singleIdentity_90 {l : ℕ} {H : SubgroupZModCondition.SingleSubmoduleSp
   exact this.symm
 end
 variable {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {p : ℕ} [Fact p.Prime] {e : padicAlgCl D C p}
-theorem RelativeInequalityAt.lieSub {P : Pt e} {c x h} (a : RelativeInequalityAt P c x h) (u : Lie.IsUnitCondition e.H.L h) (z z') :
+theorem PresentedInChartBy.lieSub {P : Pt e} {c x h} (a : PresentedInChartBy P c x h) (u : Lie.IsUnitCondition e.H.L h) (z z') :
     P.E *ᵥ ad D.L ℂ z *ᵥ z' = ad e.H.L ℂ (P.E *ᵥ z) *ᵥ P.E *ᵥ z' := by
   obtain ⟨-, -, Q, ⟨d, -, α, k, -, -, e3Impl⟩, -, E₀, on, e4⟩ := a
   have f := (c.fr _ _ _ on).2.1.2.1

@@ -2,7 +2,7 @@ import P.InvariantKernelsAndNorms.TraceFormEmbeddings.Subgroup
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.FixedLocusForms.SubmoduleSystem
+namespace PureShimura.FixedLocusForms.TraceFormEmbeddings
 open Matrix Finset NormedSpace Filter Topology
 open W (aevalIff_2 matrixInProof_6 TrdegOverCondition_2 IsStarProjectionCondition subgroupInProof_4 Pair DenMatrixCondition SecNilIsNilpotentSecData PrimeMatrixCondition matrixInProof_7)
 open InvariantKernel (instValuationSubringMax isAlgebraicIff submonoidInProof_4 CardSubMembershipCondition AevalIffSubgroupCondition)
@@ -151,4 +151,4 @@ theorem mvPolynomialEqT : MatrixAevalIffCondition_3 := by
     matrixEqIdealIdentity, hA]
   simpa only [transpose_mul, mul_assoc, matrixIdentity_81, Rat.cast_pow, Rat.cast_add, Rat.cast_natCast, Rat.cast_ofNat] using this
 
-end PureShimura.FixedLocusForms.SubmoduleSystem
+end PureShimura.FixedLocusForms.TraceFormEmbeddings

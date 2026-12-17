@@ -10,7 +10,7 @@ open UniformBoundedness.RelativeReductionModP.IntermediateFieldSubgroupEquiv (su
 open UniformBoundedness.RelativeReductionModP.inlInr_2 (algebraMapEqSubmodule surjectiveSubmodule grpOverIdentity_7 filterPrime prodMembership submoduleEqW)
 open DynamicalSetting (AlgebraicClosureCarrier)
 theorem ofRealIdentity_3 {k K σ : Type} [Field k] [Field K] [Algebra k K] [Fintype σ] [DecidableEq σ] {D : σ → Derivation k K K} {O : ValuationSubring K} {m m' : ℕ} {g : K}
-    {γ γ' : O.ValueGroup} (a : RelativeInequalityAt D O m g γ) (e : m = m') (l : γ ≤ γ') : RelativeInequalityAt D O m' g γ' := e ▸ a.mono l
+    {γ γ' : O.ValueGroup} (a : BoundedByJacobianPower D O m g γ) (e : m = m') (l : γ ≤ γ') : BoundedByJacobianPower D O m' g γ' := e ▸ a.mono l
 theorem ackBound {c c' q m : ℕ} (a : c ≤ c' + 1) (b : (q + 1) * (m + 2) ≤ c') : c * (m + 1) + q * (m + 2) < c' * (m + 2) := by
   nlinarith [Nat.mul_le_mul_right (m + 1) a]
 section
@@ -79,7 +79,7 @@ theorem ackMembership (uniformBounds_22 : SubmoduleToLinearMapCondition) (lim : 
     have aG := mulLeSubmodule_2 (powLeSubmodule elimInProof_8 (m + 1)) (powLeSubmodule botGt (Fintype.card τ * (m + 2)))
     have aH := mulLeSubmodule_2 (mulLeSubmodule_2 (powLeSubmodule elimInProof_8 (1 + (N + i) * m)) hSubmoduleBound) (powLeSubmodule botGt (Fintype.card τ * (m + 2) * (N + i)))
     have nm := ackBound (c := c) (q := Fintype.card τ) (m := m) (c' := max (c - 1) ((Fintype.card τ + 1) * (m + 2))) (Nat.le_add_of_sub_le (le_max_left _ _)) (le_max_right _ _)
-    show RelativeInequalityAt D₂ O (m + 2) g (ht (algebraMap Ω L ∘ b) O ^ max (c - 1) ((Fintype.card τ + 1) * (m + 2)))
+    show BoundedByJacobianPower D₂ O (m + 2) g (ht (algebraMap Ω L ∘ b) O ^ max (c - 1) ((Fintype.card τ + 1) * (m + 2)))
     generalize max (c - 1) ((Fintype.card τ + 1) * (m + 2)) = e at nm ⊢
     generalize ht (algebraMap Ω L ∘ b) O = h at aG aH h1 hβ ⊢
     have hvImpl : O.valuation (β ^ e) = h ^ e := by rw [map_pow, hβ]

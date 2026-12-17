@@ -1,7 +1,7 @@
 import P.AbcPolynomialMethod.ArtinHasseExponentials.PrimeNeZeroCondition
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl
+namespace Arithmetic.AllDegreesForm.MixedDepthWittComparison
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules Arithmetic.AllDegreesForm
 
 namespace PrimeNeZeroCondition_80
@@ -37,4 +37,4 @@ theorem depTransport (h₁ : PrimeNeZeroCondition_67) (h₂ : SubmoduleLatticeHo
   rw [← (h₁ p dep ((isomRelIdentity x).get i).y w).2] at hi
   exact ⟨hi.1 c, hi.2 c⟩
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl
+end Arithmetic.AllDegreesForm.MixedDepthWittComparison

@@ -158,7 +158,7 @@ theorem oddCondition (withReducibleInProof_5 : SequenceOfBlowupsCondition.Submod
   have hIsLeft : ∀ i a b, AtTopCondition l t.isLeft a b → 𝓗 i b → 𝓗 i a := fun i a b h ⟨h1, γ', h2, h3⟩ => ⟨h1, γ', mulLeftMulOne h h2, h3⟩
   choose 𝓑 memUnivPi using fun i => SiegelModularVarieties.GaloisOrbitLemmas.subIdentity_9 fun ι : G.K l T ξ →ₐ[submoduleMatrix_5 T] 𝕃 => ∃ s' : 𝕃 ≃ₐ[submoduleMatrix_5 T] 𝕃,
     (∀ a : G.K l T ξ, s' a ∈ SubgroupConditionCondition.comap G.j ↔ ι a ∈ SubgroupConditionCondition.comap G.j) ∧ (SubgroupConditionCondition.comap G.j).valuation (s' (ξ I.z)) < 1 ∧
-      SubmoduleSystem l (𝓗 i) (ξ I.ζ) (ξ I.z) (G.U l) (G.U' l) (SiegelModularVarieties.GaloisOrbitLemmas.natDegreeNeEval_2 (SubgroupConditionCondition.comap G.j) s') t
+      ThetaSymplecticWitness l (𝓗 i) (ξ I.ζ) (ξ I.z) (G.U l) (G.U' l) (SiegelModularVarieties.GaloisOrbitLemmas.natDegreeNeEval_2 (SubgroupConditionCondition.comap G.j) s') t
   have sat : ∀ i, IsSaturatedImpl (SubgroupConditionCondition.comap G.j) (𝓑 i) := fun i ι h ι' h2 => by
     obtain ⟨s', a1, a2⟩ := (memUnivPi i ι).1 h
     exact (memUnivPi i ι').2 ⟨s', fun a => (a1 a).trans (h2 a), a2⟩

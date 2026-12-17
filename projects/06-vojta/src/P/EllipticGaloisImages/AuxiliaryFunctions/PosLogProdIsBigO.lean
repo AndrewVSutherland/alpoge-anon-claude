@@ -68,8 +68,8 @@ theorem toNatLeCard_2 {k : ℕ} (hk : 1 ≤ k) {x : ℕ × ℕ × ℕ} (hx : x �
   refine (mul_le_mul_of_nonneg_left (sum_le_sum fun z _ => (r z).2) (by norm_num)).trans ?_
   simp only [fixedFieldMemIcc, mulIdentity_756, ← mul_sum, matrixEqRange_3 (U := ψ), d, Int.cast_natCast]
   have c1 := zModLeCard_7 (polynomialIdentity p X) ((le_div_iff₀ (by positivity)).2 (detLeFinrank _ (.inr (detDistinct hψ).1)))
-  have c2 := zModLeCard_7 (W := SubmoduleSystem ψ) (polynomialIdentity p X) (K := p ^ (4 - i) * (2 / p + if p ∣ k then 1 else 0)) (by
-    rw [← show finrank (ZMod p) (SubmoduleSystem ψ) = 4 - i by rw [finrankIdentity_25 ψ, hψ.1]]
+  have c2 := zModLeCard_7 (W := DetPairingOrthogonal ψ) (polynomialIdentity p X) (K := p ^ (4 - i) * (2 / p + if p ∣ k then 1 else 0)) (by
+    rw [← show finrank (ZMod p) (DetPairingOrthogonal ψ) = 4 - i by rw [finrankIdentity_25 ψ, hψ.1]]
     split_ifs with e
     · exact (detLeFinrank_2 _ _).trans (le_mul_of_one_le_right (by positivity) (le_add_of_nonneg_left (by positivity)))
     · exact ((le_div_iff₀ (by positivity)).2 (detLeFinrank _ (.inl (by

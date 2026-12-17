@@ -3,7 +3,7 @@ import P.IntegralShimuraModels.AutomorphicGradedModel.SMemEval
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 noncomputable section
-namespace PureShimura.AdelicGaloisAction.SubmoduleSystem
+namespace PureShimura.AdelicGaloisAction.ShimuraDatumOperations
 open Matrix Module PureShimura.L PureShimura.Dt
 
 theorem existsDetNatAbs (m0 : modelInProof_2) (traceDivisibility_2 : RankMulVecLinCondition) (sp : MvPolynomialSubgroupCondition) (hx : SubalgebraSubmoduleSubmodule) (grImpl : PairSubalgebraCondition) (comm : SubsemiringDepMatrixCondition_4) : YPairCondition := by
@@ -42,4 +42,4 @@ theorem existsDetNatAbs (m0 : modelInProof_2) (traceDivisibility_2 : RankMulVecL
   rw [← one_mul (v M)]
   exact expSym_5 (expSym_4 (Dvd.intro_left _ rfl) g2) s
 
-end PureShimura.AdelicGaloisAction.SubmoduleSystem
+end PureShimura.AdelicGaloisAction.ShimuraDatumOperations

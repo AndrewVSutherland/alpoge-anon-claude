@@ -33,7 +33,7 @@ def ConeCondition_2 : Prop := CharZeroValuationSubringCondition_33 fun _ _ _ _ _
 def ValuationFrameCondition {n : ℕ} {K R : Type} [Field K] [Field R] [Algebra K R] (O : ValuationSubring K) (V : ValuationSubring R)
     (D : Fin n → Derivation K R R) : Prop := ∃ ρ : R, ρ ≠ 0 ∧
   (∀ u : Fin n → R, (∀ i, u i ∈ V) → V.valuation (UniformBoundedness.ReductionModP.J.evalInProof D u) ≤ V.valuation ρ) ∧ ∀ m g, UniformBounds.TwoFamGenSymData D m (fun _ => 1) g →
-    V.valuation g ≤ V.valuation ρ ^ m → ∀ V' : ValuationSubring R, (∀ c ∈ O, algebraMap K R c ∈ V') → UniformBounds.RelativeInequalityAt D V' m g 1
+    V.valuation g ≤ V.valuation ρ ^ m → ∀ V' : ValuationSubring R, (∀ c ∈ O, algebraMap K R c ∈ V') → UniformBounds.BoundedByJacobianPower D V' m g 1
 
 def DerivationUniformBoundsCondition : Prop := CharZeroValuationSubringCondition_33 fun _ n K R _ _ _ O π J x => ∀ V (y : Fin n → R) (D : Fin n → Derivation K R R),
   ContinuousOnPtsCondition π J x V → UniformBounds.subringInProof_4 y D → ValuationFrameCondition O V D

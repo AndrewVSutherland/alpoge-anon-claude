@@ -9,7 +9,7 @@ section
 namespace ExplicitBounds.CountingFieldsBounds.ArithmeticCondition_3
 open CountingFields
 
-theorem szpiroCount {C : ℕ → ℕ} (core : AtMostFinrankCondition C) :
+theorem fieldCountAndTorsionBounds {C : ℕ → ℕ} (core : AtMostFinrankCondition C) :
     UnramifiedOutsideWith (lamIdentity_6 C) ∧ DiscriminantMultiplicityWith (lamIdentity_6 C) ∧
       NearlyLinearWith (lamIdentity_6 C) ∧ MalleUpperWith (lamIdentity_6 C) ∧
       ClassGroupTorsionWith (torsionBoundImpl (lamIdentity_6 C)) :=

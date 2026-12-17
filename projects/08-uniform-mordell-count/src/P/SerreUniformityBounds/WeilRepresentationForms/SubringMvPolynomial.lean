@@ -205,7 +205,7 @@ section Integral
 variable {L : Subfield ℂ} {v : AbsoluteValue L ℝ} (hvImpl : IsNonarchimedean v)
 
 theorem zModMemAbcAndLogarithmicRadical (hζ : (ZMod.stdAddChar (1 : ZMod p) : ℂ) ∈ L) :
-    (ZMod.stdAddChar (1 : ZMod p) : ℂ) ∈ ArithmeticConditionCondition_17.abc_and_logarithmicRadicalBound hvImpl := by
+    (ZMod.stdAddChar (1 : ZMod p) : ℂ) ∈ ArithmeticConditionCondition_17.unitBallSubringInComplex hvImpl := by
   refine ⟨⟨_, hζ⟩, rfl, le_of_eq ?_⟩
   have hpowImpl : ((ZMod.stdAddChar (1 : ZMod p) : ℂ)) ^ p = 1 := by
     rw [← AddChar.map_nsmul_eq_pow, nsmul_eq_mul, mul_one, ZMod.natCast_self, AddChar.map_zero_eq_one]
@@ -215,8 +215,8 @@ theorem zModMemAbcAndLogarithmicRadical (hζ : (ZMod.stdAddChar (1 : ZMod p) : �
 
 theorem abcAndLogarithmicRadicalBound_6 (hW : SubringZModCondition ρ) (hζ : (ZMod.stdAddChar (1 : ZMod p) : ℂ) ∈ L)
     (hpvImpl : ∀ a : L, (a : ℂ) = p → v a = 1) (g : SL(2, ZMod p)) (x y : ZMod p) :
-    ρ g x y ∈ ArithmeticConditionCondition_17.abc_and_logarithmicRadicalBound hvImpl := by
-  have hc : subringInProof_6 p ≤ ArithmeticConditionCondition_17.abc_and_logarithmicRadicalBound hvImpl :=
+    ρ g x y ∈ ArithmeticConditionCondition_17.unitBallSubringInComplex hvImpl := by
+  have hc : subringInProof_6 p ≤ ArithmeticConditionCondition_17.unitBallSubringInComplex hvImpl :=
     Subring.closure_le.2 (Set.singleton_subset_iff.2 (zModMemAbcAndLogarithmicRadical hvImpl hζ))
   obtain ⟨a, ha, hav⟩ := hc (hW.2.1 g x y)
   have hp0 : (p : ℂ) ≠ 0 := by exact_mod_cast (Fact.out : p.Prime).ne_zero
@@ -369,7 +369,7 @@ theorem corollariesLeTrans : ArithmeticConditionCondition_80 := by
         _ = p ^ 7 := by ring) hRootsIdentity, hQExpansion_4⟩
   choose f hf1 hf2 hf3Impl hf4Impl using discriminantInProof_7 p n s (2 * m) κ ρ hPBound_4 hT hS hW
   set hLinearMapEqInfLeLeft : (Fin 3 → ZMod p) → ℂ := fun x => (l x : ℂ) with hContDiffAtIdentity
-  have hlAImpl : ∀ x, hLinearMapEqInfLeLeft x ∈ ArithmeticConditionCondition_17.abc_and_logarithmicRadicalBound hvImpl := fun x => ⟨l x, rfl, hl1Impl x⟩
+  have hlAImpl : ∀ x, hLinearMapEqInfLeLeft x ∈ ArithmeticConditionCondition_17.unitBallSubringInComplex hvImpl := fun x => ⟨l x, rfl, hl1Impl x⟩
   let V : SL(2, ZMod p) → ModularForm (Gamma p) ((2 * m : ℕ) : ℤ) :=
     fun h => ∑ z, conjIdentity_22 ρ hLinearMapEqInfLeLeft R h z • f z
   have hConjIdentityIdentity : ∀ h τ', V h τ' = conjIdentity ρ hLinearMapEqInfLeLeft R h (dualInProof κ s τ') := by
@@ -400,7 +400,7 @@ theorem corollariesLeTrans : ArithmeticConditionCondition_80 := by
         qExpansion p (f z)) ^ 6 := by
     intro γ
     rw [hG, ModularForm.qExpansion_pow hh gammaMembership, qExpansionIdentity_5]
-  have hfA : ∀ z i, (qExpansion p (f z)).coeff i ∈ ArithmeticConditionCondition_17.abc_and_logarithmicRadicalBound hvImpl := by
+  have hfA : ∀ z i, (qExpansion p (f z)).coeff i ∈ ArithmeticConditionCondition_17.unitBallSubringInComplex hvImpl := by
     intro z i
     obtain ⟨a, ha⟩ := hf2 z i
     rw [ha]

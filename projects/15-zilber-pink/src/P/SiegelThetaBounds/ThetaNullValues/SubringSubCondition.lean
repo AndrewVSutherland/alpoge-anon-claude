@@ -21,11 +21,11 @@ def SubringContainsSpecialLinear_5 : Prop := ∀ g M m n, subringInProof g M →
       (t.isLeft → ∀ σ : L ≃ₐ[submoduleMatrix_5 T] L, O.valuation (σ (ξ I.z)) < 1 → SubmonoidSubmoduleCondition (ξ I.ζ) G.U G.U' (natDegreeNeEval_2 O σ)) ∧
       ∀ v', ∃ B : Finset (G.K T ξ →ₐ[submoduleMatrix_5 T] L), B.card * K ≤ c * Module.finrank (submoduleMatrix_5 T) (G.K T ξ) ∧ IsSaturatedImpl O B ∧
         ∀ σ : L ≃ₐ[submoduleMatrix_5 T] L, O.valuation (σ (ξ I.z)) < 1 →
-          SubmoduleSystem l v v' (ξ I.ζ) (ξ I.z) G.U G.U' (natDegreeNeEval_2 O σ) t → finrankBound (G.K T ξ) σ ∈ B
+          ThetaSymplecticWitness l v v' (ξ I.ζ) (ξ I.z) G.U G.U' (natDegreeNeEval_2 O σ) t → finrankBound (G.K T ξ) σ ∈ B
 def SubringContainsSpecialLinear_9 : Prop := ∀ g M m, subringInProof g M → ∀ R₀ : ℕ, SiegelOptimalBounds.ContainsSpecialLinearImpl R₀ → SiegelOptimalBounds.ValuationConditionSubringCondition_3 g M R₀ → m ≤ R₀ → ∃ c : ℕ, c ≤ SiegelOptimalBounds.E 30 R₀ ∧
   ∀ (I : CardZModCondition g M m) (c₀ : toLexInProof g M) (t : PrimrecPrimrecRelCondition g M) (τ τ' : Pt g)
   (k : snocLast) [NumberField k] (y : Fin m → k) (𝔥 : Lie g) (N P : ℕ) (v : DerivationConstLinOrdCases g ℤ) (v' : ℕ → DerivationConstLinOrdCases g ℤ) (𝒬 : Finset ℕ),
-  RelativeInequalityAt I c₀ τ τ' (fun i => y i) → Is I P y t → y I.z ≠ 0 → LieValuationPrimesCondition_3 𝔥 τ → AddSubmonoidFormIsHomogeneousData 𝔥 N v → 2 ≤ P →
+  PairThetaRatioTuple I c₀ τ τ' (fun i => y i) → Is I P y t → y I.z ≠ 0 → LieValuationPrimesCondition_3 𝔥 τ → AddSubmonoidFormIsHomogeneousData 𝔥 N v → 2 ≤ P →
   Module.finrank ℚ k ≤ P → N ≤ 2 ^ P →
   (∀ p ∈ 𝒬, p.Prime ∧ p ≠ 2 ∧ ∃ w : ValuationSubring k, w.valuation (p : k) < 1 ∧ (∀ i, y i ∈ w) ∧
     w.valuation (y I.z) < 1 ∧ ∀ O : ValuationSubring ℂ, O.comap (algebraMap k ℂ) = w → ∀ l : ℕ, l.Prime → P < l →

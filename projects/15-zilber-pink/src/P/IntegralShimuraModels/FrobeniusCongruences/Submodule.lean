@@ -102,7 +102,7 @@ theorem idealIdentityIdentity_6 (a2 : SiegelModularVarieties.F.SubfieldCountable
   obtain ⟨k, mvPolynomialInProof : C.θ M D.y₀ k ≠ 0⟩ := Function.ne_iff.1 ((C.base M M0 M3Impl).1.model.ne _ y0Impl)
   have p := (surjectiveSymmApplyApplyEq o (Units.mk0 _ (mul_ne_zero (valueNeZero_33 m v) (pow_ne_zero (a + 1) mvPolynomialInProof)))⁻¹ _).trans (o.sc _ y0Impl).1
   refine ⟨_, p, fun i => ?_, fun d f differentiableOnGtEval h => by_contra fun pairIdentity => ?_⟩
-  · refine (congrArg (· ∈ AlgebraicNumbersImpl) ?_).mp (prod_mem (t := Finset.univ) fun j _ => AdelicGaloisAction.SubmoduleSystem.existsSubfieldClosure a2 lieClosure mkHu C M0 M3Impl
+  · refine (congrArg (· ∈ AlgebraicNumbersImpl) ?_).mp (prod_mem (t := Finset.univ) fun j _ => AdelicGaloisAction.ShimuraDatumOperations.existsSubfieldClosure a2 lieClosure mkHu C M0 M3Impl
       ⟨y0Impl, Submodule.span_eq_bot.2 (by rintro _ ⟨u, d, w, f, rfl⟩; exact (b.2.1 u).1 (mt d) w (mt f))⟩ (e i j) k)
     have := valueNeZero_33 m v
     rw [ringHomEqSupport (m.z1Impl i), v, Finset.prod_div_distrib]

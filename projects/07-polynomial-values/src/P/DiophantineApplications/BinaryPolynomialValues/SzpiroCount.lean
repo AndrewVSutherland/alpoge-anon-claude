@@ -110,7 +110,7 @@ theorem filterInProof_2 : BirationalData where
   ltTrichotomyEquiv := ltTrichotomyEquiv
   projectiveExistsDualEqOne := projectiveExistsDualEqOne
 
-theorem szpiroCount (J : matrixFderiv) (K : ArithmeticCondition_12) : NotOntoNat ∧ FewIfBelow ∧ PairingUnique ∧ NoIntPairing :=
-  filterInProof_2.szpiroCount J K
+theorem pairingAndFewValues (J : matrixFderiv) (K : ArithmeticCondition_12) : NotOntoNat ∧ FewIfBelow ∧ PairingUnique ∧ NoIntPairing :=
+  filterInProof_2.pairingAndFewValues J K
 
 end Arithmetic.Deduction.BinaryValues

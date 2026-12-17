@@ -31,7 +31,7 @@ theorem lamModel_2 : LiftDimConditionCondition_2 := by
   obtain ⟨Γ, hΓ⟩ := hL L Ω F t hB hg ρ r E η ξ hE b S M P w io hP hA f lam G k hF hR
   set B : Finset (submoduleAddSubmonoid F ρ) := Finset.image₂ (· • ·) J (Finset.univ.image fun j => up F (Pi.single j (la j))) with hBd
   have u0 := fun β => mul_ne_zero (hR.1.ne β) (pow_ne_zero (k β) (SubmoduleLiftCondition.matrixLogNeZero (P := P) hP.model.pre β))
-  have hB' : ∀ β V, RelativeInequalityAt M P β V → weierstrassPIdentity B V = aevalIdentity_2 V (G β * matrixLog M P β ^ k β) (analyticAtIdentity F la) := fun β V hV => by
+  have hB' : ∀ β V, ContainsNodeRingAndRatio M P β V → weierstrassPIdentity B V = aevalIdentity_2 V (G β * matrixLog M P β ^ k β) (analyticAtIdentity F la) := fun β V hV => by
     rw [weierstrassPIdentity, hBd, Finset.coe_image₂, prodEqAevalIdentity (u0 β) (hJImpl β V hV), Finset.coe_image, Finset.coe_univ, Set.image_univ, analyticAtIdentity]
   have B2Impl : ∀ g ∈ B, g.2 = 0 := fun g hg => by
     simp only [hBd, Finset.mem_image₂, Finset.mem_image] at hg
@@ -166,7 +166,7 @@ theorem lamPre_2 : DimConditionCountConditionCondition_3 := by
     | zero => simp
     | add x y _ _ hx hy => rw [dotProduct_add, add_mul]; exact b.1.map_add_le hx hy
     | smul a x _ hx => rw [Subring.smul_def, dotProduct_smul, smul_eq_mul, mul_assoc, map_mul]; exact mul_le_one' a.2 hx
-  obtain ⟨β, hβ⟩ : ∃ β, RelativeInequalityAt M P β V := by
+  obtain ⟨β, hβ⟩ : ∃ β, ContainsNodeRingAndRatio M P β V := by
     obtain ⟨β, h⟩ := o.prodEqZero.centre L Ω F t hB E.X b S M pre V hV
     rcases V.mem_or_inv_mem (matrixLog M P (S.topInProof β) / matrixLog M P β) with h' | h'
     · exact ⟨β, h, h'⟩

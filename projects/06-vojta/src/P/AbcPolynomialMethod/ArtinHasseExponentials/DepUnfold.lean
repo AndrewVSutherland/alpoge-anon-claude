@@ -1,7 +1,7 @@
 import P.AbcPolynomialMethod.ArtinHasseExponentials.PrimeDepCondition
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepWittVectorTheory_2
+namespace Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepWittVectorTheory_2
 open ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
 
 namespace PrimeDepCondition_19
@@ -18,4 +18,4 @@ theorem depUnfold_2 : PrimeDepCondition_19 := by
   refine Finset.prod_congr rfl fun β _ => ?_
   simp only [wittVector_2, PrimeDepCondition_19.wittVectorIdentity_134, map_intCast]
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepWittVectorTheory_2
+end Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepWittVectorTheory_2

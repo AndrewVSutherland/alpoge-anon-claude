@@ -44,7 +44,7 @@ theorem factorialBoundSubring_3 (a : SubmoduleFrameSubalgebraEmbGraphData) (x : 
   have i1Impl : ∀ p ∈ B.X r, (B.up h').filterInProof_4 (p.1, B.filterInProof_4 p) ∈ E'.X := fun p u => filterMembership (B := B.up h') (p := (p.1, B.filterInProof_4 p)) ⟨u.1, filterMembership u⟩
   have W : ∀ z, z ∈ submoduleSubmodule (B := B.up h') (𝔭, U) (o.1, B.filterInProof_4 o) ↔ ∃ p ∈ B.X r, z = (p.1, B.filterInProof_4 p) := by
     refine fun ⟨T, z⟩ => ⟨fun ⟨k1Impl, k2Impl, k3⟩ => ?_, ?_⟩
-    · obtain ⟨c, d, rfl⟩ := AdelicGaloisAction.SubmoduleSystem.uIdentity_2 (e := B.e) z
+    · obtain ⟨c, d, rfl⟩ := AdelicGaloisAction.ShimuraDatumOperations.uIdentity_2 (e := B.e) z
       obtain rfl : B.π (OptimalSubvarieties.rankLeMinpoly T) = c := (wittVector _ _ d).1 ((Submodule.sub_mem_iff_left _ (i0 o)).1 k3)
       exact ⟨(T, d), ⟨k1Impl.1, ((B.prodIdentity_2.2.1 _ _).1 ((h'.2.1 _ _).1 k2Impl).2).2⟩, rfl⟩
     · rintro ⟨p, u, k⟩
@@ -77,7 +77,7 @@ theorem factorialBoundSubring_3 (a : SubmoduleFrameSubalgebraEmbGraphData) (x : 
     obtain ⟨N, hN⟩ := degreeEqN 𝒟
     replace e1 : w = s' • (S.C B.D).θ M (matrixInProof_4 α *ᵥ arithmeticAction δ₁ (AdelicGaloisAction.degreeOfEqMinpoly B.e _ _) + 0) := congrArg Prod.snd e1
     replace e2 : z.2 = t' • (S.C B.E).θ 3 (matrixInProof_4 1 *ᵥ _ + 0) := congrArg Prod.snd e2
-    rw [AdelicGaloisAction.SubmoduleSystem.arithmeticActionIdentity_36 mulLePow, a3] at e1
+    rw [AdelicGaloisAction.ShimuraDatumOperations.arithmeticActionIdentity_36 mulLePow, a3] at e1
     rw [normLeDeriv] at e2
     refine ⟨p, n, ?_, mulNeZeroSmulSmul (arithmeticActionInProof_2 x _ three_pos dvd_rfl (filterMembership n) (AdelicGaloisAction.subMembershipLePow maxLeMaxRightMap d2)) ⟨t', t1, e2⟩⟩
     rw [show z.1 = matrixInProof_26 (OptimalSubvarieties.optionEquivLeftEqZero 𝒟.α u) w from funext e]

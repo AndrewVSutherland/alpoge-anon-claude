@@ -161,7 +161,7 @@ theorem polynomialIdentity_2 (hd : Dual t δ) (E : IntermediateField (subfieldIn
     inv_mul_cancel_left₀ b0Impl, O.valuation_le_one_iff] at h1
   exact b3Impl h1
 
-theorem proveClosedDistanceConstraints {K : Type} [Field K] [CharZero K] [Algebra K ℂ] (E : IntermediateField K ℂ) [FiniteDimensional K E] :
+theorem existsGaloisClosureFinrankDvdFactorial {K : Type} [Field K] [CharZero K] [Algebra K ℂ] (E : IntermediateField K ℂ) [FiniteDimensional K E] :
     ∃ L : IntermediateField K ℂ, E ≤ L ∧ FiniteDimensional K L ∧ IsGalois K L ∧
       Module.finrank K L ∣ (Module.finrank K E).factorial := by
   classical
@@ -188,7 +188,7 @@ theorem algebraMapIffIntegralClosure : InvariantKernel.MvPolynomialIdealConditio
       Module.finrank E L ∣ μ := by
     rcases hμ with hμ | hμ
     · exact ⟨E', le_rfl, ‹_›, hμ⟩
-    · obtain ⟨L, a, b, c, d⟩ := proveClosedDistanceConstraints E'
+    · obtain ⟨L, a, b, c, d⟩ := existsGaloisClosureFinrankDvdFactorial E'
       exact ⟨L, a, b, c, d.trans hμ⟩
   intro O hO f hf j
   rw [← mul_assoc, mul_comm _ m, Nat.cast_mul, mul_assoc]

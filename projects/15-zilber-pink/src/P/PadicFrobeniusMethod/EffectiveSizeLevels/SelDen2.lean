@@ -136,7 +136,7 @@ theorem selDen_2 (ty : MvPolynomialTopCondition_4) (nat : MvPolynomialTopConditi
   obtain ⟨cd, -, matrixEqExp⟩ := matrixEqExp D 𝒞 g selImpl
   obtain ⟨ce, -, depGtTwo⟩ := depGtTwo D 𝒞 g selImpl
   obtain ⟨c, hc⟩ : ∃ c, c = c0 + c1 + c2 + c3Impl + ofNatCond + ofNatCond_2 + dvdRflAlg + dvdRflMk + htFinrankBound + mkHu + caImpl + cbImpl + cd + ce + 1 := ⟨_, rfl⟩
-  have := PureShimuraBounds.Y.RelativeInequalityAt.differentiableOnGtEval hc.le
+  have := PureShimuraBounds.Y.IteratedSizeBoundAt.differentiableOnGtEval hc.le
   refine ⟨c, by omega, ?_⟩
   rintro p _ e rfl l r ψ N P h b h' Q Λ Δ Δ' m ⟨𝔞, P₁, Q₁, n1, n2Impl, ⟨h₂, mQ⟩, sl, st⟩ x x'
   replace E := E p e rfl (by omega)

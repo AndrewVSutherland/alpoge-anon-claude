@@ -22,7 +22,7 @@ lemma addLePow (a : x ≤ G) (b : y ≤ G) (c : z ≤ G) (d : t ≤ G) (e : u �
 lemma mulLePow_4 (a : x ≤ G + 3) (b : y ≤ G) (c : z ≤ G) : x * (y * z) ≤ (G + 3) ^ 3 :=
   (Nat.mul_le_mul a (Nat.mul_le_mul (b.trans le_self_add) (c.trans le_self_add))).trans_eq (pow_three _).symm
 lemma isAdicCompleteIdeal_2 (h : x ≤ (A j R + 3) ^ 3) : x ≤ A (j + 1) R := (lIdentity h).trans_eq (addEqAck j R).symm
-lemma RelativeInequalityAt {k : ℕ} (h : x ≤ A j y) (l : y ≤ A k R) : x ≤ A (j + k) R := h.trans ((monotoneInProof_9 j l).trans_eq (addIdentity_20 j k R))
+lemma leIterateTransAdd {k : ℕ} (h : x ≤ A j y) (l : y ≤ A k R) : x ≤ A (j + k) R := h.trans ((monotoneInProof_9 j l).trans_eq (addIdentity_20 j k R))
 lemma polynomialInProof_5 {F : ℕ → ℕ} (g : submoduleCompletion F) (h : x ≤ (F^[j] R + 3) ^ 3) : x ≤ F^[j + 1] R := aLePow_12 g ((lIdentity h).trans (monotoneIterateOfIdLeLtAckRightLe_2 (by omega) _))
 end
 attribute [local irreducible] A
@@ -32,10 +32,10 @@ lemma ackBound {F : ℕ → ℕ} (g : submoduleCompletion F) {R X n s ρ m k e e
       m * (2 * (k * (1 + 2 * τ) + e)) * j + ρ + e' * j ≤ F^[9] (R + X) := by
   have a1 : ρ ≤ A 1 R := hρ.trans (monotoneInProof_9 1 hn)
   have a2 : s + ρ + n ≤ A 2 R := isAdicCompleteIdeal_2 (matrixEqN (hs.trans (rBound_3 1 R)) a1 (hn.trans (rBound_3 1 R)))
-  have a4Impl : m ≤ A 3 R := RelativeInequalityAt hm (le_self_add.trans a2)
+  have a4Impl : m ≤ A 3 R := leIterateTransAdd hm (le_self_add.trans a2)
   have ackBound_2 : 2 * (k * (1 + 2 * τ) + e) ≤ A 1 R := lIdentity (n2Impl hk hτ he)
   have ackBound_3 : A 1 R ≤ A 4 R := monotoneIterateOfIdLeLtAckRightLe_2 (by omega) R
-  have a7 : q + e' ≤ F^[4] R := hq.trans (g.mono.iterate 3 ((isAdicCompleteIdeal_2 (toNNRealSubmodule (rBound_3 4 R) (a1.trans ackBound_3) (RelativeInequalityAt h1 a2)
+  have a7 : q + e' ≤ F^[4] R := hq.trans (g.mono.iterate 3 ((isAdicCompleteIdeal_2 (toNNRealSubmodule (rBound_3 4 R) (a1.trans ackBound_3) (leIterateTransAdd h1 a2)
     (((Nat.le_mul_of_pos_left _ two_pos).trans ackBound_2).trans ackBound_3))).trans (mulLePow_15 g (by omega) R)))
   refine ⟨(g.mono (polynomialInProof_5 g (matrixEqN (matrixEqTrace g (Nat.zero_le 4) R) (le_self_add.trans a7) (Nat.zero_le _)))).trans
     ((Function.iterate_succ_apply' F 5 R).ge.trans (matrixEqTrace g (by omega) R)), fun j hj => ?_⟩

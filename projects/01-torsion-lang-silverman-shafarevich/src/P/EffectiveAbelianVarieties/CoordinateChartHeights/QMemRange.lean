@@ -66,7 +66,7 @@ private theorem ChartOpensParameterLinearData.mvPolynomialIdentity_10 (X : Chart
   obtain ⟨u, u₀, q⟩ := h
   let c := X.valuationConditionIff
   let d : ChartsAndUniformization.OverSpecOpensData A.X (Fin m) := ⟨c.1, c.2, c.3, c.4, c.5, c.6, c.7, c.8⟩
-  exact (ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.sizeBound d (algebraMap K AlgebraicNumbers) e (P := (X.valuationIdentity_6 x).hom) ((ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.smul d (X.valueIdentity x)).2
+  exact (ChartsAndUniformization.OverSpecOpensData.IsHomogeneousCoordsOf.sizeBound d (algebraMap K AlgebraicNumbers) e (P := (X.valuationIdentity_6 x).hom) ((ChartsAndUniformization.OverSpecOpensData.IsHomogeneousCoordsOf.smul d (X.valueIdentity x)).2
     ⟨Units.mk0 u⁻¹ (inv_ne_zero u₀), (eq_inv_smul_iff₀ u₀).2 q.symm⟩)).imp fun _ => And.left
 
 theorem ChartOpensParameterLinearData.qMemRange [NumberField K] (X : ChartOpensParameterLinearData A (e.comp (algebraMap K AlgebraicNumbers)) g k N m)

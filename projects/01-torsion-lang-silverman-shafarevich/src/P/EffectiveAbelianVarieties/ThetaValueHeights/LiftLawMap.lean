@@ -80,9 +80,9 @@ theorem liftLawMap : RealCondition_4 → RingHomOpensCondition := by
       let co : ChartsAndUniformization.OverSpecOpensData A.X (Fin m) := ⟨c.1, c.2, c.3, c.4, c.5, c.6, c.7, c.8⟩
       have scale (y) (hy : specMapImpl (τ : ℂ →+* ℂ) ≫ (Z.cover y).xIdentity_2 = (Z.cover y).xIdentity_2) :
           ∃ l : ℂ, l ≠ 0 ∧ ∀ i, τ (Z.form i y) = l * Z.form i y := by
-        have h1 := ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.map co (τ : ℂ →+* ℂ) (Z.valueIdentity y)
+        have h1 := ChartsAndUniformization.OverSpecOpensData.IsHomogeneousCoordsOf.map co (τ : ℂ →+* ℂ) (Z.valueIdentity y)
         rw [hy] at h1
-        obtain ⟨l, hl⟩ := (ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.smul co (Z.valueIdentity y)).1 h1
+        obtain ⟨l, hl⟩ := (ChartsAndUniformization.OverSpecOpensData.IsHomogeneousCoordsOf.smul co (Z.valueIdentity y)).1 h1
         exact ⟨l, l.ne_zero, fun i => by simpa [Units.smul_def] using congrFun hl i⟩
       obtain ⟨l₁, hScale_11, hl₁⟩ := scale x hSpecMapEqCover_2
       obtain ⟨l₂, hScale_12, hl₂⟩ := scale (-x) hSpecMapEqCover

@@ -37,7 +37,7 @@ theorem valueEqAlgebraMap {R S : Type} [CommRing R] [CommRing S] (φ : R →+* S
   exact (MvPolynomial.comp_aeval_apply (f := fun m => G.coeff m) φ.toIntAlgHom Δ).symm
 
 
-def abc_and_logarithmicRadicalBound {F : Type} [Field F] [NumberField F] (w : FinitePlace F) : Subring F where
+def unitBallSubring {F : Type} [Field F] [NumberField F] (w : FinitePlace F) : Subring F where
   carrier := {a | w a ≤ 1}
   mul_mem' {a b} ha hb := by
     change w a ≤ 1 at ha
@@ -53,27 +53,27 @@ def abc_and_logarithmicRadicalBound {F : Type} [Field F] [NumberField F] (w : Fi
 section PlaceImpl
 variable {F : Type} [Field F] [NumberField F] (w : FinitePlace F)
 
-theorem abcAndLogarithmicRadicalBoundIffIs {a : F} : a ∈ abc_and_logarithmicRadicalBound w ↔ w a ≤ 1 := Iff.rfl
+theorem abcAndLogarithmicRadicalBoundIffIs {a : F} : a ∈ unitBallSubring w ↔ w a ≤ 1 := Iff.rfl
 
-theorem isUnitIff_14 {a : abc_and_logarithmicRadicalBound w} : IsUnit a ↔ w (a : F) = 1 := by
+theorem isUnitIff_14 {a : unitBallSubring w} : IsUnit a ↔ w (a : F) = 1 := by
   constructor
   · rintro ⟨u, rfl⟩
-    have h1 : w ((u : abc_and_logarithmicRadicalBound w) : F) ≤ 1 := (u : abc_and_logarithmicRadicalBound w).2
-    have h2 : w (((u⁻¹ : (abc_and_logarithmicRadicalBound w)ˣ) : abc_and_logarithmicRadicalBound w) : F) ≤ 1 := ((u⁻¹ : (abc_and_logarithmicRadicalBound w)ˣ) : abc_and_logarithmicRadicalBound w).2
-    have h3 : w ((u : abc_and_logarithmicRadicalBound w) : F) * w (((u⁻¹ : (abc_and_logarithmicRadicalBound w)ˣ) : abc_and_logarithmicRadicalBound w) : F) = 1 := by
+    have h1 : w ((u : unitBallSubring w) : F) ≤ 1 := (u : unitBallSubring w).2
+    have h2 : w (((u⁻¹ : (unitBallSubring w)ˣ) : unitBallSubring w) : F) ≤ 1 := ((u⁻¹ : (unitBallSubring w)ˣ) : unitBallSubring w).2
+    have h3 : w ((u : unitBallSubring w) : F) * w (((u⁻¹ : (unitBallSubring w)ˣ) : unitBallSubring w) : F) = 1 := by
       rw [← map_mul, ← Subring.coe_mul, Units.mul_inv]
       simp
-    nlinarith [apply_nonneg w ((u : abc_and_logarithmicRadicalBound w) : F), apply_nonneg w (((u⁻¹ : (abc_and_logarithmicRadicalBound w)ˣ) : abc_and_logarithmicRadicalBound w) : F)]
+    nlinarith [apply_nonneg w ((u : unitBallSubring w) : F), apply_nonneg w (((u⁻¹ : (unitBallSubring w)ˣ) : unitBallSubring w) : F)]
   · intro h
     have ha : (a : F) ≠ 0 := fun h0 => by simp [h0] at h
-    let b : abc_and_logarithmicRadicalBound w := ⟨(a : F)⁻¹, by
+    let b : unitBallSubring w := ⟨(a : F)⁻¹, by
       show w (a : F)⁻¹ ≤ 1
       rw [map_inv₀, h]
       simp⟩
     have hab : a * b = 1 := Subtype.ext (by simp [b, ha])
     exact ⟨⟨a, b, hab, by rw [mul_comm]; exact hab⟩, rfl⟩
 
-theorem isLocalRingAbcAndLogarithmic : IsLocalRing (abc_and_logarithmicRadicalBound w) := IsLocalRing.of_nonunits_add fun a b ha hb => by
+theorem isLocalRingAbcAndLogarithmic : IsLocalRing (unitBallSubring w) := IsLocalRing.of_nonunits_add fun a b ha hb => by
   simp only [mem_nonunits_iff, isUnitIff_14] at ha hb ⊢
   have ha' : w (a : F) < 1 := lt_of_le_of_ne a.2 ha
   have hb' : w (b : F) < 1 := lt_of_le_of_ne b.2 hb
@@ -147,12 +147,12 @@ theorem goodReductionGenus (pointedInProof_2 : IsHomogeneousEvalCondition_3) (po
     (hw : w (small (genusImpl δ)) = 1) (ha : ∀ m, w (a * G.coeff m) ≤ 1) (valueInProof_8 : w (valueImpl Δ (C a * G)) = 1) :
     GoodReduction (genusImpl δ) (funcGtCardIdentity X) w.1 := by
   classical
-  have : IsLocalRing (abc_and_logarithmicRadicalBound w) := isLocalRingAbcAndLogarithmic w
+  have : IsLocalRing (unitBallSubring w) := isLocalRingAbcAndLogarithmic w
   have ha0 : a ≠ 0 := by
     rintro rfl
     rw [map_zero, zero_mul, iffValuationMapSubLt hδ hΔ, map_zero] at valueInProof_8
     exact zero_ne_one valueInProof_8
-  obtain ⟨G₁, hG₁⟩ : C a * G ∈ Set.range (MvPolynomial.map (abc_and_logarithmicRadicalBound w).subtype) := by
+  obtain ⟨G₁, hG₁⟩ : C a * G ∈ Set.range (MvPolynomial.map (unitBallSubring w).subtype) := by
     rw [mem_range_map_iff_coeffs_subset]
     intro b hb
     obtain ⟨m, -, rfl⟩ := mem_coeffs_iff.mp hb
@@ -162,14 +162,14 @@ theorem goodReductionGenus (pointedInProof_2 : IsHomogeneousEvalCondition_3) (po
     rw [coeff_C_mul]
     exact ha m
   have isWeightedHomogeneousExpBound : G₁.IsHomogeneous δ := by
-    refine IsHomogeneous.of_map (f := (abc_and_logarithmicRadicalBound w).subtype) Subtype.val_injective ?_
-    rw [show (MvPolynomial.map (abc_and_logarithmicRadicalBound w).subtype G₁) = C a * G from hG₁]
+    refine IsHomogeneous.of_map (f := (unitBallSubring w).subtype) Subtype.val_injective ?_
+    rw [show (MvPolynomial.map (unitBallSubring w).subtype G₁) = C a * G from hG₁]
     simpa using hG.C_mul a
   have hu : IsUnit (valueImpl Δ G₁) := by
     rw [isUnitIff_14]
-    have := valueEqAlgebraMap (abc_and_logarithmicRadicalBound w).subtype Δ G₁
+    have := valueEqAlgebraMap (unitBallSubring w).subtype Δ G₁
     rw [hG₁] at this
-    rw [show ((valueImpl Δ G₁ : abc_and_logarithmicRadicalBound w) : F) = (abc_and_logarithmicRadicalBound w).subtype (valueImpl Δ G₁) from rfl, ← this, valueInProof_8]
+    rw [show ((valueImpl Δ G₁ : unitBallSubring w) : F) = (unitBallSubring w).subtype (valueImpl Δ G₁) from rfl, ← this, valueInProof_8]
   obtain ⟨i, -, hi⟩ := Finset.exists_max_image Finset.univ (fun j => w (x j)) Finset.univ_nonempty
   have hxi : x i ≠ 0 := by
     obtain ⟨j, hj⟩ := Function.ne_iff.mp hx0
@@ -178,13 +178,13 @@ theorem goodReductionGenus (pointedInProof_2 : IsHomogeneousEvalCondition_3) (po
     rw [h0, map_zero] at this
     exact hj (by simpa using le_antisymm this (apply_nonneg w _))
   have hpos : 0 < w (x i) := FinitePlace.pos_iff.2 hxi
-  let x₁ : Fin 3 → abc_and_logarithmicRadicalBound w := fun j => ⟨(x i)⁻¹ * x j, by
+  let x₁ : Fin 3 → unitBallSubring w := fun j => ⟨(x i)⁻¹ * x j, by
     rw [abcAndLogarithmicRadicalBoundIffIs, map_mul, map_inv₀, inv_mul_le_iff₀ hpos, mul_one]
     exact hi j (Finset.mem_univ _)⟩
-  have hx₁ : ∀ j, ((x₁ j : abc_and_logarithmicRadicalBound w) : F) = (x i)⁻¹ * x j := fun j => rfl
+  have hx₁ : ∀ j, ((x₁ j : unitBallSubring w) : F) = (x i)⁻¹ * x j := fun j => rfl
   have heval : eval x₁ G₁ = 0 := by
     apply Subtype.val_injective
-    change (abc_and_logarithmicRadicalBound w).subtype (eval x₁ G₁) = 0
+    change (unitBallSubring w).subtype (eval x₁ G₁) = 0
     rw [show eval x₁ G₁ = eval₂ (RingHom.id _) x₁ G₁ from rfl, hom_eval₂, RingHom.comp_id, ← eval_map, hG₁,
       eval_mul, eval_C]
     have := aevalEqAlgebraMap_3 hG (x i)⁻¹ x
@@ -192,10 +192,10 @@ theorem goodReductionGenus (pointedInProof_2 : IsHomogeneousEvalCondition_3) (po
       have h3 : eval x G = aeval x G := rfl
       change aeval (fun j => (x i)⁻¹ * x j) G = 0
       rw [this, ← h3, hx, mul_zero]
-    rw [show (fun j => (abc_and_logarithmicRadicalBound w).subtype (x₁ j)) = fun j => (x i)⁻¹ * x j from rfl, h2, mul_zero]
+    rw [show (fun j => (unitBallSubring w).subtype (x₁ j)) = fun j => (x i)⁻¹ * x j from rfl, h2, mul_zero]
   have hunit : IsUnit (x₁ i) := by
     rw [isUnitIff_14, hx₁, inv_mul_cancel₀ hxi, map_one]
-  have hfac : IsUnit (((δ + 2).factorial : ℕ) : abc_and_logarithmicRadicalBound w) := by
+  have hfac : IsUnit (((δ + 2).factorial : ℕ) : unitBallSubring w) := by
     rw [isUnitIff_14]
     obtain ⟨k, hk⟩ := factorialDvdSmall hδ
     rw [hk, Nat.cast_mul, map_mul] at hw
@@ -203,12 +203,12 @@ theorem goodReductionGenus (pointedInProof_2 : IsHomogeneousEvalCondition_3) (po
     have h2 := oneBound_61 w k
     push_cast
     nlinarith [apply_nonneg w (((δ + 2).factorial : ℕ) : F), apply_nonneg w (k : F)]
-  obtain ⟨M, c, X₁, hAevalEqZero, hPositionAbcAndLogarithmicRadical⟩ := position δ (abc_and_logarithmicRadicalBound w) G₁ x₁ isWeightedHomogeneousExpBound (isSmoothForm_4 hΔ isWeightedHomogeneousExpBound hu)
+  obtain ⟨M, c, X₁, hAevalEqZero, hPositionAbcAndLogarithmicRadical⟩ := position δ (unitBallSubring w) G₁ x₁ isWeightedHomogeneousExpBound (isSmoothForm_4 hΔ isWeightedHomogeneousExpBound hu)
     heval ⟨i, hunit⟩ hfac
   obtain ⟨D, hDv, hDd, hDr⟩ := aevalEqAlgebraMap hPositionAbcAndLogarithmicRadical
   obtain ⟨ρ₁, hb₁⟩ := hPositionAbcAndLogarithmicRadical.2.2.2.2.2
-  have hbF := ((pointedInProof_2 δ (abc_and_logarithmicRadicalBound w) _ hPositionAbcAndLogarithmicRadical.1).2 _ X₁ ρ₁ hb₁).2.1 F (abc_and_logarithmicRadicalBound w).subtype
-  let M' : GL (Fin 3) F := Matrix.GeneralLinearGroup.map (abc_and_logarithmicRadicalBound w).subtype M
+  have hbF := ((pointedInProof_2 δ (unitBallSubring w) _ hPositionAbcAndLogarithmicRadical.1).2 _ X₁ ρ₁ hb₁).2.1 F (unitBallSubring w).subtype
+  let M' : GL (Fin 3) F := Matrix.GeneralLinearGroup.map (unitBallSubring w).subtype M
   have hdetImpl : ((x i) • M'.1).det ≠ 0 := by
     rw [Matrix.det_smul]
     exact mul_ne_zero (pow_ne_zero _ hxi) (Matrix.GeneralLinearGroup.det_ne_zero M')
@@ -217,8 +217,8 @@ theorem goodReductionGenus (pointedInProof_2 : IsHomogeneousEvalCondition_3) (po
     refine mul_ne_zero (mul_ne_zero ?_ ha0) (inv_ne_zero (pow_ne_zero _ hxi))
     intro h0
     exact c.ne_zero (Subtype.val_injective h0)
-  have hfunImpl : (fun k => MvPolynomial.map (abc_and_logarithmicRadicalBound w).subtype
-      (((M : Matrix (Fin 3) (Fin 3) (abc_and_logarithmicRadicalBound w)).map C *ᵥ MvPolynomial.X) k)) =
+  have hfunImpl : (fun k => MvPolynomial.map (unitBallSubring w).subtype
+      (((M : Matrix (Fin 3) (Fin 3) (unitBallSubring w)).map C *ᵥ MvPolynomial.X) k)) =
       (M'.1.map C *ᵥ MvPolynomial.X : Fin 3 → MvPolynomial (Fin 3) F) := by
     funext k
     simp [M', mulVec, dotProduct]
@@ -226,8 +226,8 @@ theorem goodReductionGenus (pointedInProof_2 : IsHomogeneousEvalCondition_3) (po
       fun k => C (x i) * (M'.1.map C *ᵥ MvPolynomial.X) k := by
     funext k
     simp [N, Matrix.GeneralLinearGroup.mkOfDetNeZero, mulVec, dotProduct, Finset.mul_sum, mul_assoc]
-  have heq : MvPolynomial.map (abc_and_logarithmicRadicalBound w).subtype
-      (C (c : abc_and_logarithmicRadicalBound w) * aeval ((M : Matrix (Fin 3) (Fin 3) (abc_and_logarithmicRadicalBound w)).map C *ᵥ MvPolynomial.X) G₁) =
+  have heq : MvPolynomial.map (unitBallSubring w).subtype
+      (C (c : unitBallSubring w) * aeval ((M : Matrix (Fin 3) (Fin 3) (unitBallSubring w)).map C *ᵥ MvPolynomial.X) G₁) =
       C ((Units.mk0 _ hc₂ : Fˣ) : F) * aeval (N.1.map C *ᵥ MvPolynomial.X) G := by
     rw [map_mul, map_C, polynomialIdentity_10, hfunImpl, hG₁, hNX, aevalEqAlgebraMap_3 hG, map_mul, aeval_C,
       algebraMap_eq, Units.val_mk0]
@@ -235,15 +235,15 @@ theorem goodReductionGenus (pointedInProof_2 : IsHomogeneousEvalCondition_3) (po
     congr 2
     field_simp
     rfl
-  obtain ⟨hreg, ρ', hb'⟩ := ((pointedInProof_2 δ F _ (hPositionAbcAndLogarithmicRadical.1.map (abc_and_logarithmicRadicalBound w).subtype)).2 _ _ _ hbF).2.2.2.1 N
+  obtain ⟨hreg, ρ', hb'⟩ := ((pointedInProof_2 δ F _ (hPositionAbcAndLogarithmicRadical.1.map (unitBallSubring w).subtype)).2 _ _ _ hbF).2.2.2.1 N
     (Units.mk0 _ hc₂) G heq
-  have isIntegralInProof_183 : N.1 *ᵥ ((abc_and_logarithmicRadicalBound w).subtype ∘ ![0, 1, 0]) = x := by
+  have isIntegralInProof_183 : N.1 *ᵥ ((unitBallSubring w).subtype ∘ ![0, 1, 0]) = x := by
     funext k
-    have h1 := RingHom.map_mulVec (abc_and_logarithmicRadicalBound w).subtype (M : Matrix (Fin 3) (Fin 3) (abc_and_logarithmicRadicalBound w)) ![0, 1, 0] k
+    have h1 := RingHom.map_mulVec (unitBallSubring w).subtype (M : Matrix (Fin 3) (Fin 3) (unitBallSubring w)) ![0, 1, 0] k
     rw [hAevalEqZero] at h1
     have h2 : N.1 = (x i) • M'.1 := rfl
     rw [h2, smul_mulVec, Pi.smul_apply, smul_eq_mul]
-    have h3 : M'.1 = (M : Matrix (Fin 3) (Fin 3) (abc_and_logarithmicRadicalBound w)).map (abc_and_logarithmicRadicalBound w).subtype := rfl
+    have h3 : M'.1 = (M : Matrix (Fin 3) (Fin 3) (unitBallSubring w)).map (unitBallSubring w).subtype := rfl
     rw [h3, ← h1]
     change x i * ((x i)⁻¹ * x k) = x k
     field_simp
@@ -255,7 +255,7 @@ theorem goodReductionGenus (pointedInProof_2 : IsHomogeneousEvalCondition_3) (po
     exact congrFun h k
   obtain ⟨μ, Φ, hΦ, hmapImpl⟩ := ((pointedInProof_2 δ F G hG).2 x X ρ hX).2.2.2.2 (Field.toIsField F) hx0 evalPderiv_4 _ ρ' hb'
   have hg : 0 < genusImpl δ := Nat.choose_pos (by omega)
-  exact powOneAlgebraMap F (genusImpl δ) (funcGtCardIdentity X) w (abc_and_logarithmicRadicalBound w) D μ Φ hg (fun _ => Iff.rfl) hw hDv hDd hΦ
-    (hmapImpl.trans (hreg.trans (hDr F (abc_and_logarithmicRadicalBound w).subtype).symm))
+  exact powOneAlgebraMap F (genusImpl δ) (funcGtCardIdentity X) w (unitBallSubring w) D μ Φ hg (fun _ => Iff.rfl) hw hDv hDd hΦ
+    (hmapImpl.trans (hreg.trans (hDr F (unitBallSubring w).subtype).symm))
 
 end Arithmetic.MilnorWood.PlaneCurves.OfNonunitsAddPositionTheory

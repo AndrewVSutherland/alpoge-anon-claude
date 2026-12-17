@@ -29,11 +29,11 @@ end
 theorem valuationLtOne {F L B σ Λ P Q T : Type} [Field F] [Field L] [Field B] [Algebra F L] [Algebra F B] [Fintype σ] [DecidableEq σ] [Fintype Λ] [Fintype Q] [Fintype T]
     {D : σ → Derivation F L L} {O : ValuationSubring L} (o : Over F O) {m c C : ℕ} (α : Λ ⊕ Fin (c * C + c) → B →ₐ[F] L) (ρ : P → B) (x : Q → L) (w₀ : T → B)
     (w : Λ ⊕ Fin (c * C + c) → T → L) (vAddRingChar : ∀ l a, w l a = α l (w₀ a)) {f : B} (hf : f ∈ Submodule.span F (range ρ) ^ C) (hw : ∀ a, f * w₀ a ∈ Submodule.span F (range ρ) ^ C)
-    {G : L} {h : O.ValueGroup} (g1 : RelativeInequalityAt D O m G (h ^ c)) (g2 : ∀ q, RelativeInequalityAt D O m (G * x q) (h ^ c)) (continuousLinearMapInProof : ∀ π : _ → P, RelativeInequalityAt D O m (G * ∏ l, α l (ρ (π l))) (h ^ c))
-    (hb : ∀ l, h ≤ ht (w l) O) : RelativeInequalityAt D O (C * m + m) (G ^ C * (∏ l, α l f) * G) (ht x O * ∏ l, ht (w (.inl l)) O)⁻¹ := by
+    {G : L} {h : O.ValueGroup} (g1 : BoundedByJacobianPower D O m G (h ^ c)) (g2 : ∀ q, BoundedByJacobianPower D O m (G * x q) (h ^ c)) (continuousLinearMapInProof : ∀ π : _ → P, BoundedByJacobianPower D O m (G * ∏ l, α l (ρ (π l))) (h ^ c))
+    (hb : ∀ l, h ≤ ht (w l) O) : BoundedByJacobianPower D O (C * m + m) (G ^ C * (∏ l, α l f) * G) (ht x O * ∏ l, ht (w (.inl l)) O)⁻¹ := by
   obtain ⟨u, hu, u0, euImpl⟩ := valuationDistinct x O
   choose v hvImpl v0 ev using fun l => valuationDistinct (w l) O
-  have h1 : RelativeInequalityAt D O m (G * u) (h ^ c) := by
+  have h1 : BoundedByJacobianPower D O m (G * u) (h ^ c) := by
     rcases hu with e | ⟨π, e⟩
     · rw [e, mul_one]; exact g1
     · rw [← e]; exact g2 π
@@ -42,7 +42,7 @@ theorem valuationLtOne {F L B σ Λ P Q T : Type} [Field F] [Field L] [Field B] 
     · exact ⟨f, hf, by rw [e, mul_one]⟩
     · exact ⟨_, hw a, by rw [map_mul, ← e, vAddRingChar]⟩
   choose f' hf' efImpl using h2
-  have h3 : RelativeInequalityAt D O (C * m) (G ^ C * ∏ l, α l (f' l)) ((h ^ c) ^ C) := powLeSubmodule (o := o) le_rfl C (detEqFromCols α ρ G (submoduleInProof_104 D m (h ^ c) F o) continuousLinearMapInProof C f' hf')
+  have h3 : BoundedByJacobianPower D O (C * m) (G ^ C * ∏ l, α l (f' l)) ((h ^ c) ^ C) := powLeSubmodule (o := o) le_rfl C (detEqFromCols α ρ G (submoduleInProof_104 D m (h ^ c) F o) continuousLinearMapInProof C f' hf')
   have h4 := (h3.mul h1).smul (g' := (u * ∏ l, v l)⁻¹) (γ' := (ht x O * ∏ l, ht (w (.inl l)) O)⁻¹) (by
     rw [map_inv₀, map_mul, map_prod, euImpl, Finset.prod_congr rfl fun l _ => ev l, Fintype.prod_sum_type, ← pow_mul, ← pow_add]
     refine comapIffValuation_5 ?_ (Finset.prod_ne_zero_iff.2 fun l _ => (valuePos_14 _ _).ne')
@@ -122,10 +122,10 @@ theorem rangeEqIdeal (hP : NumberFieldSubfieldCondition) (hD : IntermediateField
   have etaleLam : ∀ l, ∃ (θ : L) (χ : Polynomial (Φ F ψ ι)), adjoin (Φ F ψ ι) {θ} = ⊤ ∧ ∀ O, Over F O → (∀ a : T, algebraMap _ L (β l a) ∈ O) → Et O θ χ :=
     fun l => ⟨_, _, top l, fun O _ h => ⟨l2Impl l, expLeNorm l, (logLeMul l O).2 h⟩⟩
   refine ⟨hD F (Φ F ψ ι) L σ T _ z D x _ (fun l a => β (.inl l) a) _ isHomogeneousIdentity (isAlgebraicAdjoin_14 matrixInProof_30) submoduleSubfield_32 pos submonoidInProof (fun l => etaleLam (.inl l)) fun O o => ?_, submoduleSubfield_32⟩
-  have h0 : ∀ π : Equiv.Perm _, RelativeInequalityAt D O m (g • colIdentity ψ ι * (colIdentity ψ (ι ∘ π) / colIdentity ψ ι)) (ht (algebraMap Ω L ∘ b) O ^ c) := fun π => by
+  have h0 : ∀ π : Equiv.Perm _, BoundedByJacobianPower D O m (g • colIdentity ψ ι * (colIdentity ψ (ι ∘ π) / colIdentity ψ ι)) (ht (algebraMap Ω L ∘ b) O ^ c) := fun π => by
     rw [smul_mul_assoc, mul_div_cancel₀ _ b0Impl]
     exact hg π O o
-  have h1 : RelativeInequalityAt D O m (g • colIdentity ψ ι) (ht (algebraMap Ω L ∘ b) O ^ c) := by
+  have h1 : BoundedByJacobianPower D O m (g • colIdentity ψ ι) (ht (algebraMap Ω L ∘ b) O ^ c) := by
     have := hg 1 O o
     rwa [Equiv.Perm.coe_one, Function.comp_id] at this
   exact valuationLtOne o.2 α _ (algebraMap _ L ∘ x) _ (fun l => algebraMap _ L ∘ fun a : T => β l a) (fun l a => hβ l a) hf hw h1

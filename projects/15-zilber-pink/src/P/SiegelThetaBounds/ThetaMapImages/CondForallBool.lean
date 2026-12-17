@@ -52,7 +52,7 @@ end PostCarrier
 
 variable {D : Dt} (C : D.BaseBaseIsAlgebraicYData) (ζ : ℂ) (m₀ m c : ℕ)
 def submoduleResidueField (B : ℕ) (η : ℝ) (y : MatrixMvPolynomialCondition D.n ℝ) (v : FlipCondition D.n ℤ) (s : Finset ℕ) : Prop :=
-  ∃ (I : CardZModCondition C m) (x : _) (k' : snocLast) (_ : NumberField k') (y' : Fin m → k') (w : _), x false = y ∧ RelativeInequalityAt I ζ x (fun i => y' i) ∧
+  ∃ (I : CardZModCondition C m) (x : _) (k' : snocLast) (_ : NumberField k') (y' : Fin m → k') (w : _), x false = y ∧ PairThetaRatioTuple I ζ x (fun i => y' i) ∧
     y' I.z ≠ 0 ∧ Module.finrank ℚ k' ≤ B ∧ Height.logHeight (fun o : Option (Fin m) => o.elim 1 y') ≤ B * (η + 1) ∧
     ∀ P', B ≤ P' → Is I P' y' ∧ PrimeValuationCondition I ζ m₀ c P' x y' v s w
 variable {C ζ m₀ m c}

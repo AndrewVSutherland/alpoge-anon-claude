@@ -42,7 +42,7 @@ theorem denseRangeIdentity {Δ V : Type} [Group Δ] [AddCommGroup V] [Module ℝ
   letI := InnerProductSpace.ofCore c
   exact denseRangeIdentity_2 ρ h
 
-theorem proveClosedDistanceConstraints : ValuationSubringCondition_2 := by
+theorem extendIsometricRepOfDenseRange : ValuationSubringCondition_2 := by
   intro Δ G _ _ _ _ p R hd hs
   letI := TopologicalSpace.induced p ‹_›
   have detMatrix : IsDenseInducing p := ⟨⟨rfl⟩, hd⟩

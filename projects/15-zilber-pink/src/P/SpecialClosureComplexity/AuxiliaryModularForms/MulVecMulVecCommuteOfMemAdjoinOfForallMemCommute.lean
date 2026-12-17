@@ -110,18 +110,18 @@ theorem ev (Q : ℤ[X]) : ∀ b, mulIdentity_5 P i (aeval (ad D.L ℚ_[l] a) Q *
     rw [pow_succ, ← mul_assoc, map_mul, map_mul _ _ X, aeval_X, aeval_X, ← mulVec_mulVec, u, h.colIdentity, mulVec_mulVec]
 theorem mulIdentityMemSubgroup (m : b ∈ subgroupInProof_4 D.L a p) : mulIdentity_5 P i b ∈ subgroupInProof_4 D₀.L (mulIdentity_5 P i a) p :=
   subgroupIffAeval.2 ((subgroupIffAeval.1 m).imp fun _ q => ⟨q.1, (h.ev _ b).symm.trans ((congrArg (mulIdentity_5 P i) q.2).trans (map_zero _))⟩)
-theorem evalIffAeval_2 (t : RelativeInequalityAt P i ε) (u : ε *ᵥ b = b) {Q : ℤ[X]} (z : aeval (ad D₀.L _ (mulIdentity_5 P i a)) Q *ᵥ mulIdentity_5 P i b = 0) :
+theorem evalIffAeval_2 (t : IdempotentMatchingKernel P i ε) (u : ε *ᵥ b = b) {Q : ℤ[X]} (z : aeval (ad D₀.L _ (mulIdentity_5 P i a)) Q *ᵥ mulIdentity_5 P i b = 0) :
     aeval (ad D.L ℚ_[l] a) Q *ᵥ b = 0 := by
   have := (t.ker _).1 ((h.ev Q b).trans z)
   rwa [mulVec_mulVec, (Algebra.commute_of_mem_adjoin_singleton_of_commute (aeval_mem_adjoin_singleton ℤ _) (mvPolynomialIff_2.1 t.c a)).eq,
     ← mulVec_mulVec, u] at this
-theorem bMemSubgroup (t : RelativeInequalityAt P i ε) (u : ε *ᵥ b = b) (m : mulIdentity_5 P i b ∈ subgroupInProof_4 D₀.L (mulIdentity_5 P i a) p) : b ∈ subgroupInProof_4 D.L a p :=
+theorem bMemSubgroup (t : IdempotentMatchingKernel P i ε) (u : ε *ᵥ b = b) (m : mulIdentity_5 P i b ∈ subgroupInProof_4 D₀.L (mulIdentity_5 P i a) p) : b ∈ subgroupInProof_4 D.L a p :=
   subgroupIffAeval.2 ((subgroupIffAeval.1 m).imp fun _ q => ⟨q.1, h.evalIffAeval_2 t u q.2⟩)
-theorem toRingEquivIdentity (t : RelativeInequalityAt P i ε) (u : ε *ᵥ a = a) (m : rangeIdentity_2 D₀.L (mulIdentity_5 P i a) = ⊤) : rangeIdentity_2 D.L a = ⊤ := Submodule.eq_top_iff'.2 fun b => by
+theorem toRingEquivIdentity (t : IdempotentMatchingKernel P i ε) (u : ε *ᵥ a = a) (m : rangeIdentity_2 D₀.L (mulIdentity_5 P i a) = ⊤) : rangeIdentity_2 D.L a = ⊤ := Submodule.eq_top_iff'.2 fun b => by
   rw [← add_sub_cancel (ε *ᵥ b) b, rangeIdentityIffSubgroup]
   refine add_mem (h.bMemSubgroup t (by rw [mulVec_mulVec, t.id]) (rangeIdentityIffSubgroup.1 (m.ge trivial))) (LT.A.K.vMemSubgroup trivial ?_)
   rw [mulVec_sub, ← mulVecMulVecPolynomialIdentityEq t.c, u, sub_self]
-theorem aevalEqZero_2 (t : RelativeInequalityAt P i ε) (u : ε *ᵥ a = a) (m : IsNilpotent (ad D₀.L _ (mulIdentity_5 P i a))) : IsNilpotent (ad D.L ℚ_[l] a) :=
+theorem aevalEqZero_2 (t : IdempotentMatchingKernel P i ε) (u : ε *ᵥ a = a) (m : IsNilpotent (ad D₀.L _ (mulIdentity_5 P i a))) : IsNilpotent (ad D.L ℚ_[l] a) :=
   m.elim fun k q => ⟨k + 1, ext_iff_mulVec.2 fun b => by
     have := h.evalIffAeval_2 (a := a) (Q := X ^ k) t (show ε *ᵥ ad D.L _ a *ᵥ b = _ by rw [polynomialIdentity_9 t.c, ← mulVecMulVecPolynomialIdentityEq t.c, u]) (by
       rw [aeval_X_pow, q, zero_mulVec])
@@ -157,7 +157,7 @@ theorem mulEqIsOfFinOrder {s : FlipCondition D₀.n F} (c : s * e = e * s) (a : 
       (fun b u => (matrixIdentity_8 _ b).trans ((congrArg isAdicCompleteIdeal ((mulVec_mulVec _ _ _).symm.trans (f' b u))).trans (matrixIdentity_8 _ b).symm)) p.2.2]
   · obtain ⟨f, rfl⟩ := h.cenImpl.ge c
     rw [mvPolynomialIdentity_15, mvPolynomialIdentity_15, ← Matrix.mul_assoc, ← Matrix.mul_assoc, q, h.om, Matrix.mul_assoc, h.om, Matrix.smul_mul, q, Matrix.mul_smul]
-theorem oneLtLog (t : RelativeInequalityAt P i ε) {h₁ : MatrixMvPolynomialCondition D₀.n (intermediateFieldInProof_12 l)} {s : Finset (MatrixMvPolynomialCondition D₀.n (intermediateFieldInProof_12 l))} (f : rangeIdentity_2 D₀.L h₁ = ⊤)
+theorem oneLtLog (t : IdempotentMatchingKernel P i ε) {h₁ : MatrixMvPolynomialCondition D₀.n (intermediateFieldInProof_12 l)} {s : Finset (MatrixMvPolynomialCondition D₀.n (intermediateFieldInProof_12 l))} (f : rangeIdentity_2 D₀.L h₁ = ⊤)
     (u : ∀ w ∈ insert h₁ (s : Set _), ∃ b, ε *ᵥ b = b ∧ mulIdentity_5 P i b = w)
     (v : ∀ a ∈ s, rangeIdentity_2 D₀.L a = ⊤ ∧ ∀ b, Lie.colIdentity D₀.L _ h₁ b = 0 → Lie.colIdentity D₀.L _ a b = 0)
     (w : ∀ b ∈ LinearMap.range (e.map i).mulVecLin, Lie.colIdentity D₀.L _ h₁ b = 0 → b ∈ Submodule.span (intermediateFieldInProof_12 l) (s : Set _)) : InjInjectivePadicValNatData D ε := by

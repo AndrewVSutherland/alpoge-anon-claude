@@ -21,7 +21,7 @@ theorem submoduleFgSpanIffFgSpanFinset_2 {S : Set (M m ℝ)} (i : ∀ x ∈ S, x
     have a := i x u; have b := i y v; have d := c x u y v
     simp only [sub_mul, mul_sub, a, b, ← d, mul_assoc]
     rw [← mul_assoc x x y, a]; abel
-  rw [← sub_eq_zero, ← q, (SubmoduleSystem.traceLeCard (by rw [← mul_assoc, q])).2 (z _ (sub_mem (Submodule.subset_span u) (Submodule.subset_span v))), zero_mul]
+  rw [← sub_eq_zero, ← q, (TraceFormEmbeddings.traceLeCard (by rw [← mul_assoc, q])).2 (z _ (sub_mem (Submodule.subset_span u) (Submodule.subset_span v))), zero_mul]
 theorem rankBound_2 (A : M m ℝ) : ∀ᶠ B in 𝓝 A, A.rank ≤ B.rank := by
   have r : ∀ B : M m ℝ, (toLin' B).rank = B.rank := fun B => (finrank_eq_rank ℝ _).symm
   have := ((isOpen_setOf_nat_le_rank A.rank).preimage (LinearMap.toContinuousLinearMap.toLinearMap ∘ₗ

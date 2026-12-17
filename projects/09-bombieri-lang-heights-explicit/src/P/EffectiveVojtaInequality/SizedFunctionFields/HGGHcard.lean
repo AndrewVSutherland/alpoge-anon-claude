@@ -205,7 +205,7 @@ private def cardLead (S : MvPolynomialSmallAevalIsLeftData σ) : S.U ⊕ S.T ≃
 
 private theorem disjSumMvPolynomial {F : Type} [Field F] {ρ : ν → MvPolynomial (σ ⊕ ν) ℤ}
     {S : MvPolynomialSmallAevalIsLeftData σ} {x : σ ⊕ ν → F} {v : σ → σ ⊕ ν → F} {c : S.γ → F} (hx : TangentImpl ρ x v)
-    (hS : S.RelativeInequalityAt c (x ∘ .inl)) : AevalPderivCondition (disjSumInProof_2 S) (mvPolynomialInProof_706 S ρ) (Sum.elim c x) := by
+    (hS : S.EtaleParamsAndPoint c (x ∘ .inl)) : AevalPderivCondition (disjSumInProof_2 S) (mvPolynomialInProof_706 S ρ) (Sum.elim c x) := by
   obtain ⟨⟨hH, hJoined_3⟩, hR, hDerivation_16⟩ := hS
   have hf : Sum.elim c x ∘ Sum.elim Sum.inl (Sum.inr ∘ Sum.inl) = Sum.elim c (x ∘ .inl) := by
     funext b

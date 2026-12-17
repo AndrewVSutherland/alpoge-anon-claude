@@ -35,7 +35,7 @@ private theorem depConditionMembership {E ι : Type} [NormedAddCommGroup E] [Nor
 
 private theorem topBound_10 {K E ι : Type} [Field K] {Y : Over (Spec (.of K))} [LocallyOfFiniteType Y.hom]
     (c : OverSpecOpensData Y ι) {σ : K →+* ℂ} {u : E → (spec σ ⟶ Y)} (gEqInl : Function.Surjective u) {f : E → ι → ℂ}
-    (co : ∀ w, c.RelativeInequalityAt (u w).left (f w)) {z : ℕ → E} (dense : ∀ (Q : MvPolynomial ι ℂ) n, Q.IsHomogeneous n →
+    (co : ∀ w, c.IsHomogeneousCoordsOf (u w).left (f w)) {z : ℕ → E} (dense : ∀ (Q : MvPolynomial ι ℂ) n, Q.IsHomogeneous n →
       (∀ j, eval (f (z j)) Q = 0) → ∀ w, eval (f w) Q = 0) {O : Y.left.Opens} (valuationSubringRatFunc_4 : (O : Set Y.left).Nonempty) :
     ∃ j, ⊤ ≤ (u (z j)).left ⁻¹ᵁ O := by
   obtain ⟨_, ⟨P, rfl⟩, hP⟩ := lNeCard σ Y Set.univ O isClosed_univ O.2 (by simpa using valuationSubringRatFunc_4)
@@ -50,7 +50,7 @@ private theorem topBound_10 {K E ι : Type} [Field K] {Y : Over (Spec (.of K))} 
     rwa [Nat.sub_add_cancel (Finset.mem_range_succ_iff.1 hi)] at this)
   have value (v) (k : f v b ≠ 0) : ⊤ ≤ (u v).left ⁻¹ᵁ c.U b ∧
       eval (f v) Q = f v b ^ (1 + d) * ev (u v).left (c.U b) s := by
-    obtain ⟨k₁, k₂⟩ := OverSpecOpensData.RelativeInequalityAt.chartImpl c (co v) b
+    obtain ⟨k₁, k₂⟩ := OverSpecOpensData.IsHomogeneousCoordsOf.chartImpl c (co v) b
     refine ⟨k₁.2 k.isUnit, ?_⟩
     have one := (mul_eq_left₀ k).1 (k₂ k.isUnit b).symm
     rw [hp ℂ σ _ (k₁.2 k.isUnit), ← MvPolynomial.eval_map]
@@ -137,12 +137,12 @@ private theorem MatrixValuationIdentityDenseLogData.mvPolynomialNeEqn {L : Type}
     rw [LinearMap.toMatrix'_mulVec]
     exact T.apply_symm_apply _))
   have ker (v) : u v = 0 ↔ v ∈ addSubgroupInProof_3 o.Ω := SetLike.ext_iff.1 hu.ker v
-  have co (x) : c.RelativeInequalityAt (u (mapsToIdentity o.Ω x)).xIdentity_2 (inlIdentity N o.Ω x) :=
+  have co (x) : c.IsHomogeneousCoordsOf (u (mapsToIdentity o.Ω x)).xIdentity_2 (inlIdentity N o.Ω x) :=
     (hu.co _).smul.2 ⟨Units.mk0 _ (SpanBoundArithmeticActionCondition.valueNeZero _), h.inlIdentityEqPow N x⟩
   have presheafIdentity (j : ℕ) : inlIdentity N o.Ω (j • (N : ℝ)⁻¹ • o.a) = valuationIdentity_4 N o.Ω (j • o.a) := by
     rw [inlIdentityEqValuationIdentity h, smul_comm, smul_inv_smul₀ N₁]
   obtain ⟨κ, infinitePlaceInProof, hκ⟩ := o.addSubgroupInProof_4 1
-  obtain ⟨Q, -, hQ⟩ := ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.sizeBound c (RingHom.id K) (e.comp (algebraMap K AlgebraicNumbers))
+  obtain ⟨Q, -, hQ⟩ := ChartsAndUniformization.OverSpecOpensData.IsHomogeneousCoordsOf.sizeBound c (RingHom.id K) (e.comp (algebraMap K AlgebraicNumbers))
     (P := (u (mapsToIdentity o.Ω ((N : ℝ)⁻¹ • o.a))).hom) (x := fun b => ⟨y b, mem b⟩) ((co _).smul.2 ⟨(Units.mk0 κ infinitePlaceInProof)⁻¹, by
       rw [eq_inv_smul_iff, ← one_nsmul ((N : ℝ)⁻¹ • o.a), presheafIdentity, hκ]
       exact congrArg (κ • ·) (funext hy)⟩)

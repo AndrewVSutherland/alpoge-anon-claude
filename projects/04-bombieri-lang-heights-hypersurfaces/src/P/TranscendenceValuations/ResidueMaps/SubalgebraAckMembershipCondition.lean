@@ -9,7 +9,7 @@ open DynamicalSetting (AlgebraicClosureCarrier)
 section uniformMordellCountSharpEqRoot
 variable {k K σ : Type} [Field k] [Field K] [Algebra k K] [Fintype σ] [DecidableEq σ]
 def subalgebraInProof_8 (D : σ → Derivation k K K) (μ : ValuationSubring K → ℕ) (m : ℕ) (w : ∀ O : ValuationSubring K, O.ValueGroup) (g : K) : Prop :=
-  ∀ O, KillKillData k O → ∀ π, IooCarrierCondition O π → RelativeInequalityAt D O m (g * π ^ (m - m ⌈/⌉ μ O)) (w O)
+  ∀ O, KillKillData k O → ∀ π, IooCarrierCondition O π → BoundedByJacobianPower D O m (g * π ^ (m - m ⌈/⌉ μ O)) (w O)
 def SubalgebraDerivationCondition (D : σ → Derivation k K K) (m : ℕ) (g : K) : Prop := subalgebraInProof_8 D (fun _ => m) m (fun _ => 1) g
 def KerIsOfFinAddOrderRangeKerData (D : σ → Derivation k K K) (μ : ValuationSubring K → ℕ) : Prop := ∀ n (x : Fin n → K), ∃ m > 0, ∃ g ≠ 0, ∀ a ∈ insert 1 (range x), subalgebraInProof_8 D μ m (fun _ => 1) (g * a) ∧ SubalgebraDerivationCondition D m (g * a)
 def InsertRangeCondition_2 (y : σ → K) (D : σ → K → K) {M n : ℕ} (x : Fin M → K) (m : ℕ) (s : Fin n → K) {b l : ℕ} (X : Fin b → K) (e : Fin b → Fin l → K) (h : Fin b → σ → K) (N : ℕ) : Prop :=

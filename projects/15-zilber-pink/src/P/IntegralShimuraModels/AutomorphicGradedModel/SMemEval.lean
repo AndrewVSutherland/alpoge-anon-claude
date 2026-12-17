@@ -5,7 +5,7 @@ import P.PureShimuraVarieties.ShimuraDatumOperations.MulIdentityAndCongrRight
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 noncomputable section
-namespace PureShimura.AdelicGaloisAction.SubmoduleSystem
+namespace PureShimura.AdelicGaloisAction.ShimuraDatumOperations
 open Matrix Module PureShimura.L PureShimura.Dt
 variable {D D' E : Dt} {α : PrimrecConstCondition D'.n D.n ℚ} {U : CoeffConstantZeroCondition D.n}
 
@@ -78,4 +78,4 @@ theorem sMemEval (m0 : modelInProof_2) (traceDivisibility_2 : RankMulVecLinCondi
       rw [e' x' i, mulVec_sub, add_sub_cancel] at j
       exact ⟨x', j⟩
 
-end PureShimura.AdelicGaloisAction.SubmoduleSystem
+end PureShimura.AdelicGaloisAction.ShimuraDatumOperations

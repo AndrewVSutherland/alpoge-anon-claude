@@ -42,7 +42,7 @@ theorem idealMemAdjoin (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds :
     ((valuationPos ((map_ne_zero _).2 g0Impl)).trans_le h').ne'))) l) zero_le m0.ne')
 
 theorem fin (uniformBounds : UpdateSubringCondition) (valuationIff : RelativeInequalityAtValuation) (uniformBounds_2 : RelativeInequalityAtCardCondition) {z : Fin n → K} {D : Fin n → Derivation k K K} (f : subringInProof_4 z D) (m0 : 0 < m) (G : TwoFamGenSymData D m (fun _ => 1) g)
-    (st : g ≠ 0 → ∀ O : ValuationSubring K, Over k O → O ≠ ⊤ → ∃ h, O.valuation g < O.valuation (valuationEqMatrix D h ^ m)) (O : ValuationSubring K) (o : Over k O) : RelativeInequalityAt D O m g 1 := by
+    (st : g ≠ 0 → ∀ O : ValuationSubring K, Over k O → O ≠ ⊤ → ∃ h, O.valuation g < O.valuation (valuationEqMatrix D h ^ m)) (O : ValuationSubring K) (o : Over k O) : BoundedByJacobianPower D O m g 1 := by
   by_cases g0Impl : g = 0
   · exact ⟨0, fun _ => zero_mem O, by simp [g0Impl]⟩
   by_cases ne : O = ⊤

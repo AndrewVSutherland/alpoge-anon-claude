@@ -3,7 +3,7 @@ import P.AbcPolynomialMethod.ArtinHasseExponentials.ArithmeticCondition
 open Filter Topology
 open scoped NNReal
 noncomputable section
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl
+namespace Arithmetic.AllDegreesForm.MixedDepthWittComparison
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits ArithmeticProofFramework.PrimePowerModules ArithmeticProofFramework.PrimePowerModules.WittCellGeometry ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials Arithmetic.E.ConstantFamily Arithmetic.AllDegreesForm
 open ArithmeticProofFramework.ResidueGeometry (ResidueGaussianGeometry)
 
@@ -42,4 +42,4 @@ def PrimeNeZeroCondition_73 : Prop := ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W
     ModFibreTransportBotData ζ ξ κ l → IsUniformLocal (fun ω α => E α ω) → IsUniformLocal (fun ω α => E' α ω) →
     RealValuedLattice.val (x.eval (subInProof_29 ξ E (matrixDep_12 dep) σ)) = RealValuedLattice.val (x.eval (subInProof_29 ξ E' (matrixDep_12 dep) σ))
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl
+end Arithmetic.AllDegreesForm.MixedDepthWittComparison

@@ -18,7 +18,7 @@ def mvPolynomialInProof_365 {σ ν : Type} (ρ : ν → MvPolynomial (σ ⊕ ν)
 
 def MvPolynomialAevalCondition_42 : Prop := ∀ (σ ν F : Type) [Fintype σ] [DecidableEq σ] [Fintype ν] [DecidableEq ν] [Field F]
   (ρ : ν → MvPolynomial (σ ⊕ ν) ℤ) (S : MvPolynomialSmallAevalIsLeftData σ) (x : σ ⊕ ν → F) (c : S.γ → F), (∀ i, aeval x (ρ i) = 0) →
-  (Matrix.of fun i j => aeval x (pderiv (.inr j) (ρ i))).det ≠ 0 → S.RelativeInequalityAt c (x ∘ .inl) →
+  (Matrix.of fun i j => aeval x (pderiv (.inr j) (ρ i))).det ≠ 0 → S.EtaleParamsAndPoint c (x ∘ .inl) →
     AevalPderivCondition (disjSumEmbedding ν S) (mvPolynomialInProof_365 ρ S) (Sum.elim c x)
 
 def CharZeroMvPolynomialCondition_76 : Prop := CharZeroMvPolynomialCondition_5 → MvPolynomialSpecialisesCondition → ∀ (σ ν F : Type) [Fintype σ] [DecidableEq σ] [Fintype ν]

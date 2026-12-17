@@ -81,7 +81,7 @@ def mvPolynomialInProof_366 (k : Fin 𝓛.s) : σ ⊕ Fin r → MvPolynomial (�
   Sum.elim (fun j => if j = 𝓛.e k then 1 else 0) 0
 
 theorem uEqZero_2 {x : σ ⊕ Fin r → ℚ} {V : Matrix σ (σ ⊕ Fin r) ℚ} {A : Matrix (Fin 𝓛.s) (σ ⊕ Fin r) ℚ}
-    (isIntegralInProof_181 : 𝓛.RelativeInequalityAt x V A) (u : σ ⊕ Fin r → ℚ) (hσ : ∀ j, u (.inl j) = 0)
+    (isIntegralInProof_181 : 𝓛.EtalePointTangentFrames x V A) (u : σ ⊕ Fin r → ℚ) (hσ : ∀ j, u (.inl j) = 0)
     (htan : ∀ i, ∑ l, aeval (Sum.elim 𝓛.c x) (pderiv (.inr l) (𝓛.ρ i)) * u l = 0) : u = 0 := by
   set J : Matrix (Fin r) (Fin r) ℚ :=
     Matrix.of fun i m => aeval (Sum.elim 𝓛.c x) (pderiv (.inr (.inr m)) (𝓛.ρ i)) with hJImpl
@@ -139,19 +139,19 @@ theorem boundedDegreeMvPolynomial_30 (hB : MvPolynomialBoundedDegreeCondition) (
   · exact boundedDegreeMvPolynomial_17 hB _ _
   · exact boundedDegreeMvPolynomial_3 hB _
 
-theorem aevalIdentity_133 (isIntegralInProof_181 : 𝓛.RelativeInequalityAt x V A) (i : σ) (a : σ ⊕ Fin r) :
+theorem aevalIdentity_133 (isIntegralInProof_181 : 𝓛.EtalePointTangentFrames x V A) (i : σ) (a : σ ⊕ Fin r) :
     ∑ l, aeval (Sum.elim 𝓛.c x) (matrixMvPolynomial_16 𝓛 a l) * V i l = aeval (Sum.elim 𝓛.c x) (mvPolynomialInProof_341 𝓛 i a) := by
   rcases a with j | i'
   · simp [matrixMvPolynomial_16, mvPolynomialInProof_341, apply_ite, isIntegralInProof_181.dual i j]
   · simpa [matrixMvPolynomial_16, mvPolynomialInProof_341, derivationEqAeval] using isIntegralInProof_181.tangent i i'
 
-theorem uEqZero_4 (isIntegralInProof_181 : 𝓛.RelativeInequalityAt x V A) (u : σ ⊕ Fin r → ℚ)
+theorem uEqZero_4 (isIntegralInProof_181 : 𝓛.EtalePointTangentFrames x V A) (u : σ ⊕ Fin r → ℚ)
     (hu : ∀ a, ∑ l, aeval (Sum.elim 𝓛.c x) (matrixMvPolynomial_16 𝓛 a l) * u l = 0) : u = 0 := by
   refine uEqZero_2 𝓛 isIntegralInProof_181 u (fun j => ?_) (fun i => ?_)
   · simpa [matrixMvPolynomial_16, apply_ite] using hu (.inl j)
   · simpa only [matrixMvPolynomial_16, Matrix.of_apply, Sum.elim_inr] using hu (.inr i)
 
-theorem aevalIdentity_126 (isIntegralInProof_181 : 𝓛.RelativeInequalityAt x V A) (k : Fin 𝓛.s) (a : σ ⊕ Fin r) :
+theorem aevalIdentity_126 (isIntegralInProof_181 : 𝓛.EtalePointTangentFrames x V A) (k : Fin 𝓛.s) (a : σ ⊕ Fin r) :
     ∑ l, aeval (Sum.elim 𝓛.c x) (matrixMvPolynomial_15 𝓛 a l) * A k l = aeval (Sum.elim 𝓛.c x) (mvPolynomialInProof_366 𝓛 k a) := by
   rcases a with j | i'
   · by_cases hj : j ∈ Finset.univ.map 𝓛.e
@@ -164,7 +164,7 @@ theorem aevalIdentity_126 (isIntegralInProof_181 : 𝓛.RelativeInequalityAt x V
       simp [mvPolynomialInProof_366, hNeInProof, Fintype.sum_sum_type, aeval_rename, Sum.elim_comp_map, h]
   · simpa [matrixMvPolynomial_15, mvPolynomialInProof_366, derivationEqAeval] using (isIntegralInProof_181.cInProof k).1 i'
 
-theorem uEqZero_5 (isIntegralInProof_181 : 𝓛.RelativeInequalityAt x V A) (u : σ ⊕ Fin r → ℚ)
+theorem uEqZero_5 (isIntegralInProof_181 : 𝓛.EtalePointTangentFrames x V A) (u : σ ⊕ Fin r → ℚ)
     (hu : ∀ a, ∑ l, aeval (Sum.elim 𝓛.c x) (matrixMvPolynomial_15 𝓛 a l) * u l = 0) : u = 0 := by
   have hσ : u ∘ Sum.inl = 0 := by
     refine isIntegralInProof_181.etale.2 _ (fun l hl => ?_) (fun i hi => ?_)

@@ -27,15 +27,15 @@ theorem subringLeMatrixZMod (withLpEqStar : FixedLocusForms.SubsemiringDepCoprim
       1 ≤ 2 * (idealEqLog D k E y * √(InvariantKernel.matrixZMod D y x ^ k)) ∧ ∀ u ∈ D.X, ‖E u‖ ≤ Φ T u := by
   obtain ⟨c₁, -, algebraMapInProof_10⟩ := algebraMapInProof_10 n
   obtain ⟨ν, hν⟩ : ∃ ν, ν = (n + 1) ^ n := ⟨_, rfl⟩
-  try have hRelativeInequalityAtIdentity := PureShimuraBounds.SizeBounds.RelativeInequalityAt.eq hν
+  try have hRelativeInequalityAtIdentity := PureShimuraBounds.SizeBounds.IteratedSizeBoundAt.eq hν
   obtain ⟨c₂, equivPerm⟩ := castRingHomBound_3 mvPolynomialInProof_15 n ν c₁
   obtain ⟨a, e, co⟩ := matrixSubring_17 nu n ν c₂
   obtain ⟨c₀, -, nu⟩ := nu n
   obtain ⟨ζ, logDetEqMax⟩ := sumLePow_17
   obtain ⟨c', hc⟩ : ∃ c', c' = (2 * (1 * n * 2 + c₀) + 2) * ((e + 1) * (ν * ν) + 1) := ⟨_, rfl⟩
-  try have hRelativeInequalityAtIdentity := PureShimuraBounds.SizeBounds.RelativeInequalityAt.eq hc
+  try have hRelativeInequalityAtIdentity := PureShimuraBounds.SizeBounds.IteratedSizeBoundAt.eq hc
   obtain ⟨m, hm⟩ : ∃ m, m = (e + 1) * (2 * (ν * ν) + (c' + 1)) := ⟨_, rfl⟩
-  try have hRelativeInequalityAtIdentity := PureShimuraBounds.SizeBounds.RelativeInequalityAt.eq hm
+  try have hRelativeInequalityAtIdentity := PureShimuraBounds.SizeBounds.IteratedSizeBoundAt.eq hm
   have m1 : 2 * (ν * ν) + (c' + 1) ≤ m := hm ▸ Nat.le_mul_of_pos_left _ e.succ_pos
   have prodEqMul : (e + 1) * (2 * (ν * ν) + 1) ≤ m := hm ▸ Nat.mul_le_mul_left _ (by omega)
   refine ⟨(a + 1 * n * 2) * m + ζ * (ν * ν) + 1 + 1, 2 * m, by omega, fun D l sp => ?_⟩

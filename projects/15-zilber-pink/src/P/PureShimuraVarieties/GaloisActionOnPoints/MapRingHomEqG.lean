@@ -94,7 +94,7 @@ theorem mapRingHomEqG (cn : AutomorphicForms.BasisAevalIdentityCondition) (mulBo
   choose P hP ePImpl using fun w => logBound_713.2.2.2.2 _ _ (zMod_4 w)
   have cjImpl := fun (d : numberFieldHeight D) i f h => (differentiableOnGtEval D K _ f _ d.ok.1 ((pf D K k r θ logBound_713 _ d.ok.1 i).1 f h)).1 d rfl
   have submoduleEqM := fun (d : numberFieldHeight D) k f f' h => ((matrixIdentityEqToP D K d).2.2.2.1 k f f' h).2.2.2.1
-  let TwoFamGenSymData := fun x (G : MatrixMvPolynomialCondition D.n ℝ → Option ι → ℂ) => ∃ d, RelativeInequalityAt K k θ θ' c.σ x d ∧ ∀ i, K.J d (k * J i) (F i) (G · i)
+  let TwoFamGenSymData := fun x (G : MatrixMvPolynomialCondition D.n ℝ → Option ι → ℂ) => ∃ d, GaloisTwistMatchesAt K k θ θ' c.σ x d ∧ ∀ i, K.J d (k * J i) (F i) (G · i)
   have cg : ∀ x, ∀ g g', TwoFamGenSymData x g → g =ᶠ[𝓝[D.X] x] g' → TwoFamGenSymData x g' := fun x g g' ⟨d, a, b⟩ h =>
     ⟨d, a, fun i => (submoduleEqM d _ _ _ (b i) _).2 (a.2.1 ▸ h.mono fun z p => congrFun p i)⟩
   have polynomialInProof : ∀ x ∈ S, ∃ g : B → MatrixMvPolynomialCondition D.n ℝ → Option ι → ℂ, (∀ b i, AnalyticAtCondition_2 D (g b · i) x) ∧ (∀ᶠ z in 𝓝[D.X] x, (∀ b, g b z none = 1) ∧

@@ -79,8 +79,8 @@ theorem valuationEqOne_13 [IsLocalHom φ] (cs : ∀ c : k, mvPowerSeries φ (alg
     | mul_X _ j a => rw [map_mul, map_mul, MvPolynomial.aeval_X, MvPolynomial.aeval_X]; exact a.mul (hw j)
   rw [MvPolynomial.aeval_rename]
   exact (r Q).val fun z => P0 (by rw [algebraicIndependent_iff.1 algebraicIndependentElim Q z, map_zero])
-theorem tLeNatAbs {E : σ → Derivation k L L} {U : ValuationSubring L} {π ϖ g : L} {n d r e A : ℕ} (un : IooCarrierCondition U ϖ) (h : RelativeInequalityAt E U n (g * ϖ ^ d) 1) (l : d ≤ r * e) :
-    RelativeInequalityAt E U n (π ^ (r * A) * g) (U.valuation (π ^ A / ϖ ^ e) ^ r) := by
+theorem tLeNatAbs {E : σ → Derivation k L L} {U : ValuationSubring L} {π ϖ g : L} {n d r e A : ℕ} (un : IooCarrierCondition U ϖ) (h : BoundedByJacobianPower E U n (g * ϖ ^ d) 1) (l : d ≤ r * e) :
+    BoundedByJacobianPower E U n (π ^ (r * A) * g) (U.valuation (π ^ A / ϖ ^ e) ^ r) := by
   obtain ⟨f, q⟩ := Nat.exists_eq_add_of_le l
   have := un.1
   rw [show π ^ (r * A) * g = (π ^ A / ϖ ^ e) ^ r * ϖ ^ f * (g * ϖ ^ d) by
@@ -95,8 +95,8 @@ def SubringEvalCondition_2 : Prop := ∀ (L S σ ι τ : Type) [Field L] [Field 
   (∀ c : AlgebraicClosureCarrier, mvPowerSeries φ (algebraMap AlgebraicClosureCarrier L c) (algebraMap AlgebraicClosureCarrier S c)) → subringInProof_4 (k := AlgebraicClosureCarrier) u E → IsTranscendenceBasisValuation AlgebraicClosureCarrier O u i → IooCarrierCondition O (u i) → (∀ j, mvPowerSeries φ (u j.1) (w j)) →
   IsTranscendenceBasis AlgebraicClosureCarrier (Sum.elim t z) → 0 < s → G.FG → (∀ g ∈ G, g ∈ O) → q ≠ 0 → y ≠ 0 → mvPowerSeries φ (u i * η) y →
   (∀ x ∈ span AlgebraicClosureCarrier (insert 1 (range t)) ^ (card ι * (2 * s)) * span AlgebraicClosureCarrier (insert 1 (range z)) ^ ((card τ + 2) * s), ∃ g ∈ G, mvPowerSeries φ g (q * x)) →
-    ∃ h ≠ 0, ∀ p ∈ insert 1 (range z), ∃ m, mvPowerSeries φ (u i * m) (h * p) ∧ ∀ U, KillKillData AlgebraicClosureCarrier U → ∀ a, ∀ β ≠ (0 : L), (∀ g ∈ G, RelativeInequalityAt E U (s * a) g (U.valuation β ^ s)) →
-      RelativeInequalityAt E U ((s + 1) * a + 1) η (U.valuation β ^ (s + 1)) → RelativeInequalityAt E U (a + 1) m (U.valuation β)
+    ∃ h ≠ 0, ∀ p ∈ insert 1 (range z), ∃ m, mvPowerSeries φ (u i * m) (h * p) ∧ ∀ U, KillKillData AlgebraicClosureCarrier U → ∀ a, ∀ β ≠ (0 : L), (∀ g ∈ G, BoundedByJacobianPower E U (s * a) g (U.valuation β ^ s)) →
+      BoundedByJacobianPower E U ((s + 1) * a + 1) η (U.valuation β ^ (s + 1)) → BoundedByJacobianPower E U (a + 1) m (U.valuation β)
 
 theorem insertMembership_2 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (rel : UniformBounds.MvPolynomialCardCondition) (uniformBounds_4 : UniformBounds.SubmoduleSubalgebraCondition) (redPtsImage : SubringEvalCondition_2) [Algebra AlgebraicClosureCarrier k] [Fintype τ] [DecidableEq τ] {u : σ → L} {i : σ} {E : σ → Derivation k L L} (ε : {j // j ≠ i} ≃ τ) {v : τ → S}
     (injectiveIdentity : Function.Surjective φ) (lo : IsLocalHom φ) (cs : ∀ c : k, mvPowerSeries φ (algebraMap k L c) (algebraMap k S c)) (f : subringInProof_4 u E) (un : IooCarrierCondition O (u i)) (hvImpl : ∀ j, mvPowerSeries φ (u j.1) (v (ε j)))

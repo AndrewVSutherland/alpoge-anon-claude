@@ -100,7 +100,7 @@ theorem derivationEqTop (C : D'.BaseBaseIsAlgebraicYData) (p : 0 < M) (d : 3 ∣
     have k := (wt.2 i _).2 ⟨_, b.C_mul (s ^ i), fun _ _ => rfl⟩
     exact (subringIff_22 c Y relIndexNeZero h J k.1 fun y => (comp_aeval_apply θ (ev y) P).trans ((avImpl b y).trans (by rw [map_mul, eval_C]; ring))).2 k
   · exact ((congrArg₂ (· / ·) (hθ y i) (hθ y l)).trans (mul_div_mul_right _ _ (analyticAtInProof y))).symm.subst (motive := (· ∈ GradedRingModels.AlgebraicNumbersImpl))
-      (AdelicGaloisAction.SubmoduleSystem.existsSubfieldClosure Y.a2 Y.lieClosure Y.mkHu C p d (addBoundLieClosure_4 Y h.topEqAlg m) i l)
+      (AdelicGaloisAction.ShimuraDatumOperations.existsSubfieldClosure Y.a2 Y.lieClosure Y.mkHu C p d (addBoundLieClosure_4 Y h.topEqAlg m) i l)
   · obtain ⟨Q, q1Impl, q2Impl, q3Impl⟩ := mvPolynomialEqEval_3 fun i => I (Fin.cast e i)
     obtain ⟨Q, rfl⟩ := mem_range_map_iff_coeffs_subset (f := algebraMap GradedRingModels.AlgebraicNumbersImpl ℂ).2 fun x (m : x ∈ Q.coeffs) =>
       let ⟨ν, _, k⟩ := mem_coeffs_iff.1 m; ⟨⟨_, mem_algebraicClosure_iff.2 (q2Impl ν)⟩, k.symm⟩

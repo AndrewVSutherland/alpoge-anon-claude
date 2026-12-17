@@ -108,7 +108,7 @@ def DepOrderReductionHypothesesCondition : Prop := ∀ {A : ArithmeticGaussianGe
   (s : PrimePowerModules.UltrafilterTendstoAtTopRepData) (m Q' : ℕ) (y : T.V → T.ι → ℤ) (e : T.V → T.ι → ℕ), K.LamLowDepData → AtomRulesTheory.OrderReductionHypotheses T s m → K.Q = 100 * m ^ 3 →
   K.Q ^ 12 ≤ Q' → AdmLogSmallRulesData T Q' K.J a.q y e → (∀ r ∈ T.rules, a.IntegralIdentityLogCondition_2 r.ω) → DepForAllDataCondition_4 V → DepCondition_12 V → DepSigCondition V → DepForAllDataCondition_3 V →
   ∃ L : AtomRulesTheory.RelativeInequalityAtArithmeticData T s m (fun v l => intLogHeight (y v l) / K.J) (35 * m ^ 3) (1 / (1200 * (m : ℝ) ^ 6)),
-    ∀ x : submoduleInProof_6 (AtomRulesTheory.RelativeInequalityAt T), RealValuedLattice.val (x.eval L.val) =
+    ∀ x : submoduleInProof_6 (AtomRulesTheory.TaggedWeightedPoint T), RealValuedLattice.val (x.eval L.val) =
       RealValuedLattice.val ((x.map (G.DepTightData.map fun v : AtomRulesTheory.Pt T => polynomialMvPolynomial_4 a.q a.PrimrecConstCondition y e v.1)).eval V.val)
 def StdOrderReductionHypothesesCondition : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} (T : FinDecDepRulesData) (K : RealDepData d T.n) (s : PrimePowerModules.UltrafilterTendstoAtTopRepData) (m Q' : ℕ), K.Std →
   AtomRulesTheory.OrderReductionHypotheses T s m → K.Q = 100 * m ^ 3 → K.Q ^ 12 ≤ Q' → AtomRulesTheory.ArithmeticPrimeCondition T s m Q' K.J

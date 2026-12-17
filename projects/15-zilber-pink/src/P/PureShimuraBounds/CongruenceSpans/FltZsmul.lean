@@ -26,12 +26,12 @@ theorem hom (t : Finset (m.κ →₀ ℕ)) (c : (m.κ →₀ ℕ) → AlgebraicN
   rwa [Finset.sum_filter]
 theorem detIdentity_2 : IsField (subringAlgebraicNumbers ⊤ K) := ⟨exists_pair_ne _, mul_comm, fun {b} n => ⟨⟨b.1⁻¹, trivial, K.inv_mem b.2.2⟩,
   Subtype.ext (mul_inv_cancel₀ fun z => n (Subtype.ext z))⟩⟩
-theorem differentiableOnGtEval (h : DsImpl (subringAlgebraicNumbers ⊤ K) m.z) (f : FiniteDimensional ℚ K) : m.submoduleInProof_43 K := ⟨f, fun _ u => h.adjoinEqTop detIdentity_2 fun f v => (proveClosedDistanceConstraints _ f).1 (u v)⟩
+theorem differentiableOnGtEval (h : DsImpl (subringAlgebraicNumbers ⊤ K) m.z) (f : FiniteDimensional ℚ K) : m.submoduleInProof_43 K := ⟨f, fun _ u => h.adjoinEqTop detIdentity_2 fun f v => (memSubringClosureIffAdjoin _ f).1 (u v)⟩
 theorem inrGt_3 (a : AlgebraicNumbersImpl) (u : a ∈ subringAlgebraicNumbers ⊤ K) : a ∈ subringAlgebraicNumbers V K ∨ a⁻¹ ∈ subringAlgebraicNumbers V K :=
   (V.mem_or_inv_mem a).imp (fun h => ⟨h, u.2⟩) fun h => ⟨h, K.inv_mem u.2⟩
 theorem finrankIdentity (h : DsImpl (subringAlgebraicNumbers ⊤ K) m.z) : ∃ S, LinearIndepOn AlgebraicNumbersImpl id S ∧ ∀ K', K ≤ K' → ∀ f, f ∈ m.A V K' ↔ f ∈ Submodule.span (T.coeffEqSupport V K') S :=
   (adjoinIffSubmodule (O := subringAlgebraicNumbers V ⊤) (fun a => inrGt_3 a ⟨trivial, trivial⟩) h detIdentity_2 (hom m)).imp fun S u => ⟨u.1, fun K' l f =>
-    (proveClosedDistanceConstraints _ f).trans ((u.2 (subringAlgebraicNumbers V K') (fun _ a => ⟨a.1.1, l a.2.2⟩) f).trans (aevalEqSpan _ S f).symm)⟩
+    (memSubringClosureIffAdjoin _ f).trans ((u.2 (subringAlgebraicNumbers V K') (fun _ a => ⟨a.1.1, l a.2.2⟩) f).trans (aevalEqSpan _ S f).symm)⟩
 theorem sumEqMatrix_2 {r : ℕ} (π : Matrix (Fin r) m.κ ℤ) (a : Fin r) : (π.map (Int.cast : ℤ → T.R) *ᵥ m.z) a = ∑ i, π a i • m.z i :=
   Finset.sum_congr rfl fun _ _ => (zsmul_eq_mul _ _).symm
 theorem polynomialIdentity_200 {S : Type} [CommRing S] (a : S) (i : ℕ) :
@@ -74,7 +74,7 @@ theorem valuationLtOne (val : ∀ K, ValuationRing (subringAlgebraicNumbers V K)
   obtain ⟨n1, n2Impl, toNNRealSubmodule⟩ := mvPolynomialMemP (O := subringAlgebraicNumbers V K) x2Impl q (fun o => (hq o).1)
     (fun o i d => al _ (subringMono (((hq o).2.2.2.1 i).2 d) ((ValInvImpTheory.powIdentity_2 le_rfl).trans l))) (fun o => (hq o).2.2.2.2) q4Impl hD.symm D0Impl inrGt_3
     (fun i => addSubmonoidInProof_2.transitionMapImpl detIdentity_2 (w1Impl _) (mul_mem (adjoin_le (range_subset_iff.2 (w1Impl _)) (D2 _ fun _ a => ⟨trivial, a.2⟩))
-      (subset_adjoin (mem_range_self i))) (e2 _ (hs i))) _ (proveClosedDistanceConstraints _)
+      (subset_adjoin (mem_range_self i))) (e2 _ (hs i))) _ (memSubringClosureIffAdjoin _)
   have hIsAlgebraicIdentity : ∀ c, IsAlgebraicSubringCondition b c → c ∈ subringAlgebraicNumbers V ⊤ := fun c u => ⟨(al c u).1, trivial⟩
   obtain ⟨ν, v1, v2, v3⟩ := fDivisibility (ValInvImpTheory.factorialBound (j := 1) o) no (matrixOptionEquivLeft o fderivGt qs) ((MulEquiv.irreducible_iff (optionEquivLeft AlgebraicNumbersImpl (Fin r)).symm).2 submoduleMatrix_20)
     (fun c u => hIsAlgebraicIdentity c (subringMono u ((ValInvImpTheory.up le_rfl).trans l))) (ValInvImpTheory.addIdentity_4.trans_le l) row
@@ -90,13 +90,13 @@ theorem valuationLtOne (val : ∀ K, ValuationRing (subringAlgebraicNumbers V K)
     obtain ⟨c, u, f, v, e⟩ := ackMembership t
     have a : T.ev x₀ f ∈ V := (Subring.closure_le (t := V.toSubring.comap (T.ev x₀ : T.R →+* ℂ))).2 (by
       rintro _ (⟨c, u, rfl⟩ | ⟨i, rfl⟩)
-      exacts [(congrArg (· ∈ V) ((T.ev x₀).commutes c)).mpr u.1, aevalIdentity_3.1 i]) ((proveClosedDistanceConstraints _ f).2 v)
+      exacts [(congrArg (· ∈ V) ((T.ev x₀).commutes c)).mpr u.1, aevalIdentity_3.1 i]) ((memSubringClosureIffAdjoin _ f).2 v)
     have := congrArg (fun f => V.valuation (T.ev x₀ f)) (show 1 = c.1 • f from e)
     simp only [map_one, Algebra.smul_def, map_mul, AlgHom.commutes] at this
     exact (mul_lt_one_of_nonneg_of_lt_one_left zero_le (valuationBoundIffValuation.1 u) ((V.valuation_le_one_iff _).2 a)).ne' this
   refine ⟨⟨fun t => n0 ((aevalIdentityIffValuationBound m (a := 1)).1 (t.ge trivial)), fun {a a'} u => (adjoinMembership_2 _ (fun f => ⟨fun e => v3 f ((hk _).1
     ((aevalIdentity_41 _ _ f).trans e)), fun e => (aevalIdentity_41 _ _ f).symm.trans ((hk _).2 (v1 ▸ map_dvd _ e))⟩) valuationBoundIsMaximal v2 coeffIffRange
-    (D2 _ fun _ a => ⟨a.1, trivial⟩) (w1Impl _) (fun i => ?_) ((proveClosedDistanceConstraints _ _).1 a.2) ((proveClosedDistanceConstraints _ _).1 a'.2) ((aevalIdentityIffValuationBound m).1 u)).imp
+    (D2 _ fun _ a => ⟨a.1, trivial⟩) (w1Impl _) (fun i => ?_) ((memSubringClosureIffAdjoin _ _).1 a.2) ((memSubringClosureIffAdjoin _ _).1 a'.2) ((aevalIdentityIffValuationBound m).1 u)).imp
       (aevalIdentityIffValuationBound m).2 (aevalIdentityIffValuationBound m).2⟩, n1, fun D' d => ?_⟩
   · have u := toNNRealSubmodule i
     generalize D * m.z i = f at u

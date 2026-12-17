@@ -49,7 +49,7 @@ theorem mulIdentity_75 (uniformPoints_61 : UniformPoints.V.GeneralTypeInsertCond
   obtain ⟨l', K, ch, hK⟩ := chartAtEqFderiv xEqZero minpolyIdentity (fun a => (D₁ (.inl a)).restrictScalars ℤ) (fun a c => ⟨_, ((f₀.algebraMapIdentity f₁ c).1 a).symm⟩) (fU.pow a) (Nat.mul_pos s0 a0) n (a + 1)
   have wt : ∀ i, e' * (s * a * l') + (i * (s * a) + (a + 1)) = (s * (e' * l' + i) + 1) * a + 1 := fun i => by ring
   have submoduleZMod_8 : ∀ i : Fin (n + 1), (K i).FG := fun i => (fgSpanSingletonAevalIdentity _ x θ _ _).of_le (hK i i.is_le).2.2
-  have cl : ∀ i : Fin (n + 1), submoduleResidueField W t y s (s * (e' * l' + i)) a (ratFuncSubmodule D s) (K i) (ratFuncSubmodule D (a + 1)) := fun i => proveClosedDistanceConstraints lim hW f₀ f₁ rel s0 fU (submoduleZMod_8 i) le_rfl fun g q => by
+  have cl : ∀ i : Fin (n + 1), submoduleResidueField W t y s (s * (e' * l' + i)) a (ratFuncSubmodule D s) (K i) (ratFuncSubmodule D (a + 1)) := fun i => cartierImageInDerivSubmodule lim hW f₀ f₁ rel s0 fU (submoduleZMod_8 i) le_rfl fun g q => by
     rw [← wt]
     exact matrixInProof_60.2 ((cert Ω R xEqZero.fg κ y D xEqZero M x θ e' N₀ minpolyIdentity).2 _ _ (hK i i.is_le).2.1 g ((hK i i.is_le).2.2 q))
   choose hXIdentity_3 wittVector_5 hAbsNormMulFinprodFinitePlaceEqOne dotProductInProof submoduleMatrix_6 _ hK' using fun i : Fin (n + 1) => init AlgebraicClosureCarrier Ω R τ κ t y D permInProof_13 tb xEqZero aMemIntermediateField gt M x θ e' N₀ minpolyIdentity _ _ (hK i i.is_le).2.1 _ (hK i i.is_le).2.2

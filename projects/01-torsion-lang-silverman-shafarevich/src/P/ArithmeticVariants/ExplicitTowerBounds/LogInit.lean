@@ -5,7 +5,7 @@ namespace Arithmetic.PointsImpl
 open Arithmetic.V Arithmetic.V.GrowthSteps Arithmetic.AllDegreesForm Arithmetic.AllDegreesForm.UniformVojtaSteps
 open MvPolynomial AbcStatement Height Arithmetic.V.EffectiveForm Arithmetic.V.GrowthSteps
 open Fintype (card)
-open Arithmetic.RelativeForm (RelativeInequalityAt DerivationPderivCondition heightImpl)
+open Arithmetic.RelativeForm (EtalePointTangentFrames DerivationPderivCondition heightImpl)
 variable {F : Type} [Field F]
 
 namespace VariantsCondition
@@ -64,7 +64,7 @@ theorem logInit : VariantsCondition := by
   have hAddEqMulLeMulOfNonnegRight_6 : B 0 * (1 + η) ≤ H := (mul_le_mul_of_nonneg_right hB0 (by linarith)).trans (by exact_mod_cast hH)
   have hH0 : 0 ≤ H := (mul_pos (hToRealEqENNReal_2 0 (Nat.zero_le _)) (by linarith)).le.trans hAddEqMulLeMulOfNonnegRight_6
   have hnone : ∀ j ≤ K, ∀ (𝓛 : IsAlgClosedCharZeroCondition_2 σ r) (c₀ : 𝓛.γ → F) A, 𝓛.CardNatAbsCondition (G^[3 * j] g) →
-      RelativeInequalityAt 𝓛 c₀ x (Matrix.of v) A → 𝓛.s = 0 →
+      EtalePointTangentFrames 𝓛 c₀ x (Matrix.of v) A → 𝓛.s = 0 →
       heightImpl c₀ ≤ H / B j → False := by
     intro j hj 𝓛 c₀ A hS hA hs hFinrankIdentity
     have h1 := hiso F σ r _ 𝓛 c₀ x _ A haK hS hA hs
@@ -79,7 +79,7 @@ theorem logInit : VariantsCondition := by
     have h4 : (M : ℝ) * heightImpl c₀ < B j * heightImpl c₀ := mul_lt_mul_of_pos_right (hMBound_8 j hj) (by linarith)
     nlinarith [mul_le_mul_of_nonneg_right hDetEqBy (by linarith : (0 : ℝ) ≤ heightImpl c₀)]
   have hmainImpl : ∀ j ≤ card σ, Exceptional (2 ^ M) (x ∘ .inl) ∨ ∃ (𝓛 : IsAlgClosedCharZeroCondition_2 σ r) (c₀ : 𝓛.γ → F)
-      (A : Matrix (Fin 𝓛.s) (σ ⊕ Fin r) F), 𝓛.CardNatAbsCondition (G^[3 * j] g) ∧ RelativeInequalityAt 𝓛 c₀ x (Matrix.of v) A ∧
+      (A : Matrix (Fin 𝓛.s) (σ ⊕ Fin r) F), 𝓛.CardNatAbsCondition (G^[3 * j] g) ∧ EtalePointTangentFrames 𝓛 c₀ x (Matrix.of v) A ∧
       𝓛.s + j ≤ card σ ∧ (∀ i, 𝓛.ρ i = rename .inr (ρ i)) ∧ heightImpl c₀ + η ≤ H / B j := by
     intro j
     induction j with

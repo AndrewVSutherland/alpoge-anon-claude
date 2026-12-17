@@ -217,7 +217,7 @@ theorem addSubgroupInProof_8 [PerfectField F] (B : IndependentGeneratorDimension
 end
 
 
-theorem theoremProved : GenusConditionCondition_24 := by
+theorem integralClosureModelGenericFibre : GenusConditionCondition_24 := by
   intro B F _ _ C O φ G hφ
   have h0 : φ ≠ 0 := fun h => hφ (h ▸ isAlgebraic_zero)
   obtain ⟨G', i', hpb⟩ := B.dimensionInProof_12 F C.field O φ G h0
@@ -307,6 +307,6 @@ theorem theoremProved : GenusConditionCondition_24 := by
 end provedInProof_2
 
 theorem provedInProof_2 : GenusConditionCondition_24 := by
-  exact provedInProof_2.theoremProved
+  exact provedInProof_2.integralClosureModelGenericFibre
 
 end Arithmetic.SmoothCurve

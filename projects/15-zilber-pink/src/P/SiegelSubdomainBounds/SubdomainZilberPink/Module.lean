@@ -35,7 +35,7 @@ theorem subgroupEquiv_2 {𝔥 : Lie g} {u v : matrixSymplecticGroup g ℝ} (u1 :
     refine ⟨⟨b, hb⟩, Subtype.ext (injectiveInProof_170 ((e' _).trans ?_))⟩
     rw [mul_assoc, ← show v * ψ a.1 = ψ b * v from e, ← mul_assoc, u1, one_mul]
 
-theorem theoremProved (l1 : coefficientNormImpl) : LieSubmoduleSubmoduleCondition_9 := by
+theorem normalizingGroupAutomorphyData (l1 : coefficientNormImpl) : LieSubmoduleSubmoduleCondition_9 := by
   classical
   rintro act actInlInr g 𝔥 Γ hspImpl hNeInProof hn ⟨F, hF⟩ ⟨N₀, inlInr_2, hN⟩
   obtain ⟨a1, a2, a3, a4Impl⟩ := act g

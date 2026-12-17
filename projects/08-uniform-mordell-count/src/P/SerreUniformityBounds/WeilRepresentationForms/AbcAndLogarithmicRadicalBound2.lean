@@ -41,7 +41,7 @@ theorem sumNeZero_18 (hvImpl : IsNonarchimedean v) {ι : Type*} (s : Finset ι) 
 
 variable {K : Subfield ℂ} {w : AbsoluteValue K ℝ}
 
-def abc_and_logarithmicRadicalBound (hw : IsNonarchimedean w) : Subring ℂ where
+def unitBallSubringInComplex (hw : IsNonarchimedean w) : Subring ℂ where
   carrier := {x | ∃ a : K, (a : ℂ) = x ∧ w a ≤ 1}
   mul_mem' := by
     rintro _ _ ⟨a, rfl, ha⟩ ⟨b, rfl, hb⟩
@@ -295,11 +295,11 @@ theorem rangeEqPow_21 {m : ℕ} {F : ℍ → ℂ} {τ : ℍ} {μ : ℂ} {c D : L
   ring
 
 theorem maxIdentity_262 (hvImpl : IsNonarchimedean v) (hL : SubringModularFormCondition) {m : ℕ}
-    (F : ModularForm 𝒮ℒ ((12 * m : ℕ) : ℤ)) (hF : ∀ i, (qExpansion 1 F).coeff i ∈ abc_and_logarithmicRadicalBound hvImpl)
+    (F : ModularForm 𝒮ℒ ((12 * m : ℕ) : ℤ)) (hF : ∀ i, (qExpansion 1 F).coeff i ∈ unitBallSubringInComplex hvImpl)
     {τ : ℍ} {μ : ℂ} {c D : L} (hc : (c : ℂ) = μ ^ 12 * ModularForm.E₄ τ ^ 3)
     (hD : (D : ℂ) = μ ^ 12 * ModularForm.discriminant τ) :
     ∃ w : L, (w : ℂ) = μ ^ (12 * m) * F τ ∧ v w ≤ max (v c) (v D) ^ m := by
-  obtain ⟨a, ha, -, -, -, hFa⟩ := hL (abc_and_logarithmicRadicalBound hvImpl) m 0 F hF (by simp)
+  obtain ⟨a, ha, -, -, -, hFa⟩ := hL (unitBallSubringInComplex hvImpl) m 0 F hF (by simp)
   choose l hl hlv using ha
   refine ⟨∑ i ∈ Finset.range (m + 1), l i * D ^ i * c ^ (m - i), rangeEqPow_21 hc hD l ?_, ?_⟩
   · simp only [hl]
@@ -326,7 +326,7 @@ theorem hcoefInlInr : ArithmeticConditionCondition_17 := by
   have : (Gamma N).Normal := Gamma_normal N
   let : Fintype (SL(2, ℤ) ⧸ Gamma N) := Fintype.ofFinite _
   have hA : ∀ (x : SL(2, ℤ)) n,
-      (qExpansion N (⇑g ∣[((12 * m : ℕ) : ℤ)] x)).coeff n ∈ abc_and_logarithmicRadicalBound hvImpl := by
+      (qExpansion N (⇑g ∣[((12 * m : ℕ) : ℤ)] x)).coeff n ∈ unitBallSubringInComplex hvImpl := by
     intro x n
     obtain ⟨a, ha, hav⟩ := hcoefImpl x n
     exact ⟨a, ha.symm, hav⟩
@@ -447,7 +447,7 @@ theorem hcoefInlInr : ArithmeticConditionCondition_17 := by
       simp [hlt']
     have hQExpansionEqProd_2 : (qExpansion 1 E).coeff b = ((∏ q, a q : L) : ℂ) := by rw [hlev, ← hb, hQExpansionEqProd]
     obtain ⟨cc, hcc, hcc0, hQExpansion_3, hQExpansion_2, hEqImpl⟩ :=
-      hL (abc_and_logarithmicRadicalBound hvImpl) (m * n) b E (qExpansionMemA g inlInr hA n _ (hK n)) hzeroImpl
+      hL (unitBallSubringInComplex hvImpl) (m * n) b E (qExpansionMemA g inlInr hA n _ (hK n)) hzeroImpl
     choose l hl hlv using hcc
     have hlb : l b = ∏ q, a q := Subtype.ext (by rw [hl, hQExpansion_3, hQExpansionEqProd_2])
     have hMulEqBy_171 : b ≤ m * n := by

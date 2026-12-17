@@ -51,7 +51,7 @@ variable {k L σ : Type} [Field k] [Field L] [Algebra k L] [Fintype σ] [Decidab
   {O : ValuationSubring L} {π : L}
 
 theorem valuationEqOne_2 [CharZero k] (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (valuationIff : UniformBounds.RelativeInequalityAtValuation) (uniformBounds : UniformBounds.UpdateSubringCondition) (isHomogeneousIdentity : subringInProof_4 z D) (o : KillKillData k O) (p : IooCarrierCondition O π) (w : σ → L) :
-    RelativeInequalityAt D O 1 (evalInProof D w / (∏ j, w j) * π) 1 := by
+    BoundedByJacobianPower D O 1 (evalInProof D w / (∏ j, w j) * π) 1 := by
   rcases valuationIff k L isHomogeneousIdentity.fg σ z D isHomogeneousIdentity O o with h | ⟨u, i, d, un⟩
   · exact h _
   obtain ⟨⟨E, ringHomEqMatrix, -⟩, ch⟩ := vEqZero k L isHomogeneousIdentity.fg σ u d.1
@@ -66,8 +66,8 @@ theorem valuationEqOne_2 [CharZero k] (vEqZero : UniformBounds.MatrixIsHomogeneo
   exact mul_le_mul' le_rfl ((mul_le_mul' le_rfl (un.2.2 π p.2.1)).trans c)
 
 theorem starIdentity (p : IooCarrierCondition O π) {β G : L} {H : O.ValueGroup} (hβ : O.valuation β = H) (H1 : 1 ≤ H) {m c : ℕ} {P : Prop} {_ : Decidable P}
-    (a : RelativeInequalityAt D O m (G * π ^ m) (H ^ c)) (b : H = 1 → P → RelativeInequalityAt D O m G 1) :
-    RelativeInequalityAt D O m (G * π ^ (m - m ⌈/⌉ (if P then 1 else 0 : ℕ))) (H ^ (c + m)) := by
+    (a : BoundedByJacobianPower D O m (G * π ^ m) (H ^ c)) (b : H = 1 → P → BoundedByJacobianPower D O m G 1) :
+    BoundedByJacobianPower D O m (G * π ^ (m - m ⌈/⌉ (if P then 1 else 0 : ℕ))) (H ^ (c + m)) := by
   by_cases h : P
   · rw [if_pos h, ceilDiv_one, Nat.sub_self, pow_zero, mul_one]
     rcases H1.eq_or_lt with e | l
@@ -90,7 +90,7 @@ theorem sMemEval (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (valuati
     (isHomogeneousIdentity : subringInProof_4 z D) (o : KillKillData k O) (p : IooCarrierCondition O π) {m : ℕ} {H : O.ValueGroup} (s : τ → L) (u : I → κ → L) (j g : I → L)
     (e : evalInProof D (Sum.elim s fun p => u p.1 p.2) = ∏ i, j i) (hs : ∀ a, s a ≠ 0 ∧ O.valuation (s a) ≤ H)
     (hg : ∀ i, O.valuation (g i) ≤ H * O.valuation (j i / ∏ b, u i b) ^ m) :
-    RelativeInequalityAt D O m ((∏ i, g i) * π ^ m) (H ^ (card I + card τ * m)) ∧ (H = 1 → (∀ i b, O.valuation (u i b) = 1) → RelativeInequalityAt D O m (∏ i, g i) 1) := by
+    BoundedByJacobianPower D O m ((∏ i, g i) * π ^ m) (H ^ (card I + card τ * m)) ∧ (H = 1 → (∀ i b, O.valuation (u i b) = 1) → BoundedByJacobianPower D O m (∏ i, g i) 1) := by
   have G : O.valuation (∏ i, g i) ≤ H ^ card I * O.valuation (∏ i, j i / ∏ b, u i b) ^ m := by
     rw [map_prod, map_prod, ← Finset.prod_pow, ← Finset.card_univ, ← Finset.prod_const, ← Finset.prod_mul_distrib]
     exact Finset.prod_le_prod' fun i _ => hg i

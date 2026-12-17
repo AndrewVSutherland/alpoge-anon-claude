@@ -56,10 +56,10 @@ theorem canonicalHeightsExpSym (f3Impl : hscalarImpl) (addBound_3 : F.LieSubmodu
   obtain ⟨G, g⟩ := (canonicalHeights_4 D D' E e h).1 U α
   have mp := (i σ _ _ fun N => fromBlocksIdentity e (u N) (v N)).2 ⟨y, y, u, y', y', v, m, m', rfl, rfl, fun _ _ => expSym_3⟩
   have c := CountGeneralPositionCondition.valuationPrimesExpSym f3Impl addBound_3 m0 k addBound_2 co mp ((((canonicalHeights_4 D D' E e h).2.2 U α G g).2.2 y y').2 r)
-  rw [iffMulLeExacts (P.wf _ _ _ _ mp).2.2.2.1, SubmoduleSystem.surjectiveExactsGt] at c
-  refine (idealSpanIff_2 (C.wf _ _ _ _ m).2.2.2.1 (C'.wf _ _ _ _ m').2.2.2.1).2 fun z a => And.right ((SubmoduleSystem.idealSpanIff_3 g).1 ?_)
-  rw [← SubmoduleSystem.surjectiveMulVecEq]
-  exact c _ ((SubmoduleSystem.idealSpanIff_3 g).2 ⟨a, rfl⟩)
+  rw [iffMulLeExacts (P.wf _ _ _ _ mp).2.2.2.1, ShimuraDatumOperations.surjectiveExactsGt] at c
+  refine (idealSpanIff_2 (C.wf _ _ _ _ m).2.2.2.1 (C'.wf _ _ _ _ m').2.2.2.1).2 fun z a => And.right ((ShimuraDatumOperations.idealSpanIff_3 g).1 ?_)
+  rw [← ShimuraDatumOperations.surjectiveMulVecEq]
+  exact c _ ((ShimuraDatumOperations.idealSpanIff_3 g).2 ⟨a, rfl⟩)
 
 variable (D U y) in
 def SubmoduleSystemMatrixCondition : Prop := ∃ (g : ℕ) (ρ : MatrixMvPolynomialCondition D.n ℚ →ₗ[ℚ] SiegelModularVarieties.matrixSymplecticGroup g ℚ) (τ : SiegelModularVarieties.Pt g), τ ∈ SiegelModularVarieties.pNeEval g ∧ Set.InjOn ρ U ∧

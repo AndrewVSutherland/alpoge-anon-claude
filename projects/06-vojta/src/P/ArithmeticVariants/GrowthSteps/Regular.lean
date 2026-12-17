@@ -101,7 +101,7 @@ def NumberFieldCardCondition_21 : Prop := ∀ (γ σ E : Type) [Fintype γ] [Fin
           elimPadicNorm w (m₀ * 𝒮.valuationIdentity_9 c t ϑ (Sum.elim (fun k => z' b k) v) l) ≤ w.elim (m₀ * m₁ : ℝ) fun _ => 1
 
 def MvPolynomialCardCondition_41 : Prop := ∀ (σ : Type) [Fintype σ] [DecidableEq σ] (r : ℕ) (𝓛 : IsAlgClosedCharZeroCondition_2 σ r) (g : ℕ) (x : σ ⊕ Fin r → ℚ) V A
-  (ρ : Fin r → MvPolynomial (σ ⊕ Fin r) ℤ), card σ + r ≤ a → (∀ i, 𝓛.ρ i = rename .inr (ρ i)) → 𝓛.CardNatAbsCondition g → 𝓛.RelativeInequalityAt x V A →
+  (ρ : Fin r → MvPolynomial (σ ⊕ Fin r) ℤ), card σ + r ≤ a → (∀ i, 𝓛.ρ i = rename .inr (ρ i)) → 𝓛.CardNatAbsCondition g → 𝓛.EtalePointTangentFrames x V A →
   let t := fun i => x (.inl (𝓛.e i))
   MvPolynomialAevalCondition_2 (G g) (G g * 𝓛.heightImpl) t ∨ ∃ (γ : Type) (_ : Fintype γ) (𝒮 : FieldCharZeroCharZeroData γ 𝓛.s (σ ⊕ Fin r)) (c : γ → ℚ) (ϑ : ℚ),
     𝒮.CardNatAbsCondition ρ (G g) ∧ (∀ k, ht (c k) ≤ G g * 𝓛.heightImpl) ∧ 𝒮.IsAdmissibleImpl ρ c 𝓛.e ∧ 𝒮.RegularImpl c t ϑ ∧ 𝒮.coordImpl c t ϑ = x ∧

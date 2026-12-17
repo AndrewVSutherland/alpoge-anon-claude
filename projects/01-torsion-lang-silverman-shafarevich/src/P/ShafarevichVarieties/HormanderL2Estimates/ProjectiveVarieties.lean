@@ -29,7 +29,7 @@ theorem resolveProjectiveVarieties_2 : ResolveQualitativeNaturalAbcData where
   qualitativeNaturalAbc_4 := qualitativeNaturalAbc
   hMap_152 := starIdentityFactorialBoundMap
 
-theorem qualitativeNaturalAbc_13 : QualitativeNaturalAbc :=
+theorem qualitativeNaturalAbc_13 : ExplicitBoundsAndL2Inputs :=
   have z := SmoothHypersurfaces.explicitBounds_15
   have s := filterInProof_2
   have psImpl := s.birationalInProof_8 z.birationalInProof_4

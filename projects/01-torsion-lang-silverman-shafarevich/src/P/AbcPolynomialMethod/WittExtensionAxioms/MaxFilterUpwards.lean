@@ -3,7 +3,7 @@ import P.AbcPolynomialMethod.WittExtensionAxioms.NeZeroPowNeZero
 
 open Filter
 noncomputable section
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFactTheory_2
+namespace Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepFactTheory_2
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 variable {p : ℕ} [Fact p.Prime] {Ω M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)}
@@ -32,4 +32,4 @@ theorem maxFilterUpwards : PrimeSubfieldCondition_29 := by
   · exact (castGtDistinct (ξ, ε)).mono (by gcongr; exact le_max_left _ _)
   · exact (pt z).mono (by gcongr; exact le_max_right _ _)
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFactTheory_2
+end Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepFactTheory_2

@@ -11,11 +11,11 @@ open CategoryTheory AlgebraicGeometry Limits CartesianMonoidalCategory NumberFie
 theorem dimGrp : IntermediateFieldAlgebraicClosure_29 := by
   intro K _ W _
   obtain ⟨A, c, θ, dim, hc, hθ⟩ := haveIBaseChange K W
-  refine ⟨⟨A.X, A.grp, A.proper, A.integral⟩, fun P x => c.RelativeInequalityAt P x, θ, dim, hθ, fun F _ P => ⟨c.existsRelativeInequalityAt P, fun x h =>
+  refine ⟨⟨A.X, A.grp, A.proper, A.integral⟩, fun P x => c.IsHomogeneousCoordsOf P x, θ, dim, hθ, fun F _ P => ⟨c.existsRelativeInequalityAt P, fun x h =>
     ⟨h.imp fun _ h => h.2.1, fun _ => h.smul c, fun σ => h.map c σ, fun E _ e i w => ⟨?_, fun v hvImpl => ?_⟩⟩⟩⟩
   · exact (hc F _ x (h.imp fun _ h => h.2.1)).1 ⟨Additive.ofMul (Over.homMk P w), h⟩
   · subst hvImpl
-    obtain ⟨Q, -, hQ⟩ := ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.sizeBound c e i (P := Over.homMk P w) h
+    obtain ⟨Q, -, hQ⟩ := ChartsAndUniformization.OverSpecOpensData.IsHomogeneousCoordsOf.sizeBound c e i (P := Over.homMk P w) h
     exact ⟨_, hQ⟩
 
 theorem submoduleInProof_82 : SystemCharZeroCondition := fun K => ⟨⟨abelianVariety_5 K, NumberFieldAbelianVarietyCondition_11.neronEqZero, inferInstanceAs (IsIso (𝟙 _))⟩,

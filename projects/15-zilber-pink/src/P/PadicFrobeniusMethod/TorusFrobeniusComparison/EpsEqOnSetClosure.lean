@@ -44,7 +44,7 @@ end
 
 variable {D : Dt} {𝒞 : D.BaseBaseIsAlgebraicYData} {p : ℕ} [Fact p.Prime] {e : padicAlgCl D 𝒞 p} {L L' M : ℕ} {a : MvPolynomialTotalDegreeCondition e L} {c : MvPolynomialTotalDegreeCondition e L'} {θ : FlipCondition D.n ℚ}
   {y : MatrixMvPolynomialCondition D.n ℝ} {E : subringInProof_4 e}
-theorem submoduleSystem_6 {S} (h : matrixInProof_3.StepSubmoduleSystemCondition D e.r 3 S θ) : SubmoduleSystem D p θ := let ⟨j, h⟩ := h.1
+theorem submoduleSystem_6 {S} (h : matrixInProof_3.StepSubmoduleSystemCondition D e.r 3 S θ) : PIntegralAutomorphism D p θ := let ⟨j, h⟩ := h.1
   ⟨_, (((mvPolynomialIsHomogeneous (p := p)).coprime_iff_not_dvd.2 fun d => e.fix.1 ((d.mul_left 3).trans e.addGtCard.2.2.1)).symm).pow_left j, h⟩
 theorem xIdentity_133 (eps : EtaleIsNoetherianRingCondition) (ha : a ∈ e.𝒜 L) : ∃ (n : ℕ) (u v : Fin n → a.R), (∀ x : a.R →+* e.w.V, IsUnit (∑ l, x (u l) * x (v l))) ∧
     ∀ x x' y E E', a.subringInProof_3 x y E → a.subringInProof_3 x' y E' → IsUnit (∑ l, x (u l) * x' (v l)) → x = x' := by
@@ -74,7 +74,7 @@ theorem mulEqSubtype (g : GL (Fin e.s.N) c.R) {x : c.R →+* e.w.V} {Γ : FlipCo
 namespace MatrixLogIsOfFinAddOrderCondition
 variable (κ : MatrixLogIsOfFinAddOrderCondition e)
 include κ
-theorem deep (eps : EtaleIsNoetherianRingCondition) (i : matrixInProof_3.MvPolynomialIsHomogeneousCondition_4 e.w 𝒞 y) {s : Set (FlipCondition D.n ℚ)} (f : s.Finite) : (∀ θ ∈ s, SubmoduleSystem D p θ ∧ algebraicIndependentEqZero θ y = y) →
+theorem deep (eps : EtaleIsNoetherianRingCondition) (i : matrixInProof_3.MvPolynomialIsHomogeneousCondition_4 e.w 𝒞 y) {s : Set (FlipCondition D.n ℚ)} (f : s.Finite) : (∀ θ ∈ s, PIntegralAutomorphism D p θ ∧ algebraicIndependentEqZero θ y = y) →
     ∃ M, M.Coprime p ∧ ∃ a ∈ e.𝒜 (3 * M), ∃ ξ E, a.subringInProof_3 ξ y E ∧ ∀ θ ∈ s, SubgroupSubgroupOfCarrier a ξ θ := by
   induction s, f using Set.Finite.induction_on with
   | empty => exact fun _ => let ⟨a, m, ξ, E, o⟩ := e.matrixInProof_50.cover 1 y (Nat.coprime_one_left p) i

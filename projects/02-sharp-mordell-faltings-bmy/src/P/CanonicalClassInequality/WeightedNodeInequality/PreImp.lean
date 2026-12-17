@@ -30,7 +30,7 @@ theorem matrixLogEqOne (hM : ValuationEtaleCoordinatesSlopePar b.1 M) (β : S.en
 
 theorem matrixLogNeZero (hM : ValuationEtaleCoordinatesSlopePar b.1 M) (β : S.endInProof) : matrixLog M P β ≠ 0 := fun h => by simpa [h] using matrixLogEqOne (P := P) hM β
 
-theorem idealIdentityMemV (hM : ValuationEtaleCoordinatesSlopePar b.1 M) (hε : ε = 1 ∨ ε = -1) (h : RelativeInequalityAt M P β V) : idealIdentity_3 M P ε β / matrixLog M P β ∈ V := by
+theorem idealIdentityMemV (hM : ValuationEtaleCoordinatesSlopePar b.1 M) (hε : ε = 1 ∨ ε = -1) (h : ContainsNodeRingAndRatio M P β V) : idealIdentity_3 M P ε β / matrixLog M P β ∈ V := by
   have h0 := matrixLogNeZero (P := P) hM β
   have h1 := h.2
   simp only [idealIdentity_3, matrixLog, RangeBoundTopCondition.topIff_3] at h0 h1 ⊢
@@ -49,7 +49,7 @@ theorem rangeMemNonunits (k : SchemeBranchSmoothCurveIntegralData) (a : F) : {x 
   · exact Set.finite_empty.subset fun x hx => hx (.inl h)
   · exact (k.aevalEqAlgebraMap.ratFunc_4 Ω F a h).subset fun x hx h0 => hx (.inr h0.ge)
 
-theorem valuationLeMax_10 (k : SchemeBranchSmoothCurveIntegralData) (hM : ValuationEtaleCoordinatesSlopePar b.1 M) (h : RelativeInequalityAt M P β V) :
+theorem valuationLeMax_10 (k : SchemeBranchSmoothCurveIntegralData) (hM : ValuationEtaleCoordinatesSlopePar b.1 M) (h : ContainsNodeRingAndRatio M P β V) :
     V.valuation (matrixLog M P β) ≤ max (V.valuation (idealIdentity_3 M P 1 β)) (V.valuation (idealIdentity_3 M P (-1) β)) := by
   have := hF.charZeroInProof
   have h0 : (2 : F) ≠ 0 := by simpa [map_ofNat] using (map_ne_zero (algebraMap Ω F)).2 two_ne_zero
@@ -66,7 +66,7 @@ theorem evalEqZero (o : CramerGeneratesSolutionsGlobalData) (hB : ElimInrConditi
     (h : ∀ ε : F, ε = 1 ∨ ε = -1 → TopSizeFinModelData M (fun β => G β * idealIdentity_3 M P ε β ^ k β) ∧
       ∀ i, S.d i + 2 < arithmeticInProof_19 M (fun β => G β * idealIdentity_3 M P ε β ^ k β) i) : ∃ J : Finset F,
     (∀ a ∈ J, ∃ ε, (ε = 1 ∨ ε = -1) ∧ a ∈ arithmeticInProof_51 M fun β => G β * idealIdentity_3 M P ε β ^ k β) ∧
-      ∀ β V, RelativeInequalityAt M P β V → J.sup V.valuation = V.valuation (G β * matrixLog M P β ^ k β) := by
+      ∀ β V, ContainsNodeRingAndRatio M P β V → J.sup V.valuation = V.valuation (G β * matrixLog M P β ^ k β) := by
   obtain ⟨X⟩ := o.k.derivationIdentity (Ω := Ω) (F := F)
   choose s h1 h2 using fun ε hε => o.span L Ω F t hB X b S M hM _ (h ε hε).1 (h ε hε).2
   refine ⟨s 1 (.inl rfl) ∪ s (-1) (.inr rfl), fun a ha => (Finset.mem_union.1 ha).elim
@@ -85,7 +85,7 @@ theorem evalEqZero (o : CramerGeneratesSolutionsGlobalData) (hB : ElimInrConditi
 theorem matrixLogMemV (o : CramerGeneratesSolutionsGlobalData) (hB : ElimInrCondition L t) (hM : ValuationEtaleCoordinatesSlopePar b.1 M) (hP : P ⊆ S.rangeBound) {G : S.endInProof → F} {k : S.endInProof → ℕ}
     (hR : ParWidthFactorialBoundTestData M P G k) (hε : ε = 1 ∨ ε = -1) (h : S.endInProof → F) (a : F) (h1 : ∀ β, h (S.topInProof β) = h β)
     (h2 : ∀ β, M.v β.1 (h β - a) ≤ M.v β.1 (G β)) (h3 : {x : PlaceImpl Ω F | ¬x.oneLeFinrank 0 (h (M.sp x))}.Finite) :
-    ∃ φ, ∀ β V, RelativeInequalityAt M P β V → (φ - h β) / (G β * matrixLog M P β ^ k β) ∈ V := by
+    ∃ φ, ∀ β V, ContainsNodeRingAndRatio M P β V → (φ - h β) / (G β * matrixLog M P β ^ k β) ∈ V := by
   obtain ⟨X⟩ := o.k.derivationIdentity (Ω := Ω) (F := F)
   obtain ⟨g1, g2⟩ := hR.2.2 ε hε (idealIdentity_3 M P ε) fun _ => rfl
   have le := fun β => (h2 β).trans (le_of_eq_of_le (by simp [idealIdentityEqOne_2 hM hP hε]) (LamFramesCondition_3.leCiSupSizeLe g1 β))

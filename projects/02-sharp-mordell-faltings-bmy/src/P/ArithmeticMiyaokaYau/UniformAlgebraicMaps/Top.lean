@@ -40,7 +40,7 @@ theorem top {k ι : Type} [Field k] [Finite ι] (v : AbsoluteValue k ℝ) (a : �
   exact ⟨i, hi, (v.pos h).trans_le (le i₀), le⟩
 
 theorem surjectiveIffValuation (hC : MonoMonicConditionCharZeroProjData) {k : Type} [Field k] [CharZero k] {r m n N : ℕ} {y : ℕ → k} {f : k} (hl : IntermediateFieldSubmoduleRangeData r y)
-    (hf : f ≠ 0) (h : RelativeInequalityAt r y m n N f) (v : AbsoluteValue k ℝ) :
+    (hf : f ≠ 0) (h : ChartRatiosSmallRelation r y m n N f) (v : AbsoluteValue k ℝ) :
     Real.log (v ((N + 1).factorial * f)) + (m * n + 1 : ℕ) * Real.log (⨆ i : Fin r, v (y (2 * i + 1))) ≤
       (m * n : ℕ) * Real.log (⨆ i : Fin r, v (y (2 * i))) + n * Real.log (max 1 (⨆ i : Fin (2 * r), v (y i))) +
         (N + 2).factorial ∧ (IsNonarchimedean v →

@@ -1,7 +1,7 @@
 import P.AbcPolynomialMethod.GeneralPosition.ArithmeticAllDegreesFormCondition
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFrobeniusTheory
+namespace Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepFrobeniusTheory
 open Arithmetic.AllDegreesForm
 
 namespace DepPrimeCondition_6
@@ -21,4 +21,4 @@ theorem depElimInr : DepPrimeCondition_6 := by
   choose x hx using h
   exact ⟨x, hx⟩
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFrobeniusTheory
+end Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepFrobeniusTheory

@@ -14,7 +14,7 @@ theorem lamPre : DimConditionCountConditionCondition_2 := by
   have pre := hP.model.pre
   obtain ⟨d₀, hd₀, infinitePlaceDistinct, -⟩ := h.toLexIdentity
   have analyticAtInProof : ∀ j, la j ≠ 0 := fun j h0 => by simpa [h0] using hl.size j
-  have colIdentity : ∀ V : ValuationSubring F, (∀ a, algebraMap Ω F a ∈ V) → ∃ β, RelativeInequalityAt M P β V ∧ V.valuation (matrixLog M P β) = 1 ∧
+  have colIdentity : ∀ V : ValuationSubring F, (∀ a, algebraMap Ω F a ∈ V) → ∃ β, ContainsNodeRingAndRatio M P β V ∧ V.valuation (matrixLog M P β) = 1 ∧
       injectiveIdentity d V = V.valuation (G β) ∧ (V = ⊤ ∨ ∃ y : PlaceImpl Ω F, y.R = V ∧ M.sp y = β) := fun V hV => by
     obtain ⟨β, hO, hc⟩ := mvPowerSeriesEqZero (X := E.X) o.k o.prodEqZero hB pre V hV
     refine ⟨β, ⟨hO, ?_⟩, valuationEqOne_110 hP hV hO, (infinitePlaceDistinct V).trans (hd₀.size β V hO), hc⟩

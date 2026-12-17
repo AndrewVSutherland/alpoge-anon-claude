@@ -128,7 +128,7 @@ theorem genEqEval (f : Φ) :
     subInProof_8 c 𝓜 𝓜.dl * gen c 𝓜 f = (𝓜.el f).eval₂ (subInProof_8 c 𝓜) (aevalIdentity_4 c 𝓜) := by
   rw [gen, isUnitUnit, ← mul_assoc, IsUnit.mul_val_inv, one_mul]
 
-theorem theoremProved {I : Ideal (MvPolynomial γ ℤ)} (infinitePlaceInProof_45 : AevalConditionIsUnitCondition 𝓜 I) (hc : AevalCondition_2 I c) :
+theorem adjoinRootModelRelations {I : Ideal (MvPolynomial γ ℤ)} (infinitePlaceInProof_45 : AevalConditionIsUnitCondition 𝓜 I) (hc : AevalCondition_2 I c) :
     IsUnit (evalDerivation (algebraMap Λ (OverSpecOpensData c 𝓜) ∘ c) (linearMapToContinuousLinearMap c 𝓜) (aevalIdentity_4 c 𝓜) (Polynomial.derivative 𝓜.W)) ∧
     (∀ f, gen c 𝓜 f * gen c 𝓜 (𝓜.inv f) = 1) ∧ (∀ i, gen c 𝓜 (𝓜.fr 𝓜.root i) = linearMapToContinuousLinearMap c 𝓜 i) ∧
     gen c 𝓜 (𝓜.primrecGtUnpair_2 𝓜.root) = ∏ i, linearMapToContinuousLinearMap c 𝓜 i ∧
@@ -176,7 +176,7 @@ variable [Fintype Φ] [Fintype B] {I : Ideal (MvPolynomial γ ℤ)} (infinitePla
 include infinitePlaceInProof_45 hc
 
 theorem genEqOne : gen c 𝓜 (𝓜.primrecGtUnpair_2 𝓜.root) * ∏ i, gen c 𝓜 (𝓜.inv (𝓜.fr 𝓜.root i)) = 1 := by
-  obtain ⟨-, hinv, oneLeExpExp, hph, -⟩ := theoremProved c 𝓜 infinitePlaceInProof_45 hc
+  obtain ⟨-, hinv, oneLeExpExp, hph, -⟩ := adjoinRootModelRelations c 𝓜 infinitePlaceInProof_45 hc
   rw [hph, ← Finset.prod_mul_distrib]
   refine Finset.prod_eq_one fun i _ => ?_
   rw [← oneLeExpExp i, hinv]
@@ -184,7 +184,7 @@ theorem genEqOne : gen c 𝓜 (𝓜.primrecGtUnpair_2 𝓜.root) * ∏ i, gen c 
 theorem genIdentity_5 (β : B) (hβ : β ≠ 𝓜.root) :
     gen c 𝓜 (𝓜.primrecGtUnpair_2 β) * (∏ i, gen c 𝓜 (𝓜.inv (𝓜.fr β i))) * gen c 𝓜 (𝓜.u' β) =
       -(gen c 𝓜 (𝓜.primrecGtUnpair_2 (𝓜.par β)) * (∏ i, gen c 𝓜 (𝓜.inv (𝓜.fr (𝓜.par β) i))) * gen c 𝓜 (𝓜.u β)) := by
-  obtain ⟨-, hinv, -, -, hst⟩ := theoremProved c 𝓜 infinitePlaceInProof_45 hc
+  obtain ⟨-, hinv, -, -, hst⟩ := adjoinRootModelRelations c 𝓜 infinitePlaceInProof_45 hc
   obtain ⟨-, -, -, h⟩ := hst β hβ
   have e1 := (Finset.mul_prod_erase Finset.univ (fun i => gen c 𝓜 (𝓜.inv (𝓜.fr β i)))
     (Finset.mem_univ (𝓜.pos β))).symm
@@ -206,7 +206,7 @@ theorem genIdentity_5 (β : B) (hβ : β ≠ 𝓜.root) :
 
 theorem aevalIdentity_369 (φ : MvPolynomial (γ ⊕ Fin s) ℤ) :
     aeval (fun i => gen c 𝓜 (𝓜.fr 𝓜.root i)) (mvPolynomialInProof_607 c φ) = subInProof_8 c 𝓜 φ := by
-  have h : (fun i => gen c 𝓜 (𝓜.fr 𝓜.root i)) = linearMapToContinuousLinearMap c 𝓜 := funext (theoremProved c 𝓜 infinitePlaceInProof_45 hc).2.2.1
+  have h : (fun i => gen c 𝓜 (𝓜.fr 𝓜.root i)) = linearMapToContinuousLinearMap c 𝓜 := funext (adjoinRootModelRelations c 𝓜 infinitePlaceInProof_45 hc).2.2.1
   rw [h, aevalIdentity_684]
 
 theorem rel (β : B) (hβ : β ≠ 𝓜.root) :
@@ -219,7 +219,7 @@ theorem rel (β : B) (hβ : β ≠ 𝓜.root) :
   have hargImpl : (fun o : Option (Fin s) => gen c 𝓜 (o.elim (𝓜.fr (𝓜.par β) (𝓜.pos β)) (𝓜.fr β))) =
       𝓜.arg (gen c 𝓜) β := by
     funext o; cases o <;> rfl
-  obtain ⟨h0, h1, h2, -⟩ := (theoremProved c 𝓜 infinitePlaceInProof_45 hc).2.2.2.2 β hβ
+  obtain ⟨h0, h1, h2, -⟩ := (adjoinRootModelRelations c 𝓜 infinitePlaceInProof_45 hc).2.2.2.2 β hβ
   rw [hargImpl, ← mvPolynomialEqPderiv_5, ← mvPolynomialEqPderiv_5, aevalEqDerivation_9, aevalEqDerivation_9, aevalEqDerivation_9]
   exact ⟨h0, h1, h2⟩
 
@@ -244,7 +244,7 @@ def natDegreeInProof_7 : GenFrRootJacData Λ (OverSpecOpensData c 𝓜) s (total
   gen := gen c 𝓜
   fr := 𝓜.fr
   fr' β i := 𝓜.inv (𝓜.fr β i)
-  inv β i := (theoremProved c 𝓜 infinitePlaceInProof_45 hc).2.1 _
+  inv β i := (adjoinRootModelRelations c 𝓜 infinitePlaceInProof_45 hc).2.1 _
   root := 𝓜.root
   par := 𝓜.par
   rk := 𝓜.rk
@@ -279,7 +279,7 @@ def natDegreeInProof_7 : GenFrRootJacData Λ (OverSpecOpensData c 𝓜) s (total
   table := mvPolynomialEqAeval_3 c 𝓜 infinitePlaceInProof_45 hc
 
 theorem natDegreeInProof_5 : RootGenCondition 𝓜 c (natDegreeInProof_7 c 𝓜 infinitePlaceInProof_45 hc) := by
-  obtain ⟨-, hinv, -⟩ := theoremProved c 𝓜 infinitePlaceInProof_45 hc
+  obtain ⟨-, hinv, -⟩ := adjoinRootModelRelations c 𝓜 infinitePlaceInProof_45 hc
   refine ⟨rfl, rfl, fun β => ?_, ?_⟩
   · show (gen c 𝓜 (𝓜.primrecGtUnpair_2 β) * ∏ i, gen c 𝓜 (𝓜.inv (𝓜.fr β i))) * ∏ i, gen c 𝓜 (𝓜.fr β i) =
       gen c 𝓜 (𝓜.primrecGtUnpair_2 β)

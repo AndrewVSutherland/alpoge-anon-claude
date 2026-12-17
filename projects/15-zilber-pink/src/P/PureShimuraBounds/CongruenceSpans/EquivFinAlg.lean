@@ -6,7 +6,7 @@ set_option linter.all false
 noncomputable section
 namespace PureShimura.MBImpl
 open PureShimura.AdelicGaloisAction hiding k
-open Matrix PureShimura.L PureShimura.AdelicGaloisAction.SubmoduleSystem PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof PureShimura.GradedRingModels.subgroupInProof.AlgebraicNumbersMatrixIntermediate PureShimura.distLeAdd.T
+open Matrix PureShimura.L PureShimura.AdelicGaloisAction.ShimuraDatumOperations PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof PureShimura.GradedRingModels.subgroupInProof.AlgebraicNumbersMatrixIntermediate PureShimura.distLeAdd.T
 open PureShimura.matrixInProof_3 (DenEqvCondition algebraicIndependentEqZero ActValidCondition valuationSubringInProof MvPolynomialIsHomogeneousCondition_4 HasDerivAtCondition)
 variable {T : subgroupInProof} {D D' : Dt} {o : SubgroupMatRangeMatData T D} {α : PrimrecConstCondition D'.n D.n ℚ} {C : D'.BaseBaseIsAlgebraicYData} {m : T.AlgebraicNumbersMatrixIntermediate} {x : T.X} {g g' : T.G} {γ γ' : memPts D'.n}
 theorem leRflEquivFin {ℱ : ℕ → ℕ} (equivFinInProof : PureShimuraBounds.submoduleCompletion ℱ) (sp : PureShimuraBounds.M.SubgroupSubmoduleCondition ℱ) : PureShimuraBounds.M.AlgSubfieldCondition (PureShimuraBounds.casesZero ℱ) := fun T m R h =>
@@ -39,7 +39,7 @@ theorem starIdentityReplace (S : EvenAevalIdentityValuationData) : PureShimuraBo
 end PureShimura.MBImpl
 namespace PureShimura.MBImpl
 open PureShimura.AdelicGaloisAction hiding k
-open Matrix PureShimura.L PureShimura.AdelicGaloisAction.SubmoduleSystem PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof PureShimura.GradedRingModels.subgroupInProof.AlgebraicNumbersMatrixIntermediate PureShimura.distLeAdd.T
+open Matrix PureShimura.L PureShimura.AdelicGaloisAction.ShimuraDatumOperations PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof PureShimura.GradedRingModels.subgroupInProof.AlgebraicNumbersMatrixIntermediate PureShimura.distLeAdd.T
 open PureShimura.matrixInProof_3 (DenEqvCondition algebraicIndependentEqZero ActValidCondition valuationSubringInProof MvPolynomialIsHomogeneousCondition_4 HasDerivAtCondition submoduleAddSubmonoid)
 theorem equivFinDetMatrix {ℱ : ℕ → ℕ} {S : EvenAevalIdentityValuationData} (equivFinInProof : PureShimuraBounds.submoduleCompletion ℱ) (auImpl : SiegelModularVarieties.F.SubfieldCountableCondition_2) (fr : RangeGenCondition) (ta : ForAllDataIsLocalRingCondition) (st : CharZeroIsAlgClosedCondition_4) (colIdentity : AlgRationalPointCondition) (primeInProof : ExistsSingleSubringCondition) (injectiveIdentity : ValuationSubringPrimeCondition_5)
     (detMatrix : PureShimuraBounds.M.SubgroupMvPolynomialCondition ℱ S) (sg : PureShimuraBounds.M.AlgSubfieldCondition ℱ) (selImpl : PureShimuraBounds.M.ValuationSubringTranscendental ℱ) (hk : PureShimuraBounds.M.SubsemiringDepMatrixCondition_3 ℱ S) : PureShimuraBounds.M.AlgSubfieldCondition_2 (PureShimuraBounds.casesZero ℱ) S := by
@@ -133,7 +133,7 @@ theorem equivFinMulPos {ℱ : ℕ → ℕ} {S : EvenAevalIdentityValuationData} 
 end PureShimura.MBImpl
 namespace PureShimura.MBImpl
 open PureShimura.AdelicGaloisAction hiding k
-open Matrix PureShimura.L PureShimura.AdelicGaloisAction.SubmoduleSystem PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof PureShimura.GradedRingModels.subgroupInProof.AlgebraicNumbersMatrixIntermediate PureShimura.distLeAdd.T PureShimura.IntegralExpansions
+open Matrix PureShimura.L PureShimura.AdelicGaloisAction.ShimuraDatumOperations PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof PureShimura.GradedRingModels.subgroupInProof.AlgebraicNumbersMatrixIntermediate PureShimura.distLeAdd.T PureShimura.IntegralExpansions
 open PureShimura.matrixInProof_3 (DenEqvCondition algebraicIndependentEqZero ActValidCondition valuationSubringInProof MvPolynomialIsHomogeneousCondition_4 HasDerivAtCondition submoduleAddSubmonoid lamInProof IntermediateFieldIsAlgebraic)
 variable {T : subgroupInProof} {D D' E : Dt} {o : SubgroupMatRangeMatData T D} {m m' : T.AlgebraicNumbersMatrixIntermediate} {x x' : T.X} {g : T.G} {V : ValuationSubring ℂ} {A A' : Subgroup T.G} {d M p : ℕ}
 theorem equivFinAlg {ℱ : ℕ → ℕ} {S : EvenAevalIdentityValuationData} (equivFinInProof : PureShimuraBounds.submoduleCompletion ℱ) (auImpl : SiegelModularVarieties.F.SubfieldCountableCondition_2) (lieClosure : F.LieClosureCondition) (natDegreeEqQ : SubMembershipArithmeticAction_3) (fr : RangeGenCondition) (ta : ForAllDataIsLocalRingCondition) (bv : SubgroupRationalPointCondition) (h2 : SubgroupSubsemiringDepCondition) (colIdentity : AlgRationalPointCondition)

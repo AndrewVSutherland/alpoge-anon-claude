@@ -58,7 +58,7 @@ theorem coeffEqConstantCoeff (tendstoGtCompletion : AddSubmonoidProjCondition) (
     exact (commuteIff _ _ _ _ W _ H _ A δ.j δ'.j σ d α β y y' u u₁ (aevalEqU A.fin.1 hp.out.ne_zero P.pr.2.2.1 P.pr.2.2.2 (supportEqUpdate f e)) hk m m₁ prodEqZero).2.2.2 _ _ k
       (δ.mulMemToSubmodule.le.trans (relativeInequalityAt h t).le) (δ'.mulMemToSubmodule.le.trans (relativeInequalityAt h' t₁).le) w
   · rintro M a ⟨R, _, δ, ι, h⟩ c ⟨R', _, δ', ι', h'⟩ η g x y E o t
-    have pMemIdeal : ∀ x y, (∃ E, c.subringInProof_3 x y E) → δ.RelativeInequalityAt ((x.comp η).comp ι) y := fun x y ⟨E, u⟩ => by
+    have pMemIdeal : ∀ x y, (∃ E, c.subringInProof_3 x y E) → δ.PointOfChartSpecialization ((x.comp η).comp ι) y := fun x y ⟨E, u⟩ => by
       obtain ⟨_, _, -, w, -⟩ := o.2.2.2 x y E u
       exact relativeInequalityAt h (adjoinIff y ▸ w)
     obtain ⟨x₀, y₀, E₀, t₀⟩ := isUnitEqResidue tendstoGtCompletion P h'

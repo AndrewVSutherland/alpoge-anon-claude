@@ -36,7 +36,7 @@ theorem matrixMvPolynomial_5 {s : submoduleInProof_7} {E : frameInProof s D} {y}
   rw [matrixInProof_9, neg_zero, show ex s.H (0 : MatrixMvPolynomialCondition s.s.N ℂ) = 1 by simp [ex, L.valueEqZero], Matrix.one_mul]
 section
 variable [Fact p.Prime] {e : padicAlgCl D C p} {P : Pt e} {b : FlipCondition e.s.N e.K} {γ : FlipCondition D.n (expAevalIdentity p)}
-theorem relativeInequalityAt_25 {c x k} (u : RelativeInequalityAt P c x k) (g : FlipCondition e.s.N ℂ) : RelativeInequalityAt (⟨P.y, P.a, g * P.E⟩ : Pt e) c x (g * k) :=
+theorem relativeInequalityAt_25 {c x k} (u : PresentedInChartBy P c x k) (g : FlipCondition e.s.N ℂ) : PresentedInChartBy (⟨P.y, P.a, g * P.E⟩ : Pt e) c x (g * k) :=
   let ⟨_, _, _, ⟨d, c, α, w, a, b, f⟩, k, o⟩ := mulMemExistsSingle_2 u
   relativeInequalityAt u.1 ⟨d, c, α, w, a, b, by rw [← f]; simp only [Matrix.mul_assoc]⟩ k o
 theorem emptyMembershipSubtype (E : ackIterateSuccApply e) (h : BsImpl P b γ) : KInProof P 1 ∧ subsemiringMvPolynomial 3 1 P P.y P.E := by

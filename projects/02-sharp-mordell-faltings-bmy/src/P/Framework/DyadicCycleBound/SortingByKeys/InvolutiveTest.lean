@@ -97,7 +97,7 @@ lemma submoduleEqPowIdentity [Nonempty ι] {w e : ℕ} (he : e < 2 ^ w) {a b : (
 lemma submoduleSystemIdentity_17 [Fintype submoduleSubmonoidEnd] [Fintype subringInProof_43] {w : ℕ} (hX : card X < 2 ^ w) {T : (ι → F) → X → submoduleSubmonoidEnd → F}
     {S : (ι → F) → X → subringInProof_43 → F} {r r' o : (ι → F) → X → F} (hT : ∀ z k, CompCondition (T · z k)) (hS : ∀ z k, CompCondition (S · z k))
     (hr : ∀ z, CompCondition (r · z)) (hr' : ∀ z, CompCondition (r' · z)) (ho : ∀ z, CompCondition (o · z)) (μ σ : (ι → F) → X → X) :
-    SubmoduleSystem (fun x => FlipCondition (T x) (r x) (μ x) ∧ FlipCondition (S x) (r' x) (σ x))
+    SumProductDefinableOn (fun x => FlipCondition (T x) (r x) (μ x) ∧ FlipCondition (S x) (r' x) (σ x))
       (20000 * card X * (card submoduleSubmonoidEnd + card subringInProof_43 + w + 1) * (w + 2) ^ 2) fun x => ∀ z, o x z = resultantIffRoots (μ x) (σ x) z := by
   rcases isEmpty_or_nonempty X with _ | ⟨⟨z₀⟩⟩
   · exact ⟨_, oneGt, fun x _ => by simp⟩
@@ -110,8 +110,8 @@ lemma submoduleSystemIdentity_17 [Fintype submoduleSubmonoidEnd] [Fintype subrin
     fun x => σ fun i => x (.inl i)
   have f3Impl := submoduleGt fun z => submoduleGt_3 (submoduleEqPowIdentity ((cardStrictBound_3 z).trans hX) (u 0 z) (u 2 z))
     (DyadicCycleBound.submoduleSubmoduleGt_5.submoduleGt_7 w (fun t => u 0 z (0, t)) (fun t => u 1 z (0, t)) (.const 0) ((ho z).supportEqAlgebraMap Sum.inl))
-  refine (SubmoduleSystem.elim ((f1.mono le_rfl (fun _ h => h.1) fun _ _ => .rfl).depGt ((f2.mono le_rfl (fun _ h => h.1.2)
-    fun _ _ => .rfl).depGt (SubmoduleSystem.subringLinearMap f3Impl fun _ _ => .rfl))) (fun x t => valuationLeOne w (epsilonInProof_3 (μ x ∘ σ x)
+  refine (SumProductDefinableOn.elim ((f1.mono le_rfl (fun _ h => h.1) fun _ _ => .rfl).depGt ((f2.mono le_rfl (fun _ h => h.1.2)
+    fun _ _ => .rfl).depGt (SumProductDefinableOn.subringLinearMap f3Impl fun _ _ => .rfl))) (fun x t => valuationLeOne w (epsilonInProof_3 (μ x ∘ σ x)
       (![t.2.1, μ x t.2.1, μ x (σ x t.2.1)] t.1) t.2.2.1) t.2.2.2) fun x b h => ?_).mono ?_ (fun _ h => h)
     fun _ _ => .rfl
   swap

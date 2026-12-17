@@ -66,12 +66,12 @@ def ParWidthFactorialBoundTestData {L Ω F : Type} [Field L] [Field Ω] [Field F
     TopSizeFinModelData M (fun β => G β * q β ^ k β) ∧ ∀ i, S.d i + 2 < arithmeticInProof_19 M (fun β => G β * q β ^ k β) i
 
 def SubmoduleLiftCondition : Prop := ArithmeticCondition_475 fun L Ω F _ _ _ _ _ _ X b S M P => ∀ G k, ParWidthFactorialBoundTestData M P G k →
-  (∃ J : Finset F, ∀ β V, RelativeInequalityAt M P β V → J.sup V.valuation = V.valuation (G β * matrixLog M P β ^ k β)) ∧
-  ∀ β₀, ∃ s : F, ∀ β V, RelativeInequalityAt M P β V →
+  (∃ J : Finset F, ∀ β V, ContainsNodeRingAndRatio M P β V → J.sup V.valuation = V.valuation (G β * matrixLog M P β ^ k β)) ∧
+  ∀ β₀, ∃ s : F, ∀ β V, ContainsNodeRingAndRatio M P β V →
     (s - if β = β₀ ∨ S.topInProof β = β₀ then G β₀ else 0) / (G β * matrixLog M P β ^ k β) ∈ V
 
 def Lift : Prop := EtaleCoordinatesCondition_17 fun L Ω F _ _ _ _ _ _ t ρ r E ξ b S M P io => ∀ f lam G k, FramesImpl E M P io f lam →
-  ParWidthFactorialBoundTestData M P G k → ∃ Γ : Finset (submoduleAddSubmonoid F ρ), ∀ β V, RelativeInequalityAt M P β V →
+  ParWidthFactorialBoundTestData M P G k → ∃ Γ : Finset (submoduleAddSubmonoid F ρ), ∀ β V, ContainsNodeRingAndRatio M P β V →
     (Γ.sup fun g => V.valuation g.2) = V.valuation (G β * matrixLog M P β ^ k β / M.gen E.X β) ∧
     ∀ g ∈ Γ, g - g.2 • (lam β, 1) ∈ aevalIdentity_2 V (G β * matrixLog M P β ^ k β)
       (insert ((matrixLog M P β ^ 2)⁻¹ • up F (natDegreeNeEval_2 P io (1 : Fin ρ → Ω) β)) (analyticAtIdentity F (1 : Fin ρ → Ω)))

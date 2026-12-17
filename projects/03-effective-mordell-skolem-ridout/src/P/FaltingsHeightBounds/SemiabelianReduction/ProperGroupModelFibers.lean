@@ -12,6 +12,6 @@ def IntermediateFieldAlgebraicClosure_20 : Prop := ∀ (K : IntermediateField �
   (𝒩 : SmoothModel A (𝓞 K)) (law : GrpObj (Over.mk 𝒩.hom)), IsProper 𝒩.hom → MeasureMassUnivIntegrableData 𝒩 law →
     GeometricallyIntegral 𝒩.hom ∧ HasSemiabelianReduction 𝒩
 
-def CMFieldPropertiesCondition_11 : Prop := NumberFieldIsAlgClosureCondition → SchemeSpecCondition → CMFieldPropertiesImpl → IntermediateFieldAlgebraicClosure_33 → IntermediateFieldAlgebraicClosure_20
+def CMFieldPropertiesCondition_11 : Prop := NumberFieldIsAlgClosureCondition → SchemeSpecCondition → SplitToriAbelianSemiabelian → IntermediateFieldAlgebraicClosure_33 → IntermediateFieldAlgebraicClosure_20
 
 end Arithmetic.AbelianHeights.Semiabelian

@@ -64,7 +64,7 @@ theorem matrixGtUpperBounds {α : Type} [SizedImpl α] {s : Set α} (f : s.Finit
   .intro (f.toFinset.sup c) (b := ⟨fun R t => Finset.sup_le fun a m => ((h a).le _ ⟨S.mono t (rBound_3 i R),
     (b a (f.mem_toFinset.1 m)).le R t⟩).trans (addIdentity_45 j i R).ge⟩) fun _ ⟨_, m, e⟩ => e ▸ Finset.le_sup (f.mem_toFinset.2 m)
 theorem expBound_7 {β γ : Type} {F : β → EncArrTopEncData} {G : γ → EncArrTopEncData} {P : β → γ → Prop} (h : matrixInProof_7 S k F fun c => matrixInProof_7 S k G (P c)) :
-    ∃ c, RelativeInequalityAt S (F c) k ∧ ∃ d, RelativeInequalityAt S (G d) k ∧ P c d := h.ex.imp fun _ h => ⟨h.1, h.2.ex⟩
+    ∃ c, IteratedSizeBoundAt S (F c) k ∧ ∃ d, IteratedSizeBoundAt S (G d) k ∧ P c d := h.ex.imp fun _ h => ⟨h.1, h.2.ex⟩
 instance {α : Type} [Fintype α] [Bd S (subringInProof_5 (Fintype.card α + 1)) i] : Bd S (subringInProof_5 (Fintype.card (Option α))) i :=
   .evalIdentity_31 (T := subringInProof_5 (Fintype.card α + 1)) fun _ h => Fintype.card_option.trans_le h
 section

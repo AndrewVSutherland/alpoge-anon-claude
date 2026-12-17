@@ -32,9 +32,9 @@ theorem comapEqValuation (ir : D.MvPolynomialEvalCondition_6 B) (m : b ∈ B) (m
     exact (ih (fun Z u => cl Z (Set.mem_insert_of_mem _ u)) fun f u v => (ir f' f a.1 u.1 (h _ ((subalgebraInProof_6 D).mul_mem a u) fun x w =>
       mul_eq_zero.2 (((Set.sUnion_insert _ _).le w).imp (c x) (v x)))).resolve_left fun z => d (z x p)).imp
         fun Z u => ⟨Set.mem_insert_of_mem _ u.1, u.2⟩
-def proveClosedDistanceConstraints (T : Set (MatrixMvPolynomialCondition D.n ℝ)) : Set (MatrixMvPolynomialCondition D.n ℝ) := {x ∈ D.X | ∀ f ∈ {f ∈ D.castGtDet | ∀ y ∈ T, f y = 0}, f x = 0}
-theorem yMemProveClosedDistanceConstraints (h : y ∈ D.X) (m : y ∈ T) : y ∈ proveClosedDistanceConstraints T := ⟨h, fun _ a => a.2 y m⟩
-theorem algebraicClosureBound (h : SiegelModularVarieties.F.ClosedImpl D.X D.castGtDet W) (s : T ⊆ W) : proveClosedDistanceConstraints T ⊆ W := fun x m => by_contra fun n =>
+def zariskiClosureWithin (T : Set (MatrixMvPolynomialCondition D.n ℝ)) : Set (MatrixMvPolynomialCondition D.n ℝ) := {x ∈ D.X | ∀ f ∈ {f ∈ D.castGtDet | ∀ y ∈ T, f y = 0}, f x = 0}
+theorem yMemProveClosedDistanceConstraints (h : y ∈ D.X) (m : y ∈ T) : y ∈ zariskiClosureWithin T := ⟨h, fun _ a => a.2 y m⟩
+theorem algebraicClosureBound (h : SiegelModularVarieties.F.ClosedImpl D.X D.castGtDet W) (s : T ⊆ W) : zariskiClosureWithin T ⊆ W := fun x m => by_contra fun n =>
   let ⟨f, a, b, c⟩ := (isClosedIffTop.1 h).2 x m.1 n; c (m.2 f ⟨a, fun y u => b y (s u)⟩)
 theorem impSubset (h : SiegelModularVarieties.F.ClosedImpl D.X {f | ∃ k, D.subringInProof_4 N k f} W) : submoduleResidueField D N W := by
   obtain ⟨a, c⟩ := isClosedIffTop.1 h
@@ -175,10 +175,10 @@ include c
 theorem closedMembership_2 (a : StarCastGtCondition D g) (h : SiegelModularVarieties.F.ClosedImpl D.X D.castGtDet W) : SiegelModularVarieties.F.ClosedImpl D.X D.castGtDet {x ∈ D.X | g *ᵥ x ∈ W} :=
   isClosedIffTop.2 ⟨fun _ m => m.1, fun y m n => let ⟨_, p, q, r⟩ := (isClosedIffTop.1 h).2 _ (a.2 y m) fun z => n ⟨m, z⟩
     ⟨_, bijMulVecLinMem lieInProof_3 lieInProof_6 c a p, fun x u => q _ u.2, r⟩⟩
-theorem proveClosedDistanceConstraints_4 {T' : Set (MatrixMvPolynomialCondition D.n ℝ)} (a : StarCastGtCondition D g) (h : ∀ y ∈ T, g *ᵥ y ∈ proveClosedDistanceConstraints T') (m : y ∈ proveClosedDistanceConstraints T) : g *ᵥ y ∈ proveClosedDistanceConstraints T' :=
+theorem proveClosedDistanceConstraints_4 {T' : Set (MatrixMvPolynomialCondition D.n ℝ)} (a : StarCastGtCondition D g) (h : ∀ y ∈ T, g *ᵥ y ∈ zariskiClosureWithin T') (m : y ∈ zariskiClosureWithin T) : g *ᵥ y ∈ zariskiClosureWithin T' :=
   ⟨a.2 y m.1, fun f p => m.2 _ ⟨bijMulVecLinMem lieInProof_3 lieInProof_6 c a p.1, fun x u => (h x u).2 f p⟩⟩
 include cn
-theorem proveClosedDistanceConstraintsSub (h : B ⊆ D.X) : submoduleResidueField D N (proveClosedDistanceConstraints (fixedFieldMemIcc (D.subMembership N) B)) := ⟨⟨_, fun _ a => a.1, rfl⟩, Set.Subset.antisymm (by
+theorem proveClosedDistanceConstraintsSub (h : B ⊆ D.X) : submoduleResidueField D N (zariskiClosureWithin (fixedFieldMemIcc (D.subMembership N) B)) := ⟨⟨_, fun _ a => a.1, rfl⟩, Set.Subset.antisymm (by
   rintro _ ⟨γ, u, y, m, rfl⟩
   exact proveClosedDistanceConstraints_4 c (idealIdentity_7 cn u) (fun x v => yMemProveClosedDistanceConstraints (addSubgroupMembership u (subMembershipInclusion h v)) (arithmeticActionMemSubMembership u v)) m) fun _ => xMembership⟩
 theorem closedSubmoduleSubmodule (addBound_3 : F.LieSubmoduleCondition) (h : D.SubSubmoduleCondition U y) : SiegelModularVarieties.F.ClosedImpl D.X D.castGtDet (D.submoduleSubmodule U y) := isClosedIffTop.2 ⟨fun _ m => m.1, fun x m n => by
@@ -194,7 +194,7 @@ theorem closedSubmoduleSubmodule (addBound_3 : F.LieSubmoduleCondition) (h : D.S
       beta_reduce
       rw [hμ, ← HeckeWronskians.Q.ofRealIdentity_19 r.1, mulVec_mulVec x, u, one_mulVec]⟩
 theorem arithmeticActionMembership_16 (inlInr_2 : 0 < N') (ir : D.MvPolynomialEvalCondition_6 B) (m : b ∈ B) (mvPolynomialBound_3 : B ⊆ D.X) (a : StarCastGtCondition D g) (cl : submoduleResidueField D N' W)
-    (h : ∀ x ∈ B, g *ᵥ x ∈ proveClosedDistanceConstraints (fixedFieldMemIcc (D.subMembership N) W)) : ∃ γ ∈ D.subMembership N, ∀ x ∈ B, arithmeticAction γ (g *ᵥ x) ∈ W := by
+    (h : ∀ x ∈ B, g *ᵥ x ∈ zariskiClosureWithin (fixedFieldMemIcc (D.subMembership N) W)) : ∃ γ ∈ D.subMembership N, ∀ x ∈ B, arithmeticAction γ (g *ᵥ x) ∈ W := by
   obtain ⟨Q, _, r, r1, r2, -⟩ := effectiveFaltingsIffRoot inlInr_2 le_rfl (le_refl (D.subMembership N))
   have a' := ((cn D).2.1 g a).1
   obtain ⟨_, ⟨q, rfl⟩, s⟩ := comapEqValuation ir m mvPolynomialBound_3 (Set.finite_range fun q => {x ∈ D.X | g *ᵥ x ∈ {x ∈ D.X | idealIdentity ℝ (r q) *ᵥ x ∈ W}})
@@ -282,14 +282,14 @@ theorem isBoundedAtImInftyGtModularForm (ch : MonodromyFramework.BasisDifferenti
       exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨γ i, p i, rfl⟩)
     have x1 := c1.trans hFibIdentity
     have cl := proveClosedDistanceConstraintsSub cn c (N := M * l ^ (j + 1 + j₀)) x1
-    have s1 : ∀ x ∈ B₁, x ∈ proveClosedDistanceConstraints (fixedFieldMemIcc (D.subMembership (M * l ^ (j + 1 + j₀))) B₁) := fun x v => yMemProveClosedDistanceConstraints (x1 v) (xMembership v)
+    have s1 : ∀ x ∈ B₁, x ∈ zariskiClosureWithin (fixedFieldMemIcc (D.subMembership (M * l ^ (j + 1 + j₀))) B₁) := fun x v => yMemProveClosedDistanceConstraints (x1 v) (xMembership v)
     refine lamImp_2 (lamInProof_45 valuationLePow ta bu id s M0 cp (onePoint_2.trans (mul_dvd_mul_left M (pow_dvd_pow l (Nat.le_add_right _ _)))) cl
       ⟨_, s1 _ m₁⟩ fun e => toExtInProof (hFibIdentity.antisymm (e.ge.trans (algebraicClosureBound cW.1 ((dp _).trans ((om c1).trans cW.2.le)))))) fun α m => ?_
     obtain ⟨γ, u, e⟩ := step B₁ b₁ hInlInrOnePoint m₁ c1 α m.2
     obtain ⟨γ', u', e'⟩ := arithmeticActionMembership_16 cn c (inlInr_2 _) hInlInrOnePoint m₁ x1 (comapIdentity_6 (subsemiringDep_2 (subsemiringDep_8 m.1.1) (subsemiringDep_4 u))) cl fun x v => evalEqFderiv _ c2 c3Impl _
       ((subringInProof_18 _).2 (proveClosedDistanceConstraintsSub cn c (isClosedIffTop.1 cl.1).1)) (fun y p q => yMemProveClosedDistanceConstraints (hFibIdentity p) (om s1 (ofNatCond y p q))) (e x v)
     have un := mulMemSubfield u' u m.1.1
-    replace e' : ∀ x ∈ B₁, valuationStrictBound D (algebraMapIffMul γ' * α * algebraMapIffMul γ) x ∈ proveClosedDistanceConstraints (fixedFieldMemIcc (D.subMembership (M * l ^ (j + 1 + j₀))) B₁) := fun x v => by
+    replace e' : ∀ x ∈ B₁, valuationStrictBound D (algebraMapIffMul γ' * α * algebraMapIffMul γ) x ∈ zariskiClosureWithin (fixedFieldMemIcc (D.subMembership (M * l ^ (j + 1 + j₀))) B₁) := fun x v => by
       rw [mul_assoc, mulIdentity_18, arithmeticActionIdentity_13]; exact e' x v
     refine ⟨γ', γ, un, Set.image_subset_iff.2 fun x v => proveClosedDistanceConstraints_4 c (comapIdentity_6 (subsemiringDep_8 un)) (fun y p => ?_) v⟩
     generalize algebraMapIffMul γ' * α * algebraMapIffMul γ = β at un e'

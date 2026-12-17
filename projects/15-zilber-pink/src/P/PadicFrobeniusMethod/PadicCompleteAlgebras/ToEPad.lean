@@ -29,7 +29,7 @@ theorem flatEqSubmoduleSystem {n l m m' : ℕ} {H : SingleSubmoduleSpanCoprimeDa
 
 variable {D : Dt} {𝒞 : D.BaseBaseIsAlgebraicYData} [Fact p.Prime] {e : padicAlgCl D 𝒞 p} {α β : FlipCondition D.n ℚ} {L L' N : ℕ}
   {a a' c : MvPolynomialTotalDegreeCondition e L} {b : MvPolynomialTotalDegreeCondition e L'} {κ κ' : FlipCondition D.n (expAevalIdentity p)} {y y' : MatrixMvPolynomialCondition D.n ℝ} {U V : supportSup e} {γ : memPts D.n}
-theorem submoduleSystem_7 : SubmoduleSystem D p 1 := ⟨1, Nat.coprime_one_left p, botLtIdentity⟩
+theorem submoduleSystem_7 : PIntegralAutomorphism D p 1 := ⟨1, Nat.coprime_one_left p, botLtIdentity⟩
 theorem ringHomCompAssocEq {z} (s : z ∈ U.mvPowerSeries_2) : (e.ι.comp z).comp U.j = e.ι := by rw [RingHom.comp_assoc, s, RingHom.comp_id]
 theorem zModValuationSubring_2 (w : SubringCountableCondition) (zMod_11 : NontrivialIsSaturatedCondition) {x x' Γ} (h : U.MvPolynomialIsHomogeneousCondition_2 {z | ∃ α y, SingleLieSubalgebraCases e N α y ∧
     ConstVarSaturationData e N a a' κ α y ((e.ι.comp z).comp x) ((e.ι.comp z).comp x') (Γ.map (e.ι.comp z))}) : matrixPowerSeries e N a a' κ U.j x x' Γ :=
@@ -128,7 +128,7 @@ theorem isHomogeneousEqEval_5 (w : SubringCountableCondition) (zMod_11 : Nontriv
     ((k₀ _ l1).2 _ l₀ B φ _ _ pb l f1))) (cm _ _ _ I.ok.1 B _ _ _ _ _ _ _ amInProof (fun i => flatInProof_2 (nonsingInvMulMulNonsingInv u (i3Impl _)) (F.fl _ _ _)) continuousLinearMapInProof
       (gInProof (mulNonsingInvCancelRightMulAssoc u g2) (padicIntIffAlgebraMap (valuationSubringInProof_3 w _) zMod_11 totalDegreeIffEval fun _ _ o => o.1)) φ z _ _ pb l g0Impl ((k₁ _ l2Impl).2 _ l₁ B φ _ _ pb l f2))
   rwa [Matrix.map_mul, mul_nonsing_inv_cancel_right _ _ (isUnitDet u')] at this
-def SubmoduleSystemOverCondition : Prop := SubgroupTopCondition_2 fun {D _ p _} e _ => PrimeMvPolynomialCondition_3 e fun a => PrimeMvPolynomialCondition_3 e fun b => ∀ η g β, SubmoduleSystem D p β → Over a b η g β → EtaleIdealCondition p η
+def SubmoduleSystemOverCondition : Prop := SubgroupTopCondition_2 fun {D _ p _} e _ => PrimeMvPolynomialCondition_3 e fun a => PrimeMvPolynomialCondition_3 e fun b => ∀ η g β, PIntegralAutomorphism D p β → Over a b η g β → EtaleIdealCondition p η
 theorem zModMatrix_9 (nb : mulIdentityEqMatrix) (sp : SubmoduleAdjoinCondition) : SubmoduleSystemOverCondition := submoduleAbsLeGt nb <| submoduleAbsLeGt sp <| langSilvermanConjectureCanonical fun _ _ _ _ _ _ _ _ sp _ nb M c a m M' c' b m' η g β k o =>
   let ⟨_, ⟨U, x, n, _⟩, _⟩ := nb M c a m
   ((sp M c a m M' c' b m').1 η g β U x k o n).1

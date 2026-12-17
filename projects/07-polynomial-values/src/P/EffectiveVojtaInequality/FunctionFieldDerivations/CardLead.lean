@@ -147,7 +147,7 @@ theorem boundedDegreeMvPolynomial_67 {g : ℕ} {ρ : ν → MvPolynomial (σ ⊕
 
 theorem disjSumMvPolynomial_2 [Fintype σ] [DecidableEq σ] [Fintype ν] [DecidableEq ν] {F : Type} [Field F]
     {ρ : ν → MvPolynomial (σ ⊕ ν) ℤ} {c : S.γ → F} {x : σ ⊕ ν → F} {v : σ → σ ⊕ ν → F}
-    (hx : TangentImpl ρ x v) (hS : S.RelativeInequalityAt c (x ∘ Sum.inl)) :
+    (hx : TangentImpl ρ x v) (hS : S.EtaleParamsAndPoint c (x ∘ Sum.inl)) :
     AevalPderivCondition (disjSumInProof_3 S ν) (mvPolynomialInProof_766 S ρ) (Sum.elim c x) := by
   refine ⟨?_, fun u hu hlinImpl => ?_⟩
   · rintro (j | s | n) hi

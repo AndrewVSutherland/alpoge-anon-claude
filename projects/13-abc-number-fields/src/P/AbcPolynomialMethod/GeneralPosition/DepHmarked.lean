@@ -2,7 +2,7 @@ import P.AbcPolynomialMethod.GeneralPosition.ArithmeticAllDegreesFormCondition
 
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFrobeniusTheory
+namespace Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepFrobeniusTheory
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules Arithmetic.AllDegreesForm
 open ArithmeticProofFramework.ResidueGeometry (PrimeFieldClosure)
 
@@ -39,4 +39,4 @@ theorem depHmarked : ArithmeticAllDegreesFormCondition_82 := by
   convert h2 x x' hx hx' hk' using 3
   exact hrel _ _
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFrobeniusTheory
+end Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepFrobeniusTheory

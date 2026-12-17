@@ -56,7 +56,7 @@ section
 variable {σ : Type} [Fintype σ] [DecidableEq σ] {s r r' : ℕ} {𝓛 : IsAlgClosedCharZeroCondition_2 σ r} (ε : Fin s ≃ σ) {x : σ ⊕ Fin r → ℚ}
   {V : Matrix σ (σ ⊕ Fin r) ℚ} {A : Matrix (Fin 𝓛.s) (σ ⊕ Fin r) ℚ} {ν : Matrix (Fin r') (σ ⊕ Fin r) ℚ}
 
-theorem exists_etaleChart (isIntegralInProof_181 : 𝓛.RelativeInequalityAt x V A) (w : AbsoluteValue ℚ ℝ) (infinitePlaceInProof : EtaleCoordinates σ s 𝓛.s r) (u : Bool × Bool → ℚˣ) (D l' : ℕ)
+theorem exists_etaleChart (isIntegralInProof_181 : 𝓛.EtalePointTangentFrames x V A) (w : AbsoluteValue ℚ ℝ) (infinitePlaceInProof : EtaleCoordinates σ s 𝓛.s r) (u : Bool × Bool → ℚˣ) (D l' : ℕ)
     {W : ℕ} (setoidInProof : infinitePlaceInProof.ShiftCondition W) (hu : ∀ b, w (u (b, infinitePlaceInProof.real)) ≤ 1) (hw : if infinitePlaceInProof.real then w 2 = 2 else IsNonarchimedean w)
     (hk : infinitePlaceInProof.kind = 1 → w (infinitePlaceInProof.e infinitePlaceInProof.i₀) = 1 ∧ ∀ l, w (infinitePlaceInProof.e l) ≤ 1)
     (hx : ∀ l, w (x l / 1 * (u (false, infinitePlaceInProof.real) : ℚ) ^ (-infinitePlaceInProof.e l)) ≤ 1 ∧

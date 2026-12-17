@@ -3,7 +3,7 @@ import P.IntegralShimuraModels.AutomorphicGradedModel.SMemEval
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 noncomputable section
-namespace PureShimura.AdelicGaloisAction.SubmoduleSystem
+namespace PureShimura.AdelicGaloisAction.ShimuraDatumOperations
 open Matrix Module PureShimura.L PureShimura.Dt
 variable {D : Dt}
 
@@ -43,4 +43,4 @@ theorem specIdentity_2 : SubsemiringDepMatrixCondition_4 := fun D D' β h => by
     refine Set.image_congr fun x _ => ?_
     rw [mulVec_mulVec, mulVec_mulVec, ← mulIdentity_4, ← mulIdentity_4, ← s]; rfl
 
-end PureShimura.AdelicGaloisAction.SubmoduleSystem
+end PureShimura.AdelicGaloisAction.ShimuraDatumOperations

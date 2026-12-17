@@ -54,7 +54,7 @@ def SubringIdealCondition : Prop := FrameElimCondition_2 fun K σ κ _ _ _ _ g =
   (∀ (a : σ → K) (f : κ → σ), IdealSpanCondition_6 g (colLeSpan AlgebraicClosureCarrier a) → IdealSpanCondition_6 (U 20 g) (colLeSpan AlgebraicClosureCarrier (a ∘ f))) ∧
   ∀ (a : σ → K) (t : K), MatrixSymCondition g a → Transcendental (adjoin AlgebraicClosureCarrier (Set.range a)) t → MatrixSymCondition (g + 1) fun o : Option σ => o.elim t a
 def AlgebraicIndependentMatrixCondition : Prop := FrameElimCondition_2 fun K σ κ _ _ _ _ g => ∀ (a : σ → K) (y : κ → K), AlgebraicIndependent AlgebraicClosureCarrier y → ((∀ l, TotalDegreeCondition y g (a l)) → MatrixSymCondition (U 60 g) a) ∧
-  ((∀ l, matrixInProof_16 y g (a l)) → IdealSpanCondition_6 (U 40 g) (colLeSpan AlgebraicClosureCarrier a)) ∧ (MatrixSymCondition g a → Set.range y ⊆ Set.range a → ∀ l, a l ∈ proveClosedDistanceConstraints (Set.range y) → TotalDegreeCondition y (U 40 g) (a l))
+  ((∀ l, matrixInProof_16 y g (a l)) → IdealSpanCondition_6 (U 40 g) (colLeSpan AlgebraicClosureCarrier a)) ∧ (MatrixSymCondition g a → Set.range y ⊆ Set.range a → ∀ l, a l ∈ relativeAlgClosureOfSet (Set.range y) → TotalDegreeCondition y (U 40 g) (a l))
 def CardCondition_2 : Prop := FrameElimCondition_2 fun K σ _ _ _ _ _ g => ∀ a : σ → K, (MatrixSymCondition g a → ∀ c : σ → AlgebraicClosureCarrier, ∑ i, c i • a i = 0 →
     c ∈ Submodule.span AlgebraicClosureCarrier {c' : σ → AlgebraicClosureCarrier | ∑ i, c' i • a i = 0 ∧ ∀ i, matrixInProof_2 (U 30 g) (c' i)}) ∧
   ∀ P : MvPolynomial σ AlgebraicClosureCarrier, P.totalDegree ≤ g → MatrixSymCondition g (fun o : Option σ => o.elim (aeval a P) a) →

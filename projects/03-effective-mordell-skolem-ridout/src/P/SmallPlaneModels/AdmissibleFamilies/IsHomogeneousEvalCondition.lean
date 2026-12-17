@@ -59,7 +59,7 @@ variable {F K κ : Type} [Field F] [NumberField F] [Field K] [Algebra F K] [Fint
   {η : Frame F K} {u : κ → K}
 
 theorem NumData.IsHomogeneousEvalCondition.finitePlaceLeOne (h : t.IsHomogeneousEvalCondition η u) {l : HeightOneSpectrum (𝓞 F)}
-    (hu : ∀ c, u c ∈ η.abc_and_logarithmicRadicalBound l) : ∀ z ∈ t.matrixInProof_74, FinitePlace.mk l z ≤ 1 := by
+    (hu : ∀ c, u c ∈ η.integralClosureAtPlace l) : ∀ z ∈ t.matrixInProof_74, FinitePlace.mk l z ≤ 1 := by
   rintro z (hz | hz)
   · obtain ⟨c, ijImpl, rfl⟩ := Set.mem_iUnion.1 hz
     rw [h.eqn c]

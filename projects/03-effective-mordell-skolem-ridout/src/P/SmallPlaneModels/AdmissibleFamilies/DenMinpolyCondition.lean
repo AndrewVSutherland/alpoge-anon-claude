@@ -69,7 +69,7 @@ variable (z : X.F) (pivot : Fin (branchInProof s.σ.g 4))
 
 structure HeightOneSpectrumFiniteInfiniteData (l : HeightOneSpectrum (𝓞 X.F)) : Prop where
   finite : t.infinite = false
-  mem : ∀ η ∈ t.lines, ∀ c, sc c • C.jumpInProof f η c ∈ (C.fieldIdentity η).abc_and_logarithmicRadicalBound l
+  mem : ∀ η ∈ t.lines, ∀ c, sc c • C.jumpInProof f η c ∈ (C.fieldIdentity η).integralClosureAtPlace l
   inverse : ∃ N, N * C.matrixInProof_319 f t sc = 1 ∧ ∀ j, l.valuation X.F (z * sc (s.inlTwoLe pivot) * N pivot j) ≤ 1
 
 structure InfinitePlaceInfiniteNormLePivotData (v : InfinitePlace X.F) (B : ℝ) : Prop where

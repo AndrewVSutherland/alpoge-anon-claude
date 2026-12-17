@@ -106,7 +106,7 @@ theorem all (o : CramerGeneratesSolutionsGlobalData) (e : SizedSizedTransferSear
   rw [eyImpl, iooCarrier]
   exact ⟨((e.transfer _ K ℂ _ E k p z).2 _).2 ⟨τ, rfl, u E⟩, v⟩
 
-theorem szpiroCount (k : PrimrecFactorialCondition) (cm : ComputableMonotoneCondition_2) (cn : E.NumberFieldIdealCondition_10) (up : W.CharZeroIdealCondition_4) (la : W.ModelCondition) (sumLeMul : F.NumberFieldIdealCondition_2)
+theorem computableGoodReductionFiniteness (k : PrimrecFactorialCondition) (cm : ComputableMonotoneCondition_2) (cn : E.NumberFieldIdealCondition_10) (up : W.CharZeroIdealCondition_4) (la : W.ModelCondition) (sumLeMul : F.NumberFieldIdealCondition_2)
     (sz : E.NumberFieldHeightOneSpectrum_21 fun _ _ _ => True) : CompactnessTopTheory.CharZeroIntermediateFieldCondition_2 := by
   obtain ⟨c, hc, h⟩ := LogIntCastNonnegLogAbsTheory.existsComputableEffectiveCase cn sz
   obtain ⟨U, hU, h'⟩ := W.hLtInProof_17.existsComputableEffectiveCase up
@@ -163,7 +163,7 @@ theorem addGt_16 (o : CramerGeneratesSolutionsGlobalData) (e : SizedSizedTransfe
   have hSearch_15 := q.hMap_111 o e
   have hMonotoneIdentity_4 := q.monotoneInProof_31 o e hSearch_15
   have hSearch_12 := q.hMap_114 o e
-  szpiroCount e.searchInProof (q.effectiveInProof_5 o e) hSearch_12 up la sumLeMul (hMonotoneIdentity_4 _ (fun _ _ => monotone_const) (trueGt o e hDetConditionIdentity
+  computableGoodReductionFiniteness e.searchInProof (q.effectiveInProof_5 o e) hSearch_12 up la sumLeMul (hMonotoneIdentity_4 _ (fun _ _ => monotone_const) (trueGt o e hDetConditionIdentity
     (powEqDet o e hSearch_4 hSearch_22 hSearch_11 hFinrankConditionIdentity ch (hSearchIdentity _ (arrGt f hSearch_5 hSearch_3 hSearch_20)
       (all o e hSearch_22 hSearch_4 fg fib aevalMemSubmodule_2))) hSearch_2))
 

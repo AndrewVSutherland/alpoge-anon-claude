@@ -93,7 +93,7 @@ def submoduleInProof_240 (st : X → Λ → Option (Option T)) (op : X → C →
   ∑ w : Λ → submoduleInProof_6 l, adjoinEqTop (∀ i, IsSaturatedImpl x (st v i) (w i)) * ∏ c, op v c w
 
 lemma elimIdentity_68 {cl : Option Λ ↪ (Fin J → F)} (hl : cl none = 0) (hc : cd.Injective) (h0 : ∀ k, cd k ≠ 0) (hγ : 1 ≤ γ)
-    (hopImpl : ∀ v c, op v c = 1 ∨ 𝓜.RelativeInequalityAt Λ (op v c)) (x : T → submoduleInProof_6 l) (j : matrixSubmodule_2) :
+    (hopImpl : ∀ v c, op v c = 1 ∨ 𝓜.IsShiftedBaseInstance Λ (op v c)) (x : T → submoduleInProof_6 l) (j : matrixSubmodule_2) :
     submoduleInProof_138 e cd J M γ (Sum.elim (elimCanonicalHeights e cd γ st op cl j) fun p => (bindCanonicalHeights γ st op j p.1).elim 0 x p.2) =
       ∏ p : lstCardFactorial_2 J M, (equivFinMatrixSubmodule γ st op j p).elim 1 (submoduleInProof_240 st op x) := by
   simp only [submoduleInProof_138, Sum.elim_inl, Sum.elim_inr, elimCanonicalHeights, bindCanonicalHeights, ofNatEqS hγ _ true, ofNatEqS hγ _ false]
@@ -109,7 +109,7 @@ lemma elimIdentity_68 {cl : Option Λ ↪ (Fin J → F)} (hl : cl none = 0) (hc 
       (canonicalHeightsIff_2 (distBoundLeCond_2 hp true)) (fun _ _ _ p q => Fin.ext (iIdentity p q)) x
 
 lemma matrixSubmoduleEqSubmodule (h : MatrixSubmoduleCondition_13 γ st op matrixSubmodule_2 J M) {cl : Option Λ ↪ (Fin J → F)} (hl : cl none = 0) (hc : cd.Injective)
-    (h0 : ∀ k, cd k ≠ 0) (hγ : 1 ≤ γ) (hopImpl : ∀ v c, op v c = 1 ∨ 𝓜.RelativeInequalityAt Λ (op v c)) (x : T → submoduleInProof_6 l) :
+    (h0 : ∀ k, cd k ≠ 0) (hγ : 1 ≤ γ) (hopImpl : ∀ v c, op v c = 1 ∨ 𝓜.IsShiftedBaseInstance Λ (op v c)) (x : T → submoduleInProof_6 l) :
     ∏ j : matrixSubmodule_2, submoduleInProof_138 e cd J M γ (Sum.elim (elimCanonicalHeights e cd γ st op cl j) fun p => (bindCanonicalHeights γ st op j p.1).elim 0 x p.2) =
       ∏ v, submoduleInProof_240 st op x v := by
   simp only [elimIdentity_68 e cd hl hc h0 hγ hopImpl]

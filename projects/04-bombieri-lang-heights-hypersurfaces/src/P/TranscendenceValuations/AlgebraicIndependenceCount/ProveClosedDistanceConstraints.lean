@@ -21,7 +21,7 @@ theorem dNotMemAdjoin {N δ d c : ℕ} (h : d ≤ N) (e : (δ + 2) ^ 2 ^ (N + 16
 variable {k L W π ρ σ : Type} [Field k] [Field L] [Field W] [Algebra k L] [Algebra k W]
 abbrev ev (p : π → k) : MvPolynomial π L →+* L := eval (algebraMap k L ∘ p)
 variable (k) in
-theorem proveClosedDistanceConstraints (G : σ → MvPolynomial π L) : ∃ T : Set (MvPolynomial π k), (∀ A ∈ T, ∃ s, A.totalDegree ≤ (G s).totalDegree) ∧ ∀ p, (∀ s, ev p (G s) = 0) ↔ ∀ A ∈ T, eval p A = 0 := by
+theorem descendEquationsToBaseField (G : σ → MvPolynomial π L) : ∃ T : Set (MvPolynomial π k), (∀ A ∈ T, ∃ s, A.totalDegree ≤ (G s).totalDegree) ∧ ∀ p, (∀ s, ev p (G s) = 0) ↔ ∀ A ∈ T, eval p A = 0 := by
   refine ⟨range fun q : σ × Module.Dual k L => ∑ α ∈ (G q.1).support, monomial α (q.2 ((G q.1).coeff α)), forall_mem_range.2 fun q => ⟨q.1, totalDegree_finsetSum_le fun α m =>
     (totalDegree_monomial_le _ _).trans (le_totalDegree m)⟩, fun p => ?_⟩
   rw [forall_mem_range, Prod.forall]
@@ -31,7 +31,7 @@ theorem proveClosedDistanceConstraints (G : σ → MvPolynomial π L) : ∃ T : 
   rw [eval_monomial, mul_comm (l _), ← smul_eq_mul (α.prod _), ← map_smul, Algebra.smul_def, mul_comm, Finsupp.prod, map_prod]
   simp only [map_pow, Function.comp_apply]
 theorem vanishingIdealEqIdeal {ι : Type} [Fintype ι] {Z : Set (π → k)} (h : DynamicalSetting.Irred univ Z) (G : ι → σ → MvPolynomial π L) (c : ∀ p ∈ Z, ∃ i, ∀ s, ev p (G i s) = 0) : ∃ i, ∀ p ∈ Z, ∀ s, ev p (G i s) = 0 := by
-  choose T _ hT using fun i => proveClosedDistanceConstraints k (G i)
+  choose T _ hT using fun i => descendEquationsToBaseField k (G i)
   simp only [hT] at c ⊢
   by_contra! n
   choose p m A a b using n

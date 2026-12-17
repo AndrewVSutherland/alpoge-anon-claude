@@ -123,7 +123,7 @@ theorem constantCoeffMemSubalgebra (subIsSymm : ∀ P Q : Pt e, subringInProof_1
   have a := aevalIdentity_7 (⟨f1, fun _ _ _ => trivial⟩ : DerivationSubmoduleDiagonalCondition e.H ⊤ Δ.k) constantCoeff
   obtain ⟨c, G₁, x, m⟩ := E.toSubmoduleInProof_3 m
   obtain ⟨_, _, v, casesZero⟩ := existsXH E.submoduleSubgroup u (subIsSymm _ _ n).1 m.2.1
-  obtain ⟨x', j, G', rfl, j1Impl, m'⟩ := E.uEqSubalgebra m oneMembership_2 ((congrArg (RelativeInequalityAt · Δ.c _ _) (hk1Impl P)).mpr v)
+  obtain ⟨x', j, G', rfl, j1Impl, m'⟩ := E.uEqSubalgebra m oneMembership_2 ((congrArg (PresentedInChartBy · Δ.c _ _) (hk1Impl P)).mpr v)
   rw [hk1Impl] at m'
   obtain ⟨Y, y, -⟩ := ((E.K ⊤).ty _ _ _ (subalgebraSubring u.1) _ _ _ _ _ E.pderivEqTotalDegree (E.isIntegralIdeal casesZero)).1
   have z : Δ.h * padicIntDistinct e (Δ.k.map constantCoeff) = h * padicIntDistinct e j * padicIntDistinct e Y :=

@@ -2,7 +2,7 @@ import P.AbcPolynomialMethod.ArtinHasseExponentials.PrimeNeZeroCondition
 
 open Filter Topology
 noncomputable section
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl
+namespace Arithmetic.AllDegreesForm.MixedDepthWittComparison
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules
 
 private theorem evalBoundInProof_7 {α : Type} {L : Type*} [Lattice L] {g h : α → L} (hgh : ∀ a, g a ≤ h a)
@@ -60,4 +60,4 @@ theorem lowEval : SubmoduleTendstoCondition_2 := by
   | sup x y hx hy => exact tendstoGt_40 (· ⊔ ·) sup_le_sup subLeAdd_21 (low x) (low y) hx hy
   | inf x y hx hy => exact tendstoGt_40 (· ⊓ ·) inf_le_inf subLeAdd (low x) (low y) hx hy
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl
+end Arithmetic.AllDegreesForm.MixedDepthWittComparison

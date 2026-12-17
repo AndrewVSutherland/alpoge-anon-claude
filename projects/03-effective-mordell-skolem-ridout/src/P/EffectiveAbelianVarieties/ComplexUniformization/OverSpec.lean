@@ -219,7 +219,7 @@ noncomputable def overSpec_9 (hπ : Function.Surjective π) : OverSpecOpensData 
 
 theorem evalEqZero_65 (hπ : Function.Surjective π)
     (hk : ∀ p n, π p = 0 → π (homogeneousComponent n p) = 0) {R : Type} [CommRing R] (e : K →+* R)
-    {y : ι → R} (hy : ∃ j, IsUnit (y j)) : (∃ P : spec e ⟶ overSpec_10 𝒜, (overSpec_9 h hπ).RelativeInequalityAt P.left y) ↔
+    {y : ι → R} (hy : ∃ j, IsUnit (y j)) : (∃ P : spec e ⟶ overSpec_10 𝒜, (overSpec_9 h hπ).IsHomogeneousCoordsOf P.left y) ↔
       ∀ (p : MvPolynomial ι K) d, p.IsHomogeneous d → π p = 0 → eval₂ e y p = 0 := by
   constructor
   · rintro ⟨P, j, hP, -, e1⟩ p d hp h0

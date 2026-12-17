@@ -397,7 +397,7 @@ structure BirationalData : Prop where
   ltTrichotomyEquiv : BinaryPolynomialCondition_3
   projectiveExistsDualEqOne : PairingUniqueCondition
 
-theorem BirationalData.szpiroCount (h : BirationalData) (J : matrixFderiv) (K : ArithmeticCondition_12) :
+theorem BirationalData.pairingAndFewValues (h : BirationalData) (J : matrixFderiv) (K : ArithmeticCondition_12) :
     NotOntoNat ∧ FewIfBelow ∧ PairingUnique ∧ NoIntPairing := by
   have c := h.addIdentity_54 J
   have d := h.lamFinInf h.lamSupport

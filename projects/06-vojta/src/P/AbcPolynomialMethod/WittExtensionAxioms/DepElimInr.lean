@@ -3,7 +3,7 @@ import P.AbcPolynomialMethod.WittExtensionAxioms.ArithmeticAllDegreesFormConditi
 open Filter
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFactTheory_2
+namespace Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepFactTheory_2
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits ArithmeticProofFramework.PrimePowerModules ArithmeticProofFramework.PrimePowerModules.WittCellGeometry Arithmetic.AllDegreesForm RadialMetricAction
 
 theorem depElimInr_2 : ArithmeticAllDegreesFormCondition_84 := by
@@ -41,4 +41,4 @@ theorem depElimInr_2 : ArithmeticAllDegreesFormCondition_84 := by
   simp only [subInProof_29, mul_one]
   exact key
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFactTheory_2
+end Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepFactTheory_2

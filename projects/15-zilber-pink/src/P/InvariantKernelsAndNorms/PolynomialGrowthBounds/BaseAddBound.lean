@@ -24,7 +24,7 @@ theorem baseAddBound (base : PureShimuraBounds.SizeBounds.SubringBaseCondition) 
   obtain ⟨c₁, ht⟩ := ht M hM (dvd_of_mul_left_dvd hd)
   obtain ⟨C', univPiFinset⟩ := PureShimuraBounds.SizeBounds.AckAckLtAckMaxAddTwoAckTwoTheory.univPiFinset zmultiplesInProof (jSquaredOneApply coefficientNormInProof_2 base (inrLeCard coefficientNormInProof_2)) (ThetaFunctions.pairEqBase ThetaFunctions.finBasisUniv) g M c 𝒯 b hM
   have existsEqNegOfNatSmul : IsIntegral ℚ _ := ((isPrimitiveRoot_2 hM).isIntegral (by positivity)).tower_top
-  have subIffAsIdeal := PureShimuraBounds.SizeBounds.RelativeInequalityAt.differentiableOnGtEval (PureShimuraBounds.SizeBounds.AckAckLtAckMaxAddTwoAckTwoTheory.existsEquivPerm (isPrimitiveRoot_2 hM) (by positivity))
+  have subIffAsIdeal := PureShimuraBounds.SizeBounds.IteratedSizeBoundAt.differentiableOnGtEval (PureShimuraBounds.SizeBounds.AckAckLtAckMaxAddTwoAckTwoTheory.existsEquivPerm (isPrimitiveRoot_2 hM) (by positivity))
   have := adjoin.finiteDimensional existsEqNegOfNatSmul
   refine ⟨(Module.finrank ℚ ℚ⟮ex (1 / (8 * M ^ 2))⟯ * C' * 3 + ((2 * C + 1 + 1) * (g + g) ^ 4 + κ) + 2) * c₁ +
     (Module.finrank ℚ ℚ⟮ex (1 / (8 * M ^ 2))⟯ * C' * 3 + ((2 * C + 1 + 1) * (g + g) ^ 4 + κ)),

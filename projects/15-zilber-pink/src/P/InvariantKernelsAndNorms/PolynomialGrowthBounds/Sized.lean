@@ -55,12 +55,12 @@ instance subalgebraInProof.computableGt {S T U : EncArrTopEncData} [x : subalgeb
 instance subalgebraInProof.snd {S T U : EncArrTopEncData} [x : subalgebraInProof S T] : subalgebraInProof (U.depGt S) T := ⟨fun R s => x.le R s.2⟩
 section
 variable [Sc]
-class RelativeInequalityAt (S T : EncArrTopEncData) (k : ℕ) : Prop where
+class IteratedSizeBoundAt (S T : EncArrTopEncData) (k : ℕ) : Prop where
   le : ∀ R, S.p R → T.p (ValuationSubringValuationCondition k R)
 class Bd (S T : EncArrTopEncData) (k : outParam ℕ) : Prop where
   le : ∀ R, S.p R → T.p (ValuationSubringValuationCondition k R)
 inductive matrixInProof_7 {β : Type*} (S : EncArrTopEncData) (k : ℕ) (F : β → EncArrTopEncData) (P : β → Prop) : Prop
-  | intro (c : β) [b : RelativeInequalityAt S (F c) k] (h : P c)
+  | intro (c : β) [b : IteratedSizeBoundAt S (F c) k] (h : P c)
 
 variable {S T U V : EncArrTopEncData} {i j k a b R R' : ℕ} {α β : Type*}
 theorem addIdentity_45 (i j R : ℕ) : ValuationSubringValuationCondition (i + j) R = ValuationSubringValuationCondition i (ValuationSubringValuationCondition j R) := Function.iterate_add_apply _ _ _ _
@@ -85,8 +85,8 @@ theorem factorialBound (M : ℕ) : (M + 2) ^ (M + 2) ≤ ValuationSubringValuati
 theorem Bd.evalIdentity_31 (h : ∀ R, T.p R → U.p R) [x : Bd S T i] : Bd S U i := ⟨fun R s => h _ (x.le R s)⟩
 theorem Bd.up (h : ∀ R, T.p R → U.p ((R + 2) ^ (R + 2))) [x : Bd S T i] : Bd S U (Nat.add 1 i) :=
   ⟨fun R s => U.mono (h _ (x.le R s)) ((factorialBound _).1.trans_eq (addIdentity_45 1 i R).symm)⟩
-instance (priority := 50) RelativeInequalityAt.subringLinearMap [ReadCondition (Nat.ble k k) true] [x : Bd S T j] [Le j k] : RelativeInequalityAt S T k := ⟨fun R s => T.mono (x.le R s) (monotoneInProof_5 Le.le le_rfl)⟩
-instance (priority := 100) Bd.subInProof_2 [x : RelativeInequalityAt U T i] [y : Bd S U j] : Bd S T (Nat.add i j) :=
+instance (priority := 50) IteratedSizeBoundAt.subringLinearMap [ReadCondition (Nat.ble k k) true] [x : Bd S T j] [Le j k] : IteratedSizeBoundAt S T k := ⟨fun R s => T.mono (x.le R s) (monotoneInProof_5 Le.le le_rfl)⟩
+instance (priority := 100) Bd.subInProof_2 [x : IteratedSizeBoundAt U T i] [y : Bd S U j] : Bd S T (Nat.add i j) :=
   ⟨fun R s => T.mono (x.le _ (y.le R s)) (addIdentity_45 i j R).ge⟩
 instance (priority := 2000) Bd.self [x : subalgebraInProof S T] : Bd S T 0 := ⟨x.le⟩
 instance Bd.top : Bd S .top 0 := ⟨fun _ _ => trivial⟩
@@ -94,9 +94,9 @@ instance Bd.depGt [x : Bd S T i] [y : Bd S U j] : Bd S (T.depGt U) (Nat.add i j)
   ⟨fun R s => ⟨T.mono (x.le R s) (monotoneInProof_5 (i.le_add_right j) le_rfl), U.mono (y.le R s) (monotoneInProof_5 (j.le_add_left i) le_rfl)⟩⟩
 theorem Bd.valuationBound_25 (h : ∀ R, T.p R → U.p R → V.p ((R + 2) ^ (R + 2))) [Bd S T i] [Bd S U j] : Bd S V (Nat.add 1 (Nat.add i j)) :=
   .up (T := T.depGt U) fun R s => h R s.1 s.2
-theorem RelativeInequalityAt.mono (x : RelativeInequalityAt S T j) (h : j ≤ k) : RelativeInequalityAt S T k := ⟨fun R s => T.mono (x.le R s) (monotoneInProof_5 h le_rfl)⟩
-instance (priority := 40) RelativeInequalityAt.existsArithmeticAbelianHeights [ReadCondition (Nat.ble a a) true] [x : Bd S T j] [Le j (Nat.mul a k)] : RelativeInequalityAt S T (Nat.mul a k) :=
-  RelativeInequalityAt.mono ⟨x.le⟩ Le.le
+theorem IteratedSizeBoundAt.mono (x : IteratedSizeBoundAt S T j) (h : j ≤ k) : IteratedSizeBoundAt S T k := ⟨fun R s => T.mono (x.le R s) (monotoneInProof_5 h le_rfl)⟩
+instance (priority := 40) IteratedSizeBoundAt.existsArithmeticAbelianHeights [ReadCondition (Nat.ble a a) true] [x : Bd S T j] [Le j (Nat.mul a k)] : IteratedSizeBoundAt S T (Nat.mul a k) :=
+  IteratedSizeBoundAt.mono ⟨x.le⟩ Le.le
 class Ext (S U T V : EncArrTopEncData) : Prop where
   valuationLePow : ∀ {i}, Bd S U i → Bd T V i
 instance : Ext S U S U := ⟨id⟩
@@ -104,18 +104,18 @@ instance {W : EncArrTopEncData} [e : Ext S U T V] : Ext S U (W.depGt T) (W.depGt
 
 namespace matrixInProof_7
 variable {F : β → EncArrTopEncData} {P Q : β → Prop}
-theorem ex (h : matrixInProof_7 S k F P) : ∃ c, RelativeInequalityAt S (F c) k ∧ P c := by obtain ⟨c, h⟩ := h; exact ⟨c, inferInstance, h⟩
+theorem ex (h : matrixInProof_7 S k F P) : ∃ c, IteratedSizeBoundAt S (F c) k ∧ P c := by obtain ⟨c, h⟩ := h; exact ⟨c, inferInstance, h⟩
 theorem toLexIdentity (h : matrixInProof_7 S k F P) : ∃ c, P c := h.ex.imp fun _ => And.right
-theorem elim {q : Prop} (h : matrixInProof_7 S k F P) (f : ∀ c, P c → [RelativeInequalityAt S (F c) k] → q) : q := by obtain ⟨c, h⟩ := h; exact f c h
+theorem elim {q : Prop} (h : matrixInProof_7 S k F P) (f : ∀ c, P c → [IteratedSizeBoundAt S (F c) k] → q) : q := by obtain ⟨c, h⟩ := h; exact f c h
 theorem instMaxInProof (h : matrixInProof_7 T i F P) (f : ∀ c, P c → Q c) [Bd S T j] [Le (Nat.add i j) k] : matrixInProof_7 S k F Q := by
-  obtain ⟨c, h⟩ := h; exact .intro c (b := RelativeInequalityAt.mono ⟨(Bd.subInProof_2 (U := T) (i := i)).le⟩ Le.le) (f c h)
+  obtain ⟨c, h⟩ := h; exact .intro c (b := IteratedSizeBoundAt.mono ⟨(Bd.subInProof_2 (U := T) (i := i)).le⟩ Le.le) (f c h)
 theorem up (h : matrixInProof_7 S j F P) [Le j k] : matrixInProof_7 S k F P := by
-  obtain ⟨c, h⟩ := h; exact .intro c (b := RelativeInequalityAt.mono (j := j) inferInstance Le.le) h
+  obtain ⟨c, h⟩ := h; exact .intro c (b := IteratedSizeBoundAt.mono (j := j) inferInstance Le.le) h
 theorem lift (h : matrixInProof_7 V j F P) (x : Bd S U i) [e : Ext S U T V] [Le (Nat.add j i) k] : matrixInProof_7 T k F P := have := e.valuationLePow x; h.instMaxInProof fun _ h => h
-theorem imp' (h : matrixInProof_7 S k F P) (f : ∀ c, P c → [RelativeInequalityAt S (F c) k] → Q c) : matrixInProof_7 S k F Q := by obtain ⟨c, h⟩ := h; exact ⟨c, f c h⟩
+theorem imp' (h : matrixInProof_7 S k F P) (f : ∀ c, P c → [IteratedSizeBoundAt S (F c) k] → Q c) : matrixInProof_7 S k F Q := by obtain ⟨c, h⟩ := h; exact ⟨c, f c h⟩
 def choose (h : matrixInProof_7 S k F P) : β := h.ex.choose
 theorem matrixRelativeInequalityAt (h : matrixInProof_7 S k F P) : P h.choose := h.ex.choose_spec.2
-instance (h : matrixInProof_7 T i F P) : RelativeInequalityAt T (F h.choose) i := h.ex.choose_spec.1
+instance (h : matrixInProof_7 T i F P) : IteratedSizeBoundAt T (F h.choose) i := h.ex.choose_spec.1
 theorem subringLinearMap (o : ∃ c, P c) (h : ∀ R, S.p R → ∃ c, (F c).p (ValuationSubringValuationCondition k R) ∧ P c) : matrixInProof_7 S k F P := by
   classical
   by_cases e : ∃ R, S.p R
@@ -236,8 +236,8 @@ instance evalEqT [Bd S (idealMvPolynomial_2 y) j] : Bd S (idealMvPolynomial_2 (m
   evalIdentity_31 (T := (idealMvPolynomial_2 x).depGt (idealMvPolynomial_2 y)) fun _ h => (min_choice x y).elim (·.symm ▸ h.1) (·.symm ▸ h.2)
 end Bd
 
-example (f : ℕ → ℕ) [∀ d, RelativeInequalityAt (subringInProof_5 d) (subringInProof_5 (f d)) (mvPolynomialInProof_3 3)] (x : ℝ) [RelativeInequalityAt (subringInProof_5 a) (idealMvPolynomial_2 x) (mvPolynomialInProof_3 2)] :
-    RelativeInequalityAt ((subringInProof_5 a).depGt (subringInProof_5 b)) (subringInProof_5 (∑ d ∈ range (a + 1), f d * b.factorial + ⌈2 * (a : ℝ) ^ 3 / x + 1⌉₊)) (mvPolynomialInProof_3 4) := inferInstance
+example (f : ℕ → ℕ) [∀ d, IteratedSizeBoundAt (subringInProof_5 d) (subringInProof_5 (f d)) (mvPolynomialInProof_3 3)] (x : ℝ) [IteratedSizeBoundAt (subringInProof_5 a) (idealMvPolynomial_2 x) (mvPolynomialInProof_3 2)] :
+    IteratedSizeBoundAt ((subringInProof_5 a).depGt (subringInProof_5 b)) (subringInProof_5 (∑ d ∈ range (a + 1), f d * b.factorial + ⌈2 * (a : ℝ) ^ 3 / x + 1⌉₊)) (mvPolynomialInProof_3 4) := inferInstance
 theorem matrixGt_33 {P Q : ℕ → Prop} (x : matrixInProof_7 S i subringInProof_5 fun c => ∀ d ≥ c, P d) (y : matrixInProof_7 S j subringInProof_5 fun c => ∀ d ≥ c, Q d) :
     matrixInProof_7 S (Nat.mul 50 (Nat.add (mvPolynomialInProof_3 1) (Nat.add i j))) subringInProof_5 fun c => ∀ d ≥ c, P d ∧ Q d := by
   obtain ⟨c, x⟩ := x
@@ -245,7 +245,7 @@ theorem matrixGt_33 {P Q : ℕ → Prop} (x : matrixInProof_7 S i subringInProof
   exact ⟨c + c', fun d h => ⟨x d (by omega), y d (by omega)⟩⟩
 example {P : ℕ → Prop} (x : matrixInProof_7 S i subringInProof_5 fun c => ∀ d ≥ c, P d) : matrixInProof_7 S (Nat.mul 2500 (Nat.add (mvPolynomialInProof_3 2) i)) subringInProof_5 fun c => ∀ d ≥ c, P d :=
   (matrixGt_33 x x).instMaxInProof fun _ h d e => (h d e).1
-theorem RelativeInequalityAt.differentiableOnGtEval (h : a ≤ b) : RelativeInequalityAt (subringInProof_5 b) (subringInProof_5 a) 0 := ⟨fun _ e => h.trans e⟩
+theorem IteratedSizeBoundAt.differentiableOnGtEval (h : a ≤ b) : IteratedSizeBoundAt (subringInProof_5 b) (subringInProof_5 a) 0 := ⟨fun _ e => h.trans e⟩
 example {P : ℕ → Prop} (x : matrixInProof_7 S (mvPolynomialInProof_3 3) subringInProof_5 fun c => ∀ d ≥ c, P d) : matrixInProof_7 S (mvPolynomialInProof_3 4) subringInProof_5 fun c => ∀ d ≥ c, P d ∧ P d ∧ P d :=
   .up (by have y := x; exact matrixGt_33 x (matrixGt_33 y x))
 

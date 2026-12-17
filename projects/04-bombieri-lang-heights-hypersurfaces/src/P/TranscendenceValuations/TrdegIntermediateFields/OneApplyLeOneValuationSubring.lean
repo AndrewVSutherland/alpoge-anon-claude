@@ -168,7 +168,7 @@ theorem optionEquivLeftEqZero {c : M} (s : M) (a : ℕ) (h : δ y = s * y) : δ 
   rw [Derivation.leibniz, Derivation.leibniz_pow, h]
   cases a <;> simp <;> ring
 variable {σ : Type} [Fintype σ] [DecidableEq σ]
-def rootsInProof (E : σ → Derivation k M M) (Θ : M) (O : ValuationSubring M) : Prop := KillKillData k O ∧ ∀ g, RelativeInequalityAt E O 1 g 1 → O.valuation g ≤ O.valuation Θ
+def rootsInProof (E : σ → Derivation k M M) (Θ : M) (O : ValuationSubring M) : Prop := KillKillData k O ∧ ∀ g, BoundedByJacobianPower E O 1 g 1 → O.valuation g ≤ O.valuation Θ
 theorem valuationSubringInProof_2 {E : σ → Derivation k M M} {ϖ s : M} (h : W ϖ = exp (-1)) (o : ∀ c, W (algebraMap k M c) ≤ 1) (T : Matrix σ σ M)
     (mvPolynomialIff : ∀ r x, W x ≤ 1 → W (∑ a, T r a * E a x) ≤ 1) (s0 : s ≠ 0) (l : W s ≤ W T.det) : rootsInProof E s⁻¹ W.valuationSubring := by
   refine ⟨⟨isDiscreteValuationRingNeTop W h, o⟩, fun g ⟨u, m, b⟩ => (W.isEquiv_valuation_valuationSubring _ _).1 ?_⟩

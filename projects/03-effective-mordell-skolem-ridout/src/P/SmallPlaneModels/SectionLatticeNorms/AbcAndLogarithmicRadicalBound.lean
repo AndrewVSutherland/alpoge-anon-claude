@@ -17,10 +17,10 @@ variable {F K : Type} [Field F] [NumberField F] [Field K] [Algebra F K] {η : Fr
 
 theorem uMemAbcAndLogarithmicRadicalBound_2 {u : K} (hu : η.RelIndexCondition u) {n : ℕ} (hn : η.transcendentalEqFinrank ≤ n)
     (h : ∀ j, j < η.transcendentalEqFinrank → ValuationCoeffCondition l (((n.factorial : F)⁻¹) • η.aevalIdentityTrace (u ^ (j + 1)))) :
-    u ∈ η.abc_and_logarithmicRadicalBound l := by
+    u ∈ η.integralClosureAtPlace l := by
   have hP := rangeMonomialMonic (η := η) u
   have hdegImpl := rangeMonomialIdentity (η := η) u
-  have key : ∀ j, j ≤ η.transcendentalEqFinrank → aeval η.T ((η.rangeMonomial u).coeff (η.transcendentalEqFinrank - j)) ∈ η.abc_and_logarithmicRadicalBound l := by
+  have key : ∀ j, j ≤ η.transcendentalEqFinrank → aeval η.T ((η.rangeMonomial u).coeff (η.transcendentalEqFinrank - j)) ∈ η.integralClosureAtPlace l := by
     intro j
     induction j using Nat.strong_induction_on with
     | _ j ih =>
@@ -57,10 +57,10 @@ theorem uMemAbcAndLogarithmicRadicalBound_2 {u : K} (hu : η.RelIndexCondition u
     intro i
     simp
 
-theorem abcAndLogarithmicRadicalBound_3 {u : K} (hu : u ∈ η.abc_and_logarithmicRadicalBound l) {c : F} (hc0 : c ≠ 0) (hc : l.valuation F c ≤ 1)
+theorem abcAndLogarithmicRadicalBound_3 {u : K} (hu : u ∈ η.integralClosureAtPlace l) {c : F} (hc0 : c ≠ 0) (hc : l.valuation F c ≤ 1)
     {n : ℕ} (hn : η.transcendentalEqFinrank ≤ n)
     (h : ∀ j, j < η.transcendentalEqFinrank → ValuationCoeffCondition l (((n.factorial : F) * c ^ n)⁻¹ • η.aevalIdentityTrace (u ^ (j + 1)))) :
-    c⁻¹ • u ∈ η.abc_and_logarithmicRadicalBound l := by
+    c⁻¹ • u ∈ η.integralClosureAtPlace l := by
   have hu' := subringInclusion hu
   refine uMemAbcAndLogarithmicRadicalBound_2 (IsIntegral.smul c⁻¹ hu') hn fun j hj => ?_
   rw [_root_.smul_pow, aevalAevalCEq (hu'.pow _)]

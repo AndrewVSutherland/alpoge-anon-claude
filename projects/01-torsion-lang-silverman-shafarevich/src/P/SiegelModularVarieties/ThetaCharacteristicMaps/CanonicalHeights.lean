@@ -32,7 +32,7 @@ def Is {F : Type} [CommRing F] (I : CardZModCondition g M m) (X : ℕ) (ξ : Fin
       (∀ c ∈ Z, ξ (I.u c) = 0) ∧
       (∀ c ∉ Z, ξ (I.u c) ^ a c₁ = ξ I.z ^ a c * ξ (I.ρ c) ∧ ξ (I.ρ c) * ξ (I.ρ' c) = 1) ∧
       (∃ T, CardSubalgebraCondition T ∧ Disjoint T Z) ∧ ∃ b : LtImpl g, ∀ c, MvPolynomialSubringCondition b c → c ∈ Z ∨ 0 < a c
-def RelativeInequalityAt (I : CardZModCondition g M m) (c₀ : toLexInProof g M) (τ τ' : Pt g) (ξ : Fin m → ℂ) : Prop :=
+def PairThetaRatioTuple (I : CardZModCondition g M m) (c₀ : toLexInProof g M) (τ τ' : Pt g) (ξ : Fin m → ℂ) : Prop :=
   τ ∈ pNeEval g ∧ τ' ∈ pNeEval g ∧ spanBound M τ c₀ ≠ 0 ∧ spanBound M τ' c₀ ≠ 0 ∧ ξ I.ζ = ex (1 / (8 * M ^ 2)) ∧
     ∀ c, ξ (I.u c) = matrixIdentity_3 M c₀ τ c ∧ ξ (I.u' c) = matrixIdentity_3 M c₀ τ' c
 def detNeAlgebraMap (l : ℕ) (c₀ : toLexInProof g M) (τ : Pt g) (a : LtImpl g) : ℂ := submoduleInProof_74 (2 * l) τ a / spanBound M τ c₀
@@ -47,7 +47,7 @@ def submoduleInProof_25 (a η : LtImpl g) (D k : ℕ) : Prop :=
   0 < D ∧ O.valuation (U ((4 : ℤ) • a + (2 * l : ℤ) • η)) ^ D = O.valuation z ^ k
 def AevalIdentitySubmoduleSystem (N : matrixSymplecticGroup g ℤ) (s : ℤ) (a : LtImpl g) (D k : ℕ) : Prop :=
   ∃ b t : ℤ, ¬ (l : ℤ) ∣ t ∧ t * (s * l ^ 2 * k - D * aevalIdentity_2 (N *ᵥ a) a) = D * l * b
-def SubmoduleSystem : PrimrecPrimrecRelCondition g M → Prop
+def ThetaSymplecticWitness : PrimrecPrimrecRelCondition g M → Prop
   | .inl _ => ∃ γ : submoduleAddSubmonoid g, submonoidInProof_3 32 γ.1 ∧ ValuationSubmonoidCondition ω U U' O γ.1 ∧ Dv l (kroneckerMapCast_2 γ * v - v' * kroneckerMapCast_2 γ)
   | .inr _ => ∃ N s, ¬ (l : ℤ) ∣ s ∧ idealInProof_8 l v N ∧ ∀ a, ∃ η D k, submoduleInProof_25 l z U O a η D k ∧ AevalIdentitySubmoduleSystem l N s a D k
 def subalgebraInProof_6 : PrimrecPrimrecRelCondition g M → Prop
@@ -65,7 +65,7 @@ structure GeneralPositionImpl (g : ℕ) (L : Type) [Field L] where
   j : L →+* ℂ
   (τ τ' : Pt g)
 structure GeneralPositionImpl.SubringLamCondition (G : GeneralPositionImpl g L) (I : CardZModCondition g M m) (c₀ : toLexInProof g M) (l : ℕ) (ξ : Fin m → L) : Prop where
-  loc : RelativeInequalityAt I c₀ G.τ G.τ' fun i => G.j (ξ i)
+  loc : PairThetaRatioTuple I c₀ G.τ G.τ' fun i => G.j (ξ i)
   root : ∀ k, G.j (G.ζ k) = matrixInProof_49 (2 * l) k
   sys : ∀ a, G.j (G.U a) = detNeAlgebraMap l c₀ G.τ a ∧ G.j (G.U' a) = detNeAlgebraMap l c₀ G.τ' a
 def GeneralPositionImpl.MatrixGeneralPositionCondition (G : GeneralPositionImpl g L) (c₀ : toLexInProof g M) (l : ℕ) (φ : L → ℂ) (τ τ' : Pt g) : Prop :=
@@ -84,7 +84,7 @@ structure CardSubMembershipCondition (I : CardZModCondition g M m) (c₀ : toLex
   two : 2 ≤ X
   mod : ModelInProof S X Z T ξ ev N
   div : ∃ Q : MvPolynomial (Fin m) ℤ, IntegralClosureBounds.submoduleInProof_10 Q X (2 ^ X) ∧ T 0 = ξ I.z * MvPolynomial.aeval ξ Q
-  loc : RelativeInequalityAt I c₀ τ τ' S
+  loc : PairThetaRatioTuple I c₀ τ τ' S
   ty : Is I X ξ t
 def padicIntDistinct (w : Fin (n + 1) → ℂ) : Option (Fin n) → ℂ := fun o => w ((finSuccEquiv n).symm o)
 def mvPolynomialInProof_26 (J : MvPolynomial (Fin (n + 1)) ℤ) : MvPolynomial (Option (Fin n)) ℤ :=
@@ -107,7 +107,7 @@ structure MvPolynomialSubmoduleSubgroupData (I : CardZModCondition g M m) (c₀ 
   four : ∀ γ ∈ Γ, CoreCondition 4 γ.1 1
   st : ∀ j γ, ρ j γ ∈ adjoinLeSubmodule g M ∧ CoreCondition 4 (ρ j γ).1 1
   valuationInProof_11 : CardInrIdentityCondition Y S Γ
-  pts : ∀ p ∈ S, RelativeInequalityAt I c₀ (linearIndependentIff p.2) (spanIff p.2) p.2.2 ∧ ∃ φ : subringInProof_12 T →+* ℂ,
+  pts : ∀ p ∈ S, PairThetaRatioTuple I c₀ (linearIndependentIff p.2) (spanIff p.2) p.2.2 ∧ ∃ φ : subringInProof_12 T →+* ℂ,
     p.1 = padicIntDistinct (fun i => val φ (T i)) ∧ ∀ i, p.2.2 i = val φ (ξ i)
   sep : ∀ (σ : L ≃ₐ[submoduleMatrix_5 T] L) i, σ (ξ i) ≠ ξ i → ∃ b ∈ subringInProof_12 T, ∃ k : ℕ, (σ (ξ i) - ξ i) * b = (T 0 * mvPolynomialInProof_8 T J) ^ k
 end
@@ -123,7 +123,7 @@ def SubringNumberFieldCondition_3 : Prop := ∀ g M, subringInProof g M → ∃ 
   MatrixDerivationCondition τ (P ^ c) ∨ ∑ p ∈ 𝒬, Real.log p ≤ Height.logHeight y / A + P ^ c
 def SubringNumberFieldCondition : Prop := ∀ g M m, subringInProof g M → ∃ c : ℕ, ∀ (I : CardZModCondition g M m) (c₀ : toLexInProof g M) (t : PrimrecPrimrecRelCondition g M) (τ τ' : Pt g)
   (k : snocLast) [NumberField k] (y : Fin m → k) (𝔥 : Lie g) (N P : ℕ) (v : DerivationConstLinOrdCases g ℤ) (v' : ℕ → DerivationConstLinOrdCases g ℤ) (𝒬 : Finset ℕ),
-  RelativeInequalityAt I c₀ τ τ' (fun i => y i) → Is I P y t → y I.z ≠ 0 → LieValuationPrimesCondition_3 𝔥 τ → AddSubmonoidFormIsHomogeneousData 𝔥 N v → 2 ≤ P →
+  PairThetaRatioTuple I c₀ τ τ' (fun i => y i) → Is I P y t → y I.z ≠ 0 → LieValuationPrimesCondition_3 𝔥 τ → AddSubmonoidFormIsHomogeneousData 𝔥 N v → 2 ≤ P →
   Module.finrank ℚ k ≤ P → N ≤ 2 ^ P →
   (∀ p ∈ 𝒬, p.Prime ∧ p ≠ 2 ∧ ∃ w : ValuationSubring k, w.valuation (p : k) < 1 ∧ (∀ i, y i ∈ w) ∧
     w.valuation (y I.z) < 1 ∧ ∀ O : ValuationSubring ℂ, O.comap (algebraMap k ℂ) = w → ∀ l : ℕ, l.Prime → P < l →
@@ -140,5 +140,5 @@ def CanonicalHeightsImpl : Prop := ∀ g M m n, subringInProof g M → ∃ c : �
       (t.isLeft → ∀ σ : L ≃ₐ[submoduleMatrix_5 T] L, O.valuation (σ (ξ I.z)) < 1 → SubmonoidSubmoduleCondition (ξ I.ζ) G.U G.U' (natDegreeNeEval_2 O σ)) ∧
       ∀ v', ∃ B : Finset (G.K T ξ →ₐ[submoduleMatrix_5 T] L), B.card * K ≤ c * Module.finrank (submoduleMatrix_5 T) (G.K T ξ) ∧ IsSaturatedImpl O B ∧
         ∀ σ : L ≃ₐ[submoduleMatrix_5 T] L, O.valuation (σ (ξ I.z)) < 1 →
-          SubmoduleSystem l v v' (ξ I.ζ) (ξ I.z) G.U G.U' (natDegreeNeEval_2 O σ) t → finrankBound (G.K T ξ) σ ∈ B
+          ThetaSymplecticWitness l v v' (ξ I.ζ) (ξ I.z) G.U G.U' (natDegreeNeEval_2 O σ) t → finrankBound (G.K T ξ) σ ∈ B
 end SiegelModularVarieties.GaloisOrbitLemmas

@@ -84,8 +84,8 @@ theorem flatLeCard [Fintype ι] (frames : NumberFieldZModCarrierCondition) (line
     rw [hP]
     exact ⟨a, (hN a).symm, (hT _).trans (congrArg u (by simp))⟩
   have desc : ∀ (y : ι → AlgebraicNumbers) z (a : ℂ), a ≠ 0 → e ∘ y = a • f z →
-      ∃ Q : AllData.MatrixMvPolynomialMatrixZeroLocus B, c.RelativeInequalityAt Q.xIdentity_2 y ∧ AllData.Pt.map B e rfl Q = u z := fun y z a a₀ hy => by
-    obtain ⟨Q, hQ, hQ'⟩ := ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.sizeBound c (algebraMap K AlgebraicNumbers) e (P := (u z).hom) ((hu.co z).smul.2 ⟨Units.mk0 a a₀, hy⟩)
+      ∃ Q : AllData.MatrixMvPolynomialMatrixZeroLocus B, c.IsHomogeneousCoordsOf Q.xIdentity_2 y ∧ AllData.Pt.map B e rfl Q = u z := fun y z a a₀ hy => by
+    obtain ⟨Q, hQ, hQ'⟩ := ChartsAndUniformization.OverSpecOpensData.IsHomogeneousCoordsOf.sizeBound c (algebraMap K AlgebraicNumbers) e (P := (u z).hom) ((hu.co z).smul.2 ⟨Units.mk0 a a₀, hy⟩)
     exact ⟨Q, hQ, AllData.Pt.ext hQ'⟩
   refine ⟨⟨B.X, B.grp, B.proper, B.integral⟩, ⟨c.U, c.t, c.existsDifferentiableOnMetric, c.cover, c.one, c.inf, c.mul, c.gen⟩,
     linear.isomorphicInProof_2 F F' (L.symm.trans T.symm.toLinearEquiv) (fun z => ?_) fun γ Q Q' z w fin hQ hQ' hw => ?_,
@@ -111,7 +111,7 @@ theorem flatLeCard [Fintype ι] (frames : NumberFieldZModCarrierCondition) (line
     obtain rfl : Q = 0 := ChartsAndUniformization.injectiveTensorProduct B e (hQ'.trans ((map_zero u).trans (map_zero _).symm))
     exact hQ
   · obtain ⟨z, hz⟩ := hu.surj (AllData.Pt.map B e rfl Q)
-    obtain ⟨a, ha⟩ := (hz ▸ hu.co z).smul.1 (ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.map c e hQ)
+    obtain ⟨a, ha⟩ := (hz ▸ hu.co z).smul.1 (ChartsAndUniformization.OverSpecOpensData.IsHomogeneousCoordsOf.map c e hQ)
     exact ⟨hQ.elim fun j k => Function.ne_iff.2 ⟨j, k.2.1.ne_zero⟩, z, a, ha⟩
   · exact (desc y z a (fun k => y₀ (funext fun i => by simpa [k] using congrFun hy i)) hy).imp fun _ k => k.1
 

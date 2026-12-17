@@ -56,11 +56,11 @@ variable [NumberField E]
 def heightImpl : ℝ := logHeight (Fin.cons 1 (z.val ∘ X.τ) : Fin (n + 1) → E)
 def logNormInProof (w : Place E) (u : Fin n → X.K) : ℝ := log (w.norm (z.val (eNNReal_2 X.D u))) - w.normNormFinrank (z.val ∘ u)
 def rangeMemNonunits (w : Place E) (m : ℕ) (b : X.K) : ℝ := log⁺ (w.norm (z.val b)) + 2 * m * ∑ l, log⁺ (w.norm (z.val (X.τ l)))
-def RelativeInequalityAt (P : ∀ {r : ℕ}, (Fin r → X.K) → ℕ → X.K → Prop) (val : X.K → E) (w : Place E) (s m : ℕ) (b : X.K) : Prop :=
+def HasPlaceIntegralWitness (P : ∀ {r : ℕ}, (Fin r → X.K) → ℕ → X.K → Prop) (val : X.K → E) (w : Place E) (s m : ℕ) (b : X.K) : Prop :=
   b ≠ 0 ∧ AlgOfSize s X.τ b ∧ ∃ (r : ℕ) (t : Fin r → X.K), X.FamImpl s t ∧ (∀ j, w.norm (val (t j)) ≤ 1) ∧ P t m b
 def ElimIntDegreeCondition (F : Type) [Field F] [Algebra F E] (v : FinitePlace E) (s m : ℕ) (b : X.K) : Prop :=
   ∃ (Y : submoduleInProof_4 n) (ι : Y.K →+* X.K) (r : ℕ) (w : Fin r → Y.K) (b' : Y.K), ι ∘ Y.τ = X.τ ∧ Y.FamImpl s w ∧ gen w = ⊤ ∧
-    IntermediateFieldAdjoinCondition_14 F v (Set.range (z.val ∘ ι ∘ w)) ∧ ι b' = b ∧ Y.RelativeInequalityAt Y.IsDivisorialValuationCondition (z.val ∘ ι) (.inr v) s m b'
+    IntermediateFieldAdjoinCondition_14 F v (Set.range (z.val ∘ ι ∘ w)) ∧ ι b' = b ∧ Y.HasPlaceIntegralWitness Y.IsDivisorialValuationCondition (z.val ∘ ι) (.inr v) s m b'
 end submoduleInProof_4
 
 def NumberFieldPlaceCondition : Prop := ∀ (F : Type) [Field F] [NumberField F],
@@ -99,9 +99,9 @@ def SubmoduleGenCondition_2 : Prop := ∀ (s n r : ℕ) (X : submoduleInProof_4 
 
 def SubmoduleNumberFieldCondition_4 : Prop := ∀ (s n m : ℕ) (X : submoduleInProof_4 n) (b : X.K) (E : Type) [Field E] [NumberField E] (z : FieldPointAbsoluteValueStrictData X.K E)
   (w : Place E), IndexMatrixCondition s X.τ → m ≤ s → X.FilterCondition z (G s) →
-  (X.RelativeInequalityAt X.ValuationSubringAlgebraMapCondition_2 z.val w s m b → ∃ u, X.OrthonormalCondition (G s) u ∧
+  (X.HasPlaceIntegralWitness X.ValuationSubringAlgebraMapCondition_2 z.val w s m b → ∃ u, X.OrthonormalCondition (G s) u ∧
     log (w.norm (z.val b)) ≤ m * (X.logNormInProof z w u + w.normFinrank) + log (w.bound (factorial (G s)))) ∧
-  (X.RelativeInequalityAt X.IsDivisorialValuationCondition z.val w s m b → ∃ u, X.OrthonormalCondition (G s) u ∧
+  (X.HasPlaceIntegralWitness X.IsDivisorialValuationCondition z.val w s m b → ∃ u, X.OrthonormalCondition (G s) u ∧
     log (w.norm (z.val b)) ≤ m * X.logNormInProof z w u + log (w.bound (factorial (G s))) + X.rangeMemNonunits z w m b / (s + 1))
 
 def DerivationValuationCondition : Prop := ∀ (s n : ℕ) (X : submoduleInProof_4 n) (E : Type) [Field E] (z : FieldPointAbsoluteValueStrictData X.K E), n ≤ s → X.FilterCondition z (G s) →
@@ -144,8 +144,8 @@ def SubmoduleNumberFieldCondition_6 : Prop := ∀ (s n : ℕ) (X : submoduleInPr
 def FactorialSubmoduleCondition : Prop := ∀ s : ℕ, ∃ N : ℕ, s.factorial ∣ N ∧ ∀ (n m : ℕ) (X : submoduleInProof_4 n) (F E : Type) [Field F]
   [NumberField F] [Field E] [NumberField E] [Algebra F E] [IsGalois F E] (z : FieldPointAbsoluteValueStrictData X.K E) (S : Set (FinitePlace F))
   (b : Place E → X.K), X.Over z F s → 0 < m → m ≤ s → finrank ℚ E ≤ s → X.FilterCondition z (G s) → S.Finite →
-  {w : Place E | w.norm (z.val (b w)) ≠ 1}.Finite → (∀ v, X.RelativeInequalityAt X.ValuationSubringAlgebraMapCondition_2 z.val (.inl v) s m (b (.inl v))) →
-  (∀ v : FinitePlace E, (v ∈ aevalEqZero_3 E S ∨ v (N : E) ≠ 1 → X.RelativeInequalityAt X.ValuationSubringAlgebraMapCondition_2 z.val (.inr v) s m (b (.inr v))) ∧
+  {w : Place E | w.norm (z.val (b w)) ≠ 1}.Finite → (∀ v, X.HasPlaceIntegralWitness X.ValuationSubringAlgebraMapCondition_2 z.val (.inl v) s m (b (.inl v))) →
+  (∀ v : FinitePlace E, (v ∈ aevalEqZero_3 E S ∨ v (N : E) ≠ 1 → X.HasPlaceIntegralWitness X.ValuationSubringAlgebraMapCondition_2 z.val (.inr v) s m (b (.inr v))) ∧
     (v ∉ aevalEqZero_3 E S → v (N : E) = 1 → X.ElimIntDegreeCondition z F v s m (b (.inr v)))) →
     ∑ᶠ w : Place E, log (w.norm (z.val (b w))) ≤
       m * (finrank F E * (primeSum S + log |(discr F : ℝ)|)) + X.heightImpl z + G s

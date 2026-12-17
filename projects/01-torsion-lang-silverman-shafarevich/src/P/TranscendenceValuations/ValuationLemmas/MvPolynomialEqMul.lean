@@ -16,7 +16,7 @@ theorem isAlgebraicIntermediateField_2 {κ : Type} [Field κ] [Algebra κ Ω] {K
     (h : ∀ b ∈ K', IsAlgebraic K b) {a : Ω} (ha : IsAlgebraic K' a) : IsAlgebraic K a :=
   (isAlgebraicInProof_28 (K' := algebraicClosure K Ω) (fun b hb => mem_algebraicClosure_iff.2 (h b hb)) ha).restrictScalars K
 theorem adjoinIsAlgebraic {K : IntermediateField k Ω} (h : ∀ b ∈ s, IsAlgebraic K b) : ∀ b ∈ adjoin k s, IsAlgebraic K b :=
-  fun _ hb => proveClosedDistanceConstraintsIff.1 ((adjoin_le_iff.2 fun a ha => proveClosedDistanceConstraintsIff.2 (h a ha) : adjoin k s ≤ proveClosedDistanceConstraints K) hb)
+  fun _ hb => proveClosedDistanceConstraintsIff.1 ((adjoin_le_iff.2 fun a ha => proveClosedDistanceConstraintsIff.2 (h a ha) : adjoin k s ≤ relativeAlgClosure K) hb)
 theorem isAlgebraicIffAlgebraicClosure {K : IntermediateField k Ω} {a : Ω} (h : a ∈ K) : IsAlgebraic K a :=
   isAlgebraic_algebraMap (⟨a, h⟩ : K)
 theorem isAlgebraicAdjoin_3 {E E' : IntermediateField k Ω} (h : E ≤ E') (ha : Algebra.IsAlgebraic E Ω) : Algebra.IsAlgebraic E' Ω :=
@@ -43,7 +43,7 @@ theorem trdegIdentity_4 (z : ι → Ω) : Algebra.trdeg k (MvPolynomial ι k ⧸
   · have := trdeg_add_eq k (coeffIffRange k z) (A := fderivIdentity_3 k z)
     rwa [trdeg_eq_zero (A := fderivIdentity_3 k z), add_zero] at this
 theorem submatrixLeTrace (h : ∀ a ∈ s, IsAlgebraic (adjoin k s') a) : algebraicIndependentEqZero k s ≤ algebraicIndependentEqZero k s' :=
-  (trdeg_le_of_injective (inclusion (adjoin_le_iff.2 fun a ha => proveClosedDistanceConstraintsIff.2 (h a ha) : adjoin k s ≤ proveClosedDistanceConstraints (adjoin k s')))
+  (trdeg_le_of_injective (inclusion (adjoin_le_iff.2 fun a ha => proveClosedDistanceConstraintsIff.2 (h a ha) : adjoin k s ≤ relativeAlgClosure (adjoin k s')))
     (RingHom.injective _)).trans_eq (trdegIdentity_8 k (adjoin k s') (algebraicClosure (adjoin k s') Ω)).symm
 theorem rangeEqCardinal {w : ι → Ω} (hw : AlgebraicIndependent k w) : algebraicIndependentEqZero k (Set.range w) = Cardinal.mk ι := by
   rw [← (trdegIdentity_4 w).2, ← hw.aevalEquiv.trdeg_eq, MvPolynomial.trdeg_of_isDomain, Cardinal.lift_id]

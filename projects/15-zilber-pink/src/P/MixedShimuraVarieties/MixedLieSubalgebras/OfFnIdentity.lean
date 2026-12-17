@@ -31,8 +31,8 @@ theorem containsSpecialLinearPolynomial (denIsIntegral : PureShimuraBounds.K.IsI
   · have intermediateFieldFrame : (0 : ℝ) < R := Nat.cast_pos.2 (lt_of_lt_of_le (by norm_num) s.1)
     have ce : Le 1 (E 2 R) (Fintype.card (Fin D.n ⊕ Fin D'.n)) := (MixedSiegelBounds.S.ad (A s.2.1.1) (A s'.2.1.1)).lamInProof_2 (by simp)
     have nu := up s.1 (evalGtIdentity (MixedSiegelBounds.S.ad (evalIdentity_4 ce n2Impl) n1) (A le_rfl)) (by norm_num)
-    refine invPosTransLe a (P := ⟨AdelicGaloisAction.fromBlocksIdentity e P.1 P'.1, AdelicGaloisAction.fromBlocksIdentity e P⁻¹.1 P'⁻¹.1, by rw [AdelicGaloisAction.SubmoduleSystem.eIdentity_5, P.mul_inv, P'.mul_inv, AdelicGaloisAction.SubmoduleSystem.matrixEqOne_26],
-      by rw [AdelicGaloisAction.SubmoduleSystem.eIdentity_5, P.inv_mul, P'.inv_mul, AdelicGaloisAction.SubmoduleSystem.matrixEqOne_26]⟩) (impCastLe (fun i j => ⟨subgroupZModLeX e (fun i j => (u i j).1) (fun i j => (u' i j).1) i j,
+    refine invPosTransLe a (P := ⟨AdelicGaloisAction.fromBlocksIdentity e P.1 P'.1, AdelicGaloisAction.fromBlocksIdentity e P⁻¹.1 P'⁻¹.1, by rw [AdelicGaloisAction.ShimuraDatumOperations.eIdentity_5, P.mul_inv, P'.mul_inv, AdelicGaloisAction.ShimuraDatumOperations.matrixEqOne_26],
+      by rw [AdelicGaloisAction.ShimuraDatumOperations.eIdentity_5, P.inv_mul, P'.inv_mul, AdelicGaloisAction.ShimuraDatumOperations.matrixEqOne_26]⟩) (impCastLe (fun i j => ⟨subgroupZModLeX e (fun i j => (u i j).1) (fun i j => (u' i j).1) i j,
         subgroupZModLeX e (fun i j => (u i j).2) (fun i j => (u' i j).2) i j⟩) (rStrictBound G R).le)
       (memPtsSubgroupZMod a.G.f.conjInProof_19 p (one_div_pos.2 intermediateFieldFrame) P P' _ y y' rfl v v') (by positivity) ?_
     rw [inv_div, one_mul, div_div_eq_mul_div, div_one]

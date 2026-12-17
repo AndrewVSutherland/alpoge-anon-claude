@@ -7,7 +7,7 @@ open IntermediateField ValuationHeightToolkit UniformBounds GT Set UniformBounde
 open Fintype (card)
 variable {Ω R : Type} [Field Ω] [Field R] [Algebra Ω R] {n q : ℕ}
 theorem valuationDistinct_9 [CharZero Ω] (valuationIff : RelativeInequalityAtValuation) (uniformBounds_2 : RelativeInequalityAtCardCondition) {z : Fin n → R} {D : Fin n → Derivation Ω R R} (isHomogeneousIdentity : subringInProof_4 z D) {O : ValuationSubring R} (o : KillKillData Ω O) {m a : ℕ} (m0 : 0 < m) (am : a ≤ m) {g : R}
-    (h : ∀ π, IooCarrierCondition O π → RelativeInequalityAt D O m (g * π ^ (m - a)) 1) : ∃ (π : R) (u : Fin n → R), π ≠ 0 ∧ O.valuation π < 1 ∧ O.valuation (g / π ^ a) ≤ O.valuation ((evalInProof D u / ∏ j, u j) ^ m) := by
+    (h : ∀ π, IooCarrierCondition O π → BoundedByJacobianPower D O m (g * π ^ (m - a)) 1) : ∃ (π : R) (u : Fin n → R), π ≠ 0 ∧ O.valuation π < 1 ∧ O.valuation (g / π ^ a) ≤ O.valuation ((evalInProof D u / ∏ j, u j) ^ m) := by
   rcases valuationIff Ω R isHomogeneousIdentity.fg _ z D isHomogeneousIdentity O o with d | ⟨u, i, d, un⟩
   · have := o.1
     obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible O
@@ -82,7 +82,7 @@ theorem linearIndependentEqInl (submoduleInProof_192 : SubalgebraAckMembershipCo
     have r := CeilDivOneCeilDivZeroTheory.algebraicIndependentEqZero (e i) O H1 (hT _) (hu i)
     rwa [valuationEqMatrix, map_div₀, map_prod] at r
   obtain ⟨a, a'⟩ := cr u (fun i => e i (g (K i))) hg'
-  have k : RelativeInequalityAt D' O m (_ * π ^ (m - m ⌈/⌉ (if ∀ i j, e i (y j) ∈ O then 1 else 0 : ℕ))) _ := starIdentity p hβ H1 a fun h1 of => a' h1 fun i c => valuationEqOne_29 (e i : R →+* L) O (hu' i (fun c m =>
+  have k : BoundedByJacobianPower D' O m (_ * π ^ (m - m ⌈/⌉ (if ∀ i j, e i (y j) ∈ O then 1 else 0 : ℕ))) _ := starIdentity p hβ H1 a fun h1 of => a' h1 fun i c => valuationEqOne_29 (e i : R →+* L) O (hu' i (fun c m =>
     (O.valuation_le_one_iff _).1 ((congrArg O.valuation ((e i).commutes c)).trans_le ((hT _ c m).trans_eq h1))) ((existsMvPolynomialAeval _).2 (of i)) c)
   by_cases c1 : ∀ i j, e i (y j) ∈ O
   · rw [if_pos c1] at k

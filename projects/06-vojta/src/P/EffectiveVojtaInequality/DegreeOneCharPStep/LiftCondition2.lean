@@ -135,16 +135,16 @@ def NumberFieldFinrankCondition_349 : Prop := ∀ d₀ : ℕ, ∃ C ≤ (G d₀ 
       Real.log |(discr E : ℝ)| ≤ C * (1 + L)
 
 def NumberFieldCardCondition_39 : Prop := ∀ (g : ℕ) (σ F : Type) [Fintype σ] [Field F] [NumberField F] (S : MvPolynomialSmallAevalIsLeftData σ)
-  (c : S.γ → F) (t : σ → F), card σ ≤ g → S.CardNatAbsCondition g → S.RelativeInequalityAt c t →
-  (Exceptional g (S.vEqAlgebraicIndependent c t) → ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G g) ∧ S'.RelativeInequalityAt c' t ∧
+  (c : S.γ → F) (t : σ → F), card σ ≤ g → S.CardNatAbsCondition g → S.EtaleParamsAndPoint c t →
+  (Exceptional g (S.vEqAlgebraicIndependent c t) → ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G g) ∧ S'.EtaleParamsAndPoint c' t ∧
     Set.range c' = Set.range c ∧ (S'.T.card < S.T.card ∨ S'.T = S.T ∧ S'.U.card < S.U.card)) ∧
-  ∀ r : ℝ, (MvPolynomialAevalCondition_2 g r fun i : S.T => t i) → ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G g) ∧ S'.RelativeInequalityAt c' t ∧
+  ∀ r : ℝ, (MvPolynomialAevalCondition_2 g r fun i : S.T => t i) → ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G g) ∧ S'.EtaleParamsAndPoint c' t ∧
     (∀ j, ∃ j', c' j' = c j) ∧ (∀ j', (∃ j, c' j' = c j) ∨ ht (c' j') ≤ r) ∧ S'.T.card < S.T.card
 
 def ArithmeticSubmoduleMatrixCondition_2 : Prop := ∀ G G', ClosedConditionDimCondition 2 G G' → NumberFieldCardCondition_39 G → ∀ (g₀ : ℕ) (γ τ E : Type) [Fintype γ] [Fintype τ]
   [Field E] [NumberField E] (J : ℝ) (c : γ → E) (y : τ → E), card γ + card τ ≤ g₀ → (∀ j, G' g₀ * ht (c j) ≤ J) → 0 ≤ J →
     ¬ ∀ (g g' : ℕ) (r : ℝ) (S : MvPolynomialSmallAevalIsLeftData τ) (c' : S.γ → E), g₀ ≤ g → g ≤ g' → G g' ≤ G' g₀ → 1 ≤ g' * r → S.CardNatAbsCondition g →
-      S.RelativeInequalityAt c' y → (∀ j, ∃ j', c' j' = c j) → (∀ j', G g' * ht (c' j') ≤ J) →
+      S.EtaleParamsAndPoint c' y → (∀ j, ∃ j', c' j' = c j) → (∀ j', G g' * ht (c' j') ≤ J) →
       Exceptional (G g) (S.vEqAlgebraicIndependent c' y) ∨ MvPolynomialAevalCondition_2 (G g) (r * J) fun i : S.T => y i
 
 def NumberFieldFinrankCondition_292 {γ σ ν ζ φ : Type} (𝒜 : UniformlyEncardCondition γ (σ ⊕ ν) ζ φ) (I : Ideal (MvPolynomial γ ℤ)) (d e B : ℕ) (δ C r ρ : ℝ)

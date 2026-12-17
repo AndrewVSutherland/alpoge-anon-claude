@@ -126,7 +126,7 @@ theorem LeadingDenominatorCondition.jumpEqAlgebraMap (sc : BranchCarrierCarrier 
 theorem LeadingDenominatorCondition.functionFieldJump {sc : BranchCarrierCarrier s.σ.g → k} {η : s.ArithmeticCarrierCarrier}
     {t : NumData (BranchCarrierCarrier s.σ.g) s.branchInProof_2 k} (ht : t.MonicEqnRangeNumData (b.fieldIdentity sc η) s.σ.irredInProof (s.elimInProof_23 η)) :
     t.ValuationConditionConjCondition (b.functionFieldInProof_4 C η) (b.jumpInProof C sc η) :=
-  hb.theoremProved (b.chartInProof_3 C _) ht
+  hb.chartRootsAndTraces (b.chartInProof_3 C _) ht
 
 theorem LeadingDenominatorCondition.coreBranch : s.β.InjectiveInjectiveMvPolynomialEta C.ξ
     (s.σ.chartSize_5 C.ξ C.υ (DepTauCardDepData.kerEqIdeal b.core) (DepTauCardDepData.chartSize_2 b.core)) (DPosEtaTopIrredData.monomialCoeff b.branch)

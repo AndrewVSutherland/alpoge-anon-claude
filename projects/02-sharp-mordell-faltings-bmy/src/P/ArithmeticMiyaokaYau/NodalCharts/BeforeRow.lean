@@ -12,7 +12,7 @@ theorem subalgebraInProof_35 : SchemeBranchSmoothCurveIntegralData :=
   have v := s.restrictInProof_11 b u
   ⟨SectionsConesFramesSeparatesData.schemeInProof, SectionsConesFramesSeparatesData.evalEqPow.aevalEqAlgebraMap, SectionsConesFramesSeparatesData.change, a.dimensionInProof_8, a.dimensionInProof_24, SmoothCurve.submoduleSubfield_12.branchInProof_4 a, b.openPartialHomeomorphEqTarget,
     SmoothCurve.submoduleSubfield_12.branchInProof_3 a, s.restrictInProof_30 b, s.restrictInProof_32 b, s.restrictInProof_16 b,
-    SmoothCurve.NodalFamilyLemmas.szpiroCount.integralInProof_5, u, v, s.restrictInProof_22 b, s.arithmeticCondition_24 b u v, s.restrictInProof_10 b u v,
+    SmoothCurve.NodalFamilyLemmas.nodalFamilyFacts.integralInProof_5, u, v, s.restrictInProof_22 b, s.arithmeticCondition_24 b u v, s.restrictInProof_10 b u v,
     s.restrictInProof_24 b⟩
 
 theorem modelIdentities : SectionIdentities ∧ DegreeIdentities ∧ NodeIdentities ∧ RankEq :=

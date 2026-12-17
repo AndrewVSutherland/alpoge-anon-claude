@@ -32,7 +32,7 @@ theorem lamModel_4 : LiftConeConditionCondition := by
     have := (integerInProof_3.2.2 i).1
     have := g2 i
     omega
-  have key : ∀ σ ∈ J, ∃ W : Fin ρ → F, ∀ β V, RelativeInequalityAt M P β V → (W, σ) - σ • (lam β, 1) ∈ aevalIdentity_2 V (G β * matrixLog M P β ^ k β)
+  have key : ∀ σ ∈ J, ∃ W : Fin ρ → F, ∀ β V, ContainsNodeRingAndRatio M P β V → (W, σ) - σ • (lam β, 1) ∈ aevalIdentity_2 V (G β * matrixLog M P β ^ k β)
       (insert ((matrixLog M P β ^ 2)⁻¹ • up F (natDegreeNeEval_2 P io (1 : Fin ρ → Ω) β)) (analyticAtIdentity F (1 : Fin ρ → Ω))) := fun σ hσ => by
     obtain ⟨ε, hε, hs⟩ := j1Impl σ hσ
     have subIffIdeal := SubmoduleLiftCondition.idealIdentityEqOne_2 hM hP.sub hε

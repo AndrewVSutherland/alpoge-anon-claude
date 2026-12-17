@@ -1,7 +1,7 @@
 import P.AbcPolynomialMethod.ArtinHasseExponentials.DepWide
 
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl
+namespace Arithmetic.AllDegreesForm.MixedDepthWittComparison
 
 theorem arithmeticAllDegreesForm_61 : Arithmetic.AllDegreesForm.ComparisonConstantDiagonalCondition := Arithmetic.AllDegreesForm.depWide_2
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl
+end Arithmetic.AllDegreesForm.MixedDepthWittComparison

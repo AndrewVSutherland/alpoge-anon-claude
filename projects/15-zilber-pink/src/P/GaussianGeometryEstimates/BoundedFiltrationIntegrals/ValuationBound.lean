@@ -23,7 +23,7 @@ private theorem zetaIdentity_4 (E : Fin 2 → MixedSampleSpace → ZMod (p ^ n))
   funext v; fin_cases v <;> rfl
 
 omit [NeZero p] in
-private theorem valuationBoundEqSzpiroCount (E : Fin 2 → MixedSampleSpace → ZMod (p ^ n)) : valuationBound_7 ζ E = ζ E (szpiroCount n ![2, 1]) := rfl
+private theorem valuationBoundEqSzpiroCount (E : Fin 2 → MixedSampleSpace → ZMod (p ^ n)) : valuationBound_7 ζ E = ζ E (topLevelWeight n ![2, 1]) := rfl
 
 private theorem valuationBoundEqZeta (h : SubmoduleZModSmulOnePointData ζ κ κ₁ l) {E : Fin 2 → MixedSampleSpace → ZMod (p ^ n)} (hE : IsUniformLocal fun ω α => E α ω) :
     valuationBound_7 ζ E = zeta ζ (E 0) ⊞₂ (zeta ζ (E 0) ⊞₂ zeta ζ (E 1)) := by
@@ -103,7 +103,7 @@ private theorem matrixEqMul_44 (h : SubmoduleZModSmulOnePointData ζ κ κ₁ l)
     {q l₁ l₂ : ℕ} (hi : Indep (fun ω α => E α ω) (ResidueGeometry.pairVariables (sigmaInProof q l₁) (sigmaInProof q l₂))) :
     RadialMetricAction.conePairing (zeta ζ (E 0)) (valuationBound_7 ζ E ⊞₂ labSigma W l q l₁ l₂) = 2 * (n * κ) := by
   have e := matrixIdentity_287 h hE hi (topBot_9 _) (lab_7 (3 / 2 * l) (locSigma q l₁ l₂))
-    (szpiroCount n (Pi.single 0 1)) (szpiroCount n ![2, 1])
+    (topLevelWeight n (Pi.single 0 1)) (topLevelWeight n ![2, 1])
   rw [RadialMetricAction.boxEqTop, RadialMetricAction.matrixEqZero_2, add_zero, matrixEqSum_12 h hE, szpiroCountEqZeta h hE] at e
   rw [labSigmaEqLab_2,
     valuationBoundEqSzpiroCount (ζ := ζ) E, e]
@@ -119,8 +119,8 @@ private theorem matrixLeMul_8 (h : SubmoduleZModSmulOnePointData ζ κ κ₁ l) 
   have hLocIdentity_59 : ResidueGeometry.Loc (ResidueGeometry.pairVariables A Z) := hA.1.evalEqZero hAZ.2.1
   have specInProof := zetaInProof_3 h hA (ResidueGeometry.ExportDependsOnTheory.submoduleInjective A Z)
   have fL := lab_7 (W := W) c hLocIdentity_59
-  have both := matrixIdentity_287 h hE hi specInProof fL (szpiroCount n (Pi.single 0 1)) (szpiroCount n ![2, 1])
-  have one := matrixIdentity_287 h hE hi (topBot_9 _) fL (szpiroCount n (Pi.single 0 1)) (szpiroCount n ![2, 1])
+  have both := matrixIdentity_287 h hE hi specInProof fL (topLevelWeight n (Pi.single 0 1)) (topLevelWeight n ![2, 1])
+  have one := matrixIdentity_287 h hE hi (topBot_9 _) fL (topLevelWeight n (Pi.single 0 1)) (topLevelWeight n ![2, 1])
   rw [szpiroCountEqZeta h hE, ← valuationBoundEqSzpiroCount (ζ := ζ) E, matrixEqMul_31 h hA hAZ] at both
   rw [szpiroCountEqZeta h hE, ← valuationBoundEqSzpiroCount (ζ := ζ) E, RadialMetricAction.boxEqTop, RadialMetricAction.matrixEqZero_2, add_zero] at one
   have sup := RadialMetricAction.matrixBound (valuationBound_7 ζ E ⊞₂ lab W c (ResidueGeometry.pairVariables A Z)) (zeta ζ fun ω => A ω + E 0 ω) (zeta ζ (E 0))

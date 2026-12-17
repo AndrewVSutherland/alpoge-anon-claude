@@ -136,7 +136,7 @@ theorem adjoinIffDetMatrix (auImpl : SiegelModularVarieties.F.SubfieldCountableC
   obtain ⟨A₃, l₃⟩ := existsSubMembershipMat (D' := D) o 1 3
   obtain ⟨a, w, b, dg, vr, -⟩ := valueNeZero_100 h p0 t0 is polynomialMvPolynomial 3 A₃ three_pos dvd_rfl l₃
   simp only [HeckeFrobenius.IndexMatrixCondition_2, e, Set.mem_setOf_eq]
-  refine ⟨fun y k => rationalPointIdentity h p0 t0 is k.1 (AdelicGaloisAction.SubmoduleSystem.existsSubfieldClosure auImpl lieClosure mkHu C p0 t0 k), impOnePos (maxGt_3 (maxGt_3 (leRflMatrixGt sp m) (leRflMatrixGt sp m₃))
+  refine ⟨fun y k => rationalPointIdentity h p0 t0 is k.1 (AdelicGaloisAction.ShimuraDatumOperations.existsSubfieldClosure auImpl lieClosure mkHu C p0 t0 k), impOnePos (maxGt_3 (maxGt_3 (leRflMatrixGt sp m) (leRflMatrixGt sp m₃))
     (maxGt_3 (valuationEqOne_88 (m := m) b (fun I g k => (dg I).2 g ((l₃ g).2 (((is.subMembership g).1 k).imp fun _ => And.imp_left fun s => AdelicGaloisAction.subMembershipLePow t0 s)))
       fun x => let ⟨l, n⟩ := Function.ne_iff.1 ((C.base 3 three_pos dvd_rfl).1.model.ne _ (elimMemRange (o := o) h x)); ⟨_, ((vr x).evalIffFilter l).2 n⟩)
       (maxGt_3 ((sr T' m₃ m').1 1) (Q := fun p _ => ¬ p ∣ A'.relIndex m₃.Γ) ⟨_, Nat.pos_of_ne_zero (m₃.op.2 _ natAbsInProof_2.op), fun _ _ k _ _ => k⟩)))

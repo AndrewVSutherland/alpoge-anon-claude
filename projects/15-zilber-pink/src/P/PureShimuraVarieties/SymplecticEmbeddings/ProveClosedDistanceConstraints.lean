@@ -168,7 +168,7 @@ lemma mulEqSubringIdentity_2 (submoduleInProof_36 : AdelicGaloisAction.Valuation
     Matrix.ext fun p q => smul_right_injective ℤ_[l] d0.ne' (congrFun (congrFun e p) q)
   change b.map (padicAlgCl_2 P) * rangeInclusion ℂ B (isIntegrallyClosedMvPolynomial ℂ x) = rangeInclusion ℂ B (a.map (padicAlgCl_2 P) *ᵥ isIntegrallyClosedMvPolynomial ℂ x) * b.map (padicAlgCl_2 P)
   rw [submoduleSubgroupZModEq, ← mapIntCastComapIdentityEq (padicAlgCl_2 P), ← rangeInclusionIdentity_2, ← rangeInclusionIdentity_2, ← Matrix.map_mul, ← Matrix.map_mul, e]
-lemma proveClosedDistanceConstraints {M : Submodule ℤ_[l] (matrixSymplecticGroup g ℤ_[l])} (h : ∀ j, ∃ B ∈ M, coeffIffRange j b = coeffIffRange j B) : b ∈ M :=
+lemma memOfApproxModEveryPow {M : Submodule ℤ_[l] (matrixSymplecticGroup g ℤ_[l])} (h : ∀ j, ∃ B ∈ M, coeffIffRange j b = coeffIffRange j B) : b ∈ M :=
   (Submodule.Quotient.mk_eq_zero M).1 ((Ideal.iInf_pow_smul_eq_bot_of_isLocalRing (M := matrixSymplecticGroup g ℤ_[l] ⧸ M) (Ideal.span {(l : ℤ_[l])})
     (Ideal.span_singleton_ne_top p_nonunit)).le ((Submodule.mem_iInf _).2 fun j => by
       obtain ⟨B, m, e⟩ := h j
@@ -187,7 +187,7 @@ lemma aevalEqSpan (l1 : SiegelModularVarieties.coefficientNormImpl) (l2Impl : Si
     (Matrix.map_smul' (padicAlgCl_2 P) c b (map_mul (padicAlgCl_2 P))) (W.smul_mem ⟨_, intPowMemMem P c⟩ m)⟩
   have r : ∀ j A, coeffIffRange j ((Int.castRingHom ℤ_[l]).mapMatrix A) = SiegelModularVarieties.MumfordTateBounds.fractionRingAlgebraMap (g := g) _ A := fun j A => Matrix.ext fun _ _ => map_intCast (toZModPow j) _
   have k : ∀ A, derivationInProof A ∈ ρ '' U → (t : ℂ) • A.map (Int.cast : ℤ → ℂ) ∈ W := fun A m => by
-    have : (Int.castRingHom ℤ_[l]).mapMatrix (t • A) ∈ M := proveClosedDistanceConstraints fun j => by
+    have : (Int.castRingHom ℤ_[l]).mapMatrix (t • A) ∈ M := memOfApproxModEveryPow fun j => by
       obtain ⟨B, m, e⟩ := h.2 A m _ (inlGtInr (p := l) (j := j))
       obtain ⟨b, p, q⟩ := (AddSubgroup.closure_le ((M.toAddSubgroup.map (coeffIffRange j).toAddMonoidHom).comap
         (SiegelModularVarieties.MumfordTateBounds.fractionRingAlgebraMap (l ^ j)).toAddMonoidHom)).2 (by

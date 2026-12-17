@@ -20,8 +20,8 @@ def matrixInProof_7 (W : Wf AlgebraicClosureCarrier) (t : τ → Ω) (y : κ →
 def submoduleResidueField (W : Wf AlgebraicClosureCarrier) (t : τ → Ω) (y : κ → R) (s r a : ℕ) (U H V : Submodule Ω R) : Prop :=
   matrixInProof_7 W t y s r fun p _ C j => ∀ g ∈ grpOver (W Ω p) (W R p) U ^ (a * j) * grpOver _ _ H, C g ∈ grpOver (W Ω p) (W R p) V
 variable {W : Wf AlgebraicClosureCarrier} {ι : I → R →ₐ[Ω] L} [IsScalarTower AlgebraicClosureCarrier Ω R] [IsScalarTower AlgebraicClosureCarrier Ω L] [subringPadicAlgCl AlgebraicClosureCarrier Ω] [subringPadicAlgCl AlgebraicClosureCarrier R] [subringPadicAlgCl AlgebraicClosureCarrier L] {t : τ → Ω} {y : κ → R}
-theorem proveClosedDistanceConstraints (lim : SubringCharZeroCondition_2) (hW : KillingFormToSubmoduleCondition W) {D₀ D₁} {D : κ → Derivation Ω R R} (f₀ : subringInProof_4 (k := AlgebraicClosureCarrier) t D₀) (f₁ : subringInProof_4 (k := AlgebraicClosureCarrier) (Sum.elim (algebraMap Ω R ∘ t) y) D₁)
-    (rel : ∀ O, KillKillData Ω O → ∀ m g γ, RelativeInequalityAt D₁ O m g γ ↔ RelativeInequalityAt D O m g γ) {s r a : ℕ} (s0 : 0 < s) {U H : Submodule Ω R} (fU : U.FG) (frameIsForm : H.FG) (hUBound : U ≤ ratFuncSubmodule D s)
+theorem cartierImageInDerivSubmodule (lim : SubringCharZeroCondition_2) (hW : KillingFormToSubmoduleCondition W) {D₀ D₁} {D : κ → Derivation Ω R R} (f₀ : subringInProof_4 (k := AlgebraicClosureCarrier) t D₀) (f₁ : subringInProof_4 (k := AlgebraicClosureCarrier) (Sum.elim (algebraMap Ω R ∘ t) y) D₁)
+    (rel : ∀ O, KillKillData Ω O → ∀ m g γ, BoundedByJacobianPower D₁ O m g γ ↔ BoundedByJacobianPower D O m g γ) {s r a : ℕ} (s0 : 0 < s) {U H : Submodule Ω R} (fU : U.FG) (frameIsForm : H.FG) (hUBound : U ≤ ratFuncSubmodule D s)
     (logInProof_23 : H ≤ ratFuncSubmodule D ((r + 1) * a + 1)) : submoduleResidueField W t y s r a U H (ratFuncSubmodule D (a + 1)) := by
   obtain ⟨v, stepSub, rfl⟩ := fg_def.1 fU
   obtain ⟨h, baseSuppIdentity, rfl⟩ := fg_def.1 frameIsForm

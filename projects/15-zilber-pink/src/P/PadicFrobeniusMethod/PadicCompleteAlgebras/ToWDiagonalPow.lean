@@ -34,13 +34,13 @@ theorem subalgebraInProof_98 (h : DenEqvCondition D D d α) : subalgebraInProof 
   obtain ⟨Z, z⟩ := (addIff_2.1 h).2.2.2.2.1
   have z' : (Z a b : ℂ) = d * α a b := by exact_mod_cast (congrFun₂ z a b : (Z a b : ℚ) = d * α a b)
   exact (z' ▸ intCast_mem v.V (Z a b) : (d : ℂ) * α a b ∈ v.V)
-theorem submoduleSystemSubalgebra : SubmoduleSystem D p α → subalgebraInProof v.V (idealEqFinrank α) := fun ⟨d, c, h⟩ => by
+theorem submoduleSystemSubalgebra : PIntegralAutomorphism D p α → subalgebraInProof v.V (idealEqFinrank α) := fun ⟨d, c, h⟩ => by
   obtain ⟨w, m, q⟩ := mulEqOne_34 v (Nat.isCoprime_iff_coprime.2 c)
   have := (subalgebraInProof_98 v h).smul m
   rwa [smul_smul, ← Int.cast_natCast, q, one_smul] at this
-theorem submoduleSystem_8 : SubmoduleSystem D p α → SubmoduleSystem D p α⁻¹ := fun ⟨d, c, h⟩ => ⟨d, c, addIff h⟩
-theorem submoduleSystem_4 : SubmoduleSystem D p α → SubmoduleSystem D p β → SubmoduleSystem D p (α * β) := fun ⟨_, c, h⟩ ⟨_, c', h'⟩ => ⟨_, c.mul_left c', mulApplyOfRealAdd h h'⟩
-theorem submoduleSystem_13 {γ} (h : γ ∈ D.subMembership N) : SubmoduleSystem D p (algebraMapIffMul γ) := ⟨1, Nat.coprime_one_left p, subMembershipAddIff h⟩
+theorem submoduleSystem_8 : PIntegralAutomorphism D p α → PIntegralAutomorphism D p α⁻¹ := fun ⟨d, c, h⟩ => ⟨d, c, addIff h⟩
+theorem submoduleSystem_4 : PIntegralAutomorphism D p α → PIntegralAutomorphism D p β → PIntegralAutomorphism D p (α * β) := fun ⟨_, c, h⟩ ⟨_, c', h'⟩ => ⟨_, c.mul_left c', mulApplyOfRealAdd h h'⟩
+theorem submoduleSystem_13 {γ} (h : γ ∈ D.subMembership N) : PIntegralAutomorphism D p (algebraMapIffMul γ) := ⟨1, Nat.coprime_one_left p, subMembershipAddIff h⟩
 variable [Fact p.Prime]
 theorem valuationBound_7 (j : ℕ) : (p : ℂ) ^ j ≠ 0 := pow_ne_zero _ (Nat.cast_ne_zero.2 mvPolynomialIsHomogeneous.ne_zero)
 theorem existsCoprime (h : DenEqvCondition D D d α) (k : matrixInProof_10 p α ∈ existsSingle D p 3) (u : subalgebraInProof v.V (((p ^ j : ℕ) : ℂ) • idealEqFinrank α)) (u' : subalgebraInProof v.V (((p ^ j : ℕ) : ℂ) • idealEqFinrank α⁻¹)) :

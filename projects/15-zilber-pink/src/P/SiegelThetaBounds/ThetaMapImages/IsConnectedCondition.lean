@@ -23,7 +23,7 @@ structure MvPolynomialSubmoduleSubgroupData (ζ : ℂ) (T : Fin (n + 1) → L) (
   bas : IsTranscendenceBasis ℚ T ∧ ∀ i, ξ i ∈ subringInProof_12 T
   nd : ¬ X 0 ∣ J ∧ CardNatAbsCondition Y (mvPolynomialInProof_26 J) ∧ J.totalDegree ≤ Y
   evalEqFderiv : MvPolynomialSubgroupMemZeroLocusData (mvPolynomialInProof_16 (mvPolynomialInProof_26 J)) S Γ ∧ IsConnected S ∧ CardInrIdentityCondition Y S Γ ∧ ∀ γ ∈ Γ, ∀ j, expSym 4 (R.ρ j γ).1.1 1
-  pts : ∀ p ∈ S, RelativeInequalityAt I ζ (R.pt · p.2.1) p.2.2 ∧ ∃ φ : subringInProof_12 T →+* ℂ, p.1 = padicIntDistinct (fun i => val φ (T i)) ∧ ∀ i, p.2.2 i = val φ (ξ i)
+  pts : ∀ p ∈ S, PairThetaRatioTuple I ζ (R.pt · p.2.1) p.2.2 ∧ ∃ φ : subringInProof_12 T →+* ℂ, p.1 = padicIntDistinct (fun i => val φ (T i)) ∧ ∀ i, p.2.2 i = val φ (ξ i)
   sep : ∀ (σ : L ≃ₐ[submoduleMatrix_5 T] L) i, σ (ξ i) ≠ ξ i → ∃ b ∈ subringInProof_12 T, ∃ k : ℕ, (σ (ξ i) - ξ i) * b = (T 0 * mvPolynomialInProof_8 T J) ^ k
 def SpanIffSubringCondition {ζ m₀ l Y} {Λ : Ls C ζ m₀ l Y} (G : subgroupInProof_3 Λ L) (T : Fin (n + 1) → L) (ξ : Fin m → L) (R : PrImpl D g) (φ : L → ℂ) (p : submoduleInProof_26 g n m) :
     Prop := p.1 = padicIntDistinct (fun i => φ (T i)) ∧ (∀ i, p.2.2 i = φ (ξ i)) ∧ G.MatrixGeneralPositionCondition I φ (R.pt · p.2.1)
@@ -57,7 +57,7 @@ def SubringCharZeroCondition_7 : Prop := CharZeroLieRingCondition fun D C ζ _ _
   m₀ l Y' (Λ : Ls C ζ m₀ l Y') v v', MvPolynomialSubmoduleSubgroupData I ζ T ξ Y J R 𝒮 Γ → AnalyticOnNhdSubfieldCondition 𝒮 r y β → ValuationLamCondition r y u₀ O → l.Prime →
   (∀ u ∈ HsInProof, β (u + e) = inrIdentity M.1 (β u)) → IsNilpotent ((R.ρ false M).1.1 - 1) → (I.t → SubfieldArithmeticActionCondition I R β κ) →
   let U := fun j => Λ.U I.c₀ (R.pt j (inrIdentity γ.1 (β u₀)).1)
-  (I.t → ∃ g, ValuationSubmonoidCondition Λ U O g) ∧ (SubmoduleSystem Λ v v' (β u₀).2 U O I.t → lam R l v v' κ M γ I.t)
+  (I.t → ∃ g, ValuationSubmonoidCondition Λ U O g) ∧ (ConjugateOrCentralizeCase Λ v v' (β u₀).2 U O I.t → lam R l v v' κ M γ I.t)
 def CanonicalHeightsCondition : Prop := IdealMvPolynomialCondition_8 → SubringCharZeroCondition → SubringCharZeroCondition_4 → SubgroupModelCondition → SubringCharZeroCondition_3 → SubringCharZeroCondition_6 → SubringCharZeroCondition_2 → SubringCharZeroCondition_7 → SiegelModularVarieties.GaloisOrbitLemmas.CharZeroIsAlgClosedCondition_8 → SiegelModularVarieties.GaloisOrbitLemmas.AlgebraicIndependentValuation → SiegelModularVarieties.GaloisOrbitLemmas.AlgebraicIndependentValuation_2 → SiegelModularVarieties.GaloisOrbitLemmas.LamSubgroupCondition →
   SiegelModularVarieties.GaloisOrbitLemmas.DisjointNcardCondition → MonodromyFramework.MatrixIntermediateFieldCondition_3 → CanonicalHeightsImpl
 def CanonicalHeightsPowerSeriesCondition : Prop := SiegelModularVarieties.IntegralClosureBounds.CharZeroIsAlgClosedCondition_20 → SiegelModularVarieties.IntegralClosureBounds.CharZeroIsAlgClosedCondition_10 → SiegelModularVarieties.IntegralClosureBounds.CharZeroIsAlgClosedCondition_4 → SiegelModularVarieties.GaloisOrbitLemmas.MvPolynomialCardCondition → SiegelModularVarieties.GaloisOrbitLemmas.SubalgebraIsTranscendenceBasis → SiegelModularVarieties.GaloisOrbitLemmas.FiniteDimensionalFinrankCondition_2 → SiegelModularVarieties.GaloisOrbitLemmas.NumberFieldIsAlgebraicCondition → CharZeroIsAlgClosedCondition_17 → SubgroupModelCondition → CanonicalHeightsImpl → SubringNumberFieldCondition
@@ -68,7 +68,7 @@ def FrameConditionCondition : Prop := SubmonoidEndCondition fun D C ζ => ∀ (m
   (Ψ : Finset K) (t : Fin n → K) (b : Option (Fin (C.r 3)) → K) c₀, ∀ p ∈ D.X, ExpSymCharZeroCondition C → 0 < N → 0 < e → 0 < M → C.θ 3 p c₀ ≠ 0 →
   IsTranscendenceBasis ℚ t → (∀ o, b o ∈ insert 0 Ψ ∧ j (b o) = M * o.elim ζ (totalDegreeEqAeval (C.θ 3) c₀ p)) → ∃ c : ℕ,
   ∀ a m (I : CardZModCondition C m) (s : K → Fin m) (s' : Fin n → Fin m) x (k : snocLast) [NumberField k] (y : Fin m → k) U (N₀ P : ℕ) v
-    (𝒬 : Finset ℕ) (w : ℕ → ValuationSubring k), DepCondition Ψ N e a t → I.c₀ = c₀ → ¬ I.t → RelativeInequalityAt I ζ x (fun i => y i) → c ≤ P → y I.z ≠ 0 →
+    (𝒬 : Finset ℕ) (w : ℕ → ValuationSubring k), DepCondition Ψ N e a t → I.c₀ = c₀ → ¬ I.t → PairThetaRatioTuple I ζ x (fun i => y i) → c ≤ P → y I.z ≠ 0 →
     LieValuationPrimesCondition_3 D U (x false) → D.AddSubmonoidFormIsHomogeneousData U N₀ v → (∀ f : MvPolynomial ↥(insert 0 Ψ) ℤ, aeval Subtype.val f = 0 → aeval (fun ψ => y (s ψ.1)) f = 0) →
     (∀ o, y (s (b o)) = M * y (o.elim I.ζ (I.u false))) → (∀ i, y (s (t i)) = y I.z ^ a (t i) * y (s' i)) →
     (∀ p ∈ 𝒬, p.Prime ∧ (w p).valuation (p : k) < 1 ∧ (∀ i, y i ∈ w p) ∧
@@ -80,7 +80,7 @@ def arithmeticActionSubring (t : Bool) : Prop := SubmonoidEndCondition fun D C �
   C.DerivationMvPolynomialCondition k y η → LieValuationPrimesCondition_3 D U y → D.AddSubmonoidFormIsHomogeneousData U N v → 2 ≤ P → Module.finrank ℚ k ≤ P →
   (∀ p ∈ 𝒬, p.Prime ∧ ∃ O : ValuationSubring ℂ, O.valuation (p : ℂ) < 1 ∧ (notInPrime C y O ↔ ¬ t) ∧ (t → ∃ σ, IsAlgebraicValuationCondition O σ ∧ ∃ a ∈ k, σ a ≠ a ∧ GeneralPositionImpl C k y)) →
   ∃ ℱ : Finset (Finset ℕ), ℱ.card ≤ P ^ c ∧ ∑ p ∈ 𝒬 \ ℱ.sup id, Real.log p ≤ η / P + P ^ c ∧ ∀ cardSup ∈ ℱ,
-    ∃ (I : CardZModCondition C m) (x : _) (k' : snocLast) (_ : NumberField k') (y' : Fin m → k') (w : _), x false = y ∧ RelativeInequalityAt I ζ x (fun i => y' i) ∧
+    ∃ (I : CardZModCondition C m) (x : _) (k' : snocLast) (_ : NumberField k') (y' : Fin m → k') (w : _), x false = y ∧ PairThetaRatioTuple I ζ x (fun i => y' i) ∧
       y' I.z ≠ 0 ∧ Module.finrank ℚ k' ≤ P ^ c ∧ Height.logHeight (fun o : Option (Fin m) => o.elim 1 y') ≤ P ^ c * (η + 1) ∧
       ∀ P', P ^ c ≤ P' → Is I P' y' ∧ PrimeValuationCondition I ζ m₀ c P' x y' v cardSup w
 def ValuationCondition_19 : Prop := SubringSpanBoundCondition → RangeGenCondition → SiegelModularVarieties.GaloisOrbitLemmas.NumberFieldValuationSubringCondition → SiegelModularVarieties.GaloisOrbitLemmas.ContainsSpecialLinearCardCondition_5 → arithmeticActionSubring true

@@ -34,7 +34,7 @@ def MvPolynomialSpecialisesCondition : Prop := ∀ (ι K F : Type) [Fintype ι] 
 def CharZeroMvPolynomialCondition_17 : Prop :=
   ∀ (g : ℕ) (σ ν F : Type) [Fintype σ] [DecidableEq σ] [Fintype ν] [DecidableEq ν] [Field F] [CharZero F]
     (ρ : ν → MvPolynomial (σ ⊕ ν) ℤ) (S : MvPolynomialSmallAevalIsLeftData σ) (x : σ ⊕ ν → F) (v : σ → σ ⊕ ν → F) (c : S.γ → F),
-    card (σ ⊕ ν) ≤ g → (∀ i, Bounded g (ρ i)) → S.CardNatAbsCondition g → TangentImpl ρ x v → S.RelativeInequalityAt c (x ∘ .inl) →
+    card (σ ⊕ ν) ≤ g → (∀ i, Bounded g (ρ i)) → S.CardNatAbsCondition g → TangentImpl ρ x v → S.EtaleParamsAndPoint c (x ∘ .inl) →
     ∃ (X : FieldCharZeroCharZeroContractionData) (c' : S.γ → X.K) (x' : σ ⊕ ν → X.K) (T : Fin X.s ≃ S.T), (∀ i, X.T i = x' (.inl (T i))) ∧
       SizedImpl (G g) X (S.vEqAlgebraicIndependent c' (x' ∘ .inl)) c' x' ∧ Specialises (Sum.elim c' x') (Sum.elim c x) ∧
       ∀ i, aeval x' (ρ i) = 0

@@ -7,7 +7,7 @@ namespace ProjectiveDynamics.CurveOrbitUltraproduct
 open MvPolynomial hiding funext
 open IntermediateField FunctionFieldHeights
 open ValuationHeightToolkit (totalDegreeEqAeval algebraicIndependentEqZero cardinalLeTrdeg cardinalBound)
-open ProjectiveDynamics.FramePlaceDimDimData (Lift MvPolynomialAevalCondition DifferentiableOnIccCondition opt proveClosedDistanceConstraints)
+open ProjectiveDynamics.FramePlaceDimDimData (Lift MvPolynomialAevalCondition DifferentiableOnIccCondition opt integralElemMemRangeOfAlgClosed)
 noncomputable section
 variable {κ Ω τ : Type} [Field κ] [Field Ω] [Algebra κ Ω] {x : Fin 3 → Ω}
 
@@ -121,7 +121,7 @@ theorem logEvalIff_2 : PullCondition_7 := fun isRelPrimeBind log evalIff_7 κ _ 
     rw [e]
     exact IntermediateField.smul_mem _ (subset_adjoin κ (Set.range v) (Set.mem_range_self t))
   have wittVector : Transcendental κ (v (s 0)) := fun z => by
-    obtain ⟨c, e⟩ := proveClosedDistanceConstraints (algebraMap κ Ω) z.isIntegral
+    obtain ⟨c, e⟩ := integralElemMemRangeOfAlgClosed (algebraMap κ Ω) z.isIntegral
     simpa using congrFun (ind ![1, 0, 0] c (by simp [Fin.prod_univ_three, e])) 0
   generalize v (s 0) = u at u1 primrecGtUnpair wittVector
   refine .inr (fin _ u1 wittVector (by_contra fun n => ?_))

@@ -9,7 +9,7 @@ open Matrix PureShimura PureShimura.L PureShimura.FixedLocusForms.subInProof_13 
 open PureShimura.W (TrdegOverCondition_2 IsStarProjectionCondition PrimeMatrixCondition DenMatrixCondition)
 abbrev PosLinMonLinData (D H : Dt) (t : FlipCondition D.n ℚ) (φ : Matrix (Fin D.n) (Fin H.n) ℚ) : EncArrTopEncData := (subringInProof_5 D).depGt ((subringInProof_5 t).depGt ((subringInProof_5 H).depGt (subringInProof_5 φ)))
 variable [Sc] {D H : Dt} {t : FlipCondition D.n ℚ} {φ ψ} {z : MatrixMvPolynomialCondition D.n ℝ} {q : ℚ}
-theorem numMemSpan (Y : MulNeZeroMapMulCondition D H t φ ψ z q) (tt : t * t = 1) (s₀ : IsStarProjectionCondition D) : (RelativeInequalityAt (PosLinMonLinData D H t φ) (subringInProof_5 q) 1 ∧ RelativeInequalityAt (PosLinMonLinData D H t φ) (subringInProof_5 q⁻¹) 1) ∧
+theorem numMemSpan (Y : MulNeZeroMapMulCondition D H t φ ψ z q) (tt : t * t = 1) (s₀ : IsStarProjectionCondition D) : (IteratedSizeBoundAt (PosLinMonLinData D H t φ) (subringInProof_5 q) 1 ∧ IteratedSizeBoundAt (PosLinMonLinData D H t φ) (subringInProof_5 q⁻¹) 1) ∧
     (matrixInProof_7 (PosLinMonLinData D H t φ) 2 subringInProof_5 fun M : ℕ => DenMatrixCondition M φ) ∧ (matrixInProof_7 (PosLinMonLinData D H t φ) 7 subringInProof_5 fun R : ℕ => z ∈ span ℝ (FixedLocusForms.subInProof_13.ZsImpl D t R)) ∧
     ∀ u, u = t ∨ u = φ * ψ → (∀ ω ∈ TrdegOverCondition_2 D, ω * u = u * ω) → matrixInProof_7 (PosLinMonLinData D H t φ) 12 subringInProof_5 fun c : ℕ => ∀ D' ι N X, PrimeMatrixCondition D D' ι N X →
       ∃ t', t' * ι = ι * u ∧ (∀ ω ∈ TrdegOverCondition_2 D', ω * t' = t' * ω) ∧ DenMatrixCondition ((N + 2) ^ c) t' := by

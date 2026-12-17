@@ -624,7 +624,7 @@ theorem subringBound_31 (m : T.AlgebraicNumbersMatrixIntermediate) {n : ℕ} (a 
   obtain ⟨b, hb, hbf⟩ := Subring.mem_map.1 ((Subring.closure_le.2 submoduleSpanInProof_54) h1)
   rwa [← T.φ.injective hbf]
 
-theorem existsRelativeInequalityAt_9 (m : T.AlgebraicNumbersMatrixIntermediate) {n : ℕ} (a : continuousOnFinsetSum m n) (x : T.X) (hx : T.ev x a.u ≠ 0) : ∃ ε, a.RelativeInequalityAt x ε := by
+theorem existsRelativeInequalityAt_9 (m : T.AlgebraicNumbersMatrixIntermediate) {n : ℕ} (a : continuousOnFinsetSum m n) (x : T.X) (hx : T.ev x a.u ≠ 0) : ∃ ε, a.IsEvaluationHomAt x ε := by
   have hz0Impl : T.ev x (m.z (a.I 0)) ≠ 0 := by
     obtain ⟨-, c, -, u', hu, -⟩ := a.hu
     rw [hu, map_mul, map_mul, map_mul] at hx
@@ -847,7 +847,7 @@ theorem f1EqF2 (m : T.AlgebraicNumbersMatrixIntermediate) {n : ℕ} (a : continu
   exact hb
 
 theorem existsRelativeInequalityAtToRingHom (m : T.AlgebraicNumbersMatrixIntermediate) {n : ℕ} (a : continuousOnFinsetSum m n) (hu0 : a.u ≠ 0) (ε : a.A →+* ℂ) :
-    ∃ (σ : ℂ ≃+* ℂ) (x : T.X), a.RelativeInequalityAt x (σ.toRingHom.comp ε) := by
+    ∃ (σ : ℂ ≃+* ℂ) (x : T.X), a.IsEvaluationHomAt x (σ.toRingHom.comp ε) := by
   classical
   obtain ⟨S, _, ι, j, θ, σ, hι, hMapNeZeroDistinct, naturalInProof_59, hint⟩ := existsInjectiveAlgebraicNumbers (algebraicNumbers_21 T) a.A ε
   have hcst := qIdentity_32 (algebraicNumbers_21 T) ι θ hι hint

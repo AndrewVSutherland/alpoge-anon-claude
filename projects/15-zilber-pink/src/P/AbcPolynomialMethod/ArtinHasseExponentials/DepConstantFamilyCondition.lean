@@ -4,7 +4,7 @@ import P.AbcPolynomialMethod.RankDimensionComparison.ComputableComparisonConstan
 open Filter MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFrobeniusTheory
+namespace Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepFrobeniusTheory
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits ArithmeticProofFramework.PrimePowerModules ArithmeticProofFramework.PrimePowerModules.WittCellGeometry Arithmetic.AllDegreesForm
 open ArithmeticProofFramework.ResidueGeometry (ResidueGaussianGeometry)
 
@@ -61,4 +61,4 @@ def DepConstantFamilyCondition_2 : Prop := ∀ {ι : Type} [Fintype ι] [Decidab
     v₀ ≤ P.r * volume.real (coeffCondition (WittCoordinatePolynomials.elimInr dep) P.N)) →
   PrimeNeZeroCondition_88 dep n k ⟨A, ε, hA, hε⟩ (v₀ / 2) (max σ₀ (max 2 (|ρ + ε * (ε / A)| + 2)))
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFrobeniusTheory
+end Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepFrobeniusTheory

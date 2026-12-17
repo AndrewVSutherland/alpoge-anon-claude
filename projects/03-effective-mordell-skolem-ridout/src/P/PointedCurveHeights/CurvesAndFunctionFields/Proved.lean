@@ -33,7 +33,7 @@ lemma localizationAwayMap {F : Type} [Field F] (O : ValuationSubring F) [IsDiscr
     exact ⟨1, by simp [hinj h]⟩
 
 open CategoryTheory AlgebraicGeometry in
-theorem theoremProved : IsOpenImmersionIsIntegralCondition := by
+theorem smoothModelFunctionField : IsOpenImmersionIsIntegralCondition := by
   intro F _ C O _ 𝒳 t i ht H
   have := ht
   obtain ⟨ϖ, hϖ⟩ := localizationAwayMap O
@@ -80,6 +80,6 @@ theorem theoremProved : IsOpenImmersionIsIntegralCondition := by
 end IsOpenImmersionIsIntegralCondition
 
 theorem provedInProof_3 : IsOpenImmersionIsIntegralCondition := by
-  exact IsOpenImmersionIsIntegralCondition.theoremProved
+  exact IsOpenImmersionIsIntegralCondition.smoothModelFunctionField
 
 end Arithmetic.SmoothCurve

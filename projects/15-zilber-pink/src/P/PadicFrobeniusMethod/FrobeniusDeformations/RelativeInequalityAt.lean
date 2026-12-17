@@ -36,8 +36,8 @@ def AdImpl.MatrixTranslateIsSymmPhaseCases {L : ℕ} (a a' : matrixInProof_3.Eta
   a ∈ e.𝒜 L ∧ a' ∈ e.𝒜 L ∧ P.a ∈ existsSingle D p 3 ∧ Q.a ∈ existsSingle D p 3 ∧ ∃ f k f' k', constantCoeff.comp f = x ∧ constantCoeff.comp f' = x' ∧
     PrimeOverCondition a r P 𝔞.h 𝔞.G f k ∧ PrimeOverCondition a' r Q (e.matrixMvPolynomial_3 𝔞.b N 𝔞.h') (𝔞.G'.map (r.φ₁ ^ N : _ →+* _)) f' k' ∧
     ToLocCondition a a' r N (Q.a * P.a⁻¹) f f' (k'⁻¹ * constInProof r.φ₁ 𝔞.G 𝔞.Γ N * k)
-def AdImpl.RelativeInequalityAt (M : ℕ) (P Q : Pt e) : Prop := ∃ P' Q' a a' x x', Eq P P' ∧ Eq Q Q' ∧ 𝔞.MatrixTranslateIsSymmPhaseCases (L := 3 * M ^ 2) a a' x x' P' Q'
-def AdImpl.mvPolynomialInProof_2 (P Q : Pt e) : Prop := frameInProof P 𝔞.h 𝔞.b ∧ frameInProof Q (e.matrixMvPolynomial_3 𝔞.b N 𝔞.h') 𝔞.b ∧ ∀ M : ℕ, M.Coprime p → 𝔞.RelativeInequalityAt M P Q
+def AdImpl.FrobeniusLinkedAtLevel (M : ℕ) (P Q : Pt e) : Prop := ∃ P' Q' a a' x x', Eq P P' ∧ Eq Q Q' ∧ 𝔞.MatrixTranslateIsSymmPhaseCases (L := 3 * M ^ 2) a a' x x' P' Q'
+def AdImpl.mvPolynomialInProof_2 (P Q : Pt e) : Prop := frameInProof P 𝔞.h 𝔞.b ∧ frameInProof Q (e.matrixMvPolynomial_3 𝔞.b N 𝔞.h') 𝔞.b ∧ ∀ M : ℕ, M.Coprime p → 𝔞.FrobeniusLinkedAtLevel M P Q
 variable (r) in
 def spanRangeIndicatorBase (N : ℕ) (P : Pt e) (h' : FlipCondition e.s.N e.K) (Q : Pt e) : Prop := ∃ (𝔞 : AdImpl r N) (P₁ Q₁ : Pt e), subringInProof_13 P P₁ ∧ subringInProof_13 Q₁ Q ∧
   (∃ h, intermediateFieldMatrix Q h 𝔞.b) ∧ e.SubalgebraToSubringCondition h' 𝔞.h' ∧ 𝔞.mvPolynomialInProof_2 P₁ Q₁
@@ -81,7 +81,7 @@ def CoprimeMatrixCondition_3 : Prop := XCondition_2 fun {D _ p _} e r _ => ∀ N
   ∀ k ∈ existsSingle D p (3 * L), 𝔞.MatrixTranslateIsSymmPhaseCases a a' x x' P (Q.existsDetNatAbs k)
 def CoprimeExistsSingleCondition_2 : Prop := XCondition_2 fun {D _ p _} e r _ => InjectiveInlCondition e → ∀ N (𝔞 : AdImpl r N) L a a₁ a₂ x x₁ x₂ P Q₁ Q₂, L.Coprime p →
   𝔞.MatrixTranslateIsSymmPhaseCases (L := 3 * L) a a₁ x x₁ P Q₁ → 𝔞.MatrixTranslateIsSymmPhaseCases a a₂ x x₂ P Q₂ → ∃ k ∈ existsSingle D p (3 * L), Eq Q₁ (Q₂.existsDetNatAbs k)
-def CoprimeFrameCondition : Prop := XCondition_2 fun {D _ p _} e r _ => InjectiveInlCondition e → ∀ N (𝔞 : AdImpl r N) (M : ℕ) (P Q : Pt e), M.Coprime p → frameInProof P 𝔞.h 𝔞.b → 𝔞.RelativeInequalityAt M P Q →
+def CoprimeFrameCondition : Prop := XCondition_2 fun {D _ p _} e r _ => InjectiveInlCondition e → ∀ N (𝔞 : AdImpl r N) (M : ℕ) (P Q : Pt e), M.Coprime p → frameInProof P 𝔞.h 𝔞.b → 𝔞.FrobeniusLinkedAtLevel M P Q →
   P.a ∈ existsSingle D p 3 → Q.a ∈ existsSingle D p 3 → ∀ a ∈ e.𝒜 (3 * M ^ 2), ∀ a' ∈ e.𝒜 (3 * M ^ 2), ∀ x E x' E', a.subringInProof_3 x P.y E → a'.subringInProof_3 x' Q.y E' →
     ∃ x₀ x₀', x = e.ι.comp x₀ ∧ x' = e.ι.comp x₀' ∧ 𝔞.MatrixTranslateIsSymmPhaseCases a a' x₀ x₀' P Q
 def BoxConditionLamCondition : Prop := XCondition_2 fun e r _ => InjectiveInlCondition e → ∀ N (𝔞 : AdImpl r N) (P : Pt e), frameInProof P 𝔞.h 𝔞.b → (∃ Q, 𝔞.mvPolynomialInProof_2 P Q) ∧

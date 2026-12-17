@@ -93,7 +93,7 @@ theorem lamModel_6 : CountConditionBoundedDegreeCondition := by
     intro β h
     obtain ⟨w₀, hw0, -, hw⟩ := (hpre.par β).2.2 (elimNode β h)
     exact fun e => hw0 (by simpa [e] using hw.symm)
-  have hRelativeInequalityAtEqBy : ∀ β, β ∈ P ∨ S.topInProof β ∈ P → RelativeInequalityAt M P β (valuationSubringInProof_17 M β) := by
+  have hRelativeInequalityAtEqBy : ∀ β, β ∈ P ∨ S.topInProof β ∈ P → ContainsNodeRingAndRatio M P β (valuationSubringInProof_17 M β) := by
     intro β h
     refine ⟨hValuationSubringIdentity_5 β, ?_⟩
     rw [(hxx β h).1, (hxx β h).2, ← comapIffValuation_5 _ (hParDistinct_2 β h)]
@@ -156,7 +156,7 @@ theorem lamModel_6 : CountConditionBoundedDegreeCondition := by
     have hO : ∀ a ∈ M.idealMvPowerSeries β₀, a ∈ V := fun a ha =>
       (hOneIdentity_21 a).2 (((hR.1 y).1 a).1 ((hR.1 y).2.2.2 β₀ (Or.inl rfl) a ha).1)
     have hO' : ∀ a ∈ M.idealMvPowerSeries (S.topInProof β₀), a ∈ V := fun a ha => hO a (M.topIdentity_4 β₀ ▸ ha)
-    obtain ⟨β', hRelativeInequalityAtOver, isIntegralInProof_181, hov⟩ : ∃ β', (∀ a ∈ M.idealMvPowerSeries β', a ∈ V) ∧ RelativeInequalityAt M P β' V ∧ M.Over y β' := by
+    obtain ⟨β', hRelativeInequalityAtOver, isIntegralInProof_181, hov⟩ : ∃ β', (∀ a ∈ M.idealMvPowerSeries β', a ∈ V) ∧ ContainsNodeRingAndRatio M P β' V ∧ M.Over y β' := by
       rcases V.mem_or_inv_mem (matrixLog M P (S.topInProof β₀) / matrixLog M P β₀) with h | h
       · exact ⟨β₀, hO, ⟨hO, h⟩, Or.inl rfl⟩
       · refine ⟨S.topInProof β₀, hO', ⟨hO', ?_⟩, Or.inr (S.hTopIdentity β₀).symm⟩

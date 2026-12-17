@@ -45,7 +45,7 @@ theorem lamAddBound : IsCMConditionSchemeSettingCondition := by
     rw [h0, map_zero]
   obtain ⟨B, b1Impl, b2Impl, b3Impl⟩ := hB L _ _ e ζ G.T (zMemRange S) G.σ x1 hKeyIdentity_3 ind addBound
   have hB0 : 0 ≤ 4 * B := le_trans (sum_nonneg fun i _ => Nat.cast_nonneg _) b3Impl
-  have tr : ∀ i φ, G.RelativeInequalityAt 1 i φ → 0 < S.d i →
+  have tr : ∀ i φ, G.PowFixesComponentVia 1 i φ → 0 < S.d i →
       rangeFinInf e ζ G.T (zMemRange S i) = rangeFinInf e ζ (pull (S.X i) φ) ((S.X i).R 2 (S.wittVectorRangeBound i)) ∧
       matrixEqExp e ζ G.T (zMemRange S i) = matrixEqExp e ζ (pull (S.X i) φ) ((S.X i).R 2 (S.wittVectorRangeBound i)) := fun i φ h hi => by
     have := (hX L _ _ e ζ _ G.T _ (LinearMap.single L S.K i) (hC L _ _ _ φ e ζ _ _ ((k5 1 i φ h).2.2 hi)).1

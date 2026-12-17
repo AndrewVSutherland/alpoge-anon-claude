@@ -19,7 +19,7 @@ theorem aevalDistinct (P : MvPolynomial (Fin n) ℂ) : Differentiable ℂ fun ξ
 theorem differentiableAtGtTop {Z : UniformlyEncardCondition n} {h : Space n × ℂ → ℂ} (a : Z.DifferentiableOnCondition h) (k : ℕ) : Z.DifferentiableOnCondition fun p => eval p.1 Z.metricStrictBound ^ k * h p :=
   fun U t s => ((aevalDistinct Z.metricStrictBound).differentiableOn.fun_pow k).fun_mul (a U t s)
 
-theorem starRingEndEqPadicAlgCl (z : QualitativeNaturalAbc) (Z : UniformlyEncardCondition n) (a : ℕ) : ∃ e : ℕ, ∀ (h : Space n × ℂ → ℂ) (A : ℝ) (j : ℕ), Z.DifferentiableOnCondition h →
+theorem starRingEndEqPadicAlgCl (z : ExplicitBoundsAndL2Inputs) (Z : UniformlyEncardCondition n) (a : ℕ) : ∃ e : ℕ, ∀ (h : Space n × ℂ → ℂ) (A : ℝ) (j : ℕ), Z.DifferentiableOnCondition h →
     Z.NNRealCompletionIdentityCondition a (fun p => A + j * Real.log (1 + detIdentity p.1)) h → ∃ S, ∀ p ∈ Z.pts, derivationInProof_2 S p = eval p.1 Z.metricStrictBound ^ e * h p := by
   obtain ⟨E, E', p⟩ := z.pointwise n 0 0 a Z (fun _ => Polynomial.C (Z.metricStrictBound ^ 0)) rfl
   obtain ⟨e, g⟩ := z.birationalInProof_6 n Z
@@ -34,7 +34,7 @@ theorem starRingEndEqPadicAlgCl (z : QualitativeNaturalAbc) (Z : UniformlyEncard
 end BoundSetLIntegralMonoTheory
 open BoundSetLIntegralMonoTheory
 
-theorem qualitativeNaturalAbc_12 : QualitativeNaturalAbc → SpaceNNRealCondition_2 → SpacePtsCondition_5 := fun z sg n c Z W π B ad lp grImpl => by
+theorem qualitativeNaturalAbc_12 : ExplicitBoundsAndL2Inputs → SpaceNNRealCondition_2 → SpacePtsCondition_5 := fun z sg n c Z W π B ad lp grImpl => by
   obtain ⟨a, l, h, B₁, hh, ⟨q₀, m₀, ne⟩, ms⟩ := sg n (2 * n + 1) Z W ad
   obtain ⟨e, evalIdentity_4⟩ := starRingEndEqPadicAlgCl z Z a
   obtain ⟨B', d, B1Impl, hd⟩ := rankLePow Z.metricStrictBound

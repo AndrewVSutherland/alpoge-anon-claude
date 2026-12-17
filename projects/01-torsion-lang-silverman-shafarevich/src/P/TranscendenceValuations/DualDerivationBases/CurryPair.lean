@@ -58,7 +58,7 @@ theorem subalgebraMembership_36 (hy : ∀ n j, (fun x => y x n j) ∈ subalgebra
   exacts [subalgebraMembership_35 A a h k, subalgebraMembership_35 A a (hy _) k]
 end
 variable {K : ℕ → IntermediateField D.E σ.Q} (finsuppAntidiagIffDegree : Monotone K) {y : ℕ → ℕ → Pt D}
-  (h : ∀ l n, RelativeInequalityAt D.I K 0 (Nat.pair l n) (y l n) ∧ y l n ∈ D.P)
+  (h : ∀ l n, NormalizedGenericZeroAt D.I K 0 (Nat.pair l n) (y l n) ∧ y l n ∈ D.P)
 include finsuppAntidiagIffDegree h
 theorem matrixNeZero_3 (l : ℕ) {ν : Fin (A.r a) → ℕ} (i : Function.Injective ν) : (of fun k => ψ A a (y l (ν k))).det ≠ 0 := by
   have := detEqInr (P := fun k => map (algebraMap D.E σ.Q) (A.P a k)) (τ := fun k => Nat.pair l (ν k)) finsuppAntidiagIffDegree
@@ -130,11 +130,11 @@ theorem subgroupSat : SubIffIsEmptyCondition := fun subgroupInProof_5 sat det p3
       (fun k => (h0 l (R + k)).1) (fun k => ⟨coeffIff_13.2 fun α => mvPolynomialInProof ⟨(⟨_, k⟩, α), rfl⟩, m1 _ k⟩) (prodEqMul _)⟩).and (eventually_all.2 fun a =>
         (Eventually.of_forall fun l => matrixNeZero_3 A a finsuppAntidiagIffDegree h0 l fun _ _ e => Fin.ext (Nat.succ_injective e)).and (eventually_all.2 fun i =>
           (Eventually.of_forall fun l => valueNeZero_630 A a finsuppAntidiagIffDegree h0 l i (.inl rfl)).and (eventually_all.2 fun b => ?_)))
-    choose c c1 c2 using show ∀ n, ∃ c : σ.Q, c ≠ 0 ∧ RelativeInequalityAt D.I K 0 n (c • g b (z n)) ∧ c • g b (z n) ∈ D.P from fun n => by
+    choose c c1 c2 using show ∀ n, ∃ c : σ.Q, c ≠ 0 ∧ NormalizedGenericZeroAt D.I K 0 n (c • g b (z n)) ∧ c • g b (z n) ∈ D.P from fun n => by
       cases b
       exacts [⟨1, one_ne_zero, by rw [one_smul]; exact h n⟩, rangeConditionImage subgroupInProof_5 (h n).1 (h n).2]
     let y : ℕ → ℕ → Pt D := fun l n => if n = R + t.1 then c (Nat.pair l n) • g b (z (Nat.pair l n)) else z (Nat.pair l n)
-    have hy : ∀ l n, RelativeInequalityAt D.I K 0 (Nat.pair l n) (y l n) ∧ y l n ∈ D.P := fun l n => by
+    have hy : ∀ l n, NormalizedGenericZeroAt D.I K 0 (Nat.pair l n) (y l n) ∧ y l n ∈ D.P := fun l n => by
       simp only [y]
       split_ifs
       exacts [c2 _, h _]

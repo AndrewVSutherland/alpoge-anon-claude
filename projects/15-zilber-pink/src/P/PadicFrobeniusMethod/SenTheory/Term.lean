@@ -92,7 +92,7 @@ theorem valuationIdentity_66 (u : mvPolynomialInProof_6 p) : ∃ (u' : mvPolynom
   obtain ⟨ω⟩ : Nonempty (𝕎 (submatrixEqMul u.v) ≃+* u.W) := ⟨RingEquiv.ofBijective (((V u.v).subtype.comp θ).codRestrict u.W fun x =>
     (t _).1 ⟨x, rfl⟩) ⟨fun _ _ e => w.inj (congrArg (fun z : u.W => z.1) e), fun a => ((t a).2 a.2).imp fun _ => Subtype.ext⟩⟩
   obtain ⟨ψ, a, b⟩ := powerSeriesEqTeichmuller p (submatrixEqMul u.v)
-  obtain ⟨k, _, _, i, hi, c⟩ := proveClosedDistanceConstraints (S := (submatrixEqMul u.v)⟦X⟧) ((mk_le_of_injective (f := fun f n => PowerSeries.coeff n f)
+  obtain ⟨k, _, _, i, hi, c⟩ := existsAlgClosedEmbeddingCardLeContinuum (S := (submatrixEqMul u.v)⟦X⟧) ((mk_le_of_injective (f := fun f n => PowerSeries.coeff n f)
     fun _ _ e => PowerSeries.ext (congrFun e)).trans (powerDefMkNatLe (resultantBound _)))
   have := charP_of_injective_ringHom (i.comp PowerSeries.C).injective p
   obtain ⟨u', θ', m⟩ := mk (p := p) k c

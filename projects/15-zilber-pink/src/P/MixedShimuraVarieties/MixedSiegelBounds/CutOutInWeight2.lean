@@ -51,7 +51,7 @@ def Is {F : Type} [CommRing F] (I : submoduleSubmoduleZMod g r M m) (C X : ℕ) 
       (∀ c ∉ Z, ξ (I.u c) ^ a (none, c₁) = ξ I.z ^ a c * ξ (I.ρ c) ∧ ξ (I.ρ c) * ξ (I.ρ' c) = 1) ∧
       (∃ U, ExpConditionInlCondition U ∧ Disjoint U Z) ∧ (∃ b : LtImpl g, ∀ c, SiegelModularVarieties.GaloisOrbitLemmas.MvPolynomialSubringCondition b c → (none, c) ∈ Z ∨ 0 < a (none, c)) ∧
       ∃ N₀ : ℕ, ∀ c ∉ Z, C * |(a c : ℚ) - N₀ * a (none, c₁) * (inlIdentity c.1 ⬝ᵥ inlIdentity c.1)| ≤ N₀
-def RelativeInequalityAt (I : submoduleSubmoduleZMod g r M m) (c₀ : toLexInProof g M) (T T' : Pt (g + r)) (ξ : Fin m → ℂ) : Prop :=
+def PairThetaRatioTuple (I : submoduleSubmoduleZMod g r M m) (c₀ : toLexInProof g M) (T T' : Pt (g + r)) (ξ : Fin m → ℂ) : Prop :=
   T ∈ detEqUniv g r ∧ T' ∈ detEqUniv g r ∧ OptimalSubvarieties.co M T (none, c₀) ≠ 0 ∧ OptimalSubvarieties.co M T' (none, c₀) ≠ 0 ∧ ξ I.ζ = ThetaGaloisOrbits.mvPolynomialInProof_7 M ∧
     ∀ c, ξ (I.u c) = F.totalDegreeEqAeval (OptimalSubvarieties.co M) (none, c₀) T c ∧ ξ (I.u' c) = F.totalDegreeEqAeval (OptimalSubvarieties.co M) (none, c₀) T' c
 section
@@ -65,7 +65,7 @@ def ValuationIsCoprimeCondition (a : LtImpl (g + r)) (η : LtImpl g) (D : ℕ) (
   0 < D ∧ O.valuation (U ((4 : ℤ) • a + (2 * L : ℤ) • inrGtEqMatrix η)) ^ D = O.valuation z ^ k
 def AevalIdentitySubmoduleSystem (N : matrixSymplecticGroup (g + r) ℤ) (s : ℤ) (a : LtImpl (g + r)) (D : ℕ) (k : ℤ) : Prop :=
   ∃ b t : ℤ, IsCoprime t L ∧ t * (s * L ^ 2 * k - D * aevalIdentity_2 (N *ᵥ a) a) = D * L * b
-def SubmoduleSystem : ExpCondition_3 g r M → Prop
+def ThetaSymplecticWitness : ExpCondition_3 g r M → Prop
   | .inl _ => ∃ γ, mvPolynomialInProof_2 M γ ∧ ValuationSubmonoidCondition L ω U U' O γ.1 ∧ 𝓗 γ.1
   | .inr _ => ∃ N, ∃ s : ℤ, IsCoprime s L ∧ idealInProof_8 L N ∧ 𝓗 N ∧ ∀ a, addSubgroupInProof L a → ∃ η D k, ValuationIsCoprimeCondition L z U' O a η D k ∧ AevalIdentitySubmoduleSystem L N s a D k
 def subalgebraInProof_6 : ExpCondition_3 g r M → Prop
@@ -80,7 +80,7 @@ def PostCarrier (𝔲 : Sub r) (Y : ℝ) (B : ℕ) (T T' : Pt (g + r)) : ExpCond
       OptimalSubvarieties.submoduleSubmodule 𝔫 T' ⊆ OptimalSubvarieties.submoduleSubmodule (lieInProof_2 𝔲 T') T' ∧ T ∈ fixedFieldMemIcc (subgroupInProof_5 g r M) (OptimalSubvarieties.submoduleSubmodule 𝔫 T')
   | .inr _ => ArtinLSeriesCarrier Y T'
 def SubNumberFieldCondition_3 : Prop := ∀ g r M m, Lw g M → ∃ C c : ℕ, ∀ P : ℕ, 2 ≤ P → ∃ B : ℕ, ∀ (I : submoduleSubmoduleZMod g r M m) (c₀ : toLexInProof g M) t
-  (T T' : Pt (g + r)) (𝔲 : Sub r) (k : snocLast) [NumberField k] (y : Fin m → k), RelativeInequalityAt I c₀ T T' (fun i => y i) → Is I C P y t →
+  (T T' : Pt (g + r)) (𝔲 : Sub r) (k : snocLast) [NumberField k] (y : Fin m → k), PairThetaRatioTuple I c₀ T T' (fun i => y i) → Is I C P y t →
   y I.z ≠ 0 → IsSymmSubCondition 𝔲 → Module.finrank ℚ (closedBallMembership 𝔲 T) = Module.finrank ℚ (closedBallMembership 𝔲 T') → PostCarrier 𝔲 (P ^ c) B T T' t ∨
     submoduleInProof_3 k (fun O => (∀ i, (y i : ℂ) ∈ O) ∧ O.valuation (y I.z : ℂ) < 1 ∧ ∀ O' : ValuationSubring ℂ,
       O'.comap (algebraMap k ℂ) = O.comap (algebraMap k ℂ) → ∀ l n : ℕ, l.Prime → P + M + 2 * (g + r) < l → 0 < n →

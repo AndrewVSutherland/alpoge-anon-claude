@@ -13,13 +13,13 @@ def aevalEqAlgebraMap {O : Type} [CommRing O] (a : O) : WeierstrassCurve.Project
 
 def NumberFieldWeierstrassCurveCondition_114 : Prop := ∀ (K : snocLast) [NumberField K] (W : WeierstrassCurve.Projective K) [W.IsElliptic],
   ∃ (A : OverSpecGrpGaloisData K) (c : OverSpecOpensData A.X (Fin 3)) (θ : AllData.MatrixMvPolynomialMatrixZeroLocus A ≃+ (W.baseChange AlgebraicNumbers).toProjective.Point), AllData.dim A = 1 ∧
-    IsUnitRelativeInequalityAtCondition A c W.polynomial ∧ ∀ P, ∃ y, c.RelativeInequalityAt P.xIdentity_2 y ∧ (θ P).point = ⟦y⟧
+    IsUnitRelativeInequalityAtCondition A c W.polynomial ∧ ∀ P, ∃ y, c.IsHomogeneousCoordsOf P.xIdentity_2 y ∧ (θ P).point = ⟦y⟧
 
 def NumberFieldWeierstrassCurveCondition_94 : Prop := ∀ (K : snocLast) [NumberField K] (W : WeierstrassCurve.Projective (𝓞 K)) (A : OverSpecGrpGaloisData K)
   (c : OverSpecOpensData A.X (Fin 3)), IsUnit W.Δ → IsUnitRelativeInequalityAtCondition A c (map (algebraMap (𝓞 K) K) W.polynomial) →
     ∃ (M : IdealMvPolynomialSpaceProjData (Ideal.span {W.polynomial})) (j : A.X.left ⟶ M.space.left), Smooth M.space.hom ∧
       IsReduced M.space.left ∧ IsPullback j A.X.hom M.space.hom (Spec.map (CommRingCat.ofHom (algebraMap (𝓞 K) K))) ∧
-      ∀ (R : Type) [CommRing R] (e : K →+* R) (P : Pt A e) y, c.RelativeInequalityAt P.xIdentity_2 y →
+      ∀ (R : Type) [CommRing R] (e : K →+* R) (P : Pt A e) y, c.IsHomogeneousCoordsOf P.xIdentity_2 y →
         AlgebraMapHahnSeriesCondition M (P.xIdentity_2 ≫ j) (e.comp (algebraMap (𝓞 K) K)) y
 
 def MvPolynomialIsHomogeneousCondition_100 : Prop := ∀ (O : Type) [CommRing O] (a : O) (n : ℕ), 0 < n → ∃ (N : ℕ) (d : Fin N → ℕ)

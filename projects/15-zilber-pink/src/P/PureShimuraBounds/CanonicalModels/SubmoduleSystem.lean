@@ -15,7 +15,7 @@ variable {D : Dt} {K : HasDerivAtCondition D} (H : filterInProof_5) {k w r M : �
 variable (K k θ θ' ψ J x z ξ) in
 def MvPolynomialCarrier_3 : Prop := ∀ i, mvPowerSeries_7 K k (θ' · i) z =ᶠ[𝓝[D.X] x] inrGtEqMatrix k ψ J (mvPowerSeries_7 K k (θ · i) (0, ξ))
 variable (K k θ x ξ σ) in
-def SubmoduleSystem : Prop := ∃ (d : numberFieldHeight D) (θ' : _) (ψ : _) (J : _) (z : _), d.σ = σ ∧ K.idealInProof_4 d k θ θ' ∧ IsOpenIsConnectedCondition K k θ θ' ψ J d.y' ∧ ψ d.y' = x ∧ MvPolynomialCarrier_3 K k θ θ' ψ J d.y' z ξ
+def GaloisConjugateDerivative : Prop := ∃ (d : numberFieldHeight D) (θ' : _) (ψ : _) (J : _) (z : _), d.σ = σ ∧ K.idealInProof_4 d k θ θ' ∧ IsOpenIsConnectedCondition K k θ θ' ψ J d.y' ∧ ψ d.y' = x ∧ MvPolynomialCarrier_3 K k θ θ' ψ J d.y' z ξ
 section
 variable {R : Type} [Field R] [CharZero R]
 theorem rep (l : MatrixMvPolynomialCondition D.n R →ₗ[R] R) : ∃ w, ∀ a, l a = w ⬝ᵥ isKillingDistinct D.L R *ᵥ a := by
@@ -125,7 +125,7 @@ theorem pEqZero (j : K.idealInProof_4 d k θ θ') (l : IsOpenIsConnectedConditio
   simp only [isHomogeneousEqEval_3, Pi.smul_apply, smul_eq_mul, hRLeY, inrGtEqMatrix, r, AutomorphicForms.idealInProof]
   rw [mul_assoc, mul_div_cancel₀ _ (fγ _ y1Impl.zModIff).1]
   ring
-theorem SubmoduleSystem.subringLinearMap (p : SubmoduleSystem K k θ (ψ d.y') ξ d.σ) (j : K.idealInProof_4 d k θ θ') (l : IsOpenIsConnectedCondition K k θ θ' ψ J d.y') : ∃ z, MvPolynomialCarrier_3 K k θ θ' ψ J d.y' z ξ :=
+theorem GaloisConjugateDerivative.subringLinearMap (p : GaloisConjugateDerivative K k θ (ψ d.y') ξ d.σ) (j : K.idealInProof_4 d k θ θ') (l : IsOpenIsConnectedCondition K k θ θ' ψ J d.y') : ∃ z, MvPolynomialCarrier_3 K k θ θ' ψ J d.y' z ξ :=
   let ⟨_, _, _, _, _, a, b, c, e, q⟩ := p
   pEqZero H B j l b c a (one_mem _) (e.trans (AutomorphicForms.P.arithmeticActionEqEval _).symm) (by rwa [show adjoinEqA D 1 = 1 from L.idealIdentityEqOne, one_mulVec])
 variable (S : ProConditionSubmoduleCondition_2 d.σ θ)
@@ -139,8 +139,8 @@ theorem expBound_6 (hx : x ∈ D.X) : ∃ (c : numberFieldHeight D) (θ' : _) (�
   rw [← c1] at p S
   obtain ⟨_, _, _, q⟩ := evalInProof_2 (K := K) H B (mul_one k).symm three_pos dvd_rfl B S hx (c2 ▸ p)
   exact ⟨c, _, _, _, c1, q⟩
-theorem subtypeEqIdeal (hx : x ∈ D.X) (hy : y ∈ D.X) : SubmoduleSystem K k θ x ξ d.σ → SubmoduleSystem K k θ y ξ d.σ := by
-  refine isPreconnected_connectedComponentIn.induction₂' (fun x y => SubmoduleSystem K k θ x ξ d.σ → SubmoduleSystem K k θ y ξ d.σ) (fun x hx => ?_)
+theorem subtypeEqIdeal (hx : x ∈ D.X) (hy : y ∈ D.X) : GaloisConjugateDerivative K k θ x ξ d.σ → GaloisConjugateDerivative K k θ y ξ d.σ := by
+  refine isPreconnected_connectedComponentIn.induction₂' (fun x y => GaloisConjugateDerivative K k θ x ξ d.σ → GaloisConjugateDerivative K k θ y ξ d.σ) (fun x hx => ?_)
     (fun _ _ _ _ _ _ p q => q ∘ p) hx hy
   obtain ⟨c, θ', ψ, J, s, j, l, rfl⟩ := expBound_6 (K := K) H B S hx
   rw [← s] at S ⊢
@@ -165,8 +165,8 @@ theorem subtypeEqIdeal (hx : x ∈ D.X) (hy : y ∈ D.X) : SubmoduleSystem K k �
   obtain ⟨a, a1, -, rfl, a2, -⟩ := (H.sp D K _ _ _ B c _ _ _ (fun x => of fun a b => G' a b x) _ (g2 G subgroupInProof_2) j liftExistsNatGe oneMemPow powBoundInProof oneBound
     (fun x v => (o v).2) u m).2 y hy (o m).1.2 (invNeZeroInvSmulSmulMap (mulNeZeroMulSmulMap p (o m).1.1.evalIffAeval))
   exact ⟨fun q => (q.subringLinearMap H B j l).elim fun z q => ⟨a, _, _, _, z, a1, a2, (o m).1.1, rfl, t _ oneBound _ m z q⟩,
-    fun q => (SubmoduleSystem.subringLinearMap H B (a1 ▸ q) a2 (o m).1.1).elim fun z q => ⟨c, _, _, _, z, rfl, j, l, rfl, t _ m _ oneBound z q⟩⟩
-theorem all (subIdentity_4 : SubmoduleSpanCondition_4 D e) (hy : y ∈ D.X) (hx : x ∈ D.X) (h : ∀ v, SubmoduleSystem K k θ x (D.pm y *ᵥ v) d.σ) (j : K.idealInProof_4 d k θ θ')
+    fun q => (GaloisConjugateDerivative.subringLinearMap H B (a1 ▸ q) a2 (o m).1.1).elim fun z q => ⟨c, _, _, _, z, rfl, j, l, rfl, t _ m _ oneBound z q⟩⟩
+theorem all (subIdentity_4 : SubmoduleSpanCondition_4 D e) (hy : y ∈ D.X) (hx : x ∈ D.X) (h : ∀ v, GaloisConjugateDerivative K k θ x (D.pm y *ᵥ v) d.σ) (j : K.idealInProof_4 d k θ θ')
     (l : IsOpenIsConnectedCondition K k θ θ' ψ J d.y') (ξ : MatrixMvPolynomialCondition D.n ℂ) : ∃ z, MvPolynomialCarrier_3 K k θ θ' ψ J d.y' z ξ := by
   have z0 : ∀ ξ, e.map ofReal *ᵥ ξ = 0 → ∃ z, MvPolynomialCarrier_3 K k θ θ' ψ J d.y' z ξ := fun ξ u => ⟨(0, ξ), fun i => .of_forall fun y => by
     simp only [inrGtEqMatrix, mvPowerSeries_7, natDegreeBound, valueEqZero_27 subIdentity_4 u, map_zero, mul_zero]⟩

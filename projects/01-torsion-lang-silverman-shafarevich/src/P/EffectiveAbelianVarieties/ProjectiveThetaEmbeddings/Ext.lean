@@ -10,7 +10,7 @@ namespace CanonicalHeights.P.DifferentiableCompSymmTheory
 open AlgebraicNumberSetting ComplexTori.T ThetaCharacteristics.K ChartsAndUniformization subgroupInProof_3 ThetaConstants ThetaConstants.repEqZero Matrix CategoryTheory AlgebraicGeometry CanonicalHeights.P.NsmulMemCondTheory
 variable {g h : ℕ}
 
-theorem proveClosedDistanceConstraints {J : Type} [Fintype J] {Λ : AddSubgroup (Fin g → ℂ)} {X : (Fin g → ℂ) → J → ℂ} (idealInProof_2 : NormedAddCommGroupNormedSpaceAddData (RingHom.id ℂ) Λ X) : submoduleResidueField Λ X := by
+theorem jointProjectiveImageZariskiClosed {J : Type} [Fintype J] {Λ : AddSubgroup (Fin g → ℂ)} {X : (Fin g → ℂ) → J → ℂ} (idealInProof_2 : NormedAddCommGroupNormedSpaceAddData (RingHom.id ℂ) Λ X) : submoduleResidueField Λ X := by
   intro I _ β ⟨d, n0, valuationLtOne_3⟩ p p0 p' hValueNeZero_39 h
   obtain ⟨K, toXInProof, hK⟩ := idealInProof_2.existsValuationSubringAlgebraMap
   have co : IsOpenIsOpenConnConnData (ι := fun _ : Unit => J) Set.univ fun _ => X := by

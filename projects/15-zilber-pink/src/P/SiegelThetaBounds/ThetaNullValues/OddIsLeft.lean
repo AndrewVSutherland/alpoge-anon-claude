@@ -39,7 +39,7 @@ def SubgroupCoreConditionCondition_2 : Prop := ∀ g r M, Lw g M → ∀ (c₀ :
     (∀ a, mulNotMemNonunits L c₀ T a = ThetaGaloisOrbits.mvPolynomialInProof_7 M ^ k * mulNotMemNonunits L c₀ (arithmeticActionImpl γ.1 T) (γ.1 *ᵥ a)) ∧
     (CoreCondition (32 * L ^ 2 * M ^ 2) γ.1 1 → mulNotMemNonunits L c₀ (arithmeticActionImpl γ.1 T) = mulNotMemNonunits L c₀ T)
 def ValuationSubringRelativeInequality_2 : Prop := ∀ g r M m, Lw g M → ∀ (I : submoduleSubmoduleZMod g r M m) c₀ a T T' (S : Fin m → ℂ) C X 𝔲 (L : ℕ) (O : ValuationSubring ℂ) σ,
-  RelativeInequalityAt I c₀ T T' S → Is I C X S (.inl a) → (∀ i, IsAlgebraic ℚ (S i)) → IsSymmSubCondition 𝔲 → Odd L → O.valuation (M * L : ℂ) = 1 →
+  PairThetaRatioTuple I c₀ T T' S → Is I C X S (.inl a) → (∀ i, IsAlgebraic ℚ (S i)) → IsSymmSubCondition 𝔲 → Odd L → O.valuation (M * L : ℂ) = 1 →
   (∀ i, S i ∈ O) → IsAlgebraicValuationCondition O σ → (∀ c, σ (S (I.u c)) = S (I.u' c)) →
     subalgebraInProof_6 L (submoduleInProof_44 L 𝔲 T T' (.inl a)) (S I.ζ) (S I.z) (mulNotMemNonunits L c₀ T) (mulNotMemNonunits L c₀ T') O (.inl a : ExpCondition_3 g r M)
 def NumberFieldValuationSubringCondition_5 : Prop := ∀ g r M, Lw g M → ∀ (c₀ : toLexInProof g M) (T : Pt (g + r)) (k : snocLast) [NumberField k] y 𝔲 (l n a₁ : ℕ)
@@ -59,7 +59,7 @@ structure subgroupInProof_3 (g r : ℕ) (𝕃 : Type) [Field 𝕃] where
 def subgroupInProof_3.MatrixGeneralPositionCondition (G : subgroupInProof_3 g r 𝕃) (c₀ : toLexInProof g M) (w : 𝕃) (e L : ℕ) (φ : 𝕃 → ℂ) (T T' : Pt (g + r)) : Prop :=
   (∀ k, φ (G.ζ L k) = matrixInProof_49 (2 * L) k) ∧ ∀ a, submoduleInProof_39 L a →
     φ (w ^ e * G.U L a) = φ w ^ e * mulNotMemNonunits L c₀ T a ∧ φ (w ^ e * G.U' L a) = φ w ^ e * mulNotMemNonunits L c₀ T' a
-def subgroupInProof_3.SubringLamCondition (G : subgroupInProof_3 g r 𝕃) (I : submoduleSubmoduleZMod g r M m) (c₀ : toLexInProof g M) (ξ : Fin m → 𝕃) : Prop := RelativeInequalityAt I c₀ G.T G.T' (fun i => G.j (ξ i)) ∧
+def subgroupInProof_3.SubringLamCondition (G : subgroupInProof_3 g r 𝕃) (I : submoduleSubmoduleZMod g r M m) (c₀ : toLexInProof g M) (ξ : Fin m → 𝕃) : Prop := PairThetaRatioTuple I c₀ G.T G.T' (fun i => G.j (ξ i)) ∧
   ∀ L, Odd L → (∀ k, G.j (G.ζ L k) = matrixInProof_49 (2 * L) k) ∧ ∀ a, G.j (G.U L a) = mulNotMemNonunits L c₀ G.T a ∧ G.j (G.U' L a) = mulNotMemNonunits L c₀ G.T' a
 def subgroupInProof_3.K (G : subgroupInProof_3 g r 𝕃) (L : ℕ) (T : Fin (n + 1) → 𝕃) (ξ : Fin m → 𝕃) : IntermediateField (submoduleMatrix_5 T) 𝕃 :=
   IntermediateField.adjoin (submoduleMatrix_5 T) (Set.range ξ ∪ Set.range (G.ζ L) ∪ G.U L '' {a | submoduleInProof_39 L a} ∪ G.U' L '' {a | submoduleInProof_39 L a})
@@ -76,14 +76,14 @@ structure CastCharZeroIntegerData (I : submoduleSubmoduleZMod g r M m) (c₀ : t
   nd : ¬ MvPolynomial.X 0 ∣ J
   comapIffValuation : submonoidEnd_2 c Y (mvPolynomialInProof_26 J) S Γ ρ
   st : ∀ j γ, mvPolynomialInProof_2 M (ρ j γ)
-  pts : ∀ p ∈ S, RelativeInequalityAt I c₀ (tj false p.2.1) (tj true p.2.1) p.2.2 ∧ ∃ φ : subringInProof_12 T →+* ℂ,
+  pts : ∀ p ∈ S, PairThetaRatioTuple I c₀ (tj false p.2.1) (tj true p.2.1) p.2.2 ∧ ∃ φ : subringInProof_12 T →+* ℂ,
     p.1 = padicIntDistinct (fun i => val φ (T i)) ∧ ∀ i, p.2.2 i = val φ (ξ i)
   sep : ∀ (σ : 𝕃 ≃ₐ[submoduleMatrix_5 T] 𝕃) i, σ (ξ i) ≠ ξ i → ∃ b ∈ subringInProof_12 T, ∃ k : ℕ, (σ (ξ i) - ξ i) * b = (T 0 * mvPolynomialInProof_8 T J) ^ k
 def subfieldInProof_2 (G : subgroupInProof_3 g r 𝕃) (c₀ : toLexInProof g M) (e L : ℕ) (T : Fin (n + 1) → 𝕃) (ξ : Fin m → 𝕃) (φ : 𝕃 → ℂ) (p : TM g r n m) : Prop :=
   p.1 = padicIntDistinct (fun i => φ (T i)) ∧ (∀ i, p.2.2 i = φ (ξ i)) ∧ G.MatrixGeneralPositionCondition c₀ (T 0) e L φ (tj false p.2.1) (tj true p.2.1)
 end
 def CharZeroIsAlgClosedCondition_65 : Prop := ∀ g r M m n, Lw g M → ∃ C c : ℕ, ∀ (𝕃 : Type) [Field 𝕃] [CharZero 𝕃] [IsAlgClosed 𝕃] (I : submoduleSubmoduleZMod g r M m) c₀ t T₁ T₂ S X Z (T : Fin (n + 1) → 𝕃) ξ ev N,
-  Dt I C t S X Z T ξ ev N → RelativeInequalityAt I c₀ T₁ T₂ S → X ^ c ≤ Z → ∃ J 𝒮 Γ ρ, CastCharZeroIntegerData I c₀ T ξ c (X ^ c) J 𝒮 Γ ρ ∧
+  Dt I C t S X Z T ξ ev N → PairThetaRatioTuple I c₀ T₁ T₂ S → X ^ c ≤ Z → ∃ J 𝒮 Γ ρ, CastCharZeroIntegerData I c₀ T ξ c (X ^ c) J 𝒮 Γ ρ ∧
     ∃ p ∈ 𝒮, p.1 = padicIntDistinct (fun i => val ev (T i)) ∧ tj false p.2.1 = T₁ ∧ tj true p.2.1 = T₂ ∧ p.2.2 = S
 def CharZeroIsAlgClosedCondition_28 : Prop := ∀ g r M m n, Lw g M → ∃ c : ℕ, ∀ (𝕃 : Type) [Field 𝕃] [CharZero 𝕃] [IsAlgClosed 𝕃] (I : submoduleSubmoduleZMod g r M m) c₀ C t S X Z (T : Fin (n + 1) → 𝕃) ξ ev N
   (G : subgroupInProof_3 g r 𝕃) (L : ℕ), Dt I C t S X Z T ξ ev N → Odd L → G.SubringLamCondition I c₀ ξ → (∀ k, G.ζ L k ∈ subringInProof_15 T) ∧
@@ -110,16 +110,16 @@ def CharZeroIsAlgClosedCondition_46 : Prop := ∀ g r M m n, Lw g M → ∀ (�
   CastCharZeroIntegerData I c₀ T ξ c Y J 𝒮 Γ ρ → PullBindCondition (mvPolynomialInProof_16 (mvPolynomialInProof_26 J)) 𝒮 Γ ρ Y s y k β mapsToIdentity R → ValuationLamCondition s y u₀ O → O.valuation ((β i u₀).2 I.z) < 1 →
   endInProof ρ (fun u => (β i u).1) κ (R i) t → l.Prime → M + Y < l → (∀ a b, AtTopCondition (l ^ n₀) t.isLeft a b → 𝓗 b → 𝓗 a) →
     let q := inrIdentity γ.1 (β i u₀)
-    (SubmoduleSystem (l ^ n₀) 𝓗 (q.2 I.ζ) (q.2 I.z) (mulNotMemNonunits (l ^ n₀) c₀ (tj false q.1)) (mulNotMemNonunits (l ^ n₀) c₀ (tj true q.1)) O t ↔
+    (ThetaSymplecticWitness (l ^ n₀) 𝓗 (q.2 I.ζ) (q.2 I.z) (mulNotMemNonunits (l ^ n₀) c₀ (tj false q.1)) (mulNotMemNonunits (l ^ n₀) c₀ (tj true q.1)) O t ↔
       𝓗 (avImpl ρ κ (R i) γ t))
 def CharZeroIsAlgClosedCondition_36 : Prop := ∀ g r M m n, Lw g M → ∀ (𝕃 : Type) [Field 𝕃] [CharZero 𝕃] [IsAlgClosed 𝕃] (I : submoduleSubmoduleZMod g r M m) c₀ C t T₁ T₂ S X Z (T : Fin (n + 1) → 𝕃) ξ ev N (L e : ℕ)
-  (G : subgroupInProof_3 g r 𝕃) 𝓗 (w : ValuationSubring ℂ) (O : ValuationSubring 𝕃), Dt I C t S X Z T ξ ev N → RelativeInequalityAt I c₀ T₁ T₂ S → Odd L →
+  (G : subgroupInProof_3 g r 𝕃) 𝓗 (w : ValuationSubring ℂ) (O : ValuationSubring 𝕃), Dt I C t S X Z T ξ ev N → PairThetaRatioTuple I c₀ T₁ T₂ S → Odd L →
   G.SubringLamCondition I c₀ ξ → G.MatrixGeneralPositionCondition c₀ (T 0) e L (val ev) T₁ T₂ → (∀ a, submoduleInProof_39 L a → T 0 ^ e * G.U L a ∈ subringInProof_12 T ∧ T 0 ^ e * G.U' L a ∈ subringInProof_12 T) →
   val ev (T 0) ≠ 0 → w.valuation (M * N : ℂ) = 1 → (∀ i, S i ∈ w) → subalgebraInProof_6 L 𝓗 (S I.ζ) (S I.z) (mulNotMemNonunits L c₀ T₁) (mulNotMemNonunits L c₀ T₂) w t →
   IntegralClosureBounds.Over (mvPolynomialInProof_8 T) (MvPolynomial.X 0) O → O.valuation (ξ I.z) < 1 → SubringValuationCondition T (G.K L T ξ) ev w O →
-  (t.isLeft → SubmonoidSubmoduleCondition L (ξ I.ζ) (G.U L) (G.U' L) O M) → SubmoduleSystem L 𝓗 (ξ I.ζ) (ξ I.z) (G.U L) (G.U' L) O t
+  (t.isLeft → SubmonoidSubmoduleCondition L (ξ I.ζ) (G.U L) (G.U' L) O M) → ThetaSymplecticWitness L 𝓗 (ξ I.ζ) (ξ I.z) (G.U L) (G.U' L) O t
 def CharZeroIsAlgClosedCondition_61 : Prop := ∀ g r M m n, Lw g M → ∃ C c : ℕ, ∀ X : ℕ, ∃ B : ℕ, ∀ (𝕃 : Type) [Field 𝕃] [CharZero 𝕃] [IsAlgClosed 𝕃] (I : submoduleSubmoduleZMod g r M m) c₀ t T₁ T₂ S Z
-  (T : Fin (n + 1) → 𝕃) ξ ev N 𝔲 (K : ℕ), Dt I C t S X Z T ξ ev N → RelativeInequalityAt I c₀ T₁ T₂ S → X ^ c ≤ Z → IsSymmSubCondition 𝔲 →
+  (T : Fin (n + 1) → 𝕃) ξ ev N 𝔲 (K : ℕ), Dt I C t S X Z T ξ ev N → PairThetaRatioTuple I c₀ T₁ T₂ S → X ^ c ≤ Z → IsSymmSubCondition 𝔲 →
   Module.finrank ℚ (closedBallMembership 𝔲 T₁) = Module.finrank ℚ (closedBallMembership 𝔲 T₂) → PostCarrier 𝔲 (X ^ c) B T₁ T₂ t ∨
   ∃ (J : MvPolynomial (Fin (n + 1)) ℤ) (mulIdentity : ℕ), ¬ MvPolynomial.X 0 ∣ J ∧ J.totalDegree ≤ X ^ c ∧ 0 < mulIdentity ∧
     mulIdentity ≤ 2 ^ (X + K) ^ c ∧ ∀ l : ℕ, l.Prime → ¬ l ∣ mulIdentity → X ^ c < l → ∃ (n₀ e : ℕ) (G : subgroupInProof_3 g r 𝕃) (evalEqZero_5 : subringInProof_12 T →+* ℂ)
@@ -129,7 +129,7 @@ def CharZeroIsAlgClosedCondition_61 : Prop := ∀ g r M m n, Lw g M → ∃ C c 
       SubmoduleLiftCondition T (G.K l T ξ) (T 0 * MvPolynomial.aeval T J) ∧ IntegralClosureBounds.Over (mvPolynomialInProof_8 T) (MvPolynomial.X 0) O ∧
       𝓑.card * K ≤ X ^ c * Module.finrank (submoduleMatrix_5 T) (G.K l T ξ) ∧ IsSaturatedImpl O 𝓑 ∧ ∀ σ : 𝕃 ≃ₐ[submoduleMatrix_5 T] 𝕃, O.valuation (σ (ξ I.z)) < 1 →
         (t.isLeft → SubmonoidSubmoduleCondition (l ^ n₀) (ξ I.ζ) (G.U (l ^ n₀)) (G.U' (l ^ n₀)) (SiegelModularVarieties.GaloisOrbitLemmas.natDegreeNeEval_2 O σ) M) ∧
-        (SubmoduleSystem (l ^ n₀) (submoduleInProof_44 (l ^ n₀) 𝔲 T₁ T₂ t) (ξ I.ζ) (ξ I.z) (G.U (l ^ n₀)) (G.U' (l ^ n₀)) (SiegelModularVarieties.GaloisOrbitLemmas.natDegreeNeEval_2 O σ) t → finrankBound (G.K l T ξ) σ ∈ 𝓑)
+        (ThetaSymplecticWitness (l ^ n₀) (submoduleInProof_44 (l ^ n₀) 𝔲 T₁ T₂ t) (ξ I.ζ) (ξ I.z) (G.U (l ^ n₀)) (G.U' (l ^ n₀)) (SiegelModularVarieties.GaloisOrbitLemmas.natDegreeNeEval_2 O σ) t → finrankBound (G.K l T ξ) σ ∈ 𝓑)
 def OddCondition_3 : Prop := MvPolynomialSubgroupEquivCondition → CharZeroIsAlgClosedCondition_65 → CharZeroIsAlgClosedCondition_28 → CharZeroIsAlgClosedCondition_37 → CharZeroIsAlgClosedCondition_43 → CharZeroIsAlgClosedCondition_48 → CharZeroIsAlgClosedCondition_46 → SubgroupCoreConditionCondition_2 → SiegelModularVarieties.GaloisOrbitLemmas.CharZeroIsAlgClosedCondition_8 → SiegelModularVarieties.GaloisOrbitLemmas.AlgebraicIndependentValuation → SiegelModularVarieties.GaloisOrbitLemmas.AlgebraicIndependentValuation_2 →
   SiegelModularVarieties.GaloisOrbitLemmas.LamSubgroupCondition → SiegelModularVarieties.GaloisOrbitLemmas.DisjointNcardCondition → CharZeroIsAlgClosedCondition_61
 def OddCondition : Prop := IntegralClosureBounds.CharZeroIsAlgClosedCondition_20 → IntegralClosureBounds.CharZeroIsAlgClosedCondition_10 → IntegralClosureBounds.CharZeroIsAlgClosedCondition_4 → SiegelModularVarieties.GaloisOrbitLemmas.MvPolynomialCardCondition → CharZeroIsAlgClosedCondition_61 → CharZeroIsAlgClosedCondition_28 → CharZeroIsAlgClosedCondition_36 → SiegelModularVarieties.GaloisOrbitLemmas.SubalgebraIsTranscendenceBasis → SiegelModularVarieties.GaloisOrbitLemmas.FiniteDimensionalFinrankCondition_2 → NumberFieldIsAlgebraicCondition_2 → kroneckerMapTraceEnd →

@@ -52,7 +52,7 @@ theorem mulIdentityUnitsEq_2 {γ' : memPts D'.n} (e : isAlgebraicIff γ.1 * α =
   obtain ⟨β, -, -, b⟩ := mulIdentity_101 h
   exact Units.ext (Matrix.map_injective (Int.cast_injective (α := ℚ)) (by simpa only [Matrix.mul_assoc, b, Matrix.mul_one] using congrArg (· * β) e))
 theorem aMembership_30 (p : 0 < N) (l : MatrixZModCondition o α N A) : A ∈ T.Op :=
-  let ⟨M, a, _, b⟩ := (AdelicGaloisAction.SubmoduleSystem.specIdentity_2 D D' α (subsemiringDep_5 h)).2 N p
+  let ⟨M, a, _, b⟩ := (AdelicGaloisAction.ShimuraDatumOperations.specIdentity_2 D D' α (subsemiringDep_5 h)).2 N p
   (o.op A).2 ⟨M, a, fun g γ k q => (l g).2 ((b γ k).imp fun _ s => ⟨s.1, q ▸ s.2.symm⟩)⟩
 theorem rationalPointIdentity (p : 0 < M) (t : 3 ∣ M) (is : Is o α C M m) {y} (k : y ∈ D'.X) (r : ∀ i j, C.θ M y i / C.θ M y j ∈ AlgebraicNumbersImpl) :
     ∃ x, mvPolynomialEqAeval o α x = y ∧ m.RationalPointInProof AlgebraicNumbersImpl x := by
@@ -124,8 +124,8 @@ theorem powIdentityPullIdentity (auImpl : SiegelModularVarieties.F.SubfieldCount
   have v0 : ∀ y ∈ D'.X, ∃ J, v y J ≠ 0 ∧ (D'.FiniteDimensionalStarCondition y → ∀ I, v y I / v y J ∈ AlgebraicNumbersImpl) := fun y k =>
     let ⟨i, n⟩ := Function.ne_iff.1 ((C.base M p t).1.model.ne y k)
     ⟨fun _ => i, Finset.prod_ne_zero_iff.2 fun _ _ => n, fun c I => Finset.prod_div_distrib (G := ℂ) _ _ ▸
-      prod_mem fun _ _ => AdelicGaloisAction.SubmoduleSystem.existsSubfieldClosure auImpl lieClosure mkHu C p t c _ _⟩
-  have rtImpl := fun y (c : D'.FiniteDimensionalStarCondition y) => rationalPointIdentity h p₀ t₀ is c.1 (AdelicGaloisAction.SubmoduleSystem.existsSubfieldClosure auImpl lieClosure mkHu C p₀ t₀ c)
+      prod_mem fun _ _ => AdelicGaloisAction.ShimuraDatumOperations.existsSubfieldClosure auImpl lieClosure mkHu C p t c _ _⟩
+  have rtImpl := fun y (c : D'.FiniteDimensionalStarCondition y) => rationalPointIdentity h p₀ t₀ is c.1 (AdelicGaloisAction.ShimuraDatumOperations.existsSubfieldClosure auImpl lieClosure mkHu C p₀ t₀ c)
   obtain ⟨y₀, c₀⟩ : ∃ y, D'.FiniteDimensionalStarCondition y := by_contra fun n =>
     one_ne_zero (valueEqZero_1292 lieClosure hx (one_mem (subalgebraInProof_6 D')) (fun y c => (n ⟨y, c⟩).elim) _ AutomorphicForms.P.mvPolynomialEqSum)
   obtain ⟨x₀, rfl, r₀⟩ := rtImpl y₀ c₀

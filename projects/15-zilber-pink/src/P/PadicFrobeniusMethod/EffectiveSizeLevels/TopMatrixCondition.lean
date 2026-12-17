@@ -31,7 +31,7 @@ def MvPolynomialTopCondition_112 : Prop := SubmoduleMatrixCondition_5 (naturalIn
     ∀ i i', e.v.ν (((j - 1) ^ e.s.N) i i').1 < 1) → ∃ ϱ, e.DimFinrankCondition ⊤ ϱ ∧ e.DetTopCondition ϱ b ∧ ∀ j ∈ s, e.DetTopCondition ϱ j
 def MvPolynomialTopCondition_106 : Prop := SubgroupTopCondition (naturalInProof_36 := (PureShimuraBounds.Y.mvPolynomialInProof_3 14)) (Sₜ := PureShimuraBounds.Y.EncArrTopEncData.top) fun {_ _ p _} e c => ∀ c₀ Y, submoduleInProof_94 e c₀ Y → ∀ Λ P b γ ϱ (B : ℕ), BsImpl P b γ → e.Xb Λ e.μ b 1 → e.DimFinrankCondition Λ ϱ →
   e.DetTopCondition ϱ b → (∀ i j, e.v.ν (ϱ i j) ≤ p ^ B) → ∃ f h₁ Q Z Δ, ValuationSubringEquivPermToLexData Y c Λ P b γ ϱ (c * (B + 1)) f h₁ Q Z Δ
-def MvPolynomialTopCondition_113 : Prop := SubgroupTopCondition (naturalInProof_36 := (PureShimuraBounds.Y.mvPolynomialInProof_3 11)) (Sₜ := PureShimuraBounds.Y.EncArrTopEncData.top) fun {D _ p _} e _ => ∀ (Z : Pt e) c x h η j q, RelativeInequalityAt Z c x h → Lie.IsUnitCondition e.H.L h → η ∈ e.subfieldOneMem →
+def MvPolynomialTopCondition_113 : Prop := SubgroupTopCondition (naturalInProof_36 := (PureShimuraBounds.Y.mvPolynomialInProof_3 11)) (Sₜ := PureShimuraBounds.Y.EncArrTopEncData.top) fun {D _ p _} e _ => ∀ (Z : Pt e) c x h η j q, PresentedInChartBy Z c x h → Lie.IsUnitCondition e.H.L h → η ∈ e.subfieldOneMem →
   j ∈ ChevalleyGroups.G e.H ⊤ ⊤ → Eq (Z.existsDetNatAbs η) (Z.finrankIdentity j) →
   FlipConditionCondition_3 D q η → ∃ 𝔱 δ d, DetTopCondition_2 D 𝔱 Z.y ∧ DetTopCondition D 𝔱 δ ∧ Nat.Coprime d p ∧ matrixInProof_3.DenEqvCondition D D d δ ∧ matrixInProof_10 p δ * Z.a = Z.a * η ∧
     e.C j * Z.E = Z.E * matrixInProof_3.idealEqFinrank δ ∧ (∀ a, δ *ᵥ a = a → a ∈ 𝔱) ∧ D.n ≤ ((η - 1).map (· q)).rank + Module.finrank ℚ 𝔱 ∧

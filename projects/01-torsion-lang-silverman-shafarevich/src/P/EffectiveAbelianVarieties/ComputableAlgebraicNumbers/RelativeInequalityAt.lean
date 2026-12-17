@@ -69,10 +69,10 @@ def IsHomogeneousCondition (P : A → ∀ i, (ι → Ω i) → Prop) : Prop :=
 
 end
 
-abbrev RelativeInequalityAt {Ω : Type} [Field Ω] (e : R →+* Ω) : ∀ _ : PUnit.{2}, R →+* Ω := fun _ => e
+abbrev SingletonEmbeddingFamily {Ω : Type} [Field Ω] (e : R →+* Ω) : ∀ _ : PUnit.{2}, R →+* Ω := fun _ => e
 
 abbrev commuteInProof {Ω ι : Type} [Field Ω] (e : R →+* Ω) (Z : (ι → Ω) → Prop) : Prop :=
-  IsHomogeneousCondition (Ω := fun _ => Ω) (RelativeInequalityAt e) fun (_ : Unit) _ x => Z x
+  IsHomogeneousCondition (Ω := fun _ => Ω) (SingletonEmbeddingFamily e) fun (_ : Unit) _ x => Z x
 
 variable (R) in
 structure subringMvPolynomial_2 : Type 1 where

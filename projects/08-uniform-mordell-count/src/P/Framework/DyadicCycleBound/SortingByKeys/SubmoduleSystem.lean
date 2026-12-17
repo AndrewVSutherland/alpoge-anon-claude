@@ -14,17 +14,17 @@ attribute [local instance] Val.aevalEqZero_2
 
 variable {ι κ : Type} {s s' : ℕ} {P P' p q q' : (ι → F) → Prop}
 
-def SubmoduleSystem (P : (ι → F) → Prop) (s : ℕ) (q : (ι → F) → Prop) : Prop :=
+def SumProductDefinableOn (P : (ι → F) → Prop) (s : ℕ) (q : (ι → F) → Prop) : Prop :=
   ∃ Φ : (ι → F) → submoduleInProof_3, SubmoduleValCondition s Φ ∧ ∀ x, P x → Φ x = adjoinEqTop (q x)
 
-lemma SubmoduleSystem.subringLinearMap (h : SubmoduleValCondition s fun x => adjoinEqTop (p x)) (e : ∀ x, P x → (p x ↔ q x)) : SubmoduleSystem P s q :=
+lemma SumProductDefinableOn.subringLinearMap (h : SubmoduleValCondition s fun x => adjoinEqTop (p x)) (e : ∀ x, P x → (p x ↔ q x)) : SumProductDefinableOn P s q :=
   ⟨_, h, fun x hx => propextExactsEq (e x hx)⟩
 
-lemma SubmoduleSystem.mono (h : SubmoduleSystem P s q) (hs : s ≤ s') (hP : ∀ x, P' x → P x) (e : ∀ x, P' x → (q x ↔ q' x)) : SubmoduleSystem P' s' q' :=
+lemma SumProductDefinableOn.mono (h : SumProductDefinableOn P s q) (hs : s ≤ s') (hP : ∀ x, P' x → P x) (e : ∀ x, P' x → (q x ↔ q' x)) : SumProductDefinableOn P' s' q' :=
   let ⟨Φ, h1, h2⟩ := h
   ⟨Φ, submoduleInProof_27 h1 hs, fun x hx => (h2 x (hP x hx)).trans (propextExactsEq (e x hx))⟩
 
-lemma SubmoduleSystem.depGt (h : SubmoduleSystem P s p) (h' : SubmoduleSystem (fun x => P x ∧ p x) s' q) : SubmoduleSystem P (s + s') fun x => p x ∧ q x := by
+lemma SumProductDefinableOn.depGt (h : SumProductDefinableOn P s p) (h' : SumProductDefinableOn (fun x => P x ∧ p x) s' q) : SumProductDefinableOn P (s + s') fun x => p x ∧ q x := by
   obtain ⟨Φ, h1, h2⟩ := h
   obtain ⟨Ψ, k1Impl, k2Impl⟩ := h'
   refine ⟨_, h1.mul k1Impl, fun x hx => ?_⟩
@@ -33,8 +33,8 @@ lemma SubmoduleSystem.depGt (h : SubmoduleSystem P s p) (h' : SubmoduleSystem (f
   · rw [k2Impl x ⟨hx, hp⟩]
   · simp [hp]
 
-lemma SubmoduleSystem.elim {B : Type} [Fintype B] {p : (ι ⊕ B → F) → Prop} (h : SubmoduleSystem (fun z => P fun i => z (.inl i)) s p)
-    (f : (ι → F) → B → F) (e : ∀ x b, P x → (p (Sum.elim x b) ↔ b = f x ∧ q x)) : SubmoduleSystem P (card B + s) q := by
+lemma SumProductDefinableOn.elim {B : Type} [Fintype B] {p : (ι ⊕ B → F) → Prop} (h : SumProductDefinableOn (fun z => P fun i => z (.inl i)) s p)
+    (f : (ι → F) → B → F) (e : ∀ x b, P x → (p (Sum.elim x b) ↔ b = f x ∧ q x)) : SumProductDefinableOn P (card B + s) q := by
   obtain ⟨Φ, h1, h2⟩ := h
   refine ⟨_, submoduleCard h1, fun x hx => ?_⟩
   rw [← DyadicCycleBound.submoduleSubmoduleGt_5.sumEqCountP (f x) fun b => e x b hx]
@@ -51,8 +51,8 @@ lemma addGt_107 (h : SubmoduleValCondition s fun x => adjoinEqTop (P x)) {o : (�
 
 lemma submoduleInProof_198 {g : (ι → F) → κ → F} (h : submoduleInProof_4 s g) (hs : s ≤ s') : submoduleInProof_4 s' g := submoduleInProof_27 h hs
 
-lemma SubmoduleSystem.disjointUnionImpl [Fintype κ] {g : (ι → F) → κ → F} (hP : SubmoduleValCondition s fun x => adjoinEqTop (P x))
-    (h : SubmoduleSystem (fun z : ι ⊕ κ → F => P fun i => z (.inl i)) s' fun z => (fun k => z (.inr k)) = g fun i => z (.inl i)) :
+lemma SumProductDefinableOn.disjointUnionImpl [Fintype κ] {g : (ι → F) → κ → F} (hP : SubmoduleValCondition s fun x => adjoinEqTop (P x))
+    (h : SumProductDefinableOn (fun z : ι ⊕ κ → F => P fun i => z (.inl i)) s' fun z => (fun k => z (.inr k)) = g fun i => z (.inl i)) :
     submoduleInProof_4 (10 * (s + s' + card κ) + 3) fun x => if P x then g x else 0 := by
   obtain ⟨Φ, h1, h2⟩ := h
   have v : CompCondition fun z : (ι ⊕ κ) ⊕ Unit → F => z (.inr ()) := .existsArithmeticAbelianHeights _
@@ -84,9 +84,9 @@ end FlipCondition
 lemma submoduleSystemIdentity_21 [Fintype X] [Fintype submoduleSubmonoidEnd] [Fintype Kv] {w : ℕ} (hX : card X ≤ 2 ^ w) {T : (ι → F) → X → submoduleSubmonoidEnd → F}
     {r : (ι → F) → X → F} {v o : (ι → F) → X → Kv → F} (hT : ∀ z k, CompCondition (T · z k)) (hr : ∀ z, CompCondition (r · z))
     (hvImpl : ∀ z k, CompCondition (v · z k)) (ho : ∀ z k, CompCondition (o · z k)) (φ : (ι → F) → X → X) :
-    SubmoduleSystem (fun x => FlipCondition (T x) (r x) (φ x)) (2000 * card X * (card submoduleSubmonoidEnd + card Kv + 2) * (w + 2) ^ 2)
+    SumProductDefinableOn (fun x => FlipCondition (T x) (r x) (φ x)) (2000 * card X * (card submoduleSubmonoidEnd + card Kv + 2) * (w + 2) ^ 2)
       fun x => ∀ z, o x z = v x (φ x z) := by
-  refine SubmoduleSystem.subringLinearMap (submoduleInProof_27 (consMvPolynomial ι (X × Bool) (Option submoduleSubmonoidEnd) Kv (w + 1)
+  refine SumProductDefinableOn.subringLinearMap (submoduleInProof_27 (consMvPolynomial ι (X × Bool) (Option submoduleSubmonoidEnd) Kv (w + 1)
     (fun x z k => k.elim (r x z.1 + cond z.2 1 0) (T x z.1)) (fun x z => cond z.2 (o x z.1) (v x z.1))
     (by simp [pow_succ]; omega) ?_ ?_) (by simp; ring_nf; omega)) fun x h => ?_
   · rintro z (_ | k)

@@ -21,9 +21,9 @@ def MvPolynomialAevalCondition_7 (E : IntermediateField k Ω) (O V : ValuationSu
 def KInProof (E : IntermediateField k Ω) (O : ValuationSubring Ω) (x : ι → Ω) (m : ℕ) (h : MvPolynomial ι k) : Prop :=
   ∃ V, MvPolynomialAevalCondition_7 E O V x m ∧ V.valuation (aeval x h) = 1
 def RingExpCharProveClosedDistance (E : IntermediateField k Ω) (a : Ω) : Prop := ∃ r : ℕ, a ^ ringExpChar k ^ r ∈ E
-def proveClosedDistanceConstraints (E : IntermediateField k Ω) : IntermediateField k Ω := (algebraicClosure E Ω).restrictScalars k
-theorem proveClosedDistanceConstraintsIff {E : IntermediateField k Ω} {a : Ω} : a ∈ proveClosedDistanceConstraints E ↔ IsAlgebraic E a := by
-  unfold proveClosedDistanceConstraints; rw [mem_restrictScalars]; exact mem_algebraicClosure_iff
+def relativeAlgClosure (E : IntermediateField k Ω) : IntermediateField k Ω := (algebraicClosure E Ω).restrictScalars k
+theorem proveClosedDistanceConstraintsIff {E : IntermediateField k Ω} {a : Ω} : a ∈ relativeAlgClosure E ↔ IsAlgebraic E a := by
+  unfold relativeAlgClosure; rw [mem_restrictScalars]; exact mem_algebraicClosure_iff
 
 structure ErgodicMeasurableCondition (R : Type) [CommRing R] where
   φ : R →+* R
@@ -51,7 +51,7 @@ def detLog (l : ℕ) (D : Ideal S.R) : ℕ := sInf {e | S.Loc l D e}
 def idealInProof_3 : Set (Ideal S.R) := S.push '' {c | S.IsPrimeTrdegCondition c ∧ S.LocGeneralPositionCondition c}
 def subgroupInProof_52 (y : ℤ → S.ι → Ω) : Subgroup (Ω ≃ₐ[k] Ω) := Subgroup.closure {σ | S.ValuationSubringMvPolynomial y fun b => σ ∘ y b}
 def matrixPowerSeries (y : ℤ → S.ι → Ω) : IntermediateField k Ω := fixedField (S.subgroupInProof_52 y)
-def intermediateFieldInProof (y : ℤ → S.ι → Ω) : IntermediateField k Ω := proveClosedDistanceConstraints (S.matrixPowerSeries y)
+def intermediateFieldInProof (y : ℤ → S.ι → Ω) : IntermediateField k Ω := relativeAlgClosure (S.matrixPowerSeries y)
 structure MvPolynomialMemEvalIsPrimeData (y : ℤ → S.ι → Ω) (G : Finset (MvPolynomial S.ι Ω)) : Prop where
   mem : aMemE G ⊆ S.matrixPowerSeries y
   zero : ∀ g ∈ G, eval (y 0) g = 0

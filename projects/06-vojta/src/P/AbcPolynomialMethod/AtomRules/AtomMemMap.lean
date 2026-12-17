@@ -5,7 +5,7 @@ namespace Arithmetic.E.AtomRulesTheory.filterInProof
 open ArithmeticProofFramework
 open ArithmeticProofFramework.PrimePowerModules (submoduleInProof_6 UltrafilterTendstoAtTopRepData)
 
-theorem evalLeSubmodule (T : Arithmetic.FinDecDepRulesData) (s : UltrafilterTendstoAtTopRepData) {𝔏 : Type} [Lattice 𝔏] (val : RelativeInequalityAt T → 𝔏)
+theorem evalLeSubmodule (T : Arithmetic.FinDecDepRulesData) (s : UltrafilterTendstoAtTopRepData) {𝔏 : Type} [Lattice 𝔏] (val : TaggedWeightedPoint T → 𝔏)
     (b : Bool) (x₀ : submoduleInProof_6 (Arithmetic.IhCases T.ι T.V)) (l : List (submoduleInProof_6 (Arithmetic.IhCases T.ι T.V))) :
     (up T s b x₀).eval val ≤ (up T s b (submoduleInProof_6.submoduleInProof_45 x₀ l)).eval val ∧
       ∀ x ∈ l, (up T s b x).eval val ≤ (up T s b (submoduleInProof_6.submoduleInProof_45 x₀ l)).eval val := by

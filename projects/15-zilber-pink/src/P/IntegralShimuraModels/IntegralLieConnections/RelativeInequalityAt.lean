@@ -130,7 +130,7 @@ structure continuousOnFinsetSum (n : ℕ) extends subalgebraInProof_5 m n where
 variable {m} {n : ℕ}
 def subalgebraInProof_5.subalgebraInProof (c : subalgebraInProof_5 m n) (x : T.X) : Prop := T.ev x (m.z (c.I 0) * m.J c.I) ≠ 0
 def subalgebraInProof_5.SrcCompatAevalIffTgtData (c : subalgebraInProof_5 m n) {A : Subring T.F} {N : ℕ} (P : RangeIsAlgClosedCondition A N n) : Prop := ∀ b, P.t b = c.t b ∧ ∀ a, P.d b a = c.d b a
-def continuousOnFinsetSum.RelativeInequalityAt (a : continuousOnFinsetSum m n) (x : T.X) (ε : a.A →+* ℂ) : Prop := T.ev x a.u ≠ 0 ∧ ∀ f : a.A, Val m.Γ x f (ε f)
+def continuousOnFinsetSum.IsEvaluationHomAt (a : continuousOnFinsetSum m n) (x : T.X) (ε : a.A →+* ℂ) : Prop := T.ev x a.u ≠ 0 ∧ ∀ f : a.A, Val m.Γ x f (ε f)
 end
 def FiniteDimensionalFinrankCondition_2 : Prop := ∀ T : subgroupInProof, (∀ A x, ∃ (L : Subring T.F) (ε : L →+* ℂ), (∀ a c, Val A x a c ↔ ∃ h : a ∈ L, ε ⟨a, h⟩ = c) ∧
     ∀ a : L, ε a ≠ 0 → a.1⁻¹ ∈ L) ∧ (∀ g : T.G, ∃ π, PbImpl g π ∧ ∀ x a c, Val ⊥ x (π a) c ↔ Val ⊥ (g • x) a c) ∧ ∀ (m : T.AlgebraicNumbersMatrixIntermediate) n,
@@ -138,8 +138,8 @@ def FiniteDimensionalFinrankCondition_2 : Prop := ∀ T : subgroupInProof, (∀ 
     ∀ x, c.subalgebraInProof x → ∀ i a z, Val m.Γ x a z → ∃ z', Val m.Γ x (c.d i a) z'
 def SubgroupSubalgebraCondition_2 : Prop := ∀ (T : subgroupInProof) (m : T.AlgebraicNumbersMatrixIntermediate) n (c : subalgebraInProof_5 m n) x (S : Finset T.F), c.subalgebraInProof x → (∀ a ∈ S, ∃ z, Val m.Γ x a z) →
   ∃ a : continuousOnFinsetSum m n, a.tosubalgebraInProof_5 = c ∧ T.ev x a.u ≠ 0 ∧ ∀ f ∈ S, f ∈ a.A
-def FamIsAlgClosedCondition : Prop := ∀ (T : subgroupInProof) (m : T.AlgebraicNumbersMatrixIntermediate) n, (∀ a : continuousOnFinsetSum m n, Algebra.FiniteType ℤ a.A ∧ (∀ x, T.ev x a.u ≠ 0 → ∃ ε, a.RelativeInequalityAt x ε) ∧
-    (a.u ≠ 0 → ∀ ε : a.A →+* ℂ, ∃ (σ : ℂ ≃+* ℂ) (x : T.X), a.RelativeInequalityAt x (σ.toRingHom.comp ε))) ∧
+def FamIsAlgClosedCondition : Prop := ∀ (T : subgroupInProof) (m : T.AlgebraicNumbersMatrixIntermediate) n, (∀ a : continuousOnFinsetSum m n, Algebra.FiniteType ℤ a.A ∧ (∀ x, T.ev x a.u ≠ 0 → ∃ ε, a.IsEvaluationHomAt x ε) ∧
+    (a.u ≠ 0 → ∀ ε : a.A →+* ℂ, ∃ (σ : ℂ ≃+* ℂ) (x : T.X), a.IsEvaluationHomAt x (σ.toRingHom.comp ε))) ∧
   ∀ u : T.X → T.R, (∀ x, u x ∈ T.aevalEqU m.Γ ∧ T.ev x (u x) ≠ 0) → ∃ (r : ℕ) (x : Fin r → T.X), ∀ c ∈ m.χ,
     ∃ (k : ℕ) (b : Fin r → T.R), (∀ j, b j ∈ T.aevalEqU m.Γ) ∧ m.optionEquivLeftEqZero c ^ k = ∑ j, b j * u (x j)
 
@@ -150,11 +150,11 @@ structure submoduleInProof_22 extends continuousOnFinsetSum m s.m where
   P : RangeIsAlgClosedCondition A s.N s.m
   ok : P.SubringLamCondition ∧ tosubalgebraInProof_5.SrcCompatAevalIffTgtData P ∧ PrimeIsAlgClosedCondition_13 P 𝒬
   E : MatrixMvPolynomialCondition D.n ℝ → Matrix (Fin s.N) (Fin D.n) ℂ
-  fr : ∀ x ε, tocontinuousOnFinsetSum.RelativeInequalityAt x ε → (∃ g, subsemiringDep P 𝒬 ε g) ∧ (∀ g, matrixSubmoduleZMod P ε g → Frame s (o.pr x) (g * E (o.pr x)) ∧
+  fr : ∀ x ε, tocontinuousOnFinsetSum.IsEvaluationHomAt x ε → (∃ g, subsemiringDep P 𝒬 ε g) ∧ (∀ g, matrixSubmoduleZMod P ε g → Frame s (o.pr x) (g * E (o.pr x)) ∧
       (subsemiringDep P 𝒬 ε g → ∃ k ∈ ChevalleyGroups.G H ⊤ (⊤ : Subring ℂ), g * E (o.pr x) = k * E₀)) ∧
     (∀ γ ∈ m.Γ, E (o.pr (γ • x)) * idealEqFinrank (o.mat γ) = E (o.pr x)) ∧
     (AlgImpl x → ∀ a, AdelicGaloisAction.HdImpl D (o.pr x) a → ∀ i, IsAlgebraic ℚ ((E (o.pr x) *ᵥ comapIdentity (isAdicCompleteIdeal a)) i))
-  constantCoeffEqAlgebraMap : ∀ x w, T.ev x u ≠ 0 → D.MetricBallCondition w → w 0 = o.pr x → ∃ ε : ℂ → A →+* ℂ, ∀ᶠ z in 𝓝 (0 : ℂ), tocontinuousOnFinsetSum.RelativeInequalityAt (o.sec (w z)) (ε z) ∧
+  constantCoeffEqAlgebraMap : ∀ x w, T.ev x u ≠ 0 → D.MetricBallCondition w → w 0 = o.pr x → ∃ ε : ℂ → A →+* ℂ, ∀ᶠ z in 𝓝 (0 : ℂ), tocontinuousOnFinsetSum.IsEvaluationHomAt (o.sec (w z)) (ε z) ∧
     (∀ a, HasDerivAt (ε · a) (∑ j, deriv (ε · (P.t j)) z * ε z (P.d j a)) z) ∧ ∀ i k, HasDerivAt (fun z => E (w z) i k)
       (((∑ j, deriv (ε · (P.t j)) z • (P.Γ j).map (ε z)) * E (w z)) i k) z
 variable {o m H 𝒬 E₀}

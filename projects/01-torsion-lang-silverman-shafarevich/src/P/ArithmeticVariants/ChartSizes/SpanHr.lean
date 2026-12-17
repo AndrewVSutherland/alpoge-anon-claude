@@ -58,7 +58,7 @@ variable {σ γ' : Type} [Fintype σ] [DecidableEq σ] {s r r' g : ℕ} (𝓛 : 
   (x : σ ⊕ Fin r → F) (V : Matrix σ (σ ⊕ Fin r) F) (A : Matrix (Fin 𝓛.s) (σ ⊕ Fin r) F)
   (ν : Matrix (Fin r') (σ ⊕ Fin r) F)
 
-theorem quotOfSizeCard_3 (hB : MvPolynomialBoundedDegreeCondition) (hT : MatrixRelativeInequalityAtCondition) (hS : 𝓛.CardNatAbsCondition g) (isIntegralInProof_181 : RelativeInequalityAt 𝓛 c₀ x V A)
+theorem quotOfSizeCard_3 (hB : MvPolynomialBoundedDegreeCondition) (hT : MatrixRelativeInequalityAtCondition) (hS : 𝓛.CardNatAbsCondition g) (isIntegralInProof_181 : EtalePointTangentFrames 𝓛 c₀ x V A)
     (hν : ∀ b l, QuotOfSize g (Sum.elim c' x) (ν b l)) (k : ArithmeticHyperbolicCarrier (σ ⊕ Fin r) s 𝓛.s r') :
     QuotOfSize (arithmeticVariants_2 (card σ + r) g + g + 1) (Sum.elim (Sum.elim c₀ c') x)
       (evalEqUniv (arithmeticRelativeForm ε x V A ν) k) := by
@@ -96,7 +96,7 @@ theorem cardBound_49 (hr' : r' ≤ card σ) :
   nlinarith
 
 theorem quotOfSizeCard_5 (hB : MvPolynomialBoundedDegreeCondition) (hT : MatrixRelativeInequalityAtCondition) (hQ : MvPolynomialQuotOfSizeCondition) (hS : 𝓛.CardNatAbsCondition g)
-    (isIntegralInProof_181 : RelativeInequalityAt 𝓛 c₀ x V A) (hν : ∀ b l, QuotOfSize g (Sum.elim c' x) (ν b l)) (hr' : r' ≤ card σ) (W D l' b : ℕ)
+    (isIntegralInProof_181 : EtalePointTangentFrames 𝓛 c₀ x V A) (hν : ∀ b l, QuotOfSize g (Sum.elim c' x) (ν b l)) (hr' : r' ≤ card σ) (W D l' b : ℕ)
     {y : F} (P Q : MvPolynomial (ArithmeticHyperbolicCarrier (σ ⊕ Fin r) s 𝓛.s r') ℤ) (hP : Bounded b P) (hQb : Bounded b Q)
     (hb : b ≤ arithmeticAbelianHeights_6 (card σ + r) W D l' + arithmeticVariants_2 (card σ + r) g)
     (hyP : y = aeval (evalEqUniv (arithmeticRelativeForm ε x V A ν)) P / aeval (evalEqUniv (arithmeticRelativeForm ε x V A ν)) Q) (hy : y ≠ 0) :
@@ -127,7 +127,7 @@ theorem quotOfSizeCard_5 (hB : MvPolynomialBoundedDegreeCondition) (hT : MatrixR
     _ = 100 * (C + t + 3) * (N + 1) ^ 2 * (t + g + 2) := by ring
 
 theorem quotOfSizeCard_4 (hB : MvPolynomialBoundedDegreeCondition) (hT : MatrixRelativeInequalityAtCondition) (hQ : MvPolynomialQuotOfSizeCondition) (hN : EtaleCoordinatesEvalIdentity)
-    (hC : EtaleCoordinatesCardCondition_2) (hS : 𝓛.CardNatAbsCondition g) (isIntegralInProof_181 : RelativeInequalityAt 𝓛 c₀ x V A) (hν : ∀ b l, QuotOfSize g (Sum.elim c' x) (ν b l))
+    (hC : EtaleCoordinatesCardCondition_2) (hS : 𝓛.CardNatAbsCondition g) (isIntegralInProof_181 : EtalePointTangentFrames 𝓛 c₀ x V A) (hν : ∀ b l, QuotOfSize g (Sum.elim c' x) (ν b l))
     (hr' : r' ≤ card σ) (D W l' : ℕ) (κ : EtaleCoordinates σ s 𝓛.s r) (hκ : κ.RegularImpl (arithmeticRelativeForm ε x V A ν) W) {y : F}
     (hy0 : y ≠ 0) (hy : y = κ.algebraMapIdentity (arithmeticRelativeForm ε x V A ν) ∨ (∃ i, y = κ.mvPolynomialInProof_31 (arithmeticRelativeForm ε x V A ν) i) ∨
       y = (κ.mvPolynomialInProof_4 (arithmeticRelativeForm ε x V A ν) D W l').1 / (κ.mvPolynomialInProof_4 (arithmeticRelativeForm ε x V A ν) D W l').2.1 ∨

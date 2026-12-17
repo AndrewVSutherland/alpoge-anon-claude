@@ -47,15 +47,15 @@ def CardAlgOfSizeCondition : Prop := ForAllDataInProof fun S _ _ _ y => ∀ g �
 variable {y l} (e : matrixInProof_97 y l)
 def IsSymmSubCondition (U : Set (E S.n)) (k : E S.n → E S.n) : Prop := DifferentiableOn ℂ k U ∧ (∀ z ∈ U, G (l.ψ (k z)) = G (l.ψ z) ∧ e.β (k z) = e.β z) ∧
   ∀ z ∈ U, ∀ᶠ p : ℂ × E S.n in 𝓝 (1, z), l.ψ p.2 = p.1 • l.ψ z → l.ψ (k p.2) = p.1 • l.ψ (k z)
-def SubmoduleSystem : Set (Equiv.Perm (E S.n)) := {k | IsSymmSubCondition G e Set.univ k ∧ IsSymmSubCondition G e Set.univ k.symm}
+def GreenPreservingBiholomorphisms : Set (Equiv.Perm (E S.n)) := {k | IsSymmSubCondition G e Set.univ k ∧ IsSymmSubCondition G e Set.univ k.symm}
 def subgroupEquiv_4 : Subgroup (Equiv.Perm (E S.n)) := Subgroup.closure {k | ∃ φ : ℝ → Equiv.Perm (E S.n), φ 0 = 1 ∧ φ 1 = k ∧
-  (∀ t, φ t ∈ SubmoduleSystem G e ∧ ∀ t', φ (t + t') = φ t * φ t') ∧ AnalyticOnNhd ℝ (fun p : ℝ × E S.n => φ p.1 p.2) Set.univ}
+  (∀ t, φ t ∈ GreenPreservingBiholomorphisms G e ∧ ∀ t', φ (t + t') = φ t * φ t') ∧ AnalyticOnNhd ℝ (fun p : ℝ × E S.n => φ p.1 p.2) Set.univ}
 def MvPolynomialSubringCondition_3 (P : ∀ {S : EvenAevalIdentityValuationData ℂ} {Ω : Type} [Field Ω] [Algebra ℂ Ω] {y : ℤ → S.ι → Ω} {h : S.R} {l : KInProof S h},
     ((S.ι → ℂ) → ℝ) → matrixInProof_97 y l → Prop) : Prop :=
   ForAllDataInProof fun S _ _ _ y => ∀ h (l : KInProof S h) G (e : matrixInProof_97 y l), submoduleCompletion S G → P G e
 def SubmoduleMvPolynomialCondition_2 : Prop := MvPolynomialSubringCondition_3 fun {S _ _ _ _ _ l} G e => (∀ r > (0 : ℝ), ∃ ρ > (0 : ℝ), ∃ C : ℝ, ∀ k, IsSymmSubCondition G e (ball 0 r) k → ‖k 0‖ < ρ →
-    ∀ z ∈ ball (0 : E S.n) (r / 2), ‖k z‖ ≤ C) ∧ (∃ C : ℝ, ∀ k ∈ SubmoduleSystem G e, k 0 = 0 → submoduleInProof_3 l.w 0 k ∧ (fderiv ℂ k 0 = 1 → k = 1) ∧
-      ∀ z, ‖z‖ ≤ 1 → ‖k z‖ ≤ C) ∧ ∀ k ∈ SubmoduleSystem G e, ∃ k₀ ∈ SubmoduleSystem G e, k₀ 0 = 0 ∧ ∃ (s : Finset ℝ) (η : ℝ → _), (∀ a ∈ s, a < 0 ∧ submoduleInProof_3 l.w a (η a)) ∧
+    ∀ z ∈ ball (0 : E S.n) (r / 2), ‖k z‖ ≤ C) ∧ (∃ C : ℝ, ∀ k ∈ GreenPreservingBiholomorphisms G e, k 0 = 0 → submoduleInProof_3 l.w 0 k ∧ (fderiv ℂ k 0 = 1 → k = 1) ∧
+      ∀ z, ‖z‖ ≤ 1 → ‖k z‖ ≤ C) ∧ ∀ k ∈ GreenPreservingBiholomorphisms G e, ∃ k₀ ∈ GreenPreservingBiholomorphisms G e, k₀ 0 = 0 ∧ ∃ (s : Finset ℝ) (η : ℝ → _), (∀ a ∈ s, a < 0 ∧ submoduleInProof_3 l.w a (η a)) ∧
         ∀ z, k z = k₀ z + ∑ a ∈ s, η a z
 def StdSingleCondition : Prop := MvPolynomialSubringCondition_3 fun G e => ∀ r > (0 : ℝ), ∀ ε > (0 : ℝ), ∃ δ > (0 : ℝ), ∀ k, IsSymmSubCondition G e (ball 0 r) k → (∀ z ∈ ball 0 r, ‖k z - z‖ < δ) →
   ∃ k' ∈ subgroupEquiv_4 G e, Set.EqOn k k' (ball 0 r) ∧ ∀ z, ‖z‖ ≤ ε⁻¹ → ‖k' z - z‖ < ε

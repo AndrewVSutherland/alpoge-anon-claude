@@ -31,8 +31,8 @@ theorem varAtlas (polynomialInProof : UniformPoints.W.SubmoduleCondition_20) (su
 
 theorem centerInvariant (subgroupInProof_5 : UniformPoints.W.AddSubgroupRowCondition) (symGt : UniformPoints.W.SubalgebraValuationCondition_3) (uniformBounds : UniformBounds.UpdateSubringCondition) (uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (isHomogeneousIdentity : subringInProof_4 z D) {T : Set K} {A A' : Finset K} {β : K} {h : σ → K} (addBound_2 : UniformPoints.W.MvPolynomialTotalDegreeCondition k T A β h)
     (s1' : A ⊆ A') (s2' : ∀ c ∈ A', c ∈ A ∨ c ∈ T ∨ c = 0) {O : ValuationSubring K} (pa : UniformPoints.W.Pa k σ A' O) {π g : K} (un : IooCarrierCondition O π) {m : ℕ} :
-    (O.valuation β = 1 → RelativeInequalityAt D O m g 1 → g * ((∏ j, h j) / evalInProof D h) ^ m ∈ O) ∧
-      (O.valuation β < 1 → ∀ r ≤ m, RelativeInequalityAt D O m (g * π ^ (m - r)) 1 → O.valuation (g * ((∏ j, h j) / evalInProof D h) ^ m) ≤ O.valuation π ^ r) := by
+    (O.valuation β = 1 → BoundedByJacobianPower D O m g 1 → g * ((∏ j, h j) / evalInProof D h) ^ m ∈ O) ∧
+      (O.valuation β < 1 → ∀ r ≤ m, BoundedByJacobianPower D O m (g * π ^ (m - r)) 1 → O.valuation (g * ((∏ j, h j) / evalInProof D h) ^ m) ≤ O.valuation π ^ r) := by
   obtain ⟨mkSingle, baseSuppIdentity, ddImpl⟩ := addBound_2.aevalEqPolynomial
   obtain ⟨J0Impl, hJImpl⟩ := (vEqZero k K isHomogeneousIdentity.fg σ h baseSuppIdentity.tb).2 z D isHomogeneousIdentity
   have st := fun i => subgroupInProof_5 k K isHomogeneousIdentity.fg σ A' O (h i • mkSingle i) pa

@@ -1,7 +1,7 @@
 import P.AbcPolynomialMethod.ArtinHasseExponentials.PrimeNeZeroCondition
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl
+namespace Arithmetic.AllDegreesForm.MixedDepthWittComparison
 
 theorem depHZ (h₁ : PrimeNeZeroCondition_80) (h₂ : PrimeNeZeroCondition_73) : PrimeNeZeroCondition_58 := by
   intro p _ _ W n ζ ξ κ σ l ι A A' _ _ _ _ _ _ dep Z w Z' w' x hc hZImpl hw hZ' hw'
@@ -10,4 +10,4 @@ theorem depHZ (h₁ : PrimeNeZeroCondition_80) (h₂ : PrimeNeZeroCondition_73) 
   rw [e₁, e₂]
   exact h₂ p W n ζ ξ κ l dep E E' σ x hc hE hEImpl
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl
+end Arithmetic.AllDegreesForm.MixedDepthWittComparison

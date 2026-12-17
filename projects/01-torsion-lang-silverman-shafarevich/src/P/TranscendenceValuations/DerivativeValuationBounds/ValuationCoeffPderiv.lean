@@ -54,7 +54,7 @@ theorem valuationIdentity [CharZero k] (pMemIdeal : Over k O) (du : ∀ a b, D a
       rw [Finsupp.sum_add_index' (fun _ => rfl) fun _ _ _ => rfl, Finsupp.sum_single_index rfl] at this
       exact Nat.le_of_succ_le_succ this
 theorem comapIdentity_2 [Fintype σ] {D' : σ → Derivation k K K} (yo : ∀ i, y i ∈ O) (mvPolynomialIff : ∀ a, DifferentiableOnIccCondition (D' a) O univ) (ch : ∀ u, evalInProof D u = evalInProof D y * evalInProof D' u) (m : ℕ) (g : K) (γ : O.ValueGroup) :
-    RelativeInequalityAt D O m g γ ↔ O.valuation g ≤ γ * O.valuation (evalInProof D y) ^ m := ⟨fun ⟨u, uo, h⟩ => h.trans (mul_le_mul_right (pow_le_pow_left' (by
+    BoundedByJacobianPower D O m g γ ↔ O.valuation g ≤ γ * O.valuation (evalInProof D y) ^ m := ⟨fun ⟨u, uo, h⟩ => h.trans (mul_le_mul_right (pow_le_pow_left' (by
   rw [ch u, map_mul]
   refine mul_le_of_le_one_right' ((O.valuation_le_one_iff _).2 ?_)
   rw [evalInProof, Matrix.det_apply']

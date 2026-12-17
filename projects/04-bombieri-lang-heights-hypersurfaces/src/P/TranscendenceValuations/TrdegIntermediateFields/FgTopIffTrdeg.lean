@@ -148,7 +148,7 @@ theorem contDiffAtEqFderiv {w : ℕ} (h : 0 < w) : w ⌈/⌉ w = 1 := by
   have := smul_ceilDiv h (1 : ℕ)
   rwa [smul_eq_mul, mul_one] at this
 variable [DecidableEq σ]
-theorem differentiableAtEqToP {D D' : σ → Derivation k K K} {J : K} (J0Impl : J ≠ 0) (h : ∀ u, evalInProof D u = J * evalInProof D' u) (O : ValuationSubring K) (m : ℕ) (g : K) (γ : O.ValueGroup) : RelativeInequalityAt D O m (g * J ^ m) γ ↔ RelativeInequalityAt D' O m g γ :=
+theorem differentiableAtEqToP {D D' : σ → Derivation k K K} {J : K} (J0Impl : J ≠ 0) (h : ∀ u, evalInProof D u = J * evalInProof D' u) (O : ValuationSubring K) (m : ℕ) (g : K) (γ : O.ValueGroup) : BoundedByJacobianPower D O m (g * J ^ m) γ ↔ BoundedByJacobianPower D' O m g γ :=
   exists_congr fun u => and_congr_right fun _ => by
     rw [h, map_mul, map_mul, map_pow, mul_pow, mul_comm (O.valuation J ^ m), ← mul_assoc, mul_le_mul_iff_left₀ (pow_pos ((Valuation.pos_iff _).2 J0Impl) m)]
 variable {D : σ → Derivation k K K} {E : Option σ → Derivation k M M} (subringInProof_8 : subringInProof_4 z D) (gen : IntermediateField.adjoin K {y} = ⊤) (submoduleZMod : subringInProof_4 (Option.elim · y (algebraMap K M ∘ z)) E)
@@ -157,9 +157,9 @@ variable {D : σ → Derivation k K K} {E : Option σ → Derivation k M M} (sub
 variable [CharZero k]
 include subringInProof_8 gen submoduleZMod tr fieldRangeInProof_6
 theorem relativeInequalityAtMembership (uniformBounds_2 : RelativeInequalityAtCardCondition) (b : IsTranscendenceBasis k v) {t : F} (tt : Transcendental K (algebraMap F M t)) {g : K} (g0Impl : g ≠ 0) (l : ℕ)
-    (h : ∀ (o : Option σ) O, KillKillData k O → (∃ a, algebraMap K M a ∉ O) → ∀ π, IooCarrierCondition O π → RelativeInequalityAt E O (l + 1) (algebraMap K M (g * o.elim 1 v) * y ^ (l + 1) * (y ^ 2)⁻¹ ^ (l + 1) * π ^ l) 1) :
+    (h : ∀ (o : Option σ) O, KillKillData k O → (∃ a, algebraMap K M a ∉ O) → ∀ π, IooCarrierCondition O π → BoundedByJacobianPower E O (l + 1) (algebraMap K M (g * o.elim 1 v) * y ^ (l + 1) * (y ^ 2)⁻¹ ^ (l + 1) * π ^ l) 1) :
     ∃ (W : ℕ) (ψ : M), ψ ≠ 0 ∧ ∀ O, KillKillData F O → ((∀ o : Option σ, algebraMap K M (g * o.elim 1 v) * y ^ (l + 1) ∈ O) → ψ ∈ O) ∧ ∀ (o : Option σ) π, IooCarrierCondition O π →
-      RelativeInequalityAt E O (W + 1) (algebraMap K M (g * o.elim 1 v) * y ^ (l + 1) * ψ * (y ^ 2)⁻¹ ^ (W + 1) * π ^ W) 1 := by
+      BoundedByJacobianPower E O (W + 1) (algebraMap K M (g * o.elim 1 v) * y ^ (l + 1) * ψ * (y ^ 2)⁻¹ ^ (W + 1) * π ^ W) 1 := by
   have y0Impl : y ≠ 0 := fun z => tr (z ▸ isAlgebraic_zero)
   obtain ⟨c, hc⟩ := val gen (algebraMap F M t)
   obtain ⟨c', hc'⟩ := val (intermediateFieldEqTop_3 gen) (algebraMap F M t)
@@ -171,11 +171,11 @@ theorem relativeInequalityAtMembership (uniformBounds_2 : RelativeInequalityAtCa
     ⟨fun u => hN (fun _ a => a ∈ O) d.2 (u none) (fun i => e i ▸ u (some i)) (fun _ _ _ => add_mem) fun _ _ _ _ => mul_mem, fun o π u => ?_⟩⟩
   by_cases n : ∃ a, algebraMap K M a ∉ O
   · have a := (uniformBounds_2 k M submoduleZMod.fg _ _ E submoduleZMod O (algebraMapApplyFinrankBound d)).2.2
-    have w (o : Option σ) : RelativeInequalityAt E O ((l + 1) * 1) (algebraMap K M (g * o.elim 1 v) * y ^ (l + 1) * ((y ^ 2)⁻¹ * π) ^ ((l + 1) * 1)) 1 := by
+    have w (o : Option σ) : BoundedByJacobianPower E O ((l + 1) * 1) (algebraMap K M (g * o.elim 1 v) * y ^ (l + 1) * ((y ^ 2)⁻¹ * π) ^ ((l + 1) * 1)) 1 := by
       rw [mul_one]
       convert (a _ _ _ (h o O (algebraMapApplyFinrankBound d) n π u)).2.2 π 1 ((mul_one _).trans_le u.2.1.le) using 1
       ring
-    have := (a _ _ _ (hN (fun n x => RelativeInequalityAt E O ((l + 1) * n) (x * ((y ^ 2)⁻¹ * π) ^ ((l + 1) * n)) 1) (fun c => ⟨0, fun _ => zero_mem _, by simpa using d.2 c⟩) (w none) (fun i => e i ▸ w (some i))
+    have := (a _ _ _ (hN (fun n x => BoundedByJacobianPower E O ((l + 1) * n) (x * ((y ^ 2)⁻¹ * π) ^ ((l + 1) * n)) 1) (fun c => ⟨0, fun _ => zero_mem _, by simpa using d.2 c⟩) (w none) (fun i => e i ▸ w (some i))
       (fun _ _ _ r s => add_mul (_ : M) _ _ ▸ (a _ _ _ r).1 _ s) fun _ _ _ _ r s => by
         rw [mul_add, pow_add, mul_mul_mul_comm]
         simpa only [mul_one] using (a _ _ _ r).2.1 _ _ _ s)).2.1 _ _ _ (h o O (algebraMapApplyFinrankBound d) n π u)
@@ -188,7 +188,7 @@ theorem relativeInequalityAtMembership (uniformBounds_2 : RelativeInequalityAtCa
   have valueEqZero_14 : E none y = 1 := submoduleZMod.dual none none
   have finsuppAntidiagIffDegree {x c} (p : O.valuation x ≤ O.valuation (algebraMap F M t - algebraMap K M c)) : O.valuation x ≤ 1 := p.trans ((O.valuation_le_one_iff _).2 (sub_mem (d.2 t) (o' c)))
   have key (s : M) (s0 : s ≠ 0) (s1 : O.valuation s ≤ 1) (s2 : O.valuation (E none s) = O.valuation (s / y)) (r : O.valuation s < 1 → O.valuation (φ * φ') ≤ O.valuation s ∧ O.valuation π ≤ O.valuation s) :
-      RelativeInequalityAt E O ((l + 1) * N + l + 1) (algebraMap K M (g * o.elim 1 v * (g * 1) ^ N) * (φ * φ' / s) * (π / s) ^ ((l + 1) * N + l) * (s / y) ^ ((l + 1) * N + l + 1)) 1 := by
+      BoundedByJacobianPower E O ((l + 1) * N + l + 1) (algebraMap K M (g * o.elim 1 v * (g * 1) ^ N) * (φ * φ' / s) * (π / s) ^ ((l + 1) * N + l) * (s / y) ^ ((l + 1) * N + l + 1)) 1 := by
     have r := s1.lt_or_eq.elim r fun q => by rw [q, map_mul]; exact ⟨mul_le_one' (finsuppAntidiagIffDegree (p O o' d.2)) (finsuppAntidiagIffDegree (p' O o' d.2)), u.2.1.le⟩
     have q {x} (h : O.valuation x ≤ O.valuation s) : x / s ∈ O := (O.valuation_le_one_iff _).1 (by rwa [map_div₀, div_le_one₀ ((Valuation.pos_iff _).2 s0)])
     refine ⟨(Option.elim · s (algebraMap K M ∘ z)), Option.forall.2 ⟨(O.valuation_le_one_iff _).1 s1, fun i => o' _⟩, ?_⟩
@@ -209,8 +209,8 @@ omit gen in
 include algebraMapIdentity_6 in
 theorem starIdentity (vEqZero : MatrixIsHomogeneousCondition) (rel : MvPolynomialCardCondition) [Algebra F K] [IsScalarTower F K M] [IsScalarTower k F K] [Fintype τ] [DecidableEq τ] (b : IsTranscendenceBasis k v) (e : τ ↪ σ) (b' : IsTranscendenceBasis F (v ∘ e))
     (h : ∀ i ∉ range e, v i ∈ range (algebraMap F K)) (l : Algebra.trdeg F M = #(Option τ)) : ∃ (J : K) (D' : τ → Derivation F K K) (E' : Option τ → Derivation F M M), J ≠ 0 ∧ subringInProof_4 (v ∘ e) D' ∧
-      subringInProof_4 (Option.elim · (y * algebraMap K M J) (algebraMap K M ∘ v ∘ e)) E' ∧ (∀ O, KillKillData F O → ∀ m g, RelativeInequalityAt D O m (g * J ^ m) 1 ↔ RelativeInequalityAt D' O m g 1) ∧
-        ∀ O, KillKillData F O → ∀ m g, RelativeInequalityAt E O m (g * (algebraMap K M J ^ 2) ^ m) 1 ↔ RelativeInequalityAt E' O m g 1 := by
+      subringInProof_4 (Option.elim · (y * algebraMap K M J) (algebraMap K M ∘ v ∘ e)) E' ∧ (∀ O, KillKillData F O → ∀ m g, BoundedByJacobianPower D O m (g * J ^ m) 1 ↔ BoundedByJacobianPower D' O m g 1) ∧
+        ∀ O, KillKillData F O → ∀ m g, BoundedByJacobianPower E O m (g * (algebraMap K M J ^ 2) ^ m) 1 ↔ BoundedByJacobianPower E' O m g 1 := by
   have : CharZero F := charZero_of_injective_algebraMap (algebraMap k F).injective
   have := IntermediateField.fg_top_iff.1 subringInProof_8.fg
   have := IntermediateField.fg_top_iff.1 submoduleZMod.fg

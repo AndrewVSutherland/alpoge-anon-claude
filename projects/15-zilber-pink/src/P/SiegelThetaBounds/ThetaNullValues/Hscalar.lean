@@ -200,7 +200,7 @@ theorem intCardMap : IdealMvPolynomialCondition_13 → SubringContainsSpecialLin
     exact a.2.1.1 (b.2.1.2 ((colIdentityReplace i γ v (b.1.1 (a.1.2 h))).1 tendstoGtCoeff))
   · obtain ⟨B, hB⟩ := subIdentity_9 fun ι : G.K T ξ →ₐ[submoduleMatrix_5 T] L =>
       (valuationSubringInProof G T ξ (SubgroupConditionCondition.comap G.j) ι).valuation (G.x T ξ I.z) < 1 ∧
-        SubmoduleSystem l v v' (G.x T ξ I.ζ) (G.x T ξ I.z) (G.a T ξ) (G.b T ξ) (valuationSubringInProof G T ξ (SubgroupConditionCondition.comap G.j) ι) t
+        ThetaSymplecticWitness l v v' (G.x T ξ I.ζ) (G.x T ξ I.z) (G.a T ξ) (G.b T ξ) (valuationSubringInProof G T ξ (SubgroupConditionCondition.comap G.j) ι) t
     have sat : IsSaturatedImpl (SubgroupConditionCondition.comap G.j) B := fun ι h ι' h2 => by
       have e : valuationSubringInProof G T ξ (SubgroupConditionCondition.comap G.j) ι = valuationSubringInProof G T ξ (SubgroupConditionCondition.comap G.j) ι' := ValuationSubring.ext _ _ h2
       rw [hB] at h ⊢
@@ -492,7 +492,7 @@ theorem existsEquivFinTwoMul (g M : ℕ) : ∃ (m : ℕ) (I : CardZModCondition 
 theorem nLeHeight (hC : SubringContainsSpecialLinear_9) (hH : ContainsSpecialLinearCardCondition_5) (g M m : ℕ) (lv : subringInProof g M) (R₀ : ℕ) (hR : SiegelOptimalBounds.ContainsSpecialLinearImpl R₀)
     (hnGe : SiegelOptimalBounds.ValuationConditionSubringCondition_3 g M R₀) (hm₀ : m ≤ R₀) : ∃ c : ℕ, c ≤ SiegelOptimalBounds.E 31 R₀ ∧ ∀ (I : CardZModCondition g M m) (c₀ : toLexInProof g M) (t : PrimrecPrimrecRelCondition g M)
     (τ τ' : Pt g) (k : snocLast) [NumberField k] (y : Fin m → k) (𝔥 : Lie g) (N P : ℕ) (v : DerivationConstLinOrdCases g ℤ) (v' : ℕ → DerivationConstLinOrdCases g ℤ)
-    (𝒬 : Finset ℕ) (H : ℝ), 0 ≤ H → RelativeInequalityAt I c₀ τ τ' (fun i => y i) → Is I P y t → y I.z ≠ 0 → LieValuationPrimesCondition_3 𝔥 τ → AddSubmonoidFormIsHomogeneousData 𝔥 N v →
+    (𝒬 : Finset ℕ) (H : ℝ), 0 ≤ H → PairThetaRatioTuple I c₀ τ τ' (fun i => y i) → Is I P y t → y I.z ≠ 0 → LieValuationPrimesCondition_3 𝔥 τ → AddSubmonoidFormIsHomogeneousData 𝔥 N v →
     2 ≤ P → Module.finrank ℚ k ≤ P ^ 2 → N ≤ 2 ^ P →
     (∀ i, Height.logHeight₁ (y i) ≤ (4 ^ g + 4) * (P ^ 2 * H) + 2 * P ^ 2) →
     (∀ p ∈ 𝒬, p.Prime ∧ p ≠ 2 ∧ ∃ w : ValuationSubring k, w.valuation (p : k) < 1 ∧ (∀ i, y i ∈ w) ∧
@@ -613,7 +613,7 @@ theorem numberFieldValuationSubring (hC : SubringContainsSpecialLinear_9) (hH : 
     (fun c => (ι (u c) - ι' (u c)) / (ι (u c₁) - ι' (u c₁))) fun _ => 0
   have u0 : ∀ c ∈ T, u c ≠ 0 := fun c hc e => by simpa [e] using un₁ c hc
   have z0 : ι (u c₁) - ι' (u c₁) ≠ 0 := sub_ne_zero.2 fun e => hNeInProof (by rw [← hι, ← hι', e])
-  have hat : RelativeInequalityAt I c₀ τ τ' fun i => y i :=
+  have hat : PairThetaRatioTuple I c₀ τ τ' fun i => y i :=
     ⟨hinImpl.1, hτ', n0, by rw [hs']; exact mul_ne_zero s0 ((map_ne_zero σ₁).2 n0), by simp only [hOrd_3, hι],
       fun c => ⟨by simp only [hLogBound_4, hι, hu], by simp only [hOrd_7, hι', hu']⟩⟩
   have his : Is I P y (.inl (T, c₁)) := by
@@ -726,7 +726,7 @@ theorem logLePow_120 (hC : SubringContainsSpecialLinear_9) (hH : ContainsSpecial
   obtain ⟨z0, a0, ⟨b, hb⟩, -⟩ := hQ p₁ hp₁
   obtain ⟨y, yz, hOrd_3, -, -, hLogBound_4, hOrd_7, hOrd_5, hOrd_8, hallImpl⟩ := hI k (u c₁) ⟨_, hinImpl.2.2.1⟩ 0 0 u u
     (fun c => u c ^ a c₁ / u c₁ ^ a c) fun c => (u c ^ a c₁ / u c₁ ^ a c)⁻¹
-  have hat : RelativeInequalityAt I c₀ τ τ fun i => y i :=
+  have hat : PairThetaRatioTuple I c₀ τ τ fun i => y i :=
     ⟨hinImpl.1, hinImpl.1, n0, n0, by simp only [hOrd_3], fun c => ⟨by simp only [hLogBound_4, hu], by simp only [hOrd_7, hu]⟩⟩
   have his : Is I P y (.inr (Finset.univ.filter fun c => u c = 0, a, c₁)) := by
     refine ⟨by simpa using z0, a0, ha, by rw [yz, hLogBound_4], fun c => by rw [hLogBound_4, hOrd_7], fun c hc => by simpa [hLogBound_4] using hc,

@@ -31,7 +31,7 @@ theorem matrixEqPow_26 (addBound_3 : F.LieSubmoduleCondition) (sp : AdelicGalois
   · exact ⟨0, fun W D ι l _ b x => (h₀ (x.mvPolynomialNeAeval b s₀)).elim⟩
   obtain ⟨⟨hDelta, hDelta_2⟩, ⟨M, d₀⟩, ⟨R, z⟩, deltaInProof_3⟩ := PureShimuraBounds.W.OfNatLeRelIndexTheory.numMemSpan Y tt s₀
   obtain ⟨⟨c1, e1⟩, ⟨c2, e2⟩, ⟨c3Impl, h⟩, ofNatCond, w⟩ := deltaInProof_3 _ (.inl rfl) h₀, deltaInProof_3 _ (.inr rfl) Y.evalIdentity_12, yMemMatrix_2 h n, matrixSubring_11 w n
-  obtain ⟨i, localPriority, i1Impl, i2Impl⟩ : ∃ i : ℕ, PureShimuraBounds.SizeBounds.RelativeInequalityAt (PureShimuraBounds.SizeBounds.subringInProof_5 (max (max ⌈q⌉₊ ⌈q⁻¹⌉₊) (3 * c1 + 3 * c2 + 1 + M + (1 + 1 + (n + R))))) (PureShimuraBounds.SizeBounds.subringInProof_5 i) 0 ∧
+  obtain ⟨i, localPriority, i1Impl, i2Impl⟩ : ∃ i : ℕ, PureShimuraBounds.SizeBounds.IteratedSizeBoundAt (PureShimuraBounds.SizeBounds.subringInProof_5 (max (max ⌈q⌉₊ ⌈q⁻¹⌉₊) (3 * c1 + 3 * c2 + 1 + M + (1 + 1 + (n + R))))) (PureShimuraBounds.SizeBounds.subringInProof_5 i) 0 ∧
     (q ≤ i ∧ q⁻¹ ≤ i) ∧ 3 * c1 + 3 * c2 + 1 + M + (1 + 1 + (n + R)) ≤ i :=
     ⟨max (max ⌈q⌉₊ ⌈q⁻¹⌉₊) _, .differentiableOnGtEval le_rfl, ⟨Nat.ceil_le.1 (by omega), Nat.ceil_le.1 (by omega)⟩, le_max_right _ _⟩
   refine ⟨i * ((3 + (c3Impl + 1) * (ofNatCond + 1)) * (n * n + n + 1)), fun W D ι l o b xl => ?_⟩

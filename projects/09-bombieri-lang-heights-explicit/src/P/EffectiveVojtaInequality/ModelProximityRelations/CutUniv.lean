@@ -37,8 +37,8 @@ private theorem aevalEqRename_2 {τ σ F : Type} [Field F] (f : τ → σ) (m : 
 
 private theorem relativeInequalityAtEqCard {σ F : Type} [Fintype σ] [Field F] [CharZero F]
     (S : MvPolynomialSmallAevalIsLeftData σ) (c : S.γ → F) (t : σ → F) {g b : ℕ} (hb : g + 2 * (g * g) ≤ b)
-    (hS : S.CardNatAbsCondition g) (isIntegralInProof_181 : S.RelativeInequalityAt c t) (hE : Exceptional g (S.vEqAlgebraicIndependent c t)) :
-    ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition b ∧ S'.RelativeInequalityAt c' t ∧ (∀ j', ∃ j, c' j' = c j) ∧
+    (hS : S.CardNatAbsCondition g) (isIntegralInProof_181 : S.EtaleParamsAndPoint c t) (hE : Exceptional g (S.vEqAlgebraicIndependent c t)) :
+    ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition b ∧ S'.EtaleParamsAndPoint c' t ∧ (∀ j', ∃ j, c' j' = c j) ∧
       (S'.T.card < S.T.card ∨ S'.T = S.T ∧ S'.U.card < S.U.card) := by
   classical
   obtain ⟨H, hH0, boundedDegree_138, cardFinset⟩ := hE
@@ -140,8 +140,8 @@ private theorem relativeInequalityAtEqCard {σ F : Type} [Fintype σ] [Field F] 
 private theorem relativeInequalityAtLtCard {σ F : Type} [Fintype σ] [Field F] [NumberField F]
     (S : MvPolynomialSmallAevalIsLeftData σ) (c : S.γ → F) (t : σ → F) {g b : ℕ}
     (hb : (g + 1) ^ g + g + 1 + (g + 1) * (g + 1) ≤ b) (hσ : Fintype.card σ ≤ g)
-    (hS : S.CardNatAbsCondition g) (isIntegralInProof_181 : S.RelativeInequalityAt c t) {r : ℝ} (hr : MvPolynomialAevalCondition_2 g r fun i : S.T => t i) :
-    ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition b ∧ S'.RelativeInequalityAt c' t ∧
+    (hS : S.CardNatAbsCondition g) (isIntegralInProof_181 : S.EtaleParamsAndPoint c t) {r : ℝ} (hr : MvPolynomialAevalCondition_2 g r fun i : S.T => t i) :
+    ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition b ∧ S'.EtaleParamsAndPoint c' t ∧
       (∀ j', (∃ j, c' j' = c j) ∨ ht (c' j') ≤ r) ∧ S'.T.card < S.T.card := by
   classical
   obtain ⟨H, hH0, coeffInProof_60, hSumElim_2, cardFinset⟩ := hr

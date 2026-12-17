@@ -38,7 +38,7 @@ theorem MatrixLogIsOfFinAddOrderCondition.withLpEqStar (κ : MatrixLogIsOfFinAdd
   rw [← mul_nonsing_inv_cancel_right g₁ (padicIntDistinct e ε) (isUnitDet (κ.submoduleCompletionEval.lieInProof_4 m₁).1), this]
   exact mul_mem (mul_mem (ChevalleyGroups.gMembership ht) (emptyMembership κ.submoduleCompletionEval m₀)) (emptyMembership κ.submoduleCompletionEval m₁)
 
-def RelativeInequalityAt {X : Prop} {S : MulIdentityMvPolynomialCondition} (_ : X = subringInProof_10 S) (e : padicAlgCl D 𝒞 p) : Prop := S e
+def LargePrimePredAt {X : Prop} {S : MulIdentityMvPolynomialCondition} (_ : X = subringInProof_10 S) (e : padicAlgCl D 𝒞 p) : Prop := S e
 variable {M k : ℕ} {a : MvPolynomialTotalDegreeCondition e (3 * M)} {φ : a.R →+* a.R} {U J : supportSup e} {S : CoeffConstantZeroCondition D.n} {F : Matrix (Fin e.s.N) (Fin D.n) e.W} {t₀ : FlipCondition e.s.N ℂ}
   {y : MatrixMvPolynomialCondition D.n ℝ} {E : subringInProof_4 e} {P : submoduleSystemCoprime e}
 def submoduleDep_5 (I : subringMvPowerSeries_4 a J φ k) (S : CoeffConstantZeroCondition D.n) (E₀ : subringInProof_4 e) : Set (J.S →+* e.W) := {z | z ∈ J.mvPowerSeries_2 ∧ ∃ α E ε, matrixInProof_3.StepSubmoduleSystemCondition D e.r 3 S α ∧
@@ -47,7 +47,7 @@ namespace MatrixLogIsOfFinAddOrderCondition
 variable (κ : MatrixLogIsOfFinAddOrderCondition e)
 include κ
 theorem subInProof_7 : p ≠ 2 := by have := κ.submoduleSubgroup; omega
-theorem valuationIdentity_6 (matrixMvPolynomial : ChevalleyGroups.MorGtSubringCondition) (arithmeticActionIdentity_3 : SubLieCondition) (topEquivFin : IntegralBoundCenCondition) (el : IdealIsAdicCompleteCondition) (eps : EtaleIsNoetherianRingCondition) (mvPolynomialSubring : ProdSymCondition) (e3Impl : IsHausdorffCondition) (nb : RelativeInequalityAt (rfl : mulIdentityEqMatrix = subringInProof_10 _) e) (f : Et e F)
+theorem valuationIdentity_6 (matrixMvPolynomial : ChevalleyGroups.MorGtSubringCondition) (arithmeticActionIdentity_3 : SubLieCondition) (topEquivFin : IntegralBoundCenCondition) (el : IdealIsAdicCompleteCondition) (eps : EtaleIsNoetherianRingCondition) (mvPolynomialSubring : ProdSymCondition) (e3Impl : IsHausdorffCondition) (nb : LargePrimePredAt (rfl : mulIdentityEqMatrix = subringInProof_10 _) e) (f : Et e F)
     (ht₀ : t₀ ∈ T e.H ⊤) (r : SubmoduleMatrixCondition e (t₀ * padicIntDistinct e F)) (countableMvPolynomial : M.Coprime p) (ha : a ∈ e.𝒜 _) (natDegreeEqQ : matrixInProof_3.Lift a φ) (rk : matrixInProof_3.ValuationPrimesFinrankCondition D.y₀ e.𝔱 S)
     (hy : y ∈ D.submoduleSubmodule S D.y₀) {x₀} (o : a.subringInProof_3 (e.ι.comp x₀) y E) (hP : MatrixLiftCondition e a e.toRingHomSubtype x₀ P) (mvPolynomialPowerSeries : AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ P) (k : ℕ) :
     ∃ (U J : supportSup e) (I : subringMvPowerSeries_4 a J φ k) (ϖ : U.S →+* J.S), ∃ x, ∃ z ∈ J.mvPowerSeries_2, InjectiveRangeCondition_2 I ϖ x ∧ mulIdentity a J I.x ∧ z.comp I.x = x₀ ∧
@@ -143,7 +143,7 @@ theorem autDepGt_2 (k : subringInProof_10 submoduleSubmonoidEnd) (aut : Chevalle
   obtain ⟨S, θ', l, π, y, hy, g, hg, rk, traceEqZero, sr, ⟨j, fj, generalPositionGt⟩, hθ⟩ := logBound_4 F f i wi mvPolynomialInProof_1065
   have w := valuationSubringInProof_3 κ.elimBound e.toLoc
   have : NeZero (p ^ 1) := ⟨pow_ne_zero _ w.1.ne_zero⟩
-  let R : FlipCondition e.s.N (ZMod (p ^ 1)) → FlipCondition D.n ℚ → Prop := fun x θ => ∃ t ∈ EvalMeasurableSetCondition e, SubmoduleSystem D p θ ∧ padicIntDistinct e F * idealEqFinrank θ = padicIntDistinct e (t * F) ∧ affineHeightIdeal p 1 t (idealEqTop _ x) ∧
+  let R : FlipCondition e.s.N (ZMod (p ^ 1)) → FlipCondition D.n ℚ → Prop := fun x θ => ∃ t ∈ EvalMeasurableSetCondition e, PIntegralAutomorphism D p θ ∧ padicIntDistinct e F * idealEqFinrank θ = padicIntDistinct e (t * F) ∧ affineHeightIdeal p 1 t (idealEqTop _ x) ∧
     Commute θ θ' ∧ (∀ x ∈ D.submoduleSubmodule S D.y₀, algebraicIndependentEqZero θ x = x) ∧ ∀ α, matrixInProof_3.StepSubmoduleSystemCondition D e.r 3 S α → Commute α θ
   choose! ϑ hValuePos_4 using fun x (h : ∃ θ, R x θ) => h
   obtain ⟨M, countableMvPolynomial, a, ha, ξ, E, o, q⟩ := κ.deep eps ((e.oneLtLog.dense.2 S rk).2 y hy) (((Set.toFinite {x | ∃ θ, R x θ}).image ϑ).insert θ')

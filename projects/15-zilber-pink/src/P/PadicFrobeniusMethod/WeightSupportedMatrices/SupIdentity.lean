@@ -105,7 +105,7 @@ theorem evalDistinctEqComapSubmodule (γ : TwoFamGenSymData e.H e.μ e.w.V) (d :
       refine comapValuation _ ?_
       rw [← ringHomMapMulVecEq _ (ex _ _), ← ringHomMapMulVecEq _ (ex _ _), γ.expIdentity_6, γ.expIdentity_6, mapNegComapValuationEq k, comapValuation M (coeffIdentity rfl h)]
   have lo : ∀ {Z : MatrixMvPolynomialCondition e.s.N e.w.V} (c : e.w.V) Z' W, SubmoduleCondition e.H e.μ Λ Z → SubmoduleCondition e.H e.μ ⊤ (Z + c • Ψ Z' W) := fun c Z' W h =>
-    matrixMulVecDiagonal (by rw [hΨ, mulVec_add, matrixEqZ h, mulVec_smul, mulVec_mulVec _ _ (matrixInProof_40 _ _ _), SubmoduleSystem]) fun _ _ => trivial
+    matrixMulVecDiagonal (by rw [hΨ, mulVec_add, matrixEqZ h, mulVec_smul, mulVec_mulVec _ _ (matrixInProof_40 _ _ _), weightProjectionIdempotent]) fun _ _ => trivial
   obtain ⟨A, hA⟩ : ∃ A : FlipCondition e.s.N e.w.V, ∀ x i, (A *ᵥ x) i = if e.H.wt i ∈ Λ then x i else 0 :=
     ⟨diagonal fun i => if e.H.wt i ∈ Λ then 1 else 0, fun x i => by simp [mulVec_diagonal]⟩
   have a1 : ∀ {x}, SubmoduleCondition e.H e.μ Λ x → A *ᵥ x = x := fun h => funext fun i => (hA _ i).trans
@@ -139,7 +139,7 @@ theorem evalDistinctEqComapSubmodule (γ : TwoFamGenSymData e.H e.μ e.w.V) (d :
     · rw [Matrix.map_mul, Matrix.map_mul, show (1 + π • M).map (mk _) = (1 : FlipCondition _ e.w.V).map (mk _) from Matrix.ext fun i j =>
         (map_add _ _ _).trans (add_eq_left.2 (z _)), γ.expIdentity_6 _ (-W), mapNegComapValuationEq (show mk _ ∘ W = mk _ ∘ Z from q' ▸ funext fun i =>
         (map_add _ _ _).trans (add_eq_left.2 (z _))), ← γ.expIdentity_6, ← Matrix.map_mul, ← Matrix.map_mul, mul_one, γ.unfoldExpNegEq l1, ← sumIdentity_24, renameEqCoeff,
-        mul_one, SubmoduleSystem, add_sub_cancel]
+        mul_one, weightProjectionIdempotent, add_sub_cancel]
       exact isUnit_one.map (mk _).mapMatrix
     · rw [← mulVec_mulVec, ← mulVec_mulVec, γ.addIdentity_65 l1, add_mulVec, one_mulVec, smul_mulVec, mulVec_add, mulVec_add, mulVec_smul,
         mulVec_smul, ← hΨ, mulVec_add, γ.addIdentity_65 logLeMul, γ.mulEqComap logLeMul expLeNorm, mulVec_add, mulVec_add, γ.matrixEqZero_42, matrixEqZ logLeMul, matrixEqZ expLeNorm, add_assoc, q']

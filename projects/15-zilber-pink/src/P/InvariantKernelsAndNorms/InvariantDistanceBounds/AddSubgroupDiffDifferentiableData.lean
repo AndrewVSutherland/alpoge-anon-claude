@@ -349,7 +349,7 @@ theorem aIdentityBinaryPolynomial : PureShimura.FixedLocusForms.MatrixPosDefCond
 theorem posPairSubmoduleSystem : PureShimura.FixedLocusForms.MatrixDepGtCondition_3 :=
   PureShimura.FixedLocusForms.sourceInProof.posPair (subringSubringSubmodule_9 o) (subringCanonicalHeights_8 o)
 theorem submoduleSystemSubring_3 : PureShimura.FixedLocusForms.MatrixMvPolynomialCondition_29 :=
-  PureShimura.FixedLocusForms.SubmoduleSystem.matrixSubringPair
+  PureShimura.FixedLocusForms.TraceFormEmbeddings.matrixSubringPair
 theorem subringCanonicalHeights_20 : PureShimura.FixedLocusForms.MvPolynomialTopCondition_145 :=
   submoduleSystemSubring_3 o (subringInProof_343 o) (polynomialIdentityCardFactorial o) (subringInProof_447 o) (polynomialIdentityCardFactorial_3 o) (canonicalHeights_52 o) (subringInProof_425 o)
 theorem uniformPointsCutPos_3 : PureShimura.FixedLocusForms.MatrixMvPolynomialCondition_17 :=

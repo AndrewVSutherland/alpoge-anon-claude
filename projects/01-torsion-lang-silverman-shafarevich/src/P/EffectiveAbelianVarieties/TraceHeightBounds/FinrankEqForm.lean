@@ -60,7 +60,7 @@ private def coordImpl : ChartsAndUniformization.OverSpecOpensData A.X (Fin m) :=
 omit [NumberField K] in
 private theorem specMapIdentity_3 {R : Type} [Field R] (ψ : R →+* ℂ) {P} {y : Fin m → R} (h : X.valuationConditionIff.AevalIdentityCondition P y) {x}
     (e : (X.exp (X.linear *ᵥ mapsToIdentity X.Ω x)).xIdentity_2 = specMapImpl ψ ≫ P) : ∃ u : ℂ, u ≠ 0 ∧ (X.form · x) = u • ψ ∘ y := by
-  obtain ⟨u, hu⟩ := (ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.smul X.coordImpl (ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.map X.coordImpl ψ h)).1 (e ▸ X.valueIdentity x)
+  obtain ⟨u, hu⟩ := (ChartsAndUniformization.OverSpecOpensData.IsHomogeneousCoordsOf.smul X.coordImpl (ChartsAndUniformization.OverSpecOpensData.IsHomogeneousCoordsOf.map X.coordImpl ψ h)).1 (e ▸ X.valueIdentity x)
   exact ⟨u, u.ne_zero, hu⟩
 
 omit [NumberField K] in
@@ -100,7 +100,7 @@ private theorem evalEqZero_9 {P : Pt A (RingHom.id K)} (dense : OpensXIdentityCo
     obtain ⟨v, rfl⟩ := W.surjective v
     obtain ⟨x, rfl⟩ := hR ▸ R.surjective v
     obtain ⟨κ, infinitePlaceInProof, q⟩ := value x
-    exact (ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.smul X.coordImpl (X.valueIdentity x)).2 ⟨(Units.mk0 κ infinitePlaceInProof)⁻¹, by rw [q]; exact (inv_smul_smul _ _).symm⟩
+    exact (ChartsAndUniformization.OverSpecOpensData.IsHomogeneousCoordsOf.smul X.coordImpl (X.valueIdentity x)).2 ⟨(Units.mk0 κ infinitePlaceInProof)⁻¹, by rw [q]; exact (inv_smul_smul _ _).symm⟩
   obtain ⟨κ, -, q⟩ := value x
   rw [q, mvPolynomialIdentity_5 hQ]
   refine mul_eq_zero_of_right _ (evalEqZero_49 (A := ThetaConstants.repEqZero.comapIffValuation A) (P := fun n : ℕ => (n • P :))
@@ -109,7 +109,7 @@ private theorem evalEqZero_9 {P : Pt A (RingHom.id K)} (dense : OpensXIdentityCo
     (z := fun n => W (mapsToIdentity X.Ω (n • a))) mor hQ (fun n => ?_) _)
   · obtain ⟨l, -, u, -⟩ := co v
     exact u.ne_zero (congrFun h l)
-  · obtain ⟨u, hu⟩ := (ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.smul X.coordImpl (co v)).1 (p ▸ ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.map X.coordImpl (τ : ℂ →+* ℂ) (co v))
+  · obtain ⟨u, hu⟩ := (ChartsAndUniformization.OverSpecOpensData.IsHomogeneousCoordsOf.smul X.coordImpl (co v)).1 (p ▸ ChartsAndUniformization.OverSpecOpensData.IsHomogeneousCoordsOf.map X.coordImpl (τ : ℂ →+* ℂ) (co v))
     rw [map_div₀]
     exact (congrArg₂ _ (congrFun hu c) (congrFun hu b)).trans (mul_div_mul_left _ _ u.ne_zero)
   · obtain ⟨κ, infinitePlaceInProof, q⟩ := value (n • a)

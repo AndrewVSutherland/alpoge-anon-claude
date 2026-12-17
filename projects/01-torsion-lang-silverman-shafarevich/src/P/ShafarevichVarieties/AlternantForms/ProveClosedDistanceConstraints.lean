@@ -47,7 +47,7 @@ theorem gramEqDet (φ : K →+* L) (I : Ideal (MvPolynomial σ K)) {F : MvPolyno
   choose p hp e using fun i => hS.le (g i).2
   exact ⟨n, c, p, hp, Finset.sum_congr rfl fun i _ => by rw [e, C_mul']⟩
 
-theorem proveClosedDistanceConstraints (φ : K →+* L) (O : ValuationSubring K) (O' : ValuationSubring L) (f : O →+* O') (I : Ideal (MvPolynomial σ K)) (hf : ∀ x : O, (f x : L) = φ x) :
+theorem idealIntegralModelBaseChange (φ : K →+* L) (O : ValuationSubring K) (O' : ValuationSubring L) (f : O →+* O') (I : Ideal (MvPolynomial σ K)) (hf : ∀ x : O, (f x : L) = φ x) :
     (I.comap (map O.subtype)).map (map O.subtype) = I ∧ (I.map (map φ)).comap (map O'.subtype) = (I.comap (map O.subtype)).map (map f) := by
   have sq : ∀ q : MvPolynomial σ O, map O'.subtype (map f q) = map φ (map O.subtype q) := fun q => by
     rw [map_map, map_map, show O'.subtype.comp f = φ.comp O.subtype from RingHom.ext hf]

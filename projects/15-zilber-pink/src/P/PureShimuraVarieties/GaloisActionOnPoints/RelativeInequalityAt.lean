@@ -137,12 +137,12 @@ def ValuationSubringPolynomialCondition : Prop := ProCondition fun {D} K _ {r} �
 def MatrixIsNilpotentCondition : Prop := ProCondition fun {D} K k {_} θ => ∀ e (c d : numberFieldHeight D) θ', SubmoduleSpanCondition_4 D e → K.idealInProof_4 c k θ θ' → d.σ = c.σ → d.y' = c.y' → K.idealInProof_4 d k θ θ' →
   K.lam d ^ k = K.lam c ^ k ∧ ∃ β ∈ D.subMembership 3, d.y = arithmeticAction β c.y ∧ c.h * (e.map ofReal).map c.σ = d.h * adjoinEqA D β * (e.map ofReal).map c.σ ∧
     ∀ j f f', K.J d (k * j) f f' ↔ K.J c (k * j) (AutomorphicForms.idealInProof D β (k * j) f) f'
-def RelativeInequalityAt {D : Dt} (K : HasDerivAtCondition D) (k : ℕ) {r : ℕ} (θ θ' : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ) (σ : ℂ ≃+* ℂ) (x : MatrixMvPolynomialCondition D.n ℝ) (d : numberFieldHeight D) : Prop :=
+def GaloisTwistMatchesAt {D : Dt} (K : HasDerivAtCondition D) (k : ℕ) {r : ℕ} (θ θ' : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ) (σ : ℂ ≃+* ℂ) (x : MatrixMvPolynomialCondition D.n ℝ) (d : numberFieldHeight D) : Prop :=
   d.σ = σ ∧ d.y' = x ∧ K.idealInProof_4 d k θ θ'
 def ProConditionSubmoduleCondition : Prop := ProCondition fun {D} K k {_} θ => ∀ (c : numberFieldHeight D) θ' S (ι : Type) [Fintype ι] (j : ι → ℕ) (f : ι → DerivationMatrixCondition D), submoduleInProof_28 D S →
-  ContractibleSpace S → (∀ x ∈ S, ∃ d, RelativeInequalityAt K k θ θ' c.σ x d) → c.y' ∈ S → K.idealInProof_4 c k θ θ' → (∀ i, CardMonoCondition D (k * j i) (f i)) →
-  ∃ f' : ι → DerivationMatrixCondition D, (∀ i, K.J c (k * j i) (f i) (f' i)) ∧ ∀ x ∈ S, ∃ d, RelativeInequalityAt K k θ θ' c.σ x d ∧ ∀ i, K.J d (k * j i) (f i) (f' i)
-def ProConditionRelativeInequalityAt : Prop := ProCondition fun {D} K k {_} θ => ∀ σ θ', (∀ x ∈ D.X, ∃ d, RelativeInequalityAt K k θ θ' σ x d) → ∀ x d x' d',
-  RelativeInequalityAt K k θ θ' σ x d → RelativeInequalityAt K k θ θ' σ x' d' → K.lam d ^ k = K.lam d' ^ k
+  ContractibleSpace S → (∀ x ∈ S, ∃ d, GaloisTwistMatchesAt K k θ θ' c.σ x d) → c.y' ∈ S → K.idealInProof_4 c k θ θ' → (∀ i, CardMonoCondition D (k * j i) (f i)) →
+  ∃ f' : ι → DerivationMatrixCondition D, (∀ i, K.J c (k * j i) (f i) (f' i)) ∧ ∀ x ∈ S, ∃ d, GaloisTwistMatchesAt K k θ θ' c.σ x d ∧ ∀ i, K.J d (k * j i) (f i) (f' i)
+def ProConditionRelativeInequalityAt : Prop := ProCondition fun {D} K k {_} θ => ∀ σ θ', (∀ x ∈ D.X, ∃ d, GaloisTwistMatchesAt K k θ θ' σ x d) → ∀ x d x' d',
+  GaloisTwistMatchesAt K k θ θ' σ x d → GaloisTwistMatchesAt K k θ θ' σ x' d' → K.lam d ^ k = K.lam d' ^ k
 
 end PureShimura.GaloisActionOnPoints

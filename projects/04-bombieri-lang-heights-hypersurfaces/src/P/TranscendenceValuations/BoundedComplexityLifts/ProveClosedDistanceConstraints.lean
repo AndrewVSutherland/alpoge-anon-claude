@@ -172,12 +172,12 @@ theorem optionEquivLeftNeAeval {F : Type} [Field F] {A : Subring L} (φ : A →+
   have := map_dvd φ q
   rw [z, zero_dvd_iff, polynomialIdentity_3] at this
   exact ⟨j, p, this⟩
-theorem proveClosedDistanceConstraints (A : Type) [CommRing A] [IsDomain A] [CharZero A] :
+theorem existsAlgClosedCharZeroEmbedding (A : Type) [CommRing A] [IsDomain A] [CharZero A] :
     ∃ (Ω : Type) (_ : Field Ω) (_ : CharZero Ω) (_ : IsAlgClosed Ω) (φ : A →+* Ω), Function.Injective φ :=
   ⟨AlgebraicClosure (FractionRing A), inferInstance, inferInstance, inferInstance, (algebraMap (FractionRing A) _).comp (algebraMap A _),
     (algebraMap (FractionRing A) _).injective.comp (IsFractionRing.injective A _)⟩
 theorem gen (γ : Type) : ∃ (Ω : Type) (_ : Field Ω) (_ : CharZero Ω) (_ : IsAlgClosed Ω) (c : γ → Ω), AlgebraicIndependent ℤ c := by
-  obtain ⟨Ω, a, b, c, φ, i⟩ := proveClosedDistanceConstraints (MvPolynomial γ ℤ)
+  obtain ⟨Ω, a, b, c, φ, i⟩ := existsAlgClosedCharZeroEmbedding (MvPolynomial γ ℤ)
   refine ⟨Ω, a, b, c, φ ∘ X, algebraicIndependent_iff.2 fun p e => ?_⟩
   rw [← polynomialIdentity_3, aeval_X_left_apply] at e
   exact i (e.trans (map_zero φ).symm)

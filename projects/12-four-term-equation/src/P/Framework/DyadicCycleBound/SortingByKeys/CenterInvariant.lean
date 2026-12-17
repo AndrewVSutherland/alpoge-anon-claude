@@ -111,7 +111,7 @@ lemma inlEqInlCond {σ : ℕ} (hJImpl : card J ≤ 2 ^ σ) (π : (J × ((Bool �
       aIdentity (fun z => normedFieldEqNorm (centerInvariant c z.1) * 2 ^ (σ + 2) + condCard z) y / 2 ∧
       aIdentity (fun z => normedFieldEqNorm (centerInvariant c z.1) * 2 ^ (σ + 2) + condCard z) x % 2 ≠
       aIdentity (fun z => normedFieldEqNorm (centerInvariant c z.1) * 2 ^ (σ + 2) + condCard z) y % 2 ↔ y = ν c x) :
-    SubmoduleSystem (fun x : J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kg) ⊕ J → F => IsAlgebraicInlIdentityCondition (fun j k => x (.inl (j, .inl k))) (π fun i => x (.inl i)))
+    SumProductDefinableOn (fun x : J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kg) ⊕ J → F => IsAlgebraicInlIdentityCondition (fun j k => x (.inl (j, .inl k))) (π fun i => x (.inl i)))
       (5 * 10 ^ 6 * card J * (card submoduleSubmonoidEnd + card Kg + σ + 1) ^ 3) fun x => (fun j => x (.inr j)) = fun j =>
       resultantIffRoots (inlCond_3 (fun j k => x (.inl (j, .inl k))) (π fun i => x (.inl i))) (ν fun i => x (.inl i)) (j, false) +
         x (.inl (j, .inl (.inl false))) := by
@@ -137,8 +137,8 @@ lemma inlEqInlCond {σ : ℕ} (hJImpl : card J ≤ 2 ^ σ) (π : (J × ((Bool �
     (fun x => inlCond_3 (d x) (π (c x))) fun x => ν (c x)
   have f4 : SubmoduleValCondition _ fun x : ι → F => adjoinEqTop (∀ j, x (.inl (.inr j)) = u x (j, false) (.inl true) + d x j (.inl false)) :=
     submoduleGt fun j => submoduleGt_2 (.existsArithmeticAbelianHeights _) (.existsArithmeticAbelianHeights _) (.existsArithmeticAbelianHeights _) fun o a r => o = a + r
-  refine (SubmoduleSystem.elim ((SubmoduleSystem.subringLinearMap (submoduleGt_3 f1 f2) fun _ _ => .rfl).depGt ((f3Impl.mono le_rfl (fun x h => ⟨?_, ?_⟩)
-    fun _ _ => .rfl).depGt (SubmoduleSystem.subringLinearMap f4 fun _ _ => .rfl)))
+  refine (SumProductDefinableOn.elim ((SumProductDefinableOn.subringLinearMap (submoduleGt_3 f1 f2) fun _ _ => .rfl).depGt ((f3Impl.mono le_rfl (fun x h => ⟨?_, ?_⟩)
+    fun _ _ => .rfl).depGt (SumProductDefinableOn.subringLinearMap f4 fun _ _ => .rfl)))
     (fun x t => t.2.elim (fun b => cond b (resultantIffRoots (inlCond_3 (fun j k => x (.inl (j, .inl k))) (π fun i => x (.inl i)))
       (ν fun i => x (.inl i)) t.1) (inlCond_2 (fun j k => x (.inl (j, .inl k))) t.1))
       (valuationLeOne (σ + 2) (aIdentity (fun z => normedFieldEqNorm (centerInvariant (fun i => x (.inl i)) z.1) * 2 ^ (σ + 2) + condCard z) t.1)))
@@ -178,7 +178,7 @@ lemma inlBound {σ : ℕ} (hJImpl : card J ≤ 2 ^ σ) : ∃ t : (J × ((Bool �
   have vandermondeEqProd : SubmoduleValCondition _ fun c : J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kg) → F => adjoinEqTop (rangeRenaming fun j k => c (j, .inl k)) :=
     submoduleInProof_40 (submoduleGt_5 (submoduleInProof_126 (Kv := Empty) le_rfl hJImpl le_rfl) fun p => (p.1, p.2.map id Empty.elim)) fun c => by
       simp [PrImpl]
-  have inlGt := SubmoduleSystem.disjointUnionImpl (g := fun c j => resultantIffRoots (inlCond_3 (fun j k => c (j, .inl k)) (π c)) (ν c) (j, false) +
+  have inlGt := SumProductDefinableOn.disjointUnionImpl (g := fun c j => resultantIffRoots (inlCond_3 (fun j k => c (j, .inl k)) (π c)) (ν c) (j, false) +
     c (j, .inl (.inl false))) vandermondeEqProd ((inlEqInlCond hJImpl π ν hNeInProof_2).mono le_rfl (fun _ h => hπ _ h) fun _ _ => .rfl)
   refine ⟨_, submoduleInProof_198 inlGt ?_, fun c hc => ?_⟩
   · have := Fintype.card_pos (α := J)

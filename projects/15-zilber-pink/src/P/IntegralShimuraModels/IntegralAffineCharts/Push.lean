@@ -13,17 +13,17 @@ variable {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {s : DepTauCardDepData} {K : 
   {ι : R →+* a.R} {ι' : R' →+* b.R} {y : MatrixMvPolynomialCondition D.n ℝ} {α : FlipCondition D.n ℚ} {j : Fin W.n} {i : Fin (C.r 3)} {E : Matrix (Fin s.N) (Fin D.n) ℂ}
 
 theorem zModIff (h : SrcCompatAevalIffTgtData a δ ι) : a ∈ W.etaleCoordinates_2 v M := ⟨R, _, δ, ι, h⟩
-theorem relativeInequalityAt (h : SrcCompatAevalIffTgtData a δ ι) {x} (t : a.subringInProof_3 x y E) : δ.RelativeInequalityAt (x.comp ι) y := ((h.on _ _ _).1 t).1
-theorem existsSubring_17 (h : SrcCompatAevalIffTgtData a δ ι) {x : a.R →+* v.V} (t : δ.RelativeInequalityAt (x.comp ι) y) : ∃ E, a.subringInProof_3 x y E := ⟨_, (h.on _ _ _).2 ⟨t, rfl⟩⟩
+theorem relativeInequalityAt (h : SrcCompatAevalIffTgtData a δ ι) {x} (t : a.subringInProof_3 x y E) : δ.PointOfChartSpecialization (x.comp ι) y := ((h.on _ _ _).1 t).1
+theorem existsSubring_17 (h : SrcCompatAevalIffTgtData a δ ι) {x : a.R →+* v.V} (t : δ.PointOfChartSpecialization (x.comp ι) y) : ∃ E, a.subringInProof_3 x y E := ⟨_, (h.on _ _ _).2 ⟨t, rfl⟩⟩
 theorem lift (tendstoGtCompletion : AddSubmonoidProjCondition) (h : SrcCompatAevalIffTgtData a δ ι) {T : Type} [CommRing T] (c : subgroupEquiv_3 p T) (f : R →+* T) : ∃! f' : a.R →+* T, f'.comp ι = f :=
   ((tendstoGtCompletion p _ R _ hp.out δ.grImpl).2 _ ι h.cp).2.2.2.2.1 T f c
 theorem submoduleEqM (tendstoGtCompletion : AddSubmonoidProjCondition) (h : SrcCompatAevalIffTgtData a δ ι) {T : Type} [CommRing T] (c : subgroupEquiv_3 p T) {f f' : a.R →+* T} (e : f.comp ι = f'.comp ι) : f = f' :=
   (lift tendstoGtCompletion h c _).unique e rfl
-theorem on (tendstoGtCompletion : AddSubmonoidProjCondition) (P : W.PrimeSubgroupEquivEtaleLamToData N v) (h : SrcCompatAevalIffTgtData a δ ι) {x₀} (t : δ.RelativeInequalityAt x₀ y) : ∃ x, x.comp ι = x₀ ∧ ∃ E, a.subringInProof_3 x y E := by
+theorem on (tendstoGtCompletion : AddSubmonoidProjCondition) (P : W.PrimeSubgroupEquivEtaleLamToData N v) (h : SrcCompatAevalIffTgtData a δ ι) {x₀} (t : δ.PointOfChartSpecialization x₀ y) : ∃ x, x.comp ι = x₀ ∧ ∃ E, a.subringInProof_3 x y E := by
   obtain ⟨x, rfl, -⟩ := lift tendstoGtCompletion h P.pr.2.2.1 x₀
   exact ⟨x, rfl, existsSubring_17 h t⟩
 omit hp in
-def push (δ : W.CardSubMembershipCondition v M R) (η : R →+* R') (grImpl : submoduleCompletion p (η ∘ δ.φ ∘ (W.P δ.j).t)) (x : R' →+* v.V) (t : δ.RelativeInequalityAt (x.comp η) y) : W.CardSubMembershipCondition v M R' :=
+def push (δ : W.CardSubMembershipCondition v M R) (η : R →+* R') (grImpl : submoduleCompletion p (η ∘ δ.φ ∘ (W.P δ.j).t)) (x : R' →+* v.V) (t : δ.PointOfChartSpecialization (x.comp η) y) : W.CardSubMembershipCondition v M R' :=
   ⟨δ.j, δ.S, δ.mulMemToSubmodule, δ.isRelPrimeBind, η.comp δ.lam, δ.g.map η, grImpl, IntegralLieConnections.subsemiringDep_20 δ.iso η, x, y, t⟩
 omit hp in
 theorem sLeT_3 {O} {S T : Subring W.F} (o : W.submoduleInProof_28 O M i S) (z : W.toSubringIff (W.Z O i) ≤ T) (l : S ≤ W.toSubringIff T) : S ≤ T := by
@@ -85,7 +85,7 @@ theorem overIdentity_2 (tendstoGtCompletion : AddSubmonoidProjCondition) (elimBo
   obtain ⟨⟨η, u, -⟩, k⟩ := elimBound_3 _ _ _ _ W _ H _ A p v P M R δ a ι h M' R' δ' b ι' specCommRingCat_9 h'
   obtain ⟨c, o⟩ := (k η u).1 α m
   exact ⟨η, c, submoduleEqM tendstoGtCompletion h' P.pr.2.2.1 (by rw [RingHom.comp_assoc, u]; exact e), o⟩
-theorem statement_eq_proof_type (elimBound_3 : EtaleCoordinatesOverCondition) (h : SrcCompatAevalIffTgtData a δ ι) (h' : SrcCompatAevalIffTgtData b δ' ι') {specCommRingCat_9} (m : δ.subringInProof_5 δ' specCommRingCat_9) (k : ∀ x y, δ.RelativeInequalityAt x y → δ'.RelativeInequalityAt (x.comp specCommRingCat_9) y)
+theorem statement_eq_proof_type (elimBound_3 : EtaleCoordinatesOverCondition) (h : SrcCompatAevalIffTgtData a δ ι) (h' : SrcCompatAevalIffTgtData b δ' ι') {specCommRingCat_9} (m : δ.subringInProof_5 δ' specCommRingCat_9) (k : ∀ x y, δ.PointOfChartSpecialization x y → δ'.PointOfChartSpecialization (x.comp specCommRingCat_9) y)
     {η : b.R →+* a.R} (e : η.comp ι' = ι.comp specCommRingCat_9) : ReadCondition a b η :=
   ((elimBound_3 _ _ _ _ W _ H _ A p v P M R δ a ι h M' R' δ' b ι' specCommRingCat_9 h').2 η e).2 m k
 

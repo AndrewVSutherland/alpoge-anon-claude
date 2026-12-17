@@ -54,7 +54,7 @@ theorem powMemAdjoin_2 {k : Type} [Field k] {u b : ValuationSubringIdealConditio
   exact mul_mem (pow_mem (Algebra.self_mem_adjoin_singleton k u) _) h
 
 theorem powMemAbcAndLogarithmicRadical {k : Type} [Field k] {u : ValuationSubringIdealCondition_2 k} (hu : u ≠ 0) {z : ValuationSubringIdealCondition_2 k}
-    (hz : z ∈ abc_and_logarithmicRadicalBound u⁻¹) : ∃ j : ℕ, u ^ j * z ∈ abc_and_logarithmicRadicalBound u := by
+    (hz : z ∈ integralClosureOfAdjoin u⁻¹) : ∃ j : ℕ, u ^ j * z ∈ integralClosureOfAdjoin u := by
   obtain ⟨P, hSubringGtMvPolynomial, hPz⟩ := hz
   set Q := P.map (algebraMap (Algebra.adjoin k {u⁻¹}) (ValuationSubringIdealCondition_2 k)) with hQ
   have isMaximalInProof_12 : Q.Monic := hSubringGtMvPolynomial.map _
@@ -162,16 +162,16 @@ theorem polynomialEqAlgebraMap_12 {k' Ω : Type} [Field k'] [Field Ω] [Algebra 
 theorem polynomialEqEval_19 (k : Type) [Field k] (p : ℕ) [Fact p.Prime] [CharP k p]
     (s : Set (ValuationSubringIdealCondition_2 k)) (hs : s.Finite) :
     ∃ (ι : Type) (_ : Fintype ι) (g : ι → ValuationSubringIdealCondition_2 k),
-      (∀ x, g x ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k) ∧ ∀ σ ∈ subgroupInProof_28 s, σ (g x) = g x) ∧
+      (∀ x, g x ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k) ∧ ∀ σ ∈ subgroupInProof_28 s, σ (g x) = g x) ∧
       ∀ c : ValuationSubringIdealCondition_2 k, (∀ σ ∈ subgroupInProof_28 s, σ c = c) →
-        (∃ j : ℕ, existsArithmeticAbelianHeights k ^ j * c ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k)) →
+        (∃ j : ℕ, existsArithmeticAbelianHeights k ^ j * c ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k)) →
         ∃ i J : ℕ, ∃ f : ι → Polynomial (algebraicClosure k (ValuationSubringIdealCondition_2 k)),
           existsArithmeticAbelianHeights k ^ J * c ^ p ^ i = ∑ x, (f x).eval₂
             (algebraMap (algebraicClosure k (ValuationSubringIdealCondition_2 k)) (ValuationSubringIdealCondition_2 k)) (existsArithmeticAbelianHeights k) * g x := by
   classical
   let k' := algebraicClosure k (ValuationSubringIdealCondition_2 k)
   have hIsAlgebraicEqMemAlgebraicClosure_2 : ∀ c : k', IsAlgebraic k (c : ValuationSubringIdealCondition_2 k) := fun c => mem_algebraicClosure_iff.1 c.2
-  have hAbcAndLogarithmicRadicalBound_3 : ∀ (u : ValuationSubringIdealCondition_2 k) (c : k'), (c : ValuationSubringIdealCondition_2 k) ∈ abc_and_logarithmicRadicalBound u := fun u c =>
+  have hAbcAndLogarithmicRadicalBound_3 : ∀ (u : ValuationSubringIdealCondition_2 k) (c : k'), (c : ValuationSubringIdealCondition_2 k) ∈ integralClosureOfAdjoin u := fun u c =>
     ((hIsAlgebraicEqMemAlgebraicClosure_2 c).isIntegral).tower_top
   have mulIdentity_19 : Transcendental k (existsArithmeticAbelianHeights k) := by
     unfold existsArithmeticAbelianHeights
@@ -291,20 +291,20 @@ theorem polynomialEqEval_19 (k : Type) [Field k] (p : ℕ) [Fact p.Prime] [CharP
     (IntermediateField.inclusion isAlgebraicInProof_149).toLinearMap (IntermediateField.inclusion isAlgebraicInProof_149).injective
   have : Algebra.IsSeparable (RatFunc k') K :=
     ⟨fun x => IsSeparable.of_algHom _ K.val (x.2.2 : IsSeparable _ _)⟩
-  have indicatorInProof_20 : existsArithmeticAbelianHeights k ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k) :=
+  have indicatorInProof_20 : existsArithmeticAbelianHeights k ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k) :=
     isIntegralAdjoin_70 (Algebra.self_mem_adjoin_singleton k (existsArithmeticAbelianHeights k))
   have htKImpl : existsArithmeticAbelianHeights k ∈ K := by
     rw [← modInProof, IsScalarTower.algebraMap_apply (Polynomial k') (RatFunc k') (ValuationSubringIdealCondition_2 k)]
     exact K.algebraMap_mem _
-  have hdownImpl : ∀ y : ValuationSubringIdealCondition_2 k, IsIntegral (Polynomial k') y → y ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k) := by
+  have hdownImpl : ∀ y : ValuationSubringIdealCondition_2 k, IsIntegral (Polynomial k') y → y ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k) := by
     rintro y ⟨P, hSubringGtMvPolynomial, hAlgebraicNumbersDivisibility⟩
     refine isIntegralInProof_130 (P.map (algebraMap (Polynomial k') (ValuationSubringIdealCondition_2 k))) (hSubringGtMvPolynomial.map _)
       (by rw [Polynomial.eval_map]; exact hAlgebraicNumbersDivisibility) ?_
     intro n
-    show _ ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k)
+    show _ ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k)
     rw [Polynomial.coeff_map, hA, Polynomial.eval₂_eq_sum_range]
     exact sum_mem (fun m _ => mul_mem (hAbcAndLogarithmicRadicalBound_3 _ _) (pow_mem indicatorInProof_20 _))
-  have hupImpl : ∀ y ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k), IsIntegral (Polynomial k') y := by
+  have hupImpl : ∀ y ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k), IsIntegral (Polynomial k') y := by
     rintro y ⟨P, hSubringGtMvPolynomial, hAlgebraicNumbersDivisibility⟩
     refine isIntegralInProof_130 (P.map (algebraMap (Algebra.adjoin k {existsArithmeticAbelianHeights k}) (ValuationSubringIdealCondition_2 k)))
       (hSubringGtMvPolynomial.map _) (by rw [Polynomial.eval_map]; exact hAlgebraicNumbersDivisibility) ?_
@@ -330,7 +330,7 @@ theorem polynomialEqEval_19 (k : Type) [Field k] (p : ℕ) [Fact p.Prime] [CharP
   refine ⟨ι, hι, g, fun x => ⟨hdownImpl _ (hg x).2, fun σ hσ => hSubmoduleMatrixIdentity_10 σ hσ _ (isAlgebraicInProof_149 (hg x).1)⟩, ?_⟩
   rintro c hc ⟨j, hj⟩
   obtain ⟨i, hcKImpl⟩ := hMem_20 c hc
-  have hint : existsArithmeticAbelianHeights k ^ (j * p ^ i) * c ^ p ^ i ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k) := by
+  have hint : existsArithmeticAbelianHeights k ^ (j * p ^ i) * c ^ p ^ i ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k) := by
     rw [pow_mul, ← mul_pow]
     exact pow_mem hj _
   obtain ⟨f, hf⟩ := hspanImpl _ (mul_mem (pow_mem htKImpl _) hcKImpl) (hupImpl _ hint)
@@ -344,7 +344,7 @@ theorem algebraicClosureIsAlgebraic : PrimeCharPCondition_114 := by
   obtain ⟨ι, _, g, hg, hred⟩ := polynomialEqEval_19 k p s hs
   let k' := algebraicClosure k (ValuationSubringIdealCondition_2 k)
   have hIsAlgebraicEqMemAlgebraicClosure_2 : ∀ c : k', IsAlgebraic k (c : ValuationSubringIdealCondition_2 k) := fun c => mem_algebraicClosure_iff.1 c.2
-  have hAbcAndLogarithmicRadicalBound_3 : ∀ (u : ValuationSubringIdealCondition_2 k) (c : k'), (c : ValuationSubringIdealCondition_2 k) ∈ abc_and_logarithmicRadicalBound u := fun u c =>
+  have hAbcAndLogarithmicRadicalBound_3 : ∀ (u : ValuationSubringIdealCondition_2 k) (c : k'), (c : ValuationSubringIdealCondition_2 k) ∈ integralClosureOfAdjoin u := fun u c =>
     ((hIsAlgebraicEqMemAlgebraicClosure_2 c).isIntegral).tower_top
   have ht0Impl : existsArithmeticAbelianHeights k ≠ 0 := by
     unfold existsArithmeticAbelianHeights
@@ -354,11 +354,11 @@ theorem algebraicClosureIsAlgebraic : PrimeCharPCondition_114 := by
     fun σ hσ y hy => by
       have := (mem_fixingSubgroup_iff _).1 hσ y hy
       rwa [AlgEquiv.smul_def] at this
-  have indicatorInProof_20 : existsArithmeticAbelianHeights k ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k) :=
+  have indicatorInProof_20 : existsArithmeticAbelianHeights k ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k) :=
     isIntegralAdjoin_70 (Algebra.self_mem_adjoin_singleton k (existsArithmeticAbelianHeights k))
-  have hAbcAndLogarithmicRadicalBound_2 : (existsArithmeticAbelianHeights k)⁻¹ ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k)⁻¹ :=
+  have hAbcAndLogarithmicRadicalBound_2 : (existsArithmeticAbelianHeights k)⁻¹ ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k)⁻¹ :=
     isIntegralAdjoin_70 (Algebra.self_mem_adjoin_singleton k (existsArithmeticAbelianHeights k)⁻¹)
-  have isIntegralAdjoin_72 : ∀ x, ∃ N : ℕ, (existsArithmeticAbelianHeights k)⁻¹ ^ N * g x ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k)⁻¹ := fun x =>
+  have isIntegralAdjoin_72 : ∀ x, ∃ N : ℕ, (existsArithmeticAbelianHeights k)⁻¹ ^ N * g x ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k)⁻¹ := fun x =>
     powMemAbcAndLogarithmicRadical (inv_ne_zero ht0Impl) (by rw [inv_inv]; exact (hg x).1)
   choose Nf hEvalEqNorm using isIntegralAdjoin_72
   let N := Finset.univ.sup Nf
@@ -366,7 +366,7 @@ theorem algebraicClosureIsAlgebraic : PrimeCharPCondition_114 := by
     (Finset.univ ×ˢ Finset.range N).image (fun xl => (existsArithmeticAbelianHeights k)⁻¹ ^ xl.2 * g xl.1)
   refine ⟨v, ?_⟩
   let ValuationCondition : Submodule k' (ValuationSubringIdealCondition_2 k) :=
-    { carrier := {z | ∃ a ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k), ∃ a' ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k)⁻¹,
+    { carrier := {z | ∃ a ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k), ∃ a' ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k)⁻¹,
         (∀ σ ∈ subgroupInProof_28 s, σ a = a) ∧ z - a - a' ∈ Submodule.span k' (v : Set (ValuationSubringIdealCondition_2 k))}
       add_mem' := by
         rintro z1Impl z2Impl ⟨a1, ha1Impl, hSumLeSumIdentity, hOneBound_43, hE1, h1⟩ ⟨a2, ha2Impl, a2', hIdealEqHa_2, hE2Impl, h2⟩
@@ -385,7 +385,7 @@ theorem algebraicClosureIsAlgebraic : PrimeCharPCondition_114 := by
             hExpIdentity_4 σ hσ _ (Or.inr (hIsAlgebraicEqMemAlgebraicClosure_2 c))
           rw [Algebra.smul_def, map_mul, h1, hE σ hσ]
         · rw [← smul_sub, ← smul_sub]; exact Submodule.smul_mem _ c h }
-  have filterInProof_55 : ∀ z, z ∈ ValuationCondition ↔ ∃ a ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k), ∃ a' ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k)⁻¹,
+  have filterInProof_55 : ∀ z, z ∈ ValuationCondition ↔ ∃ a ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k), ∃ a' ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k)⁻¹,
       (∀ σ ∈ subgroupInProof_28 s, σ a = a) ∧ z - a - a' ∈ Submodule.span k' (v : Set (ValuationSubringIdealCondition_2 k)) :=
     fun z => Iff.rfl
   have hmono : ∀ x, ∀ e : ℤ, (existsArithmeticAbelianHeights k) ^ e * g x ∈ ValuationCondition := by
@@ -428,7 +428,7 @@ theorem algebraicClosureIsAlgebraic : PrimeCharPCondition_114 := by
       exact ValuationCondition.smul_mem c (hmono x _)
   intro y hy y' hy' hfix
   obtain ⟨j, hj⟩ := powMemAbcAndLogarithmicRadical ht0Impl hy'
-  have hj' : existsArithmeticAbelianHeights k ^ j * (y - y') ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k) := by
+  have hj' : existsArithmeticAbelianHeights k ^ j * (y - y') ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k) := by
     rw [mul_sub]
     exact sub_mem (mul_mem (pow_mem indicatorInProof_20 _) hy) hj
   obtain ⟨i, J, f, hsum⟩ := hred (y - y') hfix ⟨j, hj'⟩

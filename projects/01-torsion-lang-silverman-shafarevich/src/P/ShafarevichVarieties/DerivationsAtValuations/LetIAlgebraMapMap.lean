@@ -16,7 +16,7 @@ theorem aevalEqSubring {n d : ℕ} {J : Type} [Fintype J] (o : CramerGeneratesSo
 theorem mulMemOfReal [CharZero E] (fr : GenValuationSubringCondition) (fb : GenUniformBoundsCondition) {n d a b e e' : ℕ} {J : Type} [Fintype J] {G G' : J → AddSubmonoidSubmoduleCarrier N E} {l l' : Fin N}
     {S S' : Fin n → Fin N} {x x' : Fin N → R} {D D' γ γ'} (a0 : 0 < a) (b0Impl : 0 < b) (h : ∀ j, (G j).IsHomogeneous d) (h' : ∀ j, (G' j).IsHomogeneous d)
     (P : IsPointInProof G l S x D) (P' : IsPointInProof G' l' S' x' D') (s : SubringGenCondition_2 (N - (n + 1)) G) (c : IsHomogeneousEvalCondition n a b e (gen G) γ)
-    (c' : IsHomogeneousEvalCondition n a b e' (gen G') γ') (j : R) (hj : ∀ O m g, UniformBounds.RelativeInequalityAt D' O m g 1 → UniformBounds.RelativeInequalityAt D O m (g * j ^ m) 1) : ∃ k₀, ∀ t ≥ k₀, ∀ f' : AddSubmonoidSubmoduleCarrier N E,
+    (c' : IsHomogeneousEvalCondition n a b e' (gen G') γ') (j : R) (hj : ∀ O m g, UniformBounds.BoundedByJacobianPower D' O m g 1 → UniformBounds.BoundedByJacobianPower D O m (g * j ^ m) 1) : ∃ k₀, ∀ t ≥ k₀, ∀ f' : AddSubmonoidSubmoduleCarrier N E,
       f'.IsHomogeneous (b * t) → ∃ f : AddSubmonoidSubmoduleCarrier N E, f.IsHomogeneous (b * t) ∧
         aeval x f = aeval x' f' * (j ^ a * aeval x (gam γ l S) / aeval x' (gam γ' l' S')) ^ t := by
   obtain ⟨k₀, H⟩ := fb N n d E R J G l S x D h P a b e γ a0 b0Impl s c
@@ -40,7 +40,7 @@ theorem ProjectiveVarieties.letIAlgebraMapMap : CramerGeneratesSolutionsGlobalDa
   obtain ⟨z2Impl, powBoundInProof⟩ := IsHomogeneousXPowAddSuccSubOneTheory.aevalEqSubring o h' P'
   have n1 : aeval x (gam γ l S) ≠ 0 := (cc N n a b e d E E R _ _ _ γ l S x D h c oneMemPow P.one (fun i => (D i).map_algebraMap) P.frame.dual).1
   have n2Impl : aeval x' (gam γ' l' S') ≠ 0 := (cc N n a b e' d E E R _ _ _ γ' l' S' x' D' h' c' powBoundInProof P'.one (fun i => (D' i).map_algebraMap) P'.frame.dual).1
-  obtain ⟨j, j0Impl, hj, hj'⟩ : ∃ j : R, j ≠ 0 ∧ (∀ O m g, UniformBounds.RelativeInequalityAt D' O m g 1 → UniformBounds.RelativeInequalityAt D O m (g * j ^ m) 1) ∧ ∀ O m g, UniformBounds.RelativeInequalityAt D O m g 1 → UniformBounds.RelativeInequalityAt D' O m (g * j⁻¹ ^ m) 1 := by
+  obtain ⟨j, j0Impl, hj, hj'⟩ : ∃ j : R, j ≠ 0 ∧ (∀ O m g, UniformBounds.BoundedByJacobianPower D' O m g 1 → UniformBounds.BoundedByJacobianPower D O m (g * j ^ m) 1) ∧ ∀ O m g, UniformBounds.BoundedByJacobianPower D O m g 1 → UniformBounds.BoundedByJacobianPower D' O m (g * j⁻¹ ^ m) 1 := by
     obtain ⟨j0Impl, hj⟩ := (u.vEqZero E R P.frame.fg (Fin n) _ P'.frame.tb).2 _ D P.frame
     exact ⟨_, j0Impl, fun O m g ⟨w, h1, h2⟩ => ⟨w, h1, IsHomogeneousXPowAddSuccSubOneTheory.comapIffValuation_5 O (hj D' P'.frame w) h2⟩,
       fun O m g ⟨w, h1, h2⟩ => ⟨w, h1, IsHomogeneousXPowAddSuccSubOneTheory.comapIffValuation_5 O ((eq_inv_mul_iff_mul_eq₀ j0Impl).2 (hj D' P'.frame w).symm) h2⟩⟩

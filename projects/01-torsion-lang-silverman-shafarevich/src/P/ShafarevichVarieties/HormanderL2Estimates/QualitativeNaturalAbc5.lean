@@ -6,7 +6,7 @@ open MeasureTheory Metric Filter Topology Arithmetic Arithmetic.Hyperbolic
 namespace ProjectiveVarieties
 open OfRealLeCoeAddHaarBallCenterTheory
 
-theorem qualitativeNaturalAbc_9 : QualitativeNaturalAbc → SpaceNNRealCondition_3 := fun z n Z h hh hb => by
+theorem qualitativeNaturalAbc_9 : ExplicitBoundsAndL2Inputs → SpaceNNRealCondition_3 := fun z n Z h hh hb => by
   obtain ⟨Ω, root, a, ⟨o, -⟩, comapInProof, m, tb⟩ := z.existsElimMulComm n Z
   obtain ⟨-, s2, s3Impl⟩ := z.openPartialHomeomorphEqTarget n 0 0 Z Fin.elim0
   obtain ⟨a', ha⟩ := s3Impl.exists

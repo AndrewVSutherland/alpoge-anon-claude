@@ -71,7 +71,7 @@ theorem mvPolynomialEqAeval {K : Type} [Field K] [IsAlgClosed K] [IsDomain S] [N
   obtain ⟨g, hg⟩ := ValuationHeightToolkit.TwoLeIdealMvPolynomialTrdegData.algebraMapIdentity_176 (A := S) ζ (((RingHom.injective_iff_ker_eq_bot θ).1 h1).trans_le bot_le)
   exact ⟨g, hg, Ideal.eq_bot_of_comap_eq_bot (R := A) ((RingHom.comap_ker g _).trans
     (by rw [hg]; exact (RingHom.injective_iff_ker_eq_bot ζ).1 h2))⟩
-theorem proveClosedDistanceConstraints {L M : Type} [Field L] [Field M] [IsAlgClosed L] (f : L →+* M) {a : M} (h : f.IsIntegralElem a) : ∃ b, f b = a := by
+theorem integralElemMemRangeOfAlgClosed {L M : Type} [Field L] [Field M] [IsAlgClosed L] (f : L →+* M) {a : M} (h : f.IsIntegralElem a) : ∃ b, f b = a := by
   letI := f.toAlgebra
   exact minpoly.degree_eq_one_iff.1 (IsAlgClosed.degree_eq_one_of_irreducible L (minpoly.irreducible h))
 variable [IsDomain A]

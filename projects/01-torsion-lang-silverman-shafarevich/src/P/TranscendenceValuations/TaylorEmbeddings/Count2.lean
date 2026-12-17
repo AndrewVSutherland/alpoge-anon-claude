@@ -179,7 +179,7 @@ theorem evalIff (D : σ → Derivation k K K) {c : σ → k} (c0 : ∀ i, c i �
       (IsUnit.of_mul_eq_one ⟨_, d.2 (c a)⁻¹⟩ (Subtype.ext (by simp [c0 a])))
     rw [this, map_mul, map_prod, Finset.prod_eq_one fun a _ => v a, one_mul]
   ext g
-  simp only [iffRelativeInequalityAt, TwoFamGenSymData, RelativeInequalityAt]
+  simp only [iffRelativeInequalityAt, TwoFamGenSymData, BoundedByJacobianPower]
   exact forall₂_congr fun O d => by simp only [e O d]
 theorem rel (uniformBounds_7 : SubringSpanCondition) [CharZero k] [Algebra k Ω] [Algebra Ω L] [Algebra k L] [IsScalarTower k Ω L] {j : K →ₐ[k] L} (ge : NumberFieldHeightOneSpectrum k K) (fr : LeadInlCarrier Ω j) {z : σ → K}
     {D : σ → Derivation k K K} (f : subringInProof_4 z D) {Y : σ → L} {D' : σ → Derivation Ω L L} (f' : subringInProof_4 Y D') (h : ∀ i, ∃ c ≠ (0 : Ω), ∃ c' : Ω, Y i = c • j (z i) + algebraMap Ω L c') (m : ℕ) :

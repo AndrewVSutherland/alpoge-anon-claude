@@ -197,7 +197,7 @@ theorem isIntegralLeBaseVar (l2Impl : TendstoFilterCondition) (subgroupInProof_2
     (YPairCondition : ∀ (T : Pt (g + r)) (c P : ℝ), MorGtSubmoduleCondition c T → 1 ≤ P → Bd P (ofRealIdentity (rankLeMinpoly T)) → (∀ i j, |(ssImpl T i j).im| ≤ P) → Bd (K * P) (grImpl T))
     (expSym_6 : NumberFieldFinrankCondition_78 (g + g) (r + r) M e) (hq : Fintype.card (elimAddCases (g + g) (r + r) M × elimAddCases (g + g) (r + r) M) = q) :
     ∀ (I : submoduleSubmoduleZMod g r M m) c₀ T T' (s : Fin m → ℂ) (k : snocLast) [FiniteDimensional ℚ k] (D : ℂ) (η P : ℝ),
-      RelativeInequalityAt I c₀ T T' s → D ≠ 0 → 1 ≤ η → (∀ i, s i ∈ k ∧ D * s i ∈ k ∧ IsIntegral ℤ (D * s i) ∧
+      PairThetaRatioTuple I c₀ T T' s → D ≠ 0 → 1 ≤ η → (∀ i, s i ∈ k ∧ D * s i ∈ k ∧ IsIntegral ℤ (D * s i) ∧
         ∀ σ : ℂ ≃+* ℂ, ‖σ (D * s i)‖ ≤ Real.exp η) →
       (K * (c0InProof_2 + C2Impl + 1) + (2 * q + 2) : ℕ) * ((Module.finrank ℚ k + 1) * η + 1) ≤ P →
       (∃ N : ℕ, TotalDegreeCondition (closedBallMembership ⊥ (boundedDegreeMembership T T')) N ∧ (N : ℝ) ≤ P ^ e) ∧

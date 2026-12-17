@@ -160,13 +160,13 @@ theorem mulLtOne {ϱ : FlipCondition e.s.N ℂ} (u : IsUnit ϱ) {j : FlipConditi
   exact e.valuationStrictBound_2.1 (not_le.1 fun a => h3.not_ge (one_le_pow₀ a))
 end
 variable {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {p : ℕ} [Fact p.Prime] {e : padicAlgCl D C p}
-theorem RelativeInequalityAt.finrankIdentity {P : Pt e} {c x h} (a : RelativeInequalityAt P c x h) (g) : RelativeInequalityAt (P.finrankIdentity g) c x (e.C g * h) := by
+theorem PresentedInChartBy.finrankIdentity {P : Pt e} {c x h} (a : PresentedInChartBy P c x h) (g) : PresentedInChartBy (P.finrankIdentity g) c x (e.C g * h) := by
   obtain ⟨a1, a2, Q, ⟨d, c, α, hk, e1, e2, e3Impl⟩, k, E₀, on, e4⟩ := a
   exact ⟨a1, a2, Q.finrankIdentity g, ⟨d, c, α, hk, e1, e2, (Matrix.mul_assoc _ _ _).trans (congrArg _ e3Impl)⟩, k, E₀, on,
     (congrArg _ e4).trans (Matrix.mul_assoc _ _ _).symm⟩
 theorem Eq.rfl' (P : Pt e) : Eq P P := ⟨1, Nat.coprime_one_left p, 1, botLtIdentity, (adjoinIff _).symm, by rw [matrixIdentity_22, Matrix.one_mul],
   by rw [singleIdentity_4, Matrix.mul_one]⟩
-theorem matrixEqZero_59 {P : Pt e} {c x h} (a : RelativeInequalityAt P c x h) : numberFieldHeight (e.v.σ ^ 0) P P := by
+theorem matrixEqZero_59 {P : Pt e} {c x h} (a : PresentedInChartBy P c x h) : numberFieldHeight (e.v.σ ^ 0) P P := by
   obtain ⟨i, hy, -⟩ := a.2.1.1
   refine ⟨c, x, x, h, a, a, fun _ => rfl, P.y, fun _ => 1, 1, P.E, (C.one _ hy _ _).2 ⟨1, one_mem _, by simp [arithmeticAction],
     fun _ _ i j => by simp⟩, fun M _ _ => normIff_2.2 fun q => ?_, (Matrix.one_mul P.a).symm ▸ Eq.rfl' P⟩
@@ -233,7 +233,7 @@ theorem pass (good : SubMembershipValuationCondition) (grp : AddSubgroupMatrixCo
   have subfieldInProof_4 : GenDirectSumSubmodulesMatrixSubCases e.H e.μ (ϱ * w) (g' * Δ.k.map fun f => (ev f).1) :=
     ((GenDirectSumSubmodulesMatrixSubCases.subringLinearMap (hIsUnitIdentity_9.mul (isUnitInProof_13 σ hw.1)) hIsUnitIdentity_4 (by rw [← Matrix.mul_assoc]; exact subringInProof_8)).trans (GenDirectSumSubmodulesMatrixSubCases.subringLinearMap inlInrSubmodule hIsUnitIdentity_4 fg).symm).trans
       ⟨inlInrSubmodule, _, Δ.iso.1.1.map (e.w.V.subtype.comp ev).mapMatrix, Δ.iso.2.1.map (e.w.V.subtype.comp ev), rfl⟩
-  have hcoordEach : ∀ η ∈ e.subfieldOneMem, ∀ c x h, RelativeInequalityAt (Z.existsDetNatAbs η) c x h → GenDirectSumSubmodulesMatrixSubCases e.H e.μ h (ϱ * w) := fun η m c x h a =>
+  have hcoordEach : ∀ η ∈ e.subfieldOneMem, ∀ c x h, PresentedInChartBy (Z.existsDetNatAbs η) c x h → GenDirectSumSubmodulesMatrixSubCases e.H e.μ h (ϱ * w) := fun η m c x h a =>
     let ⟨k, a, b, d⟩ := (addBound _ _ _ _ az).2.2.2.2 η m c x h a
     GenDirectSumSubmodulesMatrixSubCases.trans ⟨isUnit_of_mul_isUnit_left (d ▸ subfieldInProof_4.u), k, isUnitInProof_13 σ a, b, d⟩ subfieldInProof_4.symm
   have hExistsSingleIdentity : ∀ n : ℕ, γ ^ n ∈ e.subfieldOneMem ∧ γ ^ n ∈ existsSingle D p 3 := fun n => by

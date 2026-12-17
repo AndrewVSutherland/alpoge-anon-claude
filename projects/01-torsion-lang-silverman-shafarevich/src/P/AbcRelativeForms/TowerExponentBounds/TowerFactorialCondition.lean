@@ -41,7 +41,7 @@ def NumberFieldMatrixCondition_6 : Prop := ∀ (k : Type) [Field k] [NumberField
   LamAevalCondition 𝓛 c a → UnivDerivationCondition 𝓛 c a v → (∀ i, Bounded e (ξ i)) → (∀ i, a (𝓛.e i) ≠ 0) →
   ∃ (r : ℕ) (renameInProof_8 : IsAlgClosedCharZeroCondition_2 (Fin 𝓛.s) r) (c' : renameInProof_8.γ → k) (x : Fin 𝓛.s ⊕ Fin r → k) (V : _) (A : _)
     (f : {i // aeval a (ξ i) ≠ 0} → Fin 𝓛.s ⊕ Fin r), 0 < r ∧ 𝓛.s + r ≤ d + N + 1 ∧ renameInProof_8.s = 𝓛.s ∧ renameInProof_8.CardNatAbsCondition (2 * g + 1) ∧
-    heightImpl c' = heightImpl c ∧ RelativeInequalityAt renameInProof_8 c' x V A ∧ x ∘ .inl = a ∘ 𝓛.e ∧
+    heightImpl c' = heightImpl c ∧ EtalePointTangentFrames renameInProof_8 c' x V A ∧ x ∘ .inl = a ∘ 𝓛.e ∧
     (∀ i, x (f i) = aeval a (ξ i) ∧ ∀ j, V j (f i) = ∑ l, aeval a (pderiv l (ξ i)) * v j l) ∧
     ∀ l, ∃ P : MvPolynomial (Fin d) ℤ, Bounded e P ∧ x l = aeval a P
 

@@ -31,7 +31,7 @@ theorem bGtDegBound : DegBoundPositionResidueData where
   cutOutInWeight := cutOutInWeight_5
   szpiroCount := computableMap
 
-theorem szpiroCount : EffectiveCaseTorsionCondition :=
+theorem smoothCaseFromGoodModels : EffectiveCaseTorsionCondition :=
   hyperbolicGtAck toLexIdentity E.smoothHypersurfacesHeightTransfer.searchInProof bGtDegBound (E.sizedHeightTransfer.effectiveInProof_7 toLexIdentity E.smoothHypersurfacesHeightTransfer) (canResidueMap toLexIdentity) (E.sizedHeightTransfer.effectiveInProof_5 toLexIdentity E.smoothHypersurfacesHeightTransfer)
 
 end ProjectiveVarieties.W

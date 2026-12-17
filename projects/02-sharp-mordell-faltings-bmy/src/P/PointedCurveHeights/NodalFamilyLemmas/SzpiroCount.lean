@@ -159,7 +159,7 @@ theorem filterInProof_2 : BirationalData where
   restrictInProof_54 := genHchart
   restrictInProof_42 := hclosureHpres
 
-theorem szpiroCount : EffectiveCaseTorsionCondition := filterInProof_2.top (submoduleSubfield_10 submoduleSubfield_12 (mapZeroBeforeSingle.compactnessRegSpecialise (SmoothCurve.filterInProof_2.before filterGenus))
+theorem nodalFamilyFacts : EffectiveCaseTorsionCondition := filterInProof_2.top (submoduleSubfield_10 submoduleSubfield_12 (mapZeroBeforeSingle.compactnessRegSpecialise (SmoothCurve.filterInProof_2.before filterGenus))
   MilnorWood.CoversAndRothBounds.algebraMapLogHeightZero)
 
 end Arithmetic.SmoothCurve.NodalFamilyLemmas

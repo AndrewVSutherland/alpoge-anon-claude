@@ -13,7 +13,7 @@ theorem doneScheme_5 : NumberFieldSmoothCurveCondition_13 :=
 
 theorem doneScheme_3 : ArithmeticCondition_274 := DerivationIntermediateFieldCondition.finitePlaceLeInfinitePlace doneScheme_5 finitePlaceLeInfinitePlace
 
-theorem szpiroConjectureSharpOverFieldDone : ArithmeticCondition_178 := DerivationIntermediateFieldCondition.szpiroConjectureSharpOverField doneScheme_5 szpiroConjectureSharpOverField
+theorem szpiroConjectureSharpOverFieldDone : ArithmeticCondition_178 := DerivationIntermediateFieldCondition.stableNodeCountBound doneScheme_5 separatedNodeCountBound
 
 theorem doneScheme_2 : LogDiscrCondition_3 := DerivationIntermediateFieldCondition.maximalIdealIdentity doneScheme_5 bothValuationIdentity
 

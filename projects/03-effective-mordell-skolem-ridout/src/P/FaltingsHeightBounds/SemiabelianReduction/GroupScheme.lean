@@ -62,7 +62,7 @@ def SlopeSharp : Prop := ∀ (K : IntermediateField ℚ (AlgebraicClosure ℚ)) 
     (m : TopFormModel K A.functionField A.dim), A.dim = g ∧ (∀ w ∉ S, A.AlgebraicClosureIsInertiaAtCondition w) ∧ m.Regular ∧
       a * ((∑ w ∈ S, Real.log (Ideal.absNorm w.asIdeal) + Real.log |(discr K : ℝ)|) / finrank ℚ K) + C < sInfInProof_2 m
 
-def CMFieldPropertiesImpl : Prop := ∀ (k : Type) [Field k], (∀ r, IsSemiabelian (splitTorus k r)) ∧
+def SplitToriAbelianSemiabelian : Prop := ∀ (k : Type) [Field k], (∀ r, IsSemiabelian (splitTorus k r)) ∧
   ∀ B : AbelianVariety k, IsSemiabelian (.mk B.toOver)
 
 def IntermediateFieldAlgebraicClosure : Prop := ∀ g, ∃ (K : IntermediateField ℚ (AlgebraicClosure ℚ)) (_ : NumberField K) (A : AbelianVariety K)

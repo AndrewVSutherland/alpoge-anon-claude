@@ -113,7 +113,7 @@ theorem ackBound_2 (vb : spanSubmoduleZMod) (pt : FamIsAlgClosedCondition) : Int
   have sl : ∀ i x, W.S i ≤ W.L (o.pr x) ↔ T.ev x (a i).u ≠ 0 := fun i x => ⟨fun h => valueNeZero_109 _ (hδ _) (u0 i) fun f p =>
     ⟨_, (sigmaInProof x f _).1 ⟨subalgebraLeftNeZeroOfMulMem o x, h ((R i).2.1 p), rfl⟩⟩, fun h => (R i).2.2.1 _ (fun f p => ((sigmaInProof x f _).2 (valInProof_2
       ((((pt T m _).1 _).2.1 x h).choose_spec.2 ⟨f, p⟩))).2.1) fun q _ => ((sigmaInProof x _ _).2 (valAlgebraMap ⊥ x q)).2.1⟩
-  have polynomialInProof : ∀ i x (e : W.S i →+* ℂ), W.Pt (o.pr x) e → (a i).RelativeInequalityAt x (e.comp (Subring.inclusion (R i).2.1)) := fun i x e h => by
+  have polynomialInProof : ∀ i x (e : W.S i →+* ℂ), W.Pt (o.pr x) e → (a i).IsEvaluationHomAt x (e.comp (Subring.inclusion (R i).2.1)) := fun i x e h => by
     obtain ⟨e', p⟩ := ((pt T m _).1 _).2.1 x ((sl i x).1 fun f p => (h ⟨f, p⟩).2.1)
     exact ⟨p.1, fun f => cIdentity_3 (valInProof_2 (p.2 f)) ((sigmaInProof x _ _).1 (h (Subring.inclusion (R i).2.1 f))) ▸ p.2 f⟩
   have un := fun i => isUnitInProof_26 (subInProof_6 (a i).tocontinuousOnFinsetSum (δ ((a i).I 0)) (κ ∘ γ)) n0

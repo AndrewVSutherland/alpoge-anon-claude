@@ -276,7 +276,7 @@ theorem eeImpl {n : ℕ} (c : Fin n → A) (x : A) : ∀ᶠ p in 𝓕, r p (toAf
   filter_upwards [zMembership_28 (fun l => m (c l)) (m x), fromBlocksMemGrpOver (fun l => m (c l)) (m x)] with p s t
   exact ⟨(congrArg _ (mapSumExpIdentityEq (RingHom.fst A (∀ p, B p)) _ _).symm).trans (s.trans (mapSumExpIdentityEq ((Pi.evalRingHom B p).comp (RingHom.snd A _)) _ _)),
     (congrArg _ (expIdentityIdentity_25 (RingHom.fst A (∀ p, B p)) _ _).symm).trans (t.trans (expIdentityIdentity_25 ((Pi.evalRingHom B p).comp (RingHom.snd A _)) _ _))⟩
-theorem proveClosedDistanceConstraints {T : Set A} {x : A} (m : x ∈ Subring.closure T) : ∀ᶠ p in 𝓕, r p x ∈ Subring.closure (r p '' T) := by
+theorem eventuallyMapMemSubringClosure {T : Set A} {x : A} (m : x ∈ Subring.closure T) : ∀ᶠ p in 𝓕, r p x ∈ Subring.closure (r p '' T) := by
   induction m using Subring.closure_induction with
   | mem x m => exact .of_forall fun p => Subring.subset_closure ⟨x, m, rfl⟩
   | zero => exact .of_forall fun p => h.zero p ▸ zero_mem _
@@ -298,7 +298,7 @@ theorem FilterSubringData.inlMemInr (h : FilterSubringData 𝓕 r) (g : FilterSu
 theorem FilterSubringData.prodIdentity_3 (h : FilterSubringData 𝓕 r) (g : FilterSubringData 𝓕 s) {T : Set (L × S)} {x : L × S} (m : x ∈ detLog (Subring.closure T)) :
     ∀ᶠ p in 𝓕, Prod.map (r p) (s p) x ∈ detLog (Subring.closure (Prod.map (r p) (s p) '' T)) := by
   obtain ⟨q, a, b, c⟩ := m
-  filter_upwards [(h.inlMemInr g).proveClosedDistanceConstraints a, (h.inlMemInr g).proveClosedDistanceConstraints c, g.nz b, (h.inlMemInr g).mul x q] with p a c b e using ⟨_, a, b, e ▸ c⟩
+  filter_upwards [(h.inlMemInr g).eventuallyMapMemSubringClosure a, (h.inlMemInr g).eventuallyMapMemSubringClosure c, g.nz b, (h.inlMemInr g).mul x q] with p a c b e using ⟨_, a, b, e ▸ c⟩
 
 variable {k σ : Type} [Field k] [Algebra k L] [Algebra k S] {O : ValuationSubring L} (φ : O →+* S)
   (hc : ∀ c : k, ∃ h, φ ⟨algebraMap k L c, h⟩ = algebraMap k S c)

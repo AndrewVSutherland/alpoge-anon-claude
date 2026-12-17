@@ -24,7 +24,7 @@ theorem linearMapEqLocus (topEquivFin : ModelClosedConditionCondition) : MvPolyn
   generalize Module.finrank ℂ ↥(LinearMap.eqLocus (D.pm y).mulVecLin .id ⊓ LinearMap.eqLocus (t.map ofReal).mulVecLin .id) = d
     at β₀ b1Impl b2Impl ⊢
   obtain ⟨K, hK⟩ : ∃ K : ℝ, K = 16 * (n + 1) := ⟨_, rfl⟩
-  try have hRelativeInequalityAtIdentity := PureShimuraBounds.SizeBounds.RelativeInequalityAt.eq hK
+  try have hRelativeInequalityAtIdentity := PureShimuraBounds.SizeBounds.IteratedSizeBoundAt.eq hK
   have n0 : (0 : ℝ) ≤ n := n.cast_nonneg
   have K0 : 16 ≤ K := by linarith
   have K1 : (K : ℂ) ≠ 0 := ofReal_ne_zero.2 (by linarith)

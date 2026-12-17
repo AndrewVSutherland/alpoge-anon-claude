@@ -95,7 +95,7 @@ theorem isOpenMemTarget (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableCo
     ((subringMembership_52 _).const_mul m.h).congr' (g.mono fun σ h => (he σ h).2)⟩
 include B
 include rk in
-theorem logHeightBound (h : CardMonoCondition D (k * j) f) : ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ σ in finrankEqProd, ∀ x d θ' f', RelativeInequalityAt K k θ θ' σ x d → K.J d (k * j) f f' →
+theorem logHeightBound (h : CardMonoCondition D (k * j) f) : ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ σ in finrankEqProd, ∀ x d θ' f', GaloisTwistMatchesAt K k θ θ' σ x d → K.J d (k * j) f f' →
     ‖f' x‖ ≤ C * ‖θ' x‖ ^ j := by
   obtain ⟨_, _, _, _, _, R, -, -, -, -, -, finsuppAntidiagIffDegree, e⟩ := (rk D K k _ θ B).2 Unit (fun _ => j) (fun _ => f) (fun _ => h) _ mvPolynomialEqSum
   replace e := fun s x hx => ((e s x hx).2 ()).1
@@ -245,7 +245,7 @@ theorem traceMemSpan (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableCondi
   have mulRightInProof_2 : ∀ᶠ σ in finrankEqProd, EqOn (fun y i => S σ k (θ · i) y) (φ σ) U := (hc.1.and g).mono fun σ a x u => funext fun i =>
     (hS σ k _ _ a.1.2.2.1 (a.2.1 i) (a.2.2.1.differentiableAtGtTop matrixIdentityEqToP i) u).symm
   have al : ∀ᶠ σ in finrankEqProd, ∀ (ι : Type) [Fintype ι] (j : ι → ℕ) (f : ι → DerivationMatrixCondition D), (∀ i, CardMonoCondition D (k * j i) (f i)) →
-      (∀ i, K.J (c σ) (k * j i) (f i) (S σ (k * j i) (f i))) ∧ ∀ x ∈ U, ∃ d, RelativeInequalityAt K k θ (φ σ) σ x d ∧
+      (∀ i, K.J (c σ) (k * j i) (f i) (S σ (k * j i) (f i))) ∧ ∀ x ∈ U, ∃ d, GaloisTwistMatchesAt K k θ (φ σ) σ x d ∧
         ∀ i, K.J d (k * j i) (f i) (S σ (k * j i) (f i)) := (hc.1.and g).mono fun σ ⟨a, b⟩ ι _ j f h => by
     have y0Impl : (c σ).y' ∈ U := a.2.2.1.symm ▸ p0
     obtain ⟨f', u, v⟩ := natDegreeEqQ D K k r θ B (c σ) (φ σ) U ι j f op co (by rw [a.1]; exact b.2.1) y0Impl b.1 h
@@ -276,7 +276,7 @@ theorem traceMemSpan (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableCondi
     choose! d hd using H
     exact ⟨S, d, n, fun q hq => ⟨((hd q hq).1.and (hd p p0).1).mono fun σ a => ⟨a.1.1, a.1.2.1, a.1.2.2.trans a.2.2.2.symm⟩,
       (hd q hq).2⟩, fun ι _ j f h => (al.and mulRightInProof_2).mono fun σ a x m => ((a.1 ι j f h).2 x m).imp fun d z =>
-        ⟨RelativeInequalityAt.continuousAtGt matrixIdentityEqToP z.1 op m a.2, z.2⟩⟩
+        ⟨GaloisTwistMatchesAt.continuousAtGt matrixIdentityEqToP z.1 op m a.2, z.2⟩⟩
   intro q hq
   have hx := (op q hq).1
   obtain ⟨c', hc'⟩ := ne q hx

@@ -90,7 +90,7 @@ theorem sMemEval (o : Prop) [CommRing K] [Nontrivial K] (χ : PadicFrobenius.Val
   refine u (evalElim e.ι x x' Γ) ⟨evalElimEqJ .., α, (idealInclusion (logDiscrNonneg countableMvPolynomial) g).2 ⟨t1, t2, v⟩, x, x', y, E, E', c', funext fun r => (evalElimIdentity_2 ..).symm,
     funext fun r => (evalElimIdentity ..).symm, o, o', c1, ?_⟩
   rw [aevalEquivEqMinpoly, aevalEquivEqMinpoly, aevalEquivEqMinpoly, aevalEquivEqMinpoly, matrixEqOne_4, matrixEqOne_4, evalElimIdentity_3, Matrix.mul_smul, Matrix.mul_one, c2]
-theorem proveClosedDistanceConstraints (o : Prop) {ξ finiteIndexInProof Γ} (h : ∀ f, (∀ α y ζ ζ' Γ', (o → DisjointRenamingCondition e.w D α) → ConstVarSaturationData e N a a' κ α y ζ ζ' Γ' →
+theorem pointFamilyZariskiClosed (o : Prop) {ξ finiteIndexInProof Γ} (h : ∀ f, (∀ α y ζ ζ' Γ', (o → DisjointRenamingCondition e.w D α) → ConstVarSaturationData e N a a' κ α y ζ ζ' Γ' →
     val e a a' e.ι ζ ζ' Γ' f = 0) → val e a a' e.ι ξ finiteIndexInProof Γ f = 0) : ∃ α y, (o → DisjointRenamingCondition e.w D α) ∧ ConstVarSaturationData e N a a' κ α y ξ finiteIndexInProof Γ := by
   obtain ⟨α₀, g, B, _, ι, ι', ω, ζ, k, c, T, h⟩ := sMemEval countableMvPolynomial m m' o (evalElim e.ι ξ finiteIndexInProof Γ) h
   obtain ⟨-, α, u, x, x', y, E, E', c', h1, h2, o, o', h3, h4⟩ := mulIdentitySubtype T _ (evalElimEqJ ..) h
@@ -119,8 +119,8 @@ theorem vanishingIdealIff (K : Type) [Field K] [CharZero K] (j : e.W →+* K) (x
   exact ⟨S, s, fun r v => ⟨fun n => (t r v).1 (by rw [h2, n, map_zero]), fun r' => (hO _).1 (by simpa [h2] using (t r v).2 r')⟩⟩
 omit countableMvPolynomial m m' in
 theorem hclImpl : FiniteIndexCondition := fun _ _ _ _ => ⟨1, one_pos, fun _ _ _ _ _ _ countableMvPolynomial _ m _ m' _ _ => ⟨fun _ _ _ => ⟨fun h =>
-    let ⟨α, y, _, t⟩ := proveClosedDistanceConstraints countableMvPolynomial m m' False fun f u => h f fun α y ζ ζ' Γ' => u α y ζ ζ' Γ' False.elim; ⟨α, y, t⟩, fun h =>
-    let ⟨α, y, v, t⟩ := proveClosedDistanceConstraints countableMvPolynomial m m' True fun f u => h f fun α y ζ ζ' Γ' v => u α y ζ ζ' Γ' fun _ => v; ⟨α, y, v trivial, t⟩⟩,
+    let ⟨α, y, _, t⟩ := pointFamilyZariskiClosed countableMvPolynomial m m' False fun f u => h f fun α y ζ ζ' Γ' => u α y ζ ζ' Γ' False.elim; ⟨α, y, t⟩, fun h =>
+    let ⟨α, y, v, t⟩ := pointFamilyZariskiClosed countableMvPolynomial m m' True fun f u => h f fun α y ζ ζ' Γ' v => u α y ζ ζ' Γ' fun _ => v; ⟨α, y, v trivial, t⟩⟩,
     vanishingIdealIff countableMvPolynomial m m'⟩⟩
 
 end PureShimura.PadicEtaleCharts.MatrixDetCondition

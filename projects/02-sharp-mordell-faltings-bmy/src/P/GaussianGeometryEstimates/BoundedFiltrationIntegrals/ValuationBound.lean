@@ -24,7 +24,7 @@ private theorem zetaIdentity_4 (E : Fin 2 → MixedSampleSpace → ZMod (p ^ n))
   funext v
   fin_cases v <;> rfl
 omit [NeZero p] in
-private theorem valuationBoundEqSzpiroCount (E : Fin 2 → MixedSampleSpace → ZMod (p ^ n)) : valuationBound_7 ζ E = ζ E (szpiroCount n ![2, 1]) := rfl
+private theorem valuationBoundEqSzpiroCount (E : Fin 2 → MixedSampleSpace → ZMod (p ^ n)) : valuationBound_7 ζ E = ζ E (topLevelWeight n ![2, 1]) := rfl
 private theorem valuationBoundEqMul_3 (h : SubmoduleZModSmulOnePointData ζ κ κ₁ l) {E : Fin 2 → MixedSampleSpace → ZMod (p ^ n)} (hE : IsUniformLocal fun ω α => E α ω) :
     RadialMetricAction.radius (valuationBound_7 ζ E) ^ 2 = 5 * (n * κ) := by
   rw [← matrixEqPow, valuationBoundEqSzpiroCount, matrixEqSum_12 h hE]
@@ -121,7 +121,7 @@ private theorem distLeLog_9 {δ : ℝ}
 
 include h hE hi in
 private theorem matrixEqMul_44 : RadialMetricAction.conePairing (zeta ζ (E 0)) (valuationBound_7 ζ E ⊞₂ labSigma W l q l₁ l₂) = 2 * (n * κ) := by
-  have := matrixIdentity_287 h hE hi (topBot_9 _) (lab_7 (3 / 2 * l) hi.2.1) (szpiroCount n (Pi.single 0 1)) (szpiroCount n ![2, 1])
+  have := matrixIdentity_287 h hE hi (topBot_9 _) (lab_7 (3 / 2 * l) hi.2.1) (topLevelWeight n (Pi.single 0 1)) (topLevelWeight n ![2, 1])
   rw [boxEqTop, matrixEqSum_12 h hE, szpiroCountEqZeta h hE] at this
   simpa using! this
 

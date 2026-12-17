@@ -170,7 +170,7 @@ theorem genMembership_2 {σ : Type} {F : MvPowerSeries σ ℂ} : F ∈ (map (jW 
 theorem valuationIff_69 {a b : arithmeticRoth V} : b ∣ a ↔ V.valuation (jW V a) ≤ V.valuation (jW V b) :=
   (exists_congr fun _ => by rw [mul_comm, eq_comm, Subtype.ext_iff]; rfl).trans
     (((arithmeticRoth V).valuation_le_iff a b).symm.trans (SiegelModularVarieties.hPowIdentity_8.finrankLeDegree V _ _ _))
-theorem proveClosedDistanceConstraints (R : Type) [CommRing R] [IsDomain R] : ∃ (Ω : Type) (_ : Field Ω) (_ : IsAlgClosed Ω) (j : R →+* Ω),
+theorem existsAlgClosedEmbeddingCardLe (R : Type) [CommRing R] [IsDomain R] : ∃ (Ω : Type) (_ : Field Ω) (_ : IsAlgClosed Ω) (j : R →+* Ω),
     Function.Injective j ∧ #Ω ≤ max #R ℵ₀ :=
   ⟨AlgebraicClosure (FractionRing R), _, inferInstance, (algebraMap (FractionRing R) _).comp (algebraMap R _),
     (algebraMap (FractionRing R) _).injective.comp (IsFractionRing.injective R _), (Algebra.IsAlgebraic.cardinalMk_le_max (FractionRing R) _).trans
@@ -178,7 +178,7 @@ theorem proveClosedDistanceConstraints (R : Type) [CommRing R] [IsDomain R] : �
 theorem supIdentity {B : Type} [CommRing B] (c : #B ≤ 𝔠) (f : arithmeticRoth V →+* B) (i : Function.Injective f) : ∃ g : B →+* ℂ, ∀ a, g (f a) = jW V a := by
   obtain ⟨P, _, -, d⟩ := Ideal.exists_le_prime_disjoint ⊥ ((nonZeroDivisors (arithmeticRoth V)).map f) (Set.disjoint_left.2 fun _ z ⟨a, m, e⟩ =>
     nonZeroDivisors.ne_zero m (i (e.trans (z.trans (map_zero f).symm))))
-  obtain ⟨Ω, _, _, j₀, j, c'⟩ := proveClosedDistanceConstraints (MvPolynomial ℂ (B ⧸ P))
+  obtain ⟨Ω, _, _, j₀, j, c'⟩ := existsAlgClosedEmbeddingCardLe (MvPolynomial ℂ (B ⧸ P))
   let q := j₀.comp (MvPolynomial.C.comp (Ideal.Quotient.mk P))
   have k : Function.Injective (q.comp f) := (injective_iff_map_eq_zero _).2 fun a z => by_contra fun n => Set.disjoint_left.1 d
     (Ideal.Quotient.eq_zero_iff_mem.1 (MvPolynomial.C_eq_zero.1 (j (z.trans (map_zero _).symm)))) ⟨a, mem_nonZeroDivisors_of_ne_zero n, rfl⟩

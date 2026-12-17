@@ -14,7 +14,7 @@ theorem gamTraceEnd : PrimeSubalgebraCondition_2 := by
   intro subalgebraInProof_271 detPow mulEqIsOfFinOrder D r₀ tendstoGtAtTop
   obtain ⟨isAdicCompleteIdeal_2, hDetPow_3, hA⟩ := detPow D.n
   choose gam_2 traceEnd gam_17 hcTImpl using fun q : Nat.Primes => (mulEqIsOfFinOrder D.n q.1).ex
-  have hRelativeInequalityAtSubring_9 : ∀ q : ℕ, PureShimuraBounds.Y.RelativeInequalityAt ((PureShimuraBounds.Y.subringInProof_5 D.n).depGt (PureShimuraBounds.Y.subringInProof_5 q)) (PureShimuraBounds.Y.subringInProof_5 (if h : q.Prime then gam_2 ⟨q, h⟩ else 1)) (PureShimuraBounds.Y.mvPolynomialInProof_3 2) := fun q => by
+  have hRelativeInequalityAtSubring_9 : ∀ q : ℕ, PureShimuraBounds.Y.IteratedSizeBoundAt ((PureShimuraBounds.Y.subringInProof_5 D.n).depGt (PureShimuraBounds.Y.subringInProof_5 q)) (PureShimuraBounds.Y.subringInProof_5 (if h : q.Prime then gam_2 ⟨q, h⟩ else 1)) (PureShimuraBounds.Y.mvPolynomialInProof_3 2) := fun q => by
     split_ifs with h
     exacts [traceEnd ⟨q, h⟩, inferInstance]
   let T := ∏ q ∈ Finset.range (r₀ + 1), (if h : q.Prime then gam_2 ⟨q, h⟩ else 1)

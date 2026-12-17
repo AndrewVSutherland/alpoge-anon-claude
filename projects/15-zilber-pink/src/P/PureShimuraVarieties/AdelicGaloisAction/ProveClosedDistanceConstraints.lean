@@ -44,12 +44,12 @@ theorem powerDefMkNatLe {α : Type} (h : #α ≤ 𝔠) : #(ℕ → α) ≤ 𝔠 
   exact (power_le_power_right h).trans_eq continuum_power_aleph0
 theorem algebraicClosureBound (h : #k ≤ 𝔠) : #(AlgebraicClosure k) ≤ 𝔠 :=
   (Algebra.IsAlgebraic.cardinalMk_le_max k _).trans (max_le h aleph0_le_continuum)
-theorem proveClosedDistanceConstraints [IsDomain S] (h : #S ≤ 𝔠) : ∃ (L : Type) (_ : Field L) (_ : IsAlgClosed L) (i : S →+* L), Injective i ∧ #L ≤ 𝔠 :=
+theorem existsAlgClosedEmbeddingCardLeContinuum [IsDomain S] (h : #S ≤ 𝔠) : ∃ (L : Type) (_ : Field L) (_ : IsAlgClosed L) (i : S →+* L), Injective i ∧ #L ≤ 𝔠 :=
   ⟨AlgebraicClosure (FractionRing S), inferInstance, inferInstance, (algebraMap (FractionRing S) _).comp (algebraMap S _),
     (algebraMap (FractionRing S) _).injective.comp (IsFractionRing.injective S _), algebraicClosureBound ((mk_fractionRing S).trans_le h)⟩
 theorem supIdentity [Countable R] (c : #k ≤ 𝔠) (f : R →+* k) (g : R →+* ℂ) (h : ∀ a, f a = 0 ↔ g a = 0) :
     ∃ s : k →+* ℂ, ∀ a, s (f a) = g a := by
-  obtain ⟨L, _, _, i, hi, l⟩ := proveClosedDistanceConstraints (S := MvPolynomial ℂ k)
+  obtain ⟨L, _, _, i, hi, l⟩ := existsAlgClosedEmbeddingCardLeContinuum (S := MvPolynomial ℂ k)
     (MvPolynomial.cardinalMk_le_max.trans (max_le (max_le c mk_complex.le) aleph0_le_continuum))
   obtain ⟨ρ, e⟩ := topEqAlg (l.antisymm (mk_complex.ge.trans (mk_le_of_injective (hi.comp MvPolynomial.X_injective)))) mk_complex
     ((i.comp MvPolynomial.C).comp f) g fun a => (_root_.map_eq_zero (i.comp MvPolynomial.C)).trans (h a)

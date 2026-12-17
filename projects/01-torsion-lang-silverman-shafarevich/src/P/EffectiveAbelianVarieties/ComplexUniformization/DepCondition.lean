@@ -40,6 +40,6 @@ structure DepCondition_6 (e : AlgebraicNumbers →+* ℂ) {k : snocLast} (A : Ov
     (Λ : AddSubgroup E) (f : E → ι → ℂ) (u : E →+ Pt A (e.comp (algebraMap k AlgebraicNumbers))) : Prop where
   surj : Function.Surjective u
   ker : u.ker = Λ
-  co : ∀ z, c.RelativeInequalityAt (u z).xIdentity_2 (f z)
+  co : ∀ z, c.IsHomogeneousCoordsOf (u z).xIdentity_2 (f z)
 
 end ChartsAndUniformization

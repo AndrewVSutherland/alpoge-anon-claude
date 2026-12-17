@@ -76,7 +76,7 @@ theorem coeffIffRange (q : (idealValuationSubring p A).IsPrime) : ∃ x : FlipCo
     (gInProof (mulNonsingInvCancelRightMulAssoc u o) (κ.mvPolynomialNeAeval P l b u f t o))).imp fun _ h =>
       gInProof_2 (spanIffG_2 (nonsing_inv_mul_cancel_right _ _ (isUnitDet u)).symm) (spanIffMapMul ε h)
 omit P l b u f t o
-theorem trans (s : z ∈ J.U.mvPowerSeries_2) (s' : z' ∈ J'.U.mvPowerSeries_2) (hβ : SubmoduleSystem D p β) (on : J.subringInProof_3 z y E) (hcovInProof : J'.subringInProof_3 z' (algebraicIndependentEqZero β y) E')
+theorem trans (s : z ∈ J.U.mvPowerSeries_2) (s' : z' ∈ J'.U.mvPowerSeries_2) (hβ : PIntegralAutomorphism D p β) (on : J.subringInProof_3 z y E) (hcovInProof : J'.subringInProof_3 z' (algebraicIndependentEqZero β y) E')
     (hc : E' * idealEqFinrank β = padicIntDistinct e c * E) (hh : affineHeightIdeal p k (J'.I.e.map z' * c) (h * J.I.e.map z)) (hg : affineHeightIdeal p k (h * g) g')
     (L : subInProof_13 J.U (submoduleSystemSubring J.I E₀ g) z) : subInProof_13 J'.U (submoduleSystemSubring J'.I E₀ g') z' := by
   obtain ⟨_, sp⟩ := κ.span

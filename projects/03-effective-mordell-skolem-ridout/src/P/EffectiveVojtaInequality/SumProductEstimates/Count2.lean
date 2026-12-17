@@ -275,7 +275,7 @@ theorem BirationalData.spanBGtSizes (s : BirationalData) (sizes : MvPolynomialBo
   s.spanBGt s.hcDivNeZero s.logHeightIdentity_7 s.algebraMapInjective_2
     (s.sizesCondition_2 sizes s.minDiscr s.descend s.intermediateFieldAdjoin_18 G (s.boundedDegreeMvPolynomial_36 sizes G frame))
 
-theorem BirationalData.szpiroCount (s : BirationalData) (sizes : MvPolynomialBoundedDegreeCondition) {G : ℕ → ℕ} (frame : Corollaries.LaplacianWNonnegTheory.InfinitePlaceFinitePlaceCondition_2 G) :
+theorem BirationalData.qualitativeSumProduct (s : BirationalData) (sizes : MvPolynomialBoundedDegreeCondition) {G : ℕ → ℕ} (frame : Corollaries.LaplacianWNonnegTheory.InfinitePlaceFinitePlaceCondition_2 G) :
     SumProductImpl ∧ NumberFieldFinrankCondition_258 := by
   have sp : SumProductImpl := by
     intro d η hη

@@ -36,7 +36,7 @@ theorem intermediateFieldGt (vEqZero : UniformBounds.MatrixIsHomogeneousConditio
     refine ⟨v, hvImpl, ?_⟩
     rw [map_mul j, map_pow j, mul_left_comm, ← mul_pow, map_mul, map_pow]
     exact (mul_le_of_le_one_left' ((O.valuation_le_one_iff _).2 ha)).trans (pow_le_pow_left' h m)
-  show RelativeInequalityAt D' O m _ (max 1 (ValuationHeightToolkit.valueGroupInProof O (j ∘ z)))⁻¹
+  show BoundedByJacobianPower D' O m _ (max 1 (ValuationHeightToolkit.valueGroupInProof O (j ∘ z)))⁻¹
   rcases le_or_gt (ValuationHeightToolkit.valueGroupInProof O (j ∘ z)) 1 with c | c
   · obtain ⟨v, hvImpl, h⟩ := key g tendstoGtAtTop
     exact ⟨v, hvImpl, by rwa [max_eq_left c, inv_one, one_mul]⟩

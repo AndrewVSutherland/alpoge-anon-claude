@@ -25,7 +25,7 @@ theorem reindexAlgEquivMap : AevalIdentityDenseConditionCondition.MvPolynomialSu
   let ε : Fin (g * r) ≃ Fin g × Fin r := finProdFinEquiv.symm
   obtain ⟨F, hF : derivationInProof F = _⟩ := clear hq
   obtain ⟨F', hF'⟩ : ∃ F', F' = -(J (Fin g) ℤ * Fᵀ * J (Fin g) ℤ) := ⟨_, rfl⟩
-  try have hRelativeInequalityAtIdentity := PureShimuraBounds.SizeBounds.RelativeInequalityAt.eq hF'
+  try have hRelativeInequalityAtIdentity := PureShimuraBounds.SizeBounds.IteratedSizeBoundAt.eq hF'
   obtain ⟨h1, W, h2⟩ := matrixIdentity_470 hτ.1 hτ'.1 (X := ThetaGaloisAction.matrixInProof_8 F) (Λ := (q₀ : ℂ) • Λ) (by
     rw [← matrixIdentity_149, hF, matrixIdentity_106, Matrix.mul_smul, hΛ, Matrix.smul_mul, Rat.cast_natCast])
   rw [← Matrix.map_J _ (Int.castRingHom ℂ)] at h1

@@ -97,7 +97,7 @@ theorem isAdicCompleteInProof (de : SubmoduleAnalyticOnNhdCondition) (ez : IsNoe
       (un R' (((d' i).toLinearMap ∘ₗ (d' j).toLinearMap - (d' j).toLinearMap ∘ₗ (d' i).toLinearMap).toAddMonoidHom) hs fun r => by
         simp [hd, b.du.2 i j]) r)), k2Impl d' _ cn
       ((congrArg (fun m : FlipCondition s.m R' => IsUnit m.det) (Matrix.ext dt : (of fun i j => d' i (ι (δ.φ ((W.P δ.j).t j)))) = 1)).mpr (by simp)),
-    fun x y E => δ.RelativeInequalityAt (x.comp ι) y ∧ E = δ.g.map (comapIffValuation_3 v (x.comp ι)) * W.E δ.j y, fun x x' y E ⟨t, _⟩ e => ?_, ?_, ?_⟩,
+    fun x y E => δ.PointOfChartSpecialization (x.comp ι) y ∧ E = δ.g.map (comapIffValuation_3 v (x.comp ι)) * W.E δ.j y, fun x x' y E ⟨t, _⟩ e => ?_, ?_, ?_⟩,
     .refl _, c, fun i => ⟨rfl, cn i⟩, fun _ _ _ => Iff.rfl⟩
   · haveI := (comapIffValuation_3 v x).charZero
     haveI : CharZero W.F := algebraRat.charZero _

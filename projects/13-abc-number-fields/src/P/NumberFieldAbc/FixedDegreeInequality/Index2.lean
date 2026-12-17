@@ -362,7 +362,7 @@ def NumberFieldFactorialCondition_3 (G : ℕ → ℕ) : Prop := ∀ (F : Type) [
       (K + 1) ^ K ≤ W →
   r * T + 3 ≤ θ + y → 20 * k * (K + 1) ^ 2 * (2 ^ s * (s + 2).factorial * (y + 12 * (K + 1))) ≤ T →
       W ≤ g → 𝓛.CardNatAbsCondition g →
-  RelativeInequalityAt 𝓛 c x V A → G g * (heightImpl c + cfInProof_2 F) ≤ J → ∑ l, ht (x l) ≤ K * J →
+  EtalePointTangentFrames 𝓛 c x V A → G g * (heightImpl c + cfInProof_2 F) ≤ J → ∑ l, ht (x l) ≤ K * J →
       ¬ MatrixVecMulCondition_2 x V (J / k) →
   ∃ (φ : Type) (_ : Fintype φ) (P : ShapeKindData s r φ), card φ ≤ (W + 2) ^ (4 * K) ∧
       P.NumberFieldLogHeightCondition W T θ (G g) ∧ ∀ e : ℕ,
@@ -380,7 +380,7 @@ def factorialInProof_16 (K k L s : ℕ) : ℕ := 10 ^ 25 * k * (K + 1) ^ 7 * (2 
 def NumberFieldRelativeInequalityAt_4 : Prop := ∀ (F : Type) [Field F] [NumberField F] (K k L s r : ℕ)
     (𝓛 : IsAlgClosedCharZeroCondition_2 (Fin s) r) (c : 𝓛.γ → F)
   (x : Fin s ⊕ Fin r → F) V A (J : ℝ), 0 < k → k ≤ 2 ^ L → 0 < s → 0 < r → s + r ≤ K →
-      𝓛.CardNatAbsCondition (2 ^ 2 ^ L) → RelativeInequalityAt 𝓛 c x V A →
+      𝓛.CardNatAbsCondition (2 ^ 2 ^ L) → EtalePointTangentFrames 𝓛 c x V A →
   (2 ^ 2 ^ factorialInProof_16 K k L s : ℕ) * (heightImpl c + logFinrank (2 ^ factorialInProof_16 K k L s) F) ≤ J → ∑ l,
       ht (x l) ≤ K * J →
   MatrixVecMulCondition_2 x V (J / k)

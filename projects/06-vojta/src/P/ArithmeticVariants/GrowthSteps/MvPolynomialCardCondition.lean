@@ -19,11 +19,11 @@ def vEqAlgebraicIndependent {σ : Type} {r : ℕ} (𝓛 : IsAlgClosedCharZeroCon
   𝓛.e.trans ⟨Sum.inl, Sum.inl_injective⟩
 
 def NumberFieldRelativeInequalityAt_3 : Prop := ∀ (σ : Type) [Fintype σ] [DecidableEq σ] (r : ℕ) (𝓛 : IsAlgClosedCharZeroCondition_2 σ r) (x : σ ⊕ Fin r → ℚ) V A,
-  𝓛.RelativeInequalityAt x V A → AevalPderivCondition (Finset.univ.map (vEqAlgebraicIndependent 𝓛)) (fun i => subst 𝓛.c (matrixCard 𝓛 i)) x
+  𝓛.EtalePointTangentFrames x V A → AevalPderivCondition (Finset.univ.map (vEqAlgebraicIndependent 𝓛)) (fun i => subst 𝓛.c (matrixCard 𝓛 i)) x
 
 def NumberFieldRelativeInequalityAt_5 : Prop := ∀ (σ : Type) [Fintype σ] [DecidableEq σ] (r : ℕ) (𝓛 : IsAlgClosedCharZeroCondition_2 σ r) (x : σ ⊕ Fin r → ℚ) V A
   (γ : Type) [Fintype γ] (𝒮 : FieldCharZeroCharZeroData γ 𝓛.s (σ ⊕ Fin r)) (c : γ → ℚ) (j : 𝓛.γ → γ) (ϑ : ℚ), c ∘ j = 𝓛.c →
-  𝓛.RelativeInequalityAt x V A → 𝒮.RegularImpl c (fun i => x (.inl (𝓛.e i))) ϑ → 𝒮.coordImpl c (fun i => x (.inl (𝓛.e i))) ϑ = x →
+  𝓛.EtalePointTangentFrames x V A → 𝒮.RegularImpl c (fun i => x (.inl (𝓛.e i))) ϑ → 𝒮.coordImpl c (fun i => x (.inl (𝓛.e i))) ϑ = x →
   (∀ (S : Type) [CommRing S] [Algebra ℚ S] (t : Fin 𝓛.s → S) (θ : S), evalDerivation (algebraMap ℚ S ∘ c) t θ 𝒮.W = 0 →
     IsUnit (evalDerivation (algebraMap ℚ S ∘ c) t θ 𝒮.B) →
     let y := fun l => evalDerivation (algebraMap ℚ S ∘ c) t θ (𝒮.A l) * Ring.inverse (evalDerivation (algebraMap ℚ S ∘ c) t θ 𝒮.B)

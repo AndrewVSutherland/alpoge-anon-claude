@@ -102,7 +102,7 @@ end
 theorem detLog [IsReduced T.left] {ι : Type} (c : OverSpecOpensData X ι)
     (hS : IsClosedIsOpenCondition ((·.left) '' S)) (φ : S → (spec e ⟶ X)) (P : S) {V : T.left.Opens}
     {s : ι → Γ(T.left, V)} (h₁ : ⊤ ≤ P.1.left ⁻¹ᵁ V)
-    (h₂ : ∀ Q : S, ⊤ ≤ Q.1.left ⁻¹ᵁ V → c.RelativeInequalityAt (φ Q).left fun i => ev Q.1.left V (s i)) :
+    (h₂ : ∀ Q : S, ⊤ ≤ Q.1.left ⁻¹ᵁ V → c.IsHomogeneousCoordsOf (φ Q).left fun i => ev Q.1.left V (s i)) :
     ∃ (W : T.left.Opens) (hW : IsAffineOpen W) (g : Spec Γ(T.left, W) ⟶ X.left),
       ⊤ ≤ P.1.left ⁻¹ᵁ W ∧ g ≫ X.hom = hW.fromSpec ≫ T.hom ∧
       ∀ (Q : S) q, q ≫ hW.fromSpec = Q.1.left → q ≫ g = (φ Q).left := by
@@ -175,7 +175,7 @@ theorem hom_ext_of_comp_eq [IsReduced T.left] [IsSeparated X.hom] (hS : IsClosed
 theorem toRingHomEqAlgebraMap [IsReduced T.left] [IsSeparated X.hom] {ι : Type} (c : OverSpecOpensData X ι)
     (hS : IsClosedIsOpenCondition ((·.left) '' S)) (φ : S → (spec e ⟶ X))
     (h : ∀ P : S, ∃ (V : T.left.Opens) (s : ι → Γ(T.left, V)), ⊤ ≤ P.1.left ⁻¹ᵁ V ∧
-      ∀ Q : S, ⊤ ≤ Q.1.left ⁻¹ᵁ V → c.RelativeInequalityAt (φ Q).left fun i => ev Q.1.left V (s i)) :
+      ∀ Q : S, ⊤ ≤ Q.1.left ⁻¹ᵁ V → c.IsHomogeneousCoordsOf (φ Q).left fun i => ev Q.1.left V (s i)) :
     ∃ f : T ⟶ X, ∀ P : S, P.1 ≫ f = φ P := by
   choose V s h₁ h₂ using h
   choose W hW g g₁ g₂ g₃ using fun P => detLog c hS φ P (h₁ P) (h₂ P)

@@ -42,31 +42,31 @@ instance instSizedSubgroup {D : Dt} {t} : SizedImpl (FixedLocusForms.subgroupInP
   (.all fun j => sizedSubgroup (W.s i j))⟩
 variable [Sc] {S T U : EncArrTopEncData} {i j k : ℕ} {β : Type} {F : β → EncArrTopEncData} {P Q : β → Prop}
 theorem comapEqValuation {X : (EncArrTopEncData → Prop) → Prop} (m : ∀ Q Q' : EncArrTopEncData → Prop, (∀ T, Q T → Q' T) → X Q → X Q') (o : X fun _ => True) :
-    X (RelativeInequalityAt (.subringLinearMap fun R => X (·.p R)) · 0) := by
+    X (IteratedSizeBoundAt (.subringLinearMap fun R => X (·.p R)) · 0) := by
   classical
   by_cases h : ∃ R, X (·.p R)
   · exact m _ _ (fun T t => ⟨fun R ⟨r, l, x⟩ => T.mono t ((Nat.find_min' h x).trans l)⟩) (Nat.find_spec h)
   · exact m _ _ (fun T _ => ⟨fun R ⟨r, _, x⟩ => (h ⟨r, x⟩).elim⟩) o
-theorem existsRelativeInequalityAt_6 {D y t} (h : addSubgroupInProof_2 D y t) : ∃ m ρ ψ a z e, CutOutInWeightDepGtCondition (m := m) ρ ψ a y z t e (RelativeInequalityAt (depGtAddSubgroup D y t) · 0) :=
+theorem existsRelativeInequalityAt_6 {D y t} (h : addSubgroupInProof_2 D y t) : ∃ m ρ ψ a z e, CutOutInWeightDepGtCondition (m := m) ρ ψ a y z t e (IteratedSizeBoundAt (depGtAddSubgroup D y t) · 0) :=
   comapEqValuation (X := fun Q => ∃ m ρ ψ a z e, CutOutInWeightDepGtCondition (m := m) ρ ψ a y z t e Q) (fun _ _ q ⟨m, ρ, ψ, a, z, e, d, s, u⟩ => ⟨m, ρ, ψ, a, z, e, d, q _ s, fun i =>
     let ⟨H, φ, c, y', t', h1, h2, h3, v⟩ := u i; ⟨H, φ, c, y', t', h1, h2, q _ h3, fun j =>
       let ⟨H', φ', c', e', g1, g2, continuousLinearMapInProof, subgroupInProof_2, decayLog⟩ := v j; ⟨H', φ', c', e', g1, g2, continuousLinearMapInProof, subgroupInProof_2, q _ decayLog⟩⟩⟩)
   (let ⟨m, ρ, ψ, a, z, e, d⟩ := h; ⟨m, ρ, ψ, a, z, e, d, trivial, fun i => let ⟨H, φ, c, y', t', h1, h2, v⟩ := d.sub i
     ⟨H, φ, c, y', t', h1, h2, trivial, fun j => let ⟨H', φ', c', e', g1, g2, continuousLinearMapInProof, subgroupInProof_2⟩ := v j; ⟨H', φ', c', e', g1, g2, continuousLinearMapInProof, subgroupInProof_2, trivial⟩⟩⟩)
-theorem existsAddSubgroupRelativeInequality {D} (h : PlaceValuationIdentityCondition D) : ∃ y t, addSubgroupInProof_2 D y t ∧ RelativeInequalityAt (addSubgroupSized D) (AevalMatrixCondition D y t) 0 :=
+theorem existsAddSubgroupRelativeInequality {D} (h : PlaceValuationIdentityCondition D) : ∃ y t, addSubgroupInProof_2 D y t ∧ IteratedSizeBoundAt (addSubgroupSized D) (AevalMatrixCondition D y t) 0 :=
   comapEqValuation (X := fun Q => ∃ y t, addSubgroupInProof_2 D y t ∧ Q (AevalMatrixCondition D y t)) (fun _ _ q ⟨y, t, a, b⟩ => ⟨y, t, a, q _ b⟩) (let ⟨y, t, a⟩ := h; ⟨y, t, a, trivial⟩)
-theorem existsRelativeInequalityAtSized {H : Dt} {s} (h : ∃ H' φ' c', MatrixRankEvalDistinctSpanData H s H' φ' c') : ∃ H' φ' c', MatrixRankEvalDistinctSpanData H s H' φ' c' ∧ RelativeInequalityAt (sizedSubgroup s) (ZsImpl H' φ' c') 0 :=
+theorem existsRelativeInequalityAtSized {H : Dt} {s} (h : ∃ H' φ' c', MatrixRankEvalDistinctSpanData H s H' φ' c') : ∃ H' φ' c', MatrixRankEvalDistinctSpanData H s H' φ' c' ∧ IteratedSizeBoundAt (sizedSubgroup s) (ZsImpl H' φ' c') 0 :=
   comapEqValuation (X := fun Q => ∃ H' φ' c', MatrixRankEvalDistinctSpanData H s H' φ' c' ∧ Q (ZsImpl H' φ' c')) (fun _ _ q ⟨x, y, t, a, b⟩ => ⟨x, y, t, a, q _ b⟩)
     (let ⟨x, y, t, a⟩ := h; ⟨x, y, t, a, trivial⟩)
-theorem RelativeInequalityAt.submatrixIdentity (b : RelativeInequalityAt S (T.depGt U) i) : RelativeInequalityAt S T i := ⟨fun R s => (b.le R s).1⟩
-theorem RelativeInequalityAt.r (b : RelativeInequalityAt S (T.depGt U) i) : RelativeInequalityAt S U i := ⟨fun R s => (b.le R s).2⟩
-instance (priority := 90) Bd.zMemRange {V : EncArrTopEncData} [x : RelativeInequalityAt V (T.depGt U) i] {W : EncArrTopEncData} [z : subalgebraInProof (T.depGt U) W] [y : Bd S V j] : Bd S W (Nat.add i j) :=
+theorem IteratedSizeBoundAt.submatrixIdentity (b : IteratedSizeBoundAt S (T.depGt U) i) : IteratedSizeBoundAt S T i := ⟨fun R s => (b.le R s).1⟩
+theorem IteratedSizeBoundAt.r (b : IteratedSizeBoundAt S (T.depGt U) i) : IteratedSizeBoundAt S U i := ⟨fun R s => (b.le R s).2⟩
+instance (priority := 90) Bd.zMemRange {V : EncArrTopEncData} [x : IteratedSizeBoundAt V (T.depGt U) i] {W : EncArrTopEncData} [z : subalgebraInProof (T.depGt U) W] [y : Bd S V j] : Bd S W (Nat.add i j) :=
   ⟨fun R s => W.mono (z.le _ (x.le _ (y.le R s))) (addIdentity_45 i j R).ge⟩
 instance Bd.matrixIdentityToLieHom {D : Dt} [Bd S (subringInProof_5 D) i] : Bd S (subringInProof_5 D.L) i := .evalIdentity_31 (T := subringInProof_5 D) fun _ ⟨_, l, h⟩ =>
   ⟨h.2.1.1.trans l, fun a b c => le_trans (Int.ofNat_le.1 (Int.natCast_natAbs _ ▸ h.2.1.2 a b c)) l⟩
 instance Bd.totalDegreeIffEval {D : Dt} [Bd S (subringInProof_5 D) i] : Bd S (subringInProof_5 D.n) i := .evalIdentity_31 (T := subringInProof_5 D.L) fun _ h => h.1
 instance Bd.prodIdentity_3 {n : ℕ} {L : LieLattice n} [Bd S (subringInProof_5 L) i] : Bd S (subringInProof_5 L.c) i := .evalIdentity_31 (T := subringInProof_5 L) fun _ h => h.2
-theorem RelativeInequalityAt.eq {α : Type} [SizedImpl α] {a b : α} (h : a = b) : RelativeInequalityAt (subringInProof_5 b) (subringInProof_5 a) 0 := ⟨fun _ e => h ▸ e⟩
+theorem IteratedSizeBoundAt.eq {α : Type} [SizedImpl α] {a b : α} (h : a = b) : IteratedSizeBoundAt (subringInProof_5 b) (subringInProof_5 a) 0 := ⟨fun _ e => h ▸ e⟩
 instance (priority := 70) Bd.lam {α γ : Type} [SizedImpl γ] {f : α → γ} [x : ∀ z, Bd S (subringInProof_5 (f z)) i] : Bd S (subringInProof_5 (no_index f)) i := ⟨fun R s z => (x z).le R s⟩
 instance Bd.all {α : Type} {f : α → EncArrTopEncData} [x : ∀ z, Bd S (f z) i] : Bd S (.all f) i := ⟨fun R s z => (x z).le R s⟩
 instance Bd.instSubring_21 {n : ℕ} {s : Fin n} [Bd S (subringInProof_5 n) i] : Bd S (subringInProof_5 s.1) i := .evalIdentity_31 (T := subringInProof_5 n) fun _ h => s.2.le.trans h

@@ -46,7 +46,7 @@ theorem subgroupEquivEval (y : κ → R) {U K : Submodule Ω R} {ρ : R} {e : �
   obtain ⟨η, a, b⟩ := (Submodule.ne_bot_iff _).1 hK
   have := hρ (Submodule.mul_mem_mul (mem_span_singleton_self ρ) (pow_mem_pow _ (subset_span (.inl rfl)) e))
   exact ⟨_, Submodule.mul_mem_mul (pow_mem_pow U this n) a, by simp [r, b]⟩
-theorem aevalIdentity_50 {y : κ → R} {D : κ → Derivation Ω R R} (f : subringInProof_4 y D) (O : ValuationSubring R) {ρ : R} (h : ∀ x ∈ insert 1 (range y), ρ * x ∈ O) : RelativeInequalityAt D O 1 (ρ ^ (2 * Fintype.card κ)) 1 := by
+theorem aevalIdentity_50 {y : κ → R} {D : κ → Derivation Ω R R} (f : subringInProof_4 y D) (O : ValuationSubring R) {ρ : R} (h : ∀ x ∈ insert 1 (range y), ρ * x ∈ O) : BoundedByJacobianPower D O 1 (ρ ^ (2 * Fintype.card κ)) 1 := by
   have key : ∀ b, ∃ u c : R, u ∈ O ∧ (∀ a, D a u = c * D a (y b)) ∧ O.valuation (ρ ^ 2) ≤ O.valuation c := fun b => by
     by_cases m : y b ∈ O
     · exact ⟨y b, 1, m, fun a => (one_mul _).symm, by
@@ -67,7 +67,7 @@ theorem aevalIdentity_50 {y : κ → R} {D : κ → Derivation Ω R R} (f : subr
   exact Finset.prod_le_prod fun b _ => h1 b
 theorem submoduleGtAct [Finite Λ] {y : κ → R} {D : κ → Derivation Ω R R} (f : subringInProof_4 y D) {ρ : R} (r : ρ ≠ 0) (w : Finset R) {N A : ℕ} {h : Λ → Set R} (baseSuppIdentity : ∀ i, (h i).Finite)
     (l : ∀ i, ∃ e, span Ω (h i) ≤ span Ω ((w : Set R) ^ N) ^ e * (span Ω {ρ ^ (A + 2 * Fintype.card κ)} * span Ω (insert 1 (range y)) ^ A)) : ∃ S : Set R, S.Finite ∧
-    (∀ O, Over Ω O → zModMatrix O w ≤ 1 ∧ O.valuation ρ * ht y O ≤ 1 → ∀ x ∈ S, x ∈ O) ∧ ∀ O : ValuationSubring R, (∀ x ∈ S, x ∈ O) → (∀ x ∈ w, x ∈ O) ∧ ∀ i, ∀ η ∈ h i, RelativeInequalityAt D O 1 η 1 := by
+    (∀ O, Over Ω O → zModMatrix O w ≤ 1 ∧ O.valuation ρ * ht y O ≤ 1 → ∀ x ∈ S, x ∈ O) ∧ ∀ O : ValuationSubring R, (∀ x ∈ S, x ∈ O) → (∀ x ∈ w, x ∈ O) ∧ ∀ i, ∀ η ∈ h i, BoundedByJacobianPower D O 1 η 1 := by
   have r' := pow_ne_zero (2 * Fintype.card κ) r
   refine ⟨w ∪ ((ρ * ·) '' insert 1 (range y) ∪ ⋃ i, (· / ρ ^ (2 * Fintype.card κ)) '' h i), w.finite_toSet.union ((((finite_range y).insert 1).image _).union
     (finite_iUnion fun i => (baseSuppIdentity i).image _)), fun O o ⟨a, b⟩ x hx => (O.valuation_le_one_iff _).1 ?_, fun O s => ⟨fun x hx => s x (.inl hx), fun i η m => ?_⟩⟩
@@ -80,7 +80,7 @@ theorem submoduleGtAct [Finite Λ] {y : κ → R} {D : κ → Derivation Ω R R}
     · exact (map_mul _ _ _).trans_le ((mul_le_mul' le_rfl (y' x hx)).trans b)
     · obtain ⟨i, η, m, rfl⟩ := mem_iUnion.1 hx
       obtain ⟨e, l⟩ := l i
-      have := mvPolynomialEqZero_2.1 (show RelativeInequalityAt D O 0 η _ from
+      have := mvPolynomialEqZero_2.1 (show BoundedByJacobianPower D O 0 η _ from
         mulLeSubmodule_2 (D := D) (o := o) (powLeSubmodule (span_le.2 fun x hx => mvPolynomialEqZero_2.2 (valuationLePow_2 O (.id R) a' N x hx)) e) (mulLeSubmodule_2 (span_le.2 (singleton_subset_iff.2 (mvPolynomialEqZero_2.2 le_rfl)))
           (powLeSubmodule (span_le.2 fun x hx => mvPolynomialEqZero_2.2 (y' x hx)) A)) (l (subset_span m)))
       rw [map_div₀]
@@ -90,10 +90,10 @@ theorem submoduleGtAct [Finite Λ] {y : κ → R} {D : κ → Derivation Ω R R}
   · rw [← div_mul_cancel₀ η r']
     exact (aevalIdentity_50 f O fun x hx => s _ (.inr (.inl ⟨x, hx, rfl⟩))).smul ((mul_one _).trans_le ((O.valuation_le_one_iff _).2 (s _ (.inr (.inr (mem_iUnion.2 ⟨i, η, m, rfl⟩))))))
 variable [Algebra k L]
-def matrixInProof_25 (D : σ → Derivation k L L) (O : ValuationSubring L) (m : ℕ) (G H : Submodule k L) (g : L) : Prop := ∀ β ≠ (0 : L), (∃ γ < O.valuation β ^ m, ∀ g ∈ G, RelativeInequalityAt D O (m * 0) g γ) ∨
-  ((∀ g ∈ G, RelativeInequalityAt D O (m * 0) g (O.valuation β ^ m)) ∧ ∀ η ∈ H, RelativeInequalityAt D O (1 * 0 + 1) η (O.valuation β ^ 1)) → RelativeInequalityAt D O (0 + 1) g (O.valuation β)
+def matrixInProof_25 (D : σ → Derivation k L L) (O : ValuationSubring L) (m : ℕ) (G H : Submodule k L) (g : L) : Prop := ∀ β ≠ (0 : L), (∃ γ < O.valuation β ^ m, ∀ g ∈ G, BoundedByJacobianPower D O (m * 0) g γ) ∨
+  ((∀ g ∈ G, BoundedByJacobianPower D O (m * 0) g (O.valuation β ^ m)) ∧ ∀ η ∈ H, BoundedByJacobianPower D O (1 * 0 + 1) η (O.valuation β ^ 1)) → BoundedByJacobianPower D O (0 + 1) g (O.valuation β)
 theorem valuationRelativeInequalityAt {D : σ → Derivation k L L} {O : ValuationSubring L} {s N : ℕ} (s0 : 0 < s) (inlInr_2 : 0 < N) {G H : Submodule k L} {g : L} (d : matrixInProof_25 D O (s * N) G H g) (γ : O.ValueGroup)
-    (l : ∀ x ∈ G, RelativeInequalityAt D O 0 x (γ ^ N)) : (∀ β, γ < O.valuation β ^ s → RelativeInequalityAt D O 1 g (O.valuation β)) ∧ (γ ≤ 1 → (∀ η ∈ H, RelativeInequalityAt D O 1 η 1) → RelativeInequalityAt D O 1 g 1) := by
+    (l : ∀ x ∈ G, BoundedByJacobianPower D O 0 x (γ ^ N)) : (∀ β, γ < O.valuation β ^ s → BoundedByJacobianPower D O 1 g (O.valuation β)) ∧ (γ ≤ 1 → (∀ η ∈ H, BoundedByJacobianPower D O 1 η 1) → BoundedByJacobianPower D O 1 g 1) := by
   refine ⟨fun β h => d β ?_ (.inl ⟨γ ^ N, ?_, l⟩), fun h u => ?_⟩
   · rintro rfl
     simp [s0.ne'] at h
@@ -111,9 +111,9 @@ omit [DecidableEq τ] in
 theorem affineHeightEqLogHeight {O : ValuationSubring L} (o : ∀ i, algebraMap Ω L (t i) ∈ O) (e : ℕ) : ht (algebraMap Ω L ∘ t) O ^ e ≤ 1 :=
   pow_le_one' (heightLogHeight le_rfl fun i => (O.valuation_le_one_iff _).2 (o i)) e
 omit [DecidableEq τ] in
-theorem spanInsert {D : σ → Derivation k L L} {O : ValuationSubring L} (o' : Over k O) (o : Over Ω O) (e : ℕ) {S : Set L} {m : ℕ} {γ : O.ValueGroup} (h : ∀ x ∈ S, RelativeInequalityAt D O m x γ) :
-    ∀ x ∈ span k (insert 1 (range (algebraMap Ω L ∘ t))) ^ e * span k S, RelativeInequalityAt D O m x γ := fun x hx => by
-  have : RelativeInequalityAt D O (e * 0 + m) x _ := mulLeSubmodule_2 (tB t D o' e) (span_le.2 h) hx
+theorem spanInsert {D : σ → Derivation k L L} {O : ValuationSubring L} (o' : Over k O) (o : Over Ω O) (e : ℕ) {S : Set L} {m : ℕ} {γ : O.ValueGroup} (h : ∀ x ∈ S, BoundedByJacobianPower D O m x γ) :
+    ∀ x ∈ span k (insert 1 (range (algebraMap Ω L ∘ t))) ^ e * span k S, BoundedByJacobianPower D O m x γ := fun x hx => by
+  have : BoundedByJacobianPower D O (e * 0 + m) x _ := mulLeSubmodule_2 (tB t D o' e) (span_le.2 h) hx
   rw [mul_zero, zero_add] at this
   exact this.mono (mul_le_of_le_one_left' (affineHeightEqLogHeight t (fun _ => o _) e))
 variable [Fintype I] (ι : I → R →ₐ[Ω] L)
@@ -131,9 +131,9 @@ theorem spanIdentity_108 [Algebra k Ω] [IsScalarTower k Ω L] (S : Set R) : spa
   exact ⟨c, q, (Finset.prod_congr rfl fun i _ => r i).trans e⟩
 variable [DecidableEq I] {t ι} {y : κ → R} {s N : ℕ} {b₀ : Finset Ω} {w a b : Finset R}
 theorem algebraMapIffMul {D : κ → Derivation Ω R R} {D₂ : τ ⊕ I × κ → Derivation k L L} (un : ∀ D', subringInProof_4 (k := k) (Z t y ι) D' → D' = D₂)
-    (prodIdentity_2 : ∀ (O : ValuationSubring L) m (g a : I → R), (∀ i, RelativeInequalityAt D (O.comap (ι i : R →+* L)) m (g i) ((O.comap (ι i : R →+* L)).valuation (a i))) →
-      RelativeInequalityAt D₂ O m (∏ i, ι i (g i)) (ht (algebraMap Ω L ∘ t) O ^ (2 * Fintype.card τ * m) * O.valuation (∏ i, ι i (a i)))) (s0 : 0 < s) (inlInr_2 : 0 < N) (hb : ∀ i, t i ∈ b₀) {h : Set R}
-    (hq : ∀ i (O : ValuationSubring L), (∀ c ∈ b₀, algebraMap Ω L c ∈ O) → zModMatrix O (b.image (ι i)) ≤ zModMatrix O (a.image (ι i)) → (∀ x ∈ w, ι i x ∈ O) ∧ ∀ η ∈ h, RelativeInequalityAt D (O.comap (ι i : R →+* L)) 1 η 1)
+    (prodIdentity_2 : ∀ (O : ValuationSubring L) m (g a : I → R), (∀ i, BoundedByJacobianPower D (O.comap (ι i : R →+* L)) m (g i) ((O.comap (ι i : R →+* L)).valuation (a i))) →
+      BoundedByJacobianPower D₂ O m (∏ i, ι i (g i)) (ht (algebraMap Ω L ∘ t) O ^ (2 * Fintype.card τ * m) * O.valuation (∏ i, ι i (a i)))) (s0 : 0 < s) (inlInr_2 : 0 < N) (hb : ∀ i, t i ∈ b₀) {h : Set R}
+    (hq : ∀ i (O : ValuationSubring L), (∀ c ∈ b₀, algebraMap Ω L c ∈ O) → zModMatrix O (b.image (ι i)) ≤ zModMatrix O (a.image (ι i)) → (∀ x ∈ w, ι i x ∈ O) ∧ ∀ η ∈ h, BoundedByJacobianPower D (O.comap (ι i : R →+* L)) 1 η 1)
     {g : L} (d : ∀ O, KillKillData k O → matrixInProof_25 D₂ O (s * N) (mulIdentity_5 k ι ((w : Set R) ^ N) * span k (insert 1 (range (algebraMap Ω L ∘ t))) ^ (Fintype.card τ * (s * N))) (mulIdentity_5 k ι h) g) :
     SubringAlgebraMapCondition k t y ι s b₀ w a b g := fun D' f O o => by
   rw [un D' f]
@@ -143,7 +143,7 @@ theorem algebraMapIffMul {D : κ → Derivation Ω R R} {D₂ : τ ⊕ I × κ �
     rw [map_prod, ← Finset.prod_pow]
     exact Finset.prod_le_prod fun i _ => valuationLePow_2 O (ι i : R →* L) (fun x hx => Finset.le_sup (f := O.valuation) (Finset.mem_image_of_mem (ι i) hx)) N _ (hf i))
   have := valuationRelativeInequalityAt s0 inlInr_2 (d O o) (ht (algebraMap Ω L ∘ t) O ^ (Fintype.card τ * s) * ∏ i, zModMatrix O (w.image (ι i))) fun x hx =>
-    RelativeInequalityAt.mono (mulLeSubmodule_2 l (tB t D₂ o.2 _) hx) (by rw [mul_pow, ← pow_mul, mul_assoc, mul_comm])
+    BoundedByJacobianPower.mono (mulLeSubmodule_2 l (tB t D₂ o.2 _) hx) (by rw [mul_pow, ← pow_mul, mul_assoc, mul_comm])
   refine ⟨this.1, fun q => ?_⟩
   have u := affineHeightEqLogHeight t fun i => q.1 _ (hb i)
   refine this.2 (mul_le_one' (u _) (Finset.prod_le_one fun i _ => Finset.sup_le fun x hx => ?_)) (show mulIdentity_5 k ι h ≤ submoduleInProof_104 D₂ 1 1 k o.2 from span_le.2 ?_)

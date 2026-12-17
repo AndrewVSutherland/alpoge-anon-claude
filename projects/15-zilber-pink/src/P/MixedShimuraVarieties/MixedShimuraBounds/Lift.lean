@@ -58,7 +58,7 @@ theorem coneImpl {s : PureShimuraBounds.K.Sc} [FInProof intermediateFieldInProof
   have g := lift g (subgroupEquivEval s _ _)
   exact aMembership_2 s 40
 
-open MixedShimura MixedShimura.SubmoduleFinAttributeCandData PureShimura.AdelicGaloisAction.SubmoduleSystem
+open MixedShimura MixedShimura.SubmoduleFinAttributeCandData PureShimura.AdelicGaloisAction.ShimuraDatumOperations
 theorem cmpCon (a : SubmoduleFrameSubalgebraEmbGraphData) (xs : LieCanonicalHeightsAddBoundGraphData) (lp : AdelicGaloisAction.SubMembershipMemPtsCondition) : SubmoduleCompletionExplicitCondition_10 := by
   rintro cmp con aevalIdentityElim powDvdEval monoBaseVar F S g0Impl N subMembershipAddBound addBoundMinpolyIdentity_2 tgt g M lv ⟨r, 𝔲, 𝒟, B⟩ - R ⟨⟨finiteTypeEqSpec, -⟩, mulBoundInProof⟩ l x ad sz
   dsimp only at finiteTypeEqSpec mulBoundInProof l x ad sz ⊢

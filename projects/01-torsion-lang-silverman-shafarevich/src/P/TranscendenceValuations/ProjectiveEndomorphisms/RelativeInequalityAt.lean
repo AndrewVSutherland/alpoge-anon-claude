@@ -133,8 +133,8 @@ theorem aNeValuationBound (h : 0 < δ) (p : valuationSubringInProof K) : ∃ a :
     (congrArg (_ * ·) (evalEqAlgebraMap_4 p.rep (f.F i)).symm))
 end
 
-def RelativeInequalityAt (P : Pt (subfieldInProof K) 2) (v : PlaceImpl (subfieldInProof K) P.Φ) (p : valuationSubringInProof K) : Prop := submoduleMatrix_2 P v ∧ v.AlgebraMapCondition_3 P.y (up p.rep)
-theorem RelativeInequalityAt.eq {P : Pt (subfieldInProof K) 2} {v : PlaceImpl (subfieldInProof K) P.Φ} {p q : valuationSubringInProof K} (h : RelativeInequalityAt P v p) (h' : RelativeInequalityAt P v q) : p = q :=
+def ReducesToAtInvariantPlace (P : Pt (subfieldInProof K) 2) (v : PlaceImpl (subfieldInProof K) P.Φ) (p : valuationSubringInProof K) : Prop := submoduleMatrix_2 P v ∧ v.AlgebraMapCondition_3 P.y (up p.rep)
+theorem ReducesToAtInvariantPlace.eq {P : Pt (subfieldInProof K) 2} {v : PlaceImpl (subfieldInProof K) P.Φ} {p q : valuationSubringInProof K} (h : ReducesToAtInvariantPlace P v p) (h' : ReducesToAtInvariantPlace P v q) : p = q :=
   (h'.2.isomorphicImpl h.2).elim (injectiveInProof_26 p q)
 
 theorem notNotSubgroup : NumberFieldProjectivizationCondition_5 := by
@@ -168,21 +168,21 @@ theorem notNotSubgroup : NumberFieldProjectivizationCondition_5 := by
     calc _ ≤ w * ((δ + 7) * w ^ 3) := Nat.mul_le_mul a1 (by nlinarith)
       _ = (δ + 7) * w ^ 4 := by ring
       _ ≤ _ := Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by omega) (by omega))
-  obtain ⟨TwoFamGenSymData, differentiableAtInProof_33⟩ : ∃ TwoFamGenSymData : (Σ i, PlaceImpl (subfieldInProof K) (C i).Φ × valuationSubringInProof K) → Prop, ∀ s, TwoFamGenSymData s ↔ s.2.2 ∈ Z ∧ RelativeInequalityAt (C s.1) s.2.1 s.2.2 ∧
-    ∃ t : Finset (valuationSubringInProof K), N < t.card ∧ ∀ p ∈ t, p ∈ Z ∧ ∃ v, RelativeInequalityAt (C s.1) v p := ⟨_, fun _ => Iff.rfl⟩
+  obtain ⟨TwoFamGenSymData, differentiableAtInProof_33⟩ : ∃ TwoFamGenSymData : (Σ i, PlaceImpl (subfieldInProof K) (C i).Φ × valuationSubringInProof K) → Prop, ∀ s, TwoFamGenSymData s ↔ s.2.2 ∈ Z ∧ ReducesToAtInvariantPlace (C s.1) s.2.1 s.2.2 ∧
+    ∃ t : Finset (valuationSubringInProof K), N < t.card ∧ ∀ p ∈ t, p ∈ Z ∧ ∃ v, ReducesToAtInvariantPlace (C s.1) v p := ⟨_, fun _ => Iff.rfl⟩
   have differentiableOnGtEval : ∀ s, TwoFamGenSymData s → logDet (C s.1) := fun s h => by
     obtain ⟨-, -, t, a, b⟩ := (differentiableAtInProof_33 s).1 h
     exact logDet_4 t (fun p => p.rep) (lt_of_le_of_lt ((Nat.mul_le_mul ((eD _).trans (Nat.le_mul_of_pos_left D δ0))
       (eD _)).trans n1) a) injectiveInProof_26 fun p hp => (b p hp).2.imp fun _ e => e.2
   have co : ∀ s, ∃ x, TwoFamGenSymData s → LstSubgroupCondition (C s.1) s.2.1 x ∧
-      GeneralPositionImpl n {y | ∃ c, y = ![c, 1] ∧ ∃ p ∈ Z, p ≠ s.2.2 ∧ ∃ v, RelativeInequalityAt (C s.1) v p ∧ Val (C s.1) x v c} := fun s => by
+      GeneralPositionImpl n {y | ∃ c, y = ![c, 1] ∧ ∃ p ∈ Z, p ≠ s.2.2 ∧ ∃ v, ReducesToAtInvariantPlace (C s.1) v p ∧ Val (C s.1) x v c} := fun s => by
     by_cases h : TwoFamGenSymData s
     swap
     · exact ⟨0, fun a => absurd a h⟩
     refine Exists.imp (fun _ a _ => a) ?_
     obtain ⟨-, h1, t, a, b⟩ := (differentiableAtInProof_33 s).1 h
     choose v hvImpl using fun p : t.erase s.2.2 => (b p (Finset.mem_of_mem_erase p.2)).2
-    have k1Impl : ∀ w ∈ Finset.univ.image v, ∃ p ∈ Z, p ≠ s.2.2 ∧ RelativeInequalityAt (C s.1) w p := fun w hw => by
+    have k1Impl : ∀ w ∈ Finset.univ.image v, ∃ p ∈ Z, p ≠ s.2.2 ∧ ReducesToAtInvariantPlace (C s.1) w p := fun w hw => by
       obtain ⟨p, -, rfl⟩ := Finset.mem_image.1 hw
       exact ⟨p, (b p (Finset.mem_of_mem_erase p.2)).1, Finset.ne_of_mem_erase p.2, hvImpl p⟩
     have k2Impl : (2 * (C s.1).e + 3) * (C s.1).e * (n + 1) < (Finset.univ.image v).card := by
@@ -198,7 +198,7 @@ theorem notNotSubgroup : NumberFieldProjectivizationCondition_5 := by
     obtain ⟨x, expLeNorm, logLeMul⟩ := existsCommuteStab h1.1 l1 l2Impl T k3 (lt_of_le_of_lt (Nat.mul_le_mul_left _ (by omega)) k2Impl)
       fun w hw => let ⟨_, _, _, b⟩ := k1Impl w hw; b.1
     obtain ⟨V, addBound_3, addLePow_2⟩ := expLeNorm.1.lNeCard logLeMul T k3 k2Impl
-    have powerSeriesCardLe : ∀ c ∈ V, ∃ a, algebraMap K _ a = c ∧ ∃ p ∈ Z, p ≠ s.2.2 ∧ ∃ v, RelativeInequalityAt (C s.1) v p ∧ Val (C s.1) x v a :=
+    have powerSeriesCardLe : ∀ c ∈ V, ∃ a, algebraMap K _ a = c ∧ ∃ p ∈ Z, p ≠ s.2.2 ∧ ∃ v, ReducesToAtInvariantPlace (C s.1) v p ∧ Val (C s.1) x v a :=
       fun c hc => by
         obtain ⟨w, hw, e⟩ := addLePow_2 c hc
         obtain ⟨p, p1, p2, p3Impl⟩ := k1Impl w hw
@@ -212,7 +212,7 @@ theorem notNotSubgroup : NumberFieldProjectivizationCondition_5 := by
       exact ⟨_, rfl, a2 c' hc'⟩
   choose x hx using co
   have casesZero : ∀ s, TwoFamGenSymData s → ∃ (i : Fin r) (o : Over (grpOver f δ0) (C s.1) (C i)),
-      (∀ v p, RelativeInequalityAt (C s.1) v p → RelativeInequalityAt (C i) (finrankBound o.φ v) (valuationBound_13 f p)) ∧ TwoFamGenSymData ⟨i, finrankBound o.φ s.2.1, valuationBound_13 f s.2.2⟩ := fun s h => by
+      (∀ v p, ReducesToAtInvariantPlace (C s.1) v p → ReducesToAtInvariantPlace (C i) (finrankBound o.φ v) (valuationBound_13 f p)) ∧ TwoFamGenSymData ⟨i, finrankBound o.φ s.2.1, valuationBound_13 f s.2.2⟩ := fun s h => by
     obtain ⟨h0, h1, t, a, b⟩ := (differentiableAtInProof_33 s).1 h
     have mvPolynomialInProof := (grpOver f δ0).pullIsHomogeneous subgroupInProof_2.2
     have k1Impl := (((C s.1).mvPolynomialIffPowerSeries mvPolynomialInProof).1 (aevalEqZero_43 (C s.1) mvPolynomialInProof t (fun p => up p.rep) (lt_of_le_of_lt
@@ -225,7 +225,7 @@ theorem notNotSubgroup : NumberFieldProjectivizationCondition_5 := by
     rw [map_prod] at k1Impl
     obtain ⟨i, -, k2Impl⟩ := (C s.1).primeInProof_5.exists_mem_finset_dvd k1Impl
     obtain ⟨o⟩ := overInProof_4 _ k2Impl
-    have k3 : ∀ v p, RelativeInequalityAt (C s.1) v p → RelativeInequalityAt (C i) (finrankBound o.φ v) (valuationBound_13 f p) := fun v p e => by
+    have k3 : ∀ v p, ReducesToAtInvariantPlace (C s.1) v p → ReducesToAtInvariantPlace (C i) (finrankBound o.φ v) (valuationBound_13 f p) := fun v p e => by
       obtain ⟨c, c0, e'⟩ := aNeValuationBound f δ0 p
       obtain ⟨k4, u, k5⟩ := o.valuationLtOne_4 e.2
       refine ⟨e.1.finrankBound (fun _ => ⟨_, rfl⟩) o (differentiableOnGtEval s h), ?_⟩
@@ -247,8 +247,8 @@ theorem notNotSubgroup : NumberFieldProjectivizationCondition_5 := by
     obtain ⟨i, k2Impl⟩ := Fintype.exists_lt_card_fiber_of_mul_lt_card c (n := N + (D ^ 2 + 1)) (by
       rw [Fintype.card_fin, Fintype.card_coe]
       exact lt_of_le_of_lt (Nat.mul_le_mul_right _ matrixZModEqProd) toNNRealSubmodule)
-    have k3 := Finset.card_filter_add_card_filter_not (s := Finset.univ.filter (c · = i)) fun p => ∃ w, RelativeInequalityAt (C i) w p.1
-    have k4 := cardLePow_31 (C i) ((Finset.univ.filter (c · = i)).filter fun p => ¬ ∃ w, RelativeInequalityAt (C i) w p.1)
+    have k3 := Finset.card_filter_add_card_filter_not (s := Finset.univ.filter (c · = i)) fun p => ∃ w, ReducesToAtInvariantPlace (C i) w p.1
+    have k4 := cardLePow_31 (C i) ((Finset.univ.filter (c · = i)).filter fun p => ¬ ∃ w, ReducesToAtInvariantPlace (C i) w p.1)
       (fun p => up p.1.rep) (fun p q a e => Subtype.ext (injectiveInProof_26 _ _ a e)) fun p hp => by
         obtain ⟨a, b⟩ := Finset.mem_filter.1 hp
         obtain rfl := (Finset.mem_filter.1 a).2
@@ -256,10 +256,10 @@ theorem notNotSubgroup : NumberFieldProjectivizationCondition_5 := by
         exact b ⟨v p, submoduleMatrix_37 (hvImpl p) fun w hw => by_contra fun n => e ⟨w, v p, n, hw, hvImpl p⟩, hvImpl p⟩
     have k5 := Nat.pow_le_pow_left (eD i) 2
     obtain ⟨p, hp⟩ := Finset.card_pos.1
-      (show 0 < ((Finset.univ.filter (c · = i)).filter fun p => ∃ w, RelativeInequalityAt (C i) w p.1).card by omega)
+      (show 0 < ((Finset.univ.filter (c · = i)).filter fun p => ∃ w, ReducesToAtInvariantPlace (C i) w p.1).card by omega)
     obtain ⟨w, hw⟩ := (Finset.mem_filter.1 hp).2
     refine ⟨⟨i, w, p⟩, (differentiableAtInProof_33 _).2 ⟨z2Impl _ p.2, hw, ((Finset.univ.filter (c · = i)).filter
-      fun p => ∃ w, RelativeInequalityAt (C i) w p.1).image Subtype.val, ?_, fun q hq => ?_⟩⟩
+      fun p => ∃ w, ReducesToAtInvariantPlace (C i) w p.1).image Subtype.val, ?_, fun q hq => ?_⟩⟩
     · rw [Finset.card_image_of_injective _ Subtype.val_injective]
       omega
     · obtain ⟨q', hq', rfl⟩ := Finset.mem_image.1 hq

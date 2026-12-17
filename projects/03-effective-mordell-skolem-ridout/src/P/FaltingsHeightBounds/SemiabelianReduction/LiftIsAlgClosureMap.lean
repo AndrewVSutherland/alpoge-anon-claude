@@ -37,7 +37,7 @@ theorem isAlgebraicInProof_63 (k : Type) [Field k] [Algebra k K] {y : K}
 
 theorem uMemW (k : Type) [Field k] (V : ValuationSubring (ValuationSubringIdealCondition_2 k))
     (hk : Set.range (algebraMap k (ValuationSubringIdealCondition_2 k)) ⊆ V.toSubring) {u y : ValuationSubringIdealCondition_2 k} (hu : u ∈ V)
-    (hy : y ∈ abc_and_logarithmicRadicalBound u) : y ∈ V := by
+    (hy : y ∈ integralClosureOfAdjoin u) : y ∈ V := by
   have hR : (Algebra.adjoin k {u}).toSubring ≤ V.toSubring := by
     rw [Algebra.adjoin_eq_ring_closure, Subring.closure_le]
     rintro x (hx | hx)

@@ -161,7 +161,7 @@ theorem existsMemPtsSubalgebra (M2 : CharZeroSymplecticGroupCondition) (Q : PbIm
     rw [mul_inv_cancel, subalgebraIffCast] at this
     simpa using Q.inj (this x))
   exact ⟨⟨a, a', e, mul_eq_one_comm.1 e⟩, h⟩
-theorem existsBaseVarSubalgebra (l1 : SiegelModularVarieties.coefficientNormImpl) (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (M : SubringSubalgebraCondition) (M2 : CharZeroSymplecticGroupCondition) (NumberFieldValuationCondition : DetMatrixCondition) (Q : PbImpl 𝔲 D ρ) {μ₀} (pt : ∀ μ, μ ∈ hermitianDomain D μ₀ ↔ ∃ T, RelativeInequalityAt ρ T μ)
+theorem existsBaseVarSubalgebra (l1 : SiegelModularVarieties.coefficientNormImpl) (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (M : SubringSubalgebraCondition) (M2 : CharZeroSymplecticGroupCondition) (NumberFieldValuationCondition : DetMatrixCondition) (Q : PbImpl 𝔲 D ρ) {μ₀} (pt : ∀ μ, μ ∈ hermitianDomain D μ₀ ↔ ∃ T, ComplexStructureMatchesParam ρ T μ)
     {δ : memPts n} (h : ArithmeticActionCondition_2 D μ₀ (idealIdentity ℝ δ)) {z} (hz : idealIdentity ℚ δ *ᵥ D.w = D.w + (2 : ℚ) • zeroLocusGt z) : ∃ β, baseVarInProof β ∧ subalgebraInProof_9 ρ β δ.1 := by
   obtain ⟨l, hl⟩ := ρ.exists_leftInverse_of_injective (LinearMap.ker_eq_bot.2 Q.inj)
   obtain ⟨φ, e⟩ : ∃ φ : matrixSymplecticGroup (g + r) ℚ →ₗ[ℚ] matrixSymplecticGroup (g + r) ℚ, ∀ x, φ (ρ x) = ρ (idealIdentity ℚ δ *ᵥ x) :=

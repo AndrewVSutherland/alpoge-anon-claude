@@ -668,7 +668,7 @@ theorem subringLieTheor_2 (o : AllData) : PureShimuraBounds.PolydiscPointCountin
 theorem subringSubFinrank (o : AllData) : PureShimuraBounds.PolydiscPointCounting.GeneralTypeIsAlgebraicCondition :=
   PureShimuraBounds.PolydiscPointCounting.subringInProof_4.subFinrank (lieSubringLie_2 o)
 theorem relativeInequalityAtVarAtlas (o : AllData) : PureShimuraBounds.AppendBijTheory.SubalgebraContainsSpecialLinear :=
-  PureShimuraBounds.AppendBijTheory.RelativeInequalityAt.varAtlas (lieSubringLie o) (canonicalHeights_7 o) (subgroupZMod_24 o) (subringLieTheor_2 o) (subringSubFinrank o)
+  PureShimuraBounds.AppendBijTheory.NormalizedChartAtlas.varAtlas (lieSubringLie o) (canonicalHeights_7 o) (subgroupZMod_24 o) (subringLieTheor_2 o) (subringSubFinrank o)
 theorem frameGt_49 (o : AllData) : frameInProof 6 0 fun F => PureShimuraBounds.AppendBijTheory.UniqCondition F :=
   fun F g l => PureShimuraBounds.AppendBijTheory.PiNormLeIffOfNonnegAppendRightTheory.matrixRadicalDecreasingBy (casesZero^[0] F)
 theorem injectivePolynomialLie (o : AllData) : PureShimuraBounds.AppendBijTheory.BijOnClosedCondition :=

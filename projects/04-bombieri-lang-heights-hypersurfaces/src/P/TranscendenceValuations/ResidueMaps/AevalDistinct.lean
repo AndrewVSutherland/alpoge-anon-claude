@@ -90,9 +90,9 @@ theorem aevalDistinct_2 (lim : UniformBounds.SubringCharZeroCondition_2) (rel : 
     fun α a o => subset_span ⟨(fun i => ⟨α i, Nat.lt_succ_of_le (a i)⟩, o), rfl⟩).ge.trans (span_mono fun x valuationBound => submoduleIff_5.2 fun O o => ?_))
   have o' : KillKillData AlgebraicClosureCarrier O := o.transitionMapImpl
   have h1 := oneBound_2 z O
-  have w : RelativeInequalityAt D₁ O ((Fintype.card σ + 1) * m) (g ^ (Fintype.card σ + 1)) ((ht z O)⁻¹ ^ (Fintype.card σ + 1)) := ((r O o _ _ _).2 (valuationLtOne O o)).pow _
+  have w : BoundedByJacobianPower D₁ O ((Fintype.card σ + 1) * m) (g ^ (Fintype.card σ + 1)) ((ht z O)⁻¹ ^ (Fintype.card σ + 1)) := ((r O o _ _ _).2 (valuationLtOne O o)).pow _
   have hG := (span_le (p := submoduleInProof_104 D₁ ((l + 1) * ((Fintype.card σ + 1) * m)) (ht z O)⁻¹ AlgebraicClosureCarrier o'.2)).2 (range_subset_iff.2 fun q : (τ ⊕ σ → Fin (l + 2)) × Option (Fin n) =>
-    show RelativeInequalityAt D₁ O _ ((g ^ (Fintype.card σ + 1)) ^ (l + 1) * (∏ i, algebraMap _ K (Z i) ^ (q.1 i).1) * q.2.elim 1 fun i => d * b i) _ by
+    show BoundedByJacobianPower D₁ O _ ((g ^ (Fintype.card σ + 1)) ^ (l + 1) * (∏ i, algebraMap _ K (Z i) ^ (q.1 i).1) * q.2.elim 1 fun i => d * b i) _ by
       rw [mul_assoc, mul_comm (_ ^ (l + 1))]
       refine (w.pow (l + 1)).smul ?_
       simp only [map_mul, map_prod, map_pow]
@@ -105,8 +105,8 @@ theorem aevalDistinct_2 (lim : UniformBounds.SubringCharZeroCondition_2) (rel : 
   rw [map_one, one_pow, one_pow, one_mul]
   rcases h1.lt_or_eq with h | h
   · exact .inl ⟨_, inv_lt_one_of_one_lt₀ h, fun y q => hG q⟩
-  refine .inr ⟨fun y q => RelativeInequalityAt.mono (hG q) (inv_le_one_of_one_le₀ h1), fun y q => (span_le (p := submoduleInProof_104 D₁ _ 1 AlgebraicClosureCarrier o'.2)).2 (singleton_subset_iff.2 ?_) q⟩
-  have u : RelativeInequalityAt D O 1 1 1 := ⟨z, fun i => (O.valuation_le_one_iff _).1 ((heightBound z O i).trans h.ge), by
+  refine .inr ⟨fun y q => BoundedByJacobianPower.mono (hG q) (inv_le_one_of_one_le₀ h1), fun y q => (span_le (p := submoduleInProof_104 D₁ _ 1 AlgebraicClosureCarrier o'.2)).2 (singleton_subset_iff.2 ?_) q⟩
+  have u : BoundedByJacobianPower D O 1 1 1 := ⟨z, fun i => (O.valuation_le_one_iff _).1 ((heightBound z O i).trans h.ge), by
     rw [show evalInProof D z = 1 from (congrArg Matrix.det (Matrix.ext fun a c => (f.dual a c).trans Matrix.one_apply.symm)).trans Matrix.det_one]
     simp⟩
   have v := w.mul ((r O o _ _ _).2 u)

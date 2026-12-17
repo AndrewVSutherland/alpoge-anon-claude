@@ -52,7 +52,7 @@ theorem valuationCondition_18 (E : ackIterateSuccApply e) (cjImpl : ∀ P P' Q' 
     obtain ⟨δ, g, rfl⟩ := ratLog u cd three_pos (c3Impl E.submoduleSubgroup) (mul_one (matrixInProof_10 p α) ▸ (show a₀ = _ from t2) ▸ mvPolynomialInProof)
     obtain ⟨κ, -, w⟩ := e.matrixInProof_50.withLpEqStar 3 3 a measureInProof_2 c toSubmoduleInProof_3.2.1.1 _ _ _ _ _ _ o' (subringInProof_75 g (arithmeticActionMulIdentity δ y ▸ finiteIndexInProof_14))
     exact ⟨matrixInProof_23 e h * κ, by rw [Matrix.mul_assoc, ← w]; exact t3Impl.symm.trans (Matrix.mul_assoc _ _ _)⟩
-  have depInProof_5 : ∀ κ, ∀ b ∈ existsSingle D p 3, RelativeInequalityAt (⟨y, b, κ * F⟩ : Pt e) a x' κ := fun _ _ k => relativeInequalityAt measureInProof_2 coprimeOneLeftAdjoinIff k o'
+  have depInProof_5 : ∀ κ, ∀ b ∈ existsSingle D p 3, PresentedInChartBy (⟨y, b, κ * F⟩ : Pt e) a x' κ := fun _ _ k => relativeInequalityAt measureInProof_2 coprimeOneLeftAdjoinIff k o'
   have fx : ∀ r, (x' r : ℂ) = e.v.σ (x' r) := fun r => (sub_eq_zero.1 (e.v.ν.nonpos_iff.1 (ge_of_tendsto'
     (tendsto_pow_atTop_nhds_zero_of_lt_one (by positivity) (valuationEqOne_3 (e := e.toLoc))) fun n => by
       induction n generalizing r with

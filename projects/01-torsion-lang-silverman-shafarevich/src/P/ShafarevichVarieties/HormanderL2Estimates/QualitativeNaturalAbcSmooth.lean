@@ -6,7 +6,7 @@ open MvPolynomial SmoothHypersurfaces
 
 namespace ProjectiveVarieties
 
-theorem qualitativeNaturalAbcSmooth : QualitativeNaturalAbc → SmoothHypersurfaces.CharZeroIsAlgebraicCondition → CharZeroIntermediateFieldCondition_4 := by
+theorem qualitativeNaturalAbcSmooth : ExplicitBoundsAndL2Inputs → SmoothHypersurfaces.CharZeroIsAlgebraicCondition → CharZeroIntermediateFieldCondition_4 := by
   intro lm uniformPointsSucc k E _ _ _ _ p τ T fg tb t
   obtain ⟨M, x, x0, bddSigmaLe, mulIdentity_50, sqrtInProof_3⟩ := aLeCard.first fg t
   obtain ⟨δ, hδ⟩ := (uniformPointsSucc k E).2.1 p τ tb.1

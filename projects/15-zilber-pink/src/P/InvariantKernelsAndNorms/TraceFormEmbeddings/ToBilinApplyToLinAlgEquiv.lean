@@ -2,7 +2,7 @@ import Mathlib
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.FixedLocusForms.SubmoduleSystem
+namespace PureShimura.FixedLocusForms.TraceFormEmbeddings
 open Matrix Finset
 abbrev M (m : ℕ) (R : Type) := Matrix (Fin m) (Fin m) R
 variable {m : ℕ}
@@ -185,4 +185,4 @@ theorem detNePow {Λ : Submodule ℤ (M m ℝ)} (int : ∀ x ∈ Λ, x ∈ Set.r
   rw [i1Impl.2 (by simpa [inlInr_2.ne'] using t), zero_mul] at wittVector
   rw [sub_eq_zero.1 wittVector.symm]
 
-end PureShimura.FixedLocusForms.SubmoduleSystem
+end PureShimura.FixedLocusForms.TraceFormEmbeddings

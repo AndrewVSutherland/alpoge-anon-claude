@@ -42,7 +42,7 @@ theorem matrixEqZ (a : SubmoduleCondition H μ Λ Z) : matrixInProof_40 H μ A *
 theorem matrixMulVecDiagonal (e : matrixInProof_40 H μ A *ᵥ Z = Z) (a : submoduleInProof_32 H Λ Z) : SubmoduleCondition H μ Λ Z := fun i z =>
   ⟨by_contra fun c => z (by rw [← e]; simp [matrixInProof_40, mulVec_diagonal, c]), a i z⟩
 theorem matrixIdentity_465 : renameEqCoeff H μ g * matrixInProof_40 H μ A = matrixInProof_40 H μ A * g * matrixInProof_40 H μ A ∧ matrixInProof_40 H μ A * renameEqCoeff H μ g = matrixInProof_40 H μ A * g * matrixInProof_40 H μ A := by
-  rw [renameEqCoeff, add_mul, mul_add, sub_mul, mul_sub, mul_assoc _ _ (matrixInProof_40 H μ A), ← mul_assoc (matrixInProof_40 H μ A) (_ * g), ← mul_assoc _ _ g, SubmoduleSystem]
+  rw [renameEqCoeff, add_mul, mul_add, sub_mul, mul_sub, mul_assoc _ _ (matrixInProof_40 H μ A), ← mul_assoc (matrixInProof_40 H μ A) (_ * g), ← mul_assoc _ _ g, weightProjectionIdempotent]
   simp
 theorem matrixIdentity_777 (τ : A →+* B) : (matrixInProof_40 H μ A).map τ = matrixInProof_40 H μ B := (diagonal_map (map_zero τ)).trans (by simp [matrixInProof_40, apply_ite τ])
 theorem sumIdentity_24 (τ : A →+* B) : (renameEqCoeff H μ g).map τ = renameEqCoeff H μ (g.map τ) := by
@@ -114,10 +114,10 @@ theorem existsMonicNatDegree (a : DerivationSubmoduleDiagonalCondition H Λ f) (
       simp only [Int.reduceNeg, reduceCtorEq, reduceIte]
       linear_combination (-Ring.inverse 2) * this + M i j * G.starIdentity
   refine G.matrixIff_14.2 ⟨maxInProof, (evalIdentity_3 G.k matrixIdentity_273 matrixIdentity_273 (mulIdentity_338 a)).2 (u.mul_left_cancel ?_)⟩
-  rw [← mul_assoc, ← mul_assoc, matrixIdentity_465.1, maxInProof, mul_nonsing_inv_cancel_right _ _ (analyticAtGtDet a), SubmoduleSystem]
+  rw [← mul_assoc, ← mul_assoc, matrixIdentity_465.1, maxInProof, mul_nonsing_inv_cancel_right _ _ (analyticAtGtDet a), weightProjectionIdempotent]
 theorem coeffMembershipIdentity_5 (a : SubmoduleCondition H μ Λ Z) : ex H Z * matrixInProof_40 H μ A = matrixInProof_40 H μ A := Matrix.ext_of_mulVec_single fun j => by
   rw [← mulVec_mulVec]
-  exact G.mulEqComap (Λ := ⊤) (fun i e => ⟨(a i e).1, trivial⟩) (matrixMulVecDiagonal (by rw [mulVec_mulVec, SubmoduleSystem]) fun _ _ => trivial)
+  exact G.mulEqComap (Λ := ⊤) (fun i e => ⟨(a i e).1, trivial⟩) (matrixMulVecDiagonal (by rw [mulVec_mulVec, weightProjectionIdempotent]) fun _ _ => trivial)
 theorem valuationIff_43 (a : DerivationSubmoduleDiagonalCondition H Λ g) (u : IsUnit (renameEqCoeff H μ g)) (z : SubmoduleCondition H μ Λ Z) :
     AddSubgroupMonoEqZeroOfNegEqZeroOf H μ (g * ex H Z) ↔ renameEqCoeff H μ g *ᵥ Z = -(matrixInProof_40 H μ A *ᵥ g *ᵥ G.h) := by
   have e : matrixInProof_40 H μ A *ᵥ (g * ex H Z) *ᵥ G.h = renameEqCoeff H μ g *ᵥ Z + matrixInProof_40 H μ A *ᵥ g *ᵥ G.h := by
@@ -135,7 +135,7 @@ theorem coeffDistinct_2 (a : submoduleAddSubmonoid H Λ g) (u : IsUnit (renameEq
   have s2 : submoduleAddSubmonoid H Λ (renameEqCoeff H μ g)⁻¹ := submoduleAddSubmonoid.fderivIdentity Λ.toAddSubmonoid cardGt d
   have s3Impl : submoduleInProof_32 H Λ G.h := fun i h => by rw [show H.wt i = 0 from G.submoduleInProof_174 i h]; exact Λ.zero_mem
   have e : matrixInProof_40 H μ A * ((renameEqCoeff H μ g)⁻¹ * matrixInProof_40 H μ A) = (renameEqCoeff H μ g)⁻¹ * matrixInProof_40 H μ A := u.mul_left_cancel (by
-    rw [← mul_assoc, matrixIdentity_465.1.trans matrixIdentity_465.2.symm, mul_assoc, mul_nonsing_inv_cancel_left _ _ d, SubmoduleSystem])
+    rw [← mul_assoc, matrixIdentity_465.1.trans matrixIdentity_465.2.symm, mul_assoc, mul_nonsing_inv_cancel_left _ _ d, weightProjectionIdempotent])
   refine matrixMulVecDiagonal ?_ (s2.valuationStrictBound (s.valuationStrictBound (b.valuationStrictBound s3Impl q) q) q)
   generalize k *ᵥ G.h = v
   rw [mulVec_mulVec v, mulVec_mulVec v, e]
@@ -149,7 +149,7 @@ theorem factorialBound (a : DerivationSubmoduleDiagonalCondition H Λ g) (u : Is
 theorem isUnitInProof_14 (a : DerivationSubmoduleDiagonalCondition H Λ g) (h : AddSubgroupMonoEqZeroOfNegEqZeroOf H μ g) : IsUnit (renameEqCoeff H μ g) := (isUnit_iff_isUnit_det _).2 <| isUnit_det_of_right_inverse (B := renameEqCoeff H μ g⁻¹) (by
   rw [renameEqCoeff, renameEqCoeff, (G.matrixIff_14.1 h).1, add_mul, mul_add, mul_add, ← mul_assoc, ← mul_assoc, (G.matrixIff_14.1 h).1,
     mul_nonsing_inv_cancel_right _ _ (analyticAtGtDet a), ← (G.matrixIff_14.1 h).1]
-  simp only [mul_sub, sub_mul, one_mul, mul_one, ← mul_assoc, SubmoduleSystem, (G.matrixIff_14.1 h).1]
+  simp only [mul_sub, sub_mul, one_mul, mul_one, ← mul_assoc, weightProjectionIdempotent, (G.matrixIff_14.1 h).1]
   abel)
 theorem isUnitInProof_17 {I : Ideal A} (j : I ≤ Ideal.jacobson ⊥) (h : IsUnit (renameEqCoeff H μ (g.map (Ideal.Quotient.mk I)))) : IsUnit (renameEqCoeff H μ g) :=
   (isUnit_iff_isUnit_det _).2 (isUnitIdentity j (by

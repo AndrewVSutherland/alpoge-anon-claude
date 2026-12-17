@@ -56,7 +56,7 @@ theorem finitePlaceLeOne_2 (l : HeightOneSpectrum (𝓞 X.F)) :
     · have hLamEqLeMaxOfLeRight : η ∈ inrInProof_6 (C.finitePlace_5 l) := by rw [← hq, ← hc]; exact hη
       refine (h.canonical g η).finitePlaceLeOne (fun j => ?_) z hz
       rcases j with i | (_ | _)
-      · have hmem : C.jumpInProof f η (.inl i) ∈ (C.fieldIdentity η).abc_and_logarithmicRadicalBound l := by
+      · have hmem : C.jumpInProof f η (.inl i) ∈ (C.fieldIdentity η).integralClosureAtPlace l := by
           have hb := FrameFrameHeightOneSpectrumTrivData.tailGtIff.1 ((hf i.1).mem  i.2) l
           exact hb.2 η (by simp only [PairHeightOneSpectrumRangeLaData.matrixCard, hl, ↓reduceIte]; exact hLamEqLeMaxOfLeRight)
         simp only [PivotSecondPowerLcInvData.evalIff, hε, mul_zero, pow_zero]

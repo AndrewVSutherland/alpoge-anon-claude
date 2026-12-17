@@ -90,7 +90,7 @@ theorem expBound_7 (cn : AutomorphicForms.BasisAevalIdentityCondition) (matrixId
   obtain ⟨c, ⟨rfl, rfl, c3Impl⟩, -, ofNatCond, ofNatCond_2⟩ := h p (sub p0)
   obtain ⟨θ₁, t1, t2, t3Impl⟩ := e1 D K k r θ B c θ' r₀ l 𝒜 n l1 a1 a2 c3Impl (fun a q => ⟨(a3 a q).1, (a3 a q).2,
     (ofNatCond_2 rfl a (s1 q)).1⟩) comapIffValuation fun x q => (h x (sub q)).imp fun d a => a.1
-  obtain ⟨Φ, mvPolynomialAeval_74, mvPolynomialInProof_1022⟩ := natDegreeEqQ D K k r θ B c θ₁ D.X _ _ _ submoduleInProof_117 (boundedDegreePolynomial D _ hp.1).2.1 t3Impl hp.1 (RelativeInequalityAt.continuousAtGt matrixIdentityEqToP ⟨rfl, rfl, c3Impl⟩ op p0 t1).2.2 r2
+  obtain ⟨Φ, mvPolynomialAeval_74, mvPolynomialInProof_1022⟩ := natDegreeEqQ D K k r θ B c θ₁ D.X _ _ _ submoduleInProof_117 (boundedDegreePolynomial D _ hp.1).2.1 t3Impl hp.1 (GaloisTwistMatchesAt.continuousAtGt matrixIdentityEqToP ⟨rfl, rfl, c3Impl⟩ op p0 t1).2.2 r2
   have hΦ : ∀ a, ∀ x ∈ D.X, AnalyticAtCondition_2 D (Φ a) x := fun a x q => (mvPolynomialInProof_1022 x q).elim fun d e => e.1.2.1 ▸ differentiableAtGtTop matrixIdentityEqToP (e.2 a)
   have e0 : ∀ a, EqOn (F' a) (Φ a) (fromBlocksIdentity D c.y' r₀) := fun a => (vanishingIdealEqIdeal_2 D _).2.2 _ _ op
     (inter_self (fromBlocksIdentity D c.y' r₀) ▸ (boundedDegreePolynomial D _ hp.1).2.2.1 _ hp.1 r₀) (fun y q => ⟨(h y (sub q)).elim fun d e =>

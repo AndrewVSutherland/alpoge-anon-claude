@@ -351,7 +351,7 @@ lemma supportMatrix_3 {D K : ℕ} (hr : 0 < r) (hD : ∀ i, (ρ i).totalDegree �
 
 lemma supportMatrixRelativeInequalityAt (x : Fin s ⊕ Fin r → ℚ) (V : Matrix (Fin s) (Fin s ⊕ Fin r) ℚ) (hx : ∀ l, x l ≠ 0)
     (hzeroImpl : ∀ i, aeval x (ρ i) = 0) (hjacImpl : aeval x (matrixDependent ρ) ≠ 0) (htan : EqnCondition ρ x V) :
-    (supportMatrix ρ).RelativeInequalityAt x V V where
+    (supportMatrix ρ).EtalePointTangentFrames x V V where
   ne_zero := hx
   zero i := by rw [derivationEqAeval_8]; exact hzeroImpl i
   hAevalNeZero := by rw [aevalIdentity_407]; exact hjacImpl

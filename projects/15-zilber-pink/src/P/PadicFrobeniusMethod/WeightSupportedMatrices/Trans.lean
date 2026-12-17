@@ -42,11 +42,11 @@ abbrev padicIntDistinct : FlipCondition e.s.N e.W →+* FlipCondition e.s.N e.K 
 variable (e) in
 abbrev starIdentity_4 : FlipCondition e.s.N e.K →+* FlipCondition e.s.N e.K := (e.σ : e.K →+* e.K).mapMatrix
 theorem injectiveMatrix_2 : Function.Injective (matrixInProof_23 e) := Matrix.map_injective Subtype.val_injective
-theorem resInProof_10 {x x'} (r : KillingFormToSubmoduleCondition P Q) (u : RelativeInequalityAt P c x (k * comapIffValuation e Y)) (v : RelativeInequalityAt Q c x' k) (t : T e.toLoc (subMemSubmodule c) x x' Y) : subringInProof_13 P Q :=
+theorem resInProof_10 {x x'} (r : KillingFormToSubmoduleCondition P Q) (u : PresentedInChartBy P c x (k * comapIffValuation e Y)) (v : PresentedInChartBy Q c x' k) (t : T e.toLoc (subMemSubmodule c) x x' Y) : subringInProof_13 P Q :=
   let ⟨π, s, y⟩ := t; ⟨r, c, x, x', k, _, π, Y, u, v, s, y⟩
-theorem existsRelativeInequalityAtToLoc (n : subringInProof_13 P Q) : ∃ c x x' k Y, RelativeInequalityAt P c x (k * comapIffValuation e Y) ∧ RelativeInequalityAt Q c x' k ∧ T e.toLoc (subMemSubmodule c) x x' Y :=
+theorem existsRelativeInequalityAtToLoc (n : subringInProof_13 P Q) : ∃ c x x' k Y, PresentedInChartBy P c x (k * comapIffValuation e Y) ∧ PresentedInChartBy Q c x' k ∧ T e.toLoc (subMemSubmodule c) x x' Y :=
   let ⟨_, c, x, x', k, _, π, Y, u, v, s, y⟩ := n; ⟨c, x, x', k, Y, u, v, π, s, nilCons y _ _⟩
-theorem relativeInequalityAtFinrank {x} (u : RelativeInequalityAt P c x k) (g) : RelativeInequalityAt (P.finrankIdentity g) c x (matrixInProof_23 e g * k) :=
+theorem relativeInequalityAtFinrank {x} (u : PresentedInChartBy P c x k) (g) : PresentedInChartBy (P.finrankIdentity g) c x (matrixInProof_23 e g * k) :=
   let ⟨_, _, _, w, k, o⟩ := mulMemExistsSingle_2 u; relativeInequalityAt u.1 (by rw [Matrix.mul_assoc]; exact finrankIdentity_5 w g) k o
 theorem powEqFinrankIdentity (r : KillingFormToSubmoduleCondition P Q) (g) : KillingFormToSubmoduleCondition P (Q.finrankIdentity g) ∧ KillingFormToSubmoduleCondition (P.finrankIdentity g) (Q.finrankIdentity g) :=
   let ⟨P', Q', u, v, w⟩ := r; ⟨⟨P', Q'.finrankIdentity g, u, finrankIdentity_5 v g, w⟩, P'.finrankIdentity g, Q'.finrankIdentity g, finrankIdentity_5 u g, finrankIdentity_5 v g, w⟩
@@ -59,7 +59,7 @@ theorem differentiableAtEqToP (q : b * starIdentity_4 e h * padicIntDistinct e G
   rfl
 theorem isRegularInProof : IsRegular (p : e.K) := e.hϖ ▸ e.ϖ.isUnit.isRegular
 variable (P h b c G) in
-def continuousMultilinearMap (x : c.R →+* e.W) : Prop := h ∈ ChevalleyGroups.G e.H ⊤ ⊤ ∧ RelativeInequalityAt P c (e.ι.comp x) (matrixInProof_23 e h) ∧ repEqZero p e.H (subMemSubmodule c) e.toRingHomSubtype x G ∧
+def continuousMultilinearMap (x : c.R →+* e.W) : Prop := h ∈ ChevalleyGroups.G e.H ⊤ ⊤ ∧ PresentedInChartBy P c (e.ι.comp x) (matrixInProof_23 e h) ∧ repEqZero p e.H (subMemSubmodule c) e.toRingHomSubtype x G ∧
   b * starIdentity_4 e h * padicIntDistinct e G = (p : e.K) • h
 theorem continuousMultilinearMap.mk {x} (m : continuousMultilinearMap P c h b G x) : intermediateFieldMatrix P h b := ⟨m.1, c, x, m.2.1, _, G, natDegreeEqQ m.2.1.1, m.2.2⟩
 
@@ -81,23 +81,23 @@ theorem ackIterateSuccApply.mulIdentity_493 {R : Type} [CommRing R] {m} {a : Has
     k * comapIffValuation e Y⁻¹ * comapIffValuation e Y = k ∧ k * comapIffValuation e Y * comapIffValuation e Y⁻¹ = k := by
   have u := analyticAtGtDet (t.subgroupEquiv_2 E.v (E.K Λ) o).1
   simp only [mul_assoc, ← map_mul, nonsing_inv_mul _ u, mul_nonsing_inv _ u, map_one, mul_one, and_self]
-theorem ackIterateSuccApply.valuationStrictBound {u} (n : subringInProof_13 P Q) (v : RelativeInequalityAt (Q.existsDetNatAbs η) c' u k) : ∃ u' Y, RelativeInequalityAt (P.existsDetNatAbs η) c' u' (k * comapIffValuation e Y) ∧ T e.toLoc (subMemSubmodule c') u' u Y := by
+theorem ackIterateSuccApply.valuationStrictBound {u} (n : subringInProof_13 P Q) (v : PresentedInChartBy (Q.existsDetNatAbs η) c' u k) : ∃ u' Y, PresentedInChartBy (P.existsDetNatAbs η) c' u' (k * comapIffValuation e Y) ∧ T e.toLoc (subMemSubmodule c') u' u Y := by
   obtain ⟨c, x, x', h, Y, a, a', t⟩ := existsRelativeInequalityAtToLoc n
   obtain ⟨M, f, m, z, φ, φ', Γ, Γ', α, o, o', rfl, rfl, q, r⟩ := E.colIdentity a' v
   obtain ⟨z', Z, rfl, s, q1Impl⟩ := t.up E.v (E.K ⊤) (subalgebraSubring m) o.sumLeMul o.ul
   obtain ⟨Y', s', q2Impl⟩ := s.transitionMapImpl E.v (E.K ⊤) (subalgebraSubring v.1) o'.sumLeMul
   exact ⟨_, Y', r P z' _ _ n.1 ((subIff_9.1 s.valuationStrictBound_2).euclideanSpace_2 rangeIoiDivisorsImage_2.reflImpl) a (by
     rw [mul_assoc, mul_assoc, ← map_mul, ← map_mul, q1Impl, q2Impl, map_mul, map_mul, ← mul_assoc, q, mul_assoc]), s'⟩
-theorem ackIterateSuccApply.existsMatrixPts {u} (n : subringInProof_13 P Q) (v : RelativeInequalityAt Q c' u k) : ∃ u' Y, RelativeInequalityAt P c' u' (k * comapIffValuation e Y) ∧ T e.toLoc (subMemSubmodule c') u' u Y :=
+theorem ackIterateSuccApply.existsMatrixPts {u} (n : subringInProof_13 P Q) (v : PresentedInChartBy Q c' u k) : ∃ u' Y, PresentedInChartBy P c' u' (k * comapIffValuation e Y) ∧ T e.toLoc (subMemSubmodule c') u' u Y :=
   hk1Impl P ▸ E.valuationStrictBound n ((hk1Impl Q).symm ▸ v)
 theorem ackIterateSuccApply.trans {S : Pt e} (n : subringInProof_13 P Q) (n' : subringInProof_13 Q S) : subringInProof_13 P S :=
   let ⟨_, _, _, _, _, a, b, t⟩ := existsRelativeInequalityAtToLoc n'; let ⟨_, _, a', t'⟩ := E.existsMatrixPts n a
   resInProof_10 (powBoundInProof_82 E.submoduleSubgroup n.1 n'.1) (by rwa [map_mul, ← mul_assoc]) b (t'.trans E.v (E.K ⊤) (subalgebraSubring a.1) t)
-theorem ackIterateSuccApply.uniformPoints_7 {x x'} (n : subringInProof_13 P Q) (u : RelativeInequalityAt P c x k) (v : RelativeInequalityAt Q c x' k') (t : T e.toLoc (subMemSubmodule c) x x' Y) : k = k' * comapIffValuation e Y := by
+theorem ackIterateSuccApply.uniformPoints_7 {x x'} (n : subringInProof_13 P Q) (u : PresentedInChartBy P c x k) (v : PresentedInChartBy Q c x' k') (t : T e.toLoc (subMemSubmodule c) x x' Y) : k = k' * comapIffValuation e Y := by
   obtain ⟨z, Z, a, s⟩ := E.existsMatrixPts n v
   obtain ⟨rfl, rfl⟩ := E.relativeInequalityAtIff u a (((subIff_9.1 t.valuationStrictBound_2).euclideanSpace_2 rangeIoiDivisorsImage_2.reflImpl).euclideanSpace_2 ((subIff_9.1 s.valuationStrictBound_2).euclideanSpace_2 rangeIoiDivisorsImage_2.reflImpl))
   rw [s.toPIdentity E.v (E.K ⊤) (subalgebraSubring v.1) t]
-theorem ackIterateSuccApply.uEqSubalgebra {x u} (m : continuousMultilinearMap P c h b G x) (i : η ∈ e.subfieldOneMem) (v : RelativeInequalityAt (P.existsDetNatAbs η) c' u k) :
+theorem ackIterateSuccApply.uEqSubalgebra {x u} (m : continuousMultilinearMap P c h b G x) (i : η ∈ e.subfieldOneMem) (v : PresentedInChartBy (P.existsDetNatAbs η) c' u k) :
     ∃ x' j G', u = e.ι.comp x' ∧ j ∈ ChevalleyGroups.G e.H ⊤ ⊤ ∧ continuousMultilinearMap (P.existsDetNatAbs η) c' (h * padicIntDistinct e j) b G' x' := by
   obtain ⟨m1, prodEqMul, maxLeMaxRightMap, modelInProof⟩ := m
   obtain ⟨k₁, k1Impl, -, k2Impl⟩ := (E.hk P c _ _ prodEqMul η i).2 _ _ _ v

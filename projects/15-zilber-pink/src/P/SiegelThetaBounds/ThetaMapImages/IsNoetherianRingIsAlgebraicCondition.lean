@@ -15,7 +15,7 @@ variable {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {ζ : ℂ} {m m₀ : ℕ}
 theorem matrixSubEqZeroEq_2 {n l : ℕ} {A B : FlipCondition n ℤ} (h : expSym l A B) : fractionRingAlgebraMap l A = fractionRingAlgebraMap l B := Matrix.ext fun i j =>
   sub_eq_zero.1 ((Int.cast_sub _ _).symm.trans ((ZMod.intCast_zmod_eq_zero_iff_dvd _ _).2 (h i j)))
 theorem mulIdentity_25 {n l : ℕ} (A B : FlipCondition n ℤ) : fractionRingAlgebraMap l (A * B) = fractionRingAlgebraMap l A * fractionRingAlgebraMap l B := Matrix.map_mul (f := Int.castRingHom _)
-theorem subalgebraIdentity_2 (uniformPoints_3 : SubringSpanBoundCondition) (fr : RangeGenCondition) (z : IsIntegralSubgroupCondition C ζ) (aevalIff_3 : ExpSymCharZeroCondition C) : ∃ c : ℕ, ∀ (I : CardZModCondition C m) x S X U N v σ₁ u₁, RelativeInequalityAt I ζ x S → Is I X S →
+theorem subalgebraIdentity_2 (uniformPoints_3 : SubringSpanBoundCondition) (fr : RangeGenCondition) (z : IsIntegralSubgroupCondition C ζ) (aevalIff_3 : ExpSymCharZeroCondition C) : ∃ c : ℕ, ∀ (I : CardZModCondition C m) x S X U N v σ₁ u₁, PairThetaRatioTuple I ζ x S → Is I X S →
     I.t → (∀ i, IsAlgebraic ℚ (S i)) → LieValuationPrimesCondition_3 D U (x false) → D.AddSubmonoidFormIsHomogeneousData U N v → C.SrcTgtCoreConditionToRData σ₁ (x false) (x true) u₁ →
     ∀ l Y (Λ : Ls C ζ m₀ l Y), 0 < l → 2 ≤ Y → ∃ (M : ℕ) (v' : _), 0 < M ∧ M ≤ 2 ^ Y ^ c ∧ ∀ (O : ValuationSubring ℂ) σ,
       O.valuation (M : ℂ) = 1 → (∀ i, S i ∈ O) → IsAlgebraicValuationCondition O σ → σ ζ = ζ → (∀ c, σ (S (I.u false c)) = S (I.u true c)) →
@@ -79,7 +79,7 @@ theorem existsNumberFieldSubalgebra (uniformPoints_3 : SubringSpanBoundCondition
   have p1 : ((∏ c ∈ T, u false c : k') : ℂ) = ∏ c ∈ T, totalDegreeEqAeval (C.θ 3) c₀ y c := by simp [u1]
   have p2 : ((∏ c ∈ T, u true c : k') : ℂ) = τ (∏ c ∈ T, totalDegreeEqAeval (C.θ 3) c₀ y c) := by simp [primrecGtUnpair]
   have p0 : ∏ c ∈ T, totalDegreeEqAeval (C.θ 3) c₀ y c ≠ 0 := fun e => by simp [e] at f4
-  have hat : RelativeInequalityAt (elimCond e c₀ true) ζ (cond · x' y) fun i => y' i := ⟨by simp only [hOrd_3], Bool.forall_bool.2
+  have hat : PairThetaRatioTuple (elimCond e c₀ true) ζ (cond · x' y) fun i => y' i := ⟨by simp only [hOrd_3], Bool.forall_bool.2
     ⟨⟨hinImpl.1, n0, fun c => by simp only [hLogBound_4, u1]; rfl⟩, (C.wf _ _ _ _ m1).2.1, n1.1 n0, fun c => by simp only [hLogBound_4, primrecGtUnpair, r1]; rfl⟩⟩
   have his : ∀ X, Is (elimCond e c₀ true) X y' := fun X => ⟨⟨T, hT, 0, Nat.zero_le _, fun _ => rfl, fun j => by
       simp only [hOrd_4, hLogBound_4, pow_zero]

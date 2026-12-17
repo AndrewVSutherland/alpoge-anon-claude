@@ -10,7 +10,7 @@ open UniformBoundedness.ReductionModP.J (evalInProof)
 
 theorem mvPolynomialIffValuation (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (valuationIff : UniformBounds.RelativeInequalityAtValuation) (existsMvPolynomialTotalDegree : UniformBounds.IsIntegralComapCondition) (uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition) (uniformPoints_13 : UniformPoints.IsAlgClosedMvPolynomialCondition_3) : UniformPoints.ValuationSubringComapCondition := by
   intro k K _ _ _ _ fg σ _ _ u D isHomogeneousIdentity ac m m0 f valuationSubringInProof_2
-  obtain ⟨O, comapInProof, sumLeMul⟩ : ∃ O, UniformBounds.KillKillData k O ∧ ¬ UniformBounds.RelativeInequalityAt D O m f 1 := by
+  obtain ⟨O, comapInProof, sumLeMul⟩ : ∃ O, UniformBounds.KillKillData k O ∧ ¬ UniformBounds.BoundedByJacobianPower D O m f 1 := by
     by_contra n
     exact valuationSubringInProof_2 fun O d => by_contra fun a => n ⟨O, d, a⟩
   obtain ⟨-, a2, a3⟩ := uniformBounds_2 k K fg σ u D isHomogeneousIdentity O comapInProof

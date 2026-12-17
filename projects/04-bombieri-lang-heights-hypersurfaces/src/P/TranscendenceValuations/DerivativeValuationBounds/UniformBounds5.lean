@@ -72,10 +72,10 @@ theorem valuationBound_4 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) 
   rcases uniformBounds_20 k Ω R f'.fg τ κ t v O i permInProof_13.tb hvImpl with o | ⟨u, w, i₀, hd, hd₀, hUniformBoundsResolveLeft, mapDomainEqDegree⟩
   · have hComapIdentity_4 : KillKillData Ω O := ⟨comapInProof.1, o⟩
     refine ((pderivGt rel submoduleZMod_10 f').2 O hComapIdentity_4 _ _ _).2 ?_
-    have h : ∑ J, a J • ∏ i, ψ (J i) ∈ submoduleInProof_104 D ((n + 1 + 1) * m) 1 Ω o := sum_mem fun J _ => smul_mem _ _ (show RelativeInequalityAt D O _ _ 1 by
+    have h : ∑ J, a J • ∏ i, ψ (J i) ∈ submoduleInProof_104 D ((n + 1 + 1) * m) 1 Ω o := sum_mem fun J _ => smul_mem _ _ (show BoundedByJacobianPower D O _ _ 1 by
       simpa using relativeInequalityAtMemProd Finset.univ (m := fun _ => m) (γ := fun _ => 1) fun i _ => hψ (J i) O hComapIdentity_4)
     rw [mul_assoc, mul_comm (_ ^ m₁), ← map_pow, ← map_pow, ← map_mul]
-    exact (RelativeInequalityAt.pow h m₁).smul (by rw [one_pow, mul_one]; exact (O.valuation_le_one_iff _).2 (o _))
+    exact (BoundedByJacobianPower.pow h m₁).smul (by rw [one_pow, mul_one]; exact (O.valuation_le_one_iff _).2 (o _))
   obtain ⟨AddSubgroupCondition, primeInProof⟩ := finrankIdentity vEqZero permInProof_13.fg hd₀.1
   obtain ⟨arithmeticInProof_3, submoduleInProof_37⟩ := finrankIdentity vEqZero submoduleZMod_10.fg mapDomainEqDegree
   have j0Impl := (matrixMvPolynomial vEqZero permInProof_13 primeInProof).1
@@ -138,7 +138,7 @@ theorem uniformBounds_35 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) 
   refine (factorialBound k R f'.fg _ _ D' f' _ _).2 f'.tb.isAlgebraic_field (M + e) (Nat.add_pos_right _ e0) _ (mul_ne_zero EvalEvalCondition t0) fun O comapInProof => ?_
   obtain ⟨β, mem, -, eβ⟩ := valuationDistinct (Sum.elim (algebraMap Ω R ∘ t) y) O
   refine relativeInequalityAtIff_3 ?_ (valuePos_14 _ _) eβ.ge
-  have h : ∀ a, O.valuation a ≤ ht (algebraMap Ω R ∘ b') O → ∀ f ∈ insert 1 (range y), RelativeInequalityAt D' O (M + e) (G * θ * (a * f)) 1 := fun a p f q => by
+  have h : ∀ a, O.valuation a ≤ ht (algebraMap Ω R ∘ b') O → ∀ f ∈ insert 1 (range y), BoundedByJacobianPower D' O (M + e) (G * θ * (a * f)) 1 := fun a p f q => by
     rw [show G * θ * (a * f) = a * (G * (θ * f)) by ring]
     refine ((hG O comapInProof).mul (hθ f q O comapInProof)).smul ((mul_le_mul' p le_rfl).trans_eq ?_)
     rw [mul_left_comm, ← pow_succ', inv_mul_cancel₀ (pow_pos (valuePos_14 _ _) _).ne']

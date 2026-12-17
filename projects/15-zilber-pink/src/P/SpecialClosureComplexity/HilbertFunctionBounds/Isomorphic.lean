@@ -119,7 +119,7 @@ theorem topEqAlgebraMap (s : IsStarProjectionCondition D) (t : submoduleZModEqCo
   obtain ⟨Y', c'', q⟩ := t.cenImpl (mvPolynomialIff_2.1 c')
   rw [mulVec_mulVec _ ι, q, ← mulVec_mulVec, mulVec_mulVec _ X]
   exact o _ (mul_mem c (mvPolynomialIff_2.2 c'')) _ (k u)
-theorem PrImpl.gen (ul : PrimeCoprimeCondition) (h : PrImpl ι ω e P) (t : RelativeInequalityAt P j ε) (pl : valuationSubringInProof D ε)
+theorem PrImpl.gen (ul : PrimeCoprimeCondition) (h : PrImpl ι ω e P) (t : IdempotentMatchingKernel P j ε) (pl : valuationSubringInProof D ε)
     (detIdentity_2 : ∀ F₄ : Subfield F, F₄ ≠ ⊤ → ∃ i : F →+* intermediateFieldInProof_12 l, (∃ a, ‖j a‖ ≠ ‖i a‖) ∧ ∀ a ∈ F₄, i a = j a) (hy : y ∈ D₀.X)
     (isHomogeneousIdentity : Top.SubfieldWittVectorCondition D₀ (D₀.subDep y)) {M : ℕ} (m : 3 ≤ M) (c : M.Coprime l) : GeneralPositionImpl D M ε (aevalIff_2 ι y) := by
   obtain ⟨X, toAffinePoint⟩ := h.toAffinePoint

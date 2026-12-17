@@ -6,7 +6,7 @@ namespace ChartsAndUniformization
 open CategoryTheory AlgebraicGeometry Limits MvPolynomial AlgebraicNumberSetting AllData MonoidalCategory CartesianMonoidalCategory
 section
 variable {k Ω G ι : Type} [Field k] [Field Ω] {e : k →+* Ω} [AddCommGroup G] {x : G → ι → Ω}
-  {X : Over (Spec (.of k))} {c : OverSpecOpensData X ι} {θ : (spec e ⟶ X) ≃ G} (h₁ : ∀ P, c.RelativeInequalityAt P.left (x (θ P)))
+  {X : Over (Spec (.of k))} {c : OverSpecOpensData X ι} {θ : (spec e ⟶ X) ≃ G} (h₁ : ∀ P, c.IsHomogeneousCoordsOf P.left (x (θ P)))
 include h₁
 
 omit [AddCommGroup G] in
@@ -42,7 +42,7 @@ theorem topLeSpec {T : Over (Spec (.of k))} (π : Fin 2 → (T ⟶ X))
       fun a => x (a.1 - a.2)) (P : spec e ⟶ T) :
     ∃ (V : T.left.Opens) (s : ι → Γ(T.left, V)), ⊤ ≤ P.left ⁻¹ᵁ V ∧
       ∀ Q : spec e ⟶ T, ⊤ ≤ Q.left ⁻¹ᵁ V →
-        c.RelativeInequalityAt (θ.symm (θ (Q ≫ π 0) - θ (Q ≫ π 1))).left fun i => ev Q.left V (s i) := by
+        c.IsHomogeneousCoordsOf (θ.symm (θ (Q ≫ π 0) - θ (Q ≫ π 1))).left fun i => ev Q.left V (s i) := by
   have rangeMeasure : ∀ (Q : spec e ⟶ T) (j : Fin 2),
       ![θ (Q ≫ π 0), θ (Q ≫ π 1)] j = θ (Q ≫ π j) := fun Q j => by fin_cases j <;> rfl
   obtain ⟨p, d, p1, p2, p3Impl⟩ := ackMembershipLeCard (θ (P ≫ π 0), θ (P ≫ π 1))

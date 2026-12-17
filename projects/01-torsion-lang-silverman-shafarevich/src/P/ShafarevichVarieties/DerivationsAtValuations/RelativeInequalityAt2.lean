@@ -72,20 +72,20 @@ def detLog (x : ι → K) (u : MvPolynomial ι ℚ) : Subalgebra ℚ K where
   algebraMap_mem' := fun c => ⟨C c, 0, by simp⟩
 
 variable [CharZero F]
-def RelativeInequalityAt (x : ι → K) (y : ι → F) (w : K) (z : F) : Prop := ∃ p q : MvPolynomial ι ℚ, aeval y q ≠ 0 ∧ aeval x q * w = aeval x p ∧ aeval y q * z = aeval y p
-def ev (x : ι → K) (y : ι → F) (w : K) : F := Classical.epsilon (RelativeInequalityAt x y w)
+def SpecializesViaRationalFn (x : ι → K) (y : ι → F) (w : K) (z : F) : Prop := ∃ p q : MvPolynomial ι ℚ, aeval y q ≠ 0 ∧ aeval x q * w = aeval x p ∧ aeval y q * z = aeval y p
+def ev (x : ι → K) (y : ι → F) (w : K) : F := Classical.epsilon (SpecializesViaRationalFn x y w)
 variable {x : ι → K} {y : ι → F} (h : ∀ P : MvPolynomial ι ℚ, aeval x P = 0 → aeval y P = 0)
 include h
-theorem optionEquivLeftEqAeval {w : K} {z : F} (a : RelativeInequalityAt x y w z) : ev x y w = z := by
-  obtain ⟨p', q', n', e', f'⟩ : RelativeInequalityAt x y w (ev x y w) := Classical.epsilon_spec ⟨z, a⟩
+theorem optionEquivLeftEqAeval {w : K} {z : F} (a : SpecializesViaRationalFn x y w z) : ev x y w = z := by
+  obtain ⟨p', q', n', e', f'⟩ : SpecializesViaRationalFn x y w (ev x y w) := Classical.epsilon_spec ⟨z, a⟩
   obtain ⟨p, q, n, e, f⟩ := a
   have := h (p * q' - p' * q) (by rw [map_sub, map_mul, map_mul, ← e, ← e']; ring)
   rw [map_sub, map_mul, map_mul, ← f, ← f'] at this
   exact mul_left_cancel₀ (mul_ne_zero n n') (by linear_combination -this)
-theorem relativeInequalityAt_13 {u : MvPolynomial ι ℚ} (n : aeval y u ≠ 0) (w : detLog x u) : RelativeInequalityAt x y w (ev x y w) := by
+theorem relativeInequalityAt_13 {u : MvPolynomial ι ℚ} (n : aeval y u ≠ 0) (w : detLog x u) : SpecializesViaRationalFn x y w (ev x y w) := by
   obtain ⟨p, m, e⟩ := w.2
   have n' : aeval y (u ^ m) ≠ 0 := by rw [map_pow]; exact pow_ne_zero _ n
-  have a : RelativeInequalityAt x y w (aeval y p / aeval y (u ^ m)) := ⟨p, _, n', e, mul_div_cancel₀ _ n'⟩
+  have a : SpecializesViaRationalFn x y w (aeval y p / aeval y (u ^ m)) := ⟨p, _, n', e, mul_div_cancel₀ _ n'⟩
   rwa [optionEquivLeftEqAeval h a]
 def hom {u : MvPolynomial ι ℚ} (n : aeval y u ≠ 0) : detLog x u →+* F where
   toFun w := ev x y w

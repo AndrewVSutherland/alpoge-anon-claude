@@ -51,13 +51,13 @@ theorem matrixInProof_861 {u : IsHomogeneousAevalCondition n l} (k : u ∈ inter
     rw [sub_mul, one_mul, pow_succ, mul_assoc, u.mul_inv, mul_one, zero_add, Units.val_pow_eq_pow_val]]
   exact (finrankEqProd k.2.2 _).trans d.le
 variable (L 𝔥 m) in
-def SubmoduleSystem : Subgroup (IsHomogeneousAevalCondition n l) where
+def StabilizerModPrimePow : Subgroup (IsHomogeneousAevalCondition n l) where
   carrier := {g | g ∈ intermediateFieldInProof_13 l L ∧ matrixInProof_40 𝔥 m g.1}
   mul_mem' a b := ⟨mul_mem a.1 b.1, matrixInProof_675 a.1.2.1 b.1.2.1 a.2 b.2⟩
   one_mem' := ⟨one_mem _, matrixInProof_472 fun a v => by rwa [Units.val_one, one_mulVec]⟩
   inv_mem' a := ⟨inv_mem a.1, matrixInProof_861 a.1 a.2⟩
-theorem mulMemSubmoduleSystem {a b : IsHomogeneousAevalCondition n l} (p : a ∈ intermediateFieldInProof_13 l L) (q : b ∈ intermediateFieldInProof_13 l L) (d : ‖b.1 - a.1‖ ≤ ‖(l : ℚ_[l])‖ ^ m) : a⁻¹ * b ∈ SubmoduleSystem m L 𝔥 :=
-  ⟨mul_mem (inv_mem p) q, matrixInProof_619 (SubmoduleSystem m L 𝔥).one_mem.2 (by
+theorem mulMemSubmoduleSystem {a b : IsHomogeneousAevalCondition n l} (p : a ∈ intermediateFieldInProof_13 l L) (q : b ∈ intermediateFieldInProof_13 l L) (d : ‖b.1 - a.1‖ ≤ ‖(l : ℚ_[l])‖ ^ m) : a⁻¹ * b ∈ StabilizerModPrimePow m L 𝔥 :=
+  ⟨mul_mem (inv_mem p) q, matrixInProof_619 (StabilizerModPrimePow m L 𝔥).one_mem.2 (by
     rw [← inv_mul_cancel a, Units.val_mul, Units.val_mul, ← mul_sub]; exact (nlImpl p.2.2 _).trans d)⟩
 theorem intermediateFieldIffAdjugateMatrix {u : IsHomogeneousAevalCondition n l} : u ∈ intermediateFieldInProof_13 l L ↔ adjugateMatrix L u.1 := by
   rw [adjugateMatrix, ← coe_units_inv, ExistsSubsetImageFiniteAndNonsingTheory.normIff_8 one_pos.le, ExistsSubsetImageFiniteAndNonsingTheory.normIff_8 one_pos.le]
@@ -103,10 +103,10 @@ variable {D : Dt} {𝔥 : adjoinFiniteDimensional D.n ℚ_[l]} {γ : memPts D.n}
 abbrev memPts_2 (l : ℕ) [Fact l.Prime] : memPts n →* IsHomogeneousAevalCondition n l := (AdicIndexBounds.existsCastSubmatrix l).comp AdicIndexBounds.existsIsUnitFactorial
 theorem memPtsIdentity (γ : memPts n) : (memPts_2 l γ).1 = isHomogeneousDvdCastRingHom l γ.1 := mvPolynomialCast _
 variable (m 𝔥) in
-def singleIdentityLeD : Subgroup (memPts D.n) := D.subMembership 3 ⊓ (SubmoduleSystem m D.L 𝔥).comap (memPts_2 l)
+def singleIdentityLeD : Subgroup (memPts D.n) := D.subMembership 3 ⊓ (StabilizerModPrimePow m D.L 𝔥).comap (memPts_2 l)
 theorem memPtsMemIntermediateField {M : ℕ} (h : γ ∈ D.subMembership M) : memPts_2 l γ ∈ intermediateFieldInProof_13 l D.L :=
   ⟨memPtsIdentity (l := l) γ ▸ idealIdentityIdentity_3 (((canonicalHeights D M).1 γ).1 h).1, memPtsIdentity (l := l) γ ▸ nz _, by rw [← map_inv, memPtsIdentity]; exact nz _⟩
-theorem matrixSubmoduleSystemMem (h : γ ∈ D.subMembership 3) (c : expSym (l ^ m) γ.1 1) : γ ∈ singleIdentityLeD m 𝔥 := ⟨h, memPtsMemIntermediateField h, matrixInProof_619 (SubmoduleSystem m D.L 𝔥).one_mem.2 (by
+theorem matrixSubmoduleSystemMem (h : γ ∈ D.subMembership 3) (c : expSym (l ^ m) γ.1 1) : γ ∈ singleIdentityLeD m 𝔥 := ⟨h, memPtsMemIntermediateField h, matrixInProof_619 (StabilizerModPrimePow m D.L 𝔥).one_mem.2 (by
   rw [memPtsIdentity, Units.val_one, ← oneIdentity_30]; exact (normLeHouse (by positivity)).2 (expSymIffNorm.1 c))⟩
 theorem mulPosDvd_5 {j : ℕ} (h : m ≤ j) : MatrixZModCondition D (singleIdentityLeD m 𝔥) (15 * l ^ j) := ⟨Nat.mul_pos (by decide) (mvPolynomialPolynomial j), Dvd.dvd.mul_right (by decide) _,
   fun γ u => matrixSubmoduleSystemMem (IsRegularIsAdicCompleteCondition.subMembershipLePow (Dvd.dvd.mul_right (by decide) _) u) (expSym_4 ((pow_dvd_pow l h).mul_left 15) (((canonicalHeights D _).1 γ).1 u).2),
@@ -123,7 +123,7 @@ theorem comapDistinct (valuationLePow : GaloisActionOnPoints.ExistsPowMemOfRelIn
   haveI : ((singleIdentityLeD m 𝔥).subgroupOf (D.subMembership 3)).FiniteIndex := Subgroup.finiteIndex_of_le
     (H := ((GeneralLinearGroup.map (Int.castRingHom (ZMod (l ^ m)))).comp (D.subMembership 3).subtype).ker) fun γ q =>
       matrixSubmoduleSystemMem γ.2 (expSymIffCastRingHom.2 ((congrArg Units.val q).trans (Matrix.map_one _ (map_zero _) (map_one _)).symm))
-  have q : ∀ g, (u g)⁻¹ * memPts_2 l (f g) ∈ SubmoduleSystem m D.L 𝔥 := fun g => mulMemSubmoduleSystem (u1 g) (memPtsMemIntermediateField (f1 g)) (primrecGtUnpair g ▸ ((normIff_3 p).2 (f2 g)).le)
+  have q : ∀ g, (u g)⁻¹ * memPts_2 l (f g) ∈ StabilizerModPrimePow m D.L 𝔥 := fun g => mulMemSubmoduleSystem (u1 g) (memPtsMemIntermediateField (f1 g)) (primrecGtUnpair g ▸ ((normIff_3 p).2 (f2 g)).le)
   rw [← Nat.card_eq_finsetCard]
   refine Nat.card_le_card_of_injective (fun g => (QuotientGroup.mk ⟨f g, f1 g⟩ : D.subMembership 3 ⧸ (singleIdentityLeD m 𝔥).subgroupOf _)) fun g g' e =>
     Subtype.ext ((h g g.2).2.2 g' g'.2 ?_)
@@ -149,7 +149,7 @@ theorem submoduleSubmodule_6 {Γ Ξ hyInProof_2 d} (h : SubmoduleSubmoduleCondit
   ⟨k, U, x, d, p, q, fun y u => H y (e u)⟩
 variable (T 𝔥 m) in
 def DDImpl (c : ε ∈ prodGt D.L ℚ_[l]) (i : ε * ε = ε) (N : ℕ) : Set (AdicIndexBounds.subalgebraInProof_2 D.n) := {δ | δ ∈ AdicIndexBounds.Q D ∧ δ ≠ 1 ∧ MvPolynomialIsHomogeneousCondition_2 N δ.1 ∧
-  ∃ κ : subgroupInProof_24 l D.L, (AdicIndexBounds.existsCastSubmatrix l δ * κ.1).1 = κ.1.1 * T ∧ IsAlgebraicSubringCondition_2 c i κ ∈ SubmoduleSystem m D.L 𝔥}
+  ∃ κ : subgroupInProof_24 l D.L, (AdicIndexBounds.existsCastSubmatrix l δ * κ.1).1 = κ.1.1 * T ∧ IsAlgebraicSubringCondition_2 c i κ ∈ StabilizerModPrimePow m D.L 𝔥}
 set_option maxHeartbeats 800000 in
 theorem existsAdjugateMatrixMatrix (differentiableOnIdentity : AdicIndexBounds.SubalgebraSubMembershipCondition) (ul : PrimeCoprimeCondition) {w r Δ : ℕ} {z : _ → Fin r → ℂ} (em : W.RankMatrixCondition D 3 w z Δ) (N : ℕ) (c : ε ∈ prodGt D.L ℚ_[l])
     (i : ε * ε = ε) (b : ‖ε‖ ≤ 1) (h : ∀ a ∈ 𝔥, ε *ᵥ a = a) (t : T * ε = ε * T) : ∃ C, ∀ (m : ℕ) (s : Finset (FlipCondition D.n ℚ_[l])) Ξ,
@@ -174,7 +174,7 @@ theorem existsAdjugateMatrixMatrix (differentiableOnIdentity : AdicIndexBounds.S
     refine ⟨(lq g u).1, fun z => a.2.1 (by simp [z]), by simpa [e] using o, fun γ v => ⟨by rw [e], mul_mem v u, ?_⟩⟩
     rwa [show (γ * g)⁻¹ * (γ * δ.1 * γ⁻¹) * (γ * g) = g⁻¹ * δ.1 * g by group]
   · have e : ∀ g, g ∈ (D.subMembership 3).map AdicIndexBounds.existsIsUnitFactorial → g⁻¹ * δ.1 * g ∈ DDImpl m 𝔥 T c i N → ∃ κ g' : subgroupInProof_24 l D.L, g'.1 = AdicIndexBounds.existsCastSubmatrix l g ∧
-        IsAlgebraicSubringCondition_2 c i κ ∈ SubmoduleSystem m D.L 𝔥 ∧ (AdicIndexBounds.existsCastSubmatrix l δ.1).1 * (g' * κ).1.1 = (g' * κ).1.1 * T := fun g u ⟨_, _, _, κ, a, a'⟩ =>
+        IsAlgebraicSubringCondition_2 c i κ ∈ StabilizerModPrimePow m D.L 𝔥 ∧ (AdicIndexBounds.existsCastSubmatrix l δ.1).1 * (g' * κ).1.1 = (g' * κ).1.1 * T := fun g u ⟨_, _, _, κ, a, a'⟩ =>
       ⟨κ, ⟨_, subgroupMembership_3 (lq g u).1⟩, rfl, a', show _ * (AdicIndexBounds.existsCastSubmatrix l g * κ.1).1 = (AdicIndexBounds.existsCastSubmatrix l g * κ.1).1 * T by
         rw [Units.val_mul _ κ.1, mul_assoc, ← a, ← Units.val_mul, ← Units.val_mul, ← Units.val_mul, map_mul, map_mul, map_inv]
         exact congrArg _ (by group)⟩
@@ -186,7 +186,7 @@ theorem existsAdjugateMatrixMatrix (differentiableOnIdentity : AdicIndexBounds.S
     have k₀ : IsAlgebraicSubringCondition_2 c i (g₁ * infinitePlaceInProof) ∈ intermediateFieldInProof_13 l D.L := map_mul (IsAlgebraicSubringCondition_2 c i) _ _ ▸ mul_mem (algebraMapIdentity_6 _ (e₀ ▸ (lq _ u₀).2.2)) p₀.1
     generalize g₁ * infinitePlaceInProof = v at q₀ k₀
     obtain ⟨s', s1, s2⟩ := submoduleZModEqAlg (s := s) (S := {g | g ∈ (D.subMembership 3).map AdicIndexBounds.existsIsUnitFactorial ∧ g⁻¹ * δ.1 * g ∈ DDImpl m 𝔥 T c i N}) (R := fun g t =>
-      ∃ (g' : subgroupInProof_24 l D.L) (u : IsHomogeneousAevalCondition D.n l), g'.1 = AdicIndexBounds.existsCastSubmatrix l g ∧ u.1 = t ∧ u⁻¹ * ((IsAlgebraicSubringCondition_2 c i v)⁻¹ * IsAlgebraicSubringCondition_2 c i g') ∈ SubmoduleSystem m D.L 𝔥) fun g u => by
+      ∃ (g' : subgroupInProof_24 l D.L) (u : IsHomogeneousAevalCondition D.n l), g'.1 = AdicIndexBounds.existsCastSubmatrix l g ∧ u.1 = t ∧ u⁻¹ * ((IsAlgebraicSubringCondition_2 c i v)⁻¹ * IsAlgebraicSubringCondition_2 c i g') ∈ StabilizerModPrimePow m D.L 𝔥) fun g u => by
         obtain ⟨κ, g', e1, p, q⟩ := e g u.1 u.2
         have k : IsAlgebraicSubringCondition_2 c i (v⁻¹ * (g' * κ)) ∈ intermediateFieldInProof_13 l D.L := by
           rw [map_mul, map_mul, map_inv]
@@ -196,7 +196,7 @@ theorem existsAdjugateMatrixMatrix (differentiableOnIdentity : AdicIndexBounds.S
             q₀).trans (mul_assoc _ _ _))]
         obtain ⟨t', t1, t2, t3Impl⟩ := hs _ (intermediateFieldIffAdjugateMatrix.1 k) (((Commute.symm t).mul_left cm).add_left ((Commute.one_left T).sub_left (Commute.symm t)))
         obtain ⟨u', u1, rfl⟩ := gIdentity_16 t2
-        have := mul_mem (show u'⁻¹ * _ ∈ SubmoduleSystem m D.L 𝔥 from ⟨mul_mem (inv_mem u1) k, by rwa [← coe_units_inv] at t3Impl⟩) (inv_mem p)
+        have := mul_mem (show u'⁻¹ * _ ∈ StabilizerModPrimePow m D.L 𝔥 from ⟨mul_mem (inv_mem u1) k, by rwa [← coe_units_inv] at t3Impl⟩) (inv_mem p)
         rw [map_mul, map_mul, map_inv, mul_assoc, mul_assoc, mul_inv_cancel_right] at this
         exact ⟨_, t1, g', u', e1, rfl, this⟩
     refine ⟨s', s1, fun g u => ?_⟩

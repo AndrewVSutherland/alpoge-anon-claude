@@ -105,7 +105,7 @@ theorem subEqMul (auImpl : SiegelModularVarieties.F.SubfieldCountableCondition_2
   refine ⟨.adjoin ℚ S, IntermediateField.finiteDimensional_adjoin ?_, fun σ h => ?_⟩
   · rintro _ ((rfl | rfl) | ⟨q, rfl⟩)
     exacts [(C.base 3 three_pos dvd_rfl).2.isIntegral, (C.base M p d).2.isIntegral,
-      (mem_algebraicClosure_iff.1 (AdelicGaloisAction.SubmoduleSystem.existsSubfieldClosure auImpl lieClosure mkHu C p d cm _ _)).isIntegral]
+      (mem_algebraicClosure_iff.1 (AdelicGaloisAction.ShimuraDatumOperations.existsSubfieldClosure auImpl lieClosure mkHu C p d cm _ _)).isIntegral]
   replace h := fun a m => h a (IntermediateField.subset_adjoin ℚ S m)
   obtain ⟨u, m, k⟩ := existsExpSym_2 p d (h _ (.inl (.inr rfl))) cm.1 fun i j => h _ (.inr ⟨(i, j), rfl⟩)
   refine ⟨h _ (.inl (.inl rfl)), ⟨u, m⟩, fun u' m' => expSym_2 ?_ k⟩

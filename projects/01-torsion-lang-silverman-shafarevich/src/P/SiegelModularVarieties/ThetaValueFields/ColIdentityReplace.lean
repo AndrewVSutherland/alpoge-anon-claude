@@ -137,7 +137,7 @@ theorem colIdentityReplace (l2Impl : TendstoFilterCondition) (maxNumInProof : An
   obtain ⟨A1, A2⟩ := colIdentity g M m n lv L I c₀ T ξ Y J 𝒮 Γ ρ r y β hT hξ C B
   replace A2 := A2 l hl.pos
   have ⟨expInProof_148, ⟨_, ⟨hM, _⟩, _⟩, _⟩ := lv
-  have pt : ∀ u ∈ HsInProof, RelativeInequalityAt I c₀ (linearIndependentIff (β u)) (spanIff (β u)) (β u).2 := fun u hu => (C.pts _ (B.2 u hu)).1
+  have pt : ∀ u ∈ HsInProof, PairThetaRatioTuple I c₀ (linearIndependentIff (β u)) (spanIff (β u)) (β u).2 := fun u hu => (C.pts _ (B.2 u hu)).1
   have hByIdentity_506 : Is I X (β u₀).2 t := by
     obtain ⟨-, φ, -, a2⟩ := C.pts _ (B.2 _ o.1)
     exact (funext a2 : (β u₀).2 = _) ▸ prodIdentityAlgebraMapGt φ hξ ty

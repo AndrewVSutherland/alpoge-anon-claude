@@ -230,7 +230,7 @@ theorem existsOverSpec [Fintype ι] (c : MatrixLinearIndependentCondition A.X ι
     · rw [evalIdentity_97 M hα, c.valueEqEval_2, c.mvPolynomialEqAlgebraMap_3 ((congrArg (· ≫ _) r).trans (Over.w P.hom))]
   have chartImpl : ∀ {F : Type} [Field F] {P : Spec (.of F) ⟶ A.X.left} {x}, c.AevalIdentityCondition P x → ∀ k, x k ≠ 0 →
       ⊤ ≤ P ⁻¹ᵁ c.domain k ∧ ∀ l, x l = x k * ev P _ (c.ratio k l) := fun h k hk =>
-    have := ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.chartImpl ⟨c.domain, c.ratio, c.affine, c.cover, c.matrixIdentityEqOne, c.inf_eq, c.ratio_mul, c.generate⟩ h k
+    have := ChartsAndUniformization.OverSpecOpensData.IsHomogeneousCoordsOf.chartImpl ⟨c.domain, c.ratio, c.affine, c.cover, c.matrixIdentityEqOne, c.inf_eq, c.ratio_mul, c.generate⟩ h k
     ⟨this.1.2 hk.isUnit, this.2 hk.isUnit⟩
   refine ⟨M.space, j, M.proper, ?_, isPullbackSpace M hα hj, fun F _ i R _ P hR => ⟨?_, ?_⟩, fun y => ?_⟩
   · have := HasRingHomProperty.instIsZariskiLocalAtSource (P := @Flat.{0}) (Q := RingHom.Flat)

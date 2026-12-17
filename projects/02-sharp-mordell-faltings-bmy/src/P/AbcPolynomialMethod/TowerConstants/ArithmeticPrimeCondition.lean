@@ -9,7 +9,7 @@ open ArithmeticProofFramework.PrimePowerModules (submoduleInProof_6)
 open ArithmeticProofFramework.PrimePowerModules.WittCellGeometry (subalgebraMvPolynomial_2 atomSupEq)
 
 open AtomRulesTheory in
-def ArithmeticPrimeCondition_3 (T : FinDecDepRulesData) (s : PrimePowerModules.UltrafilterTendstoAtTopRepData) (m Q : ℕ) (J : ℝ) (𝒲 : List (submoduleInProof_6 (RelativeInequalityAt T))) : Prop :=
+def ArithmeticPrimeCondition_3 (T : FinDecDepRulesData) (s : PrimePowerModules.UltrafilterTendstoAtTopRepData) (m Q : ℕ) (J : ℝ) (𝒲 : List (submoduleInProof_6 (TaggedWeightedPoint T))) : Prop :=
   ∀ M : ℤ, M ≠ 0 → Arithmetic.intLogHeight M ≤ m * J → ∃ q : ℕ, q.Prime ∧ ¬ (q : ℤ) ∣ M ∧ (q : ℝ) ≤ 2 * J ^ 10 ∧
     ∀ y e, Arithmetic.E.AdmLogSmallRulesData T Q J q y e →
     ∃ L : RelativeInequalityAtArithmeticData T s m (fun v l => Arithmetic.intLogHeight (y v l) / J) (35 * m ^ 3) (1 / (1200 * (m : ℝ) ^ 6)),
@@ -19,10 +19,10 @@ def ArithmeticPrimeCondition_3 (T : FinDecDepRulesData) (s : PrimePowerModules.U
           ∀ y' : T.V → T.ι → ℤ, (∀ v, Arithmetic.E.ZMODCondition q ((p : ℤ) ^ T.n) (y v) (e v) (y' v)) →
             L.DepForAllDataCondition_2 T 𝒲 ζ σ E fun v l => ((y' v l : ℤ) : ZMod (p ^ T.n))
 
-variable {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {T : FinDecDepRulesData} {s : PrimePowerModules.UltrafilterTendstoAtTopRepData} {m Q' : ℕ} {𝒲 : List (submoduleInProof_6 (AtomRulesTheory.RelativeInequalityAt T))}
+variable {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {T : FinDecDepRulesData} {s : PrimePowerModules.UltrafilterTendstoAtTopRepData} {m Q' : ℕ} {𝒲 : List (submoduleInProof_6 (AtomRulesTheory.TaggedWeightedPoint T))}
 
 theorem filterVarArithmetic_2 (K : RealDepData d T.n) (hK : K.Std) (hT : AtomRulesTheory.OrderReductionHypotheses T s m) (hQ : K.Q = 100 * m ^ 3)
-    (hQ' : K.Q ^ 12 ≤ Q') (hw : ∀ x ∈ 𝒲, x.ForAllDataInProof (AtomRulesTheory.RelativeInequalityAt.SubringLamCondition T m)) (hsum : (𝒲.map subalgebraMvPolynomial_2).sum ≤ 35 * m ^ 3) :
+    (hQ' : K.Q ^ 12 ≤ Q') (hw : ∀ x ∈ 𝒲, x.ForAllDataInProof (AtomRulesTheory.TaggedWeightedPoint.SubringLamCondition T m)) (hsum : (𝒲.map subalgebraMvPolynomial_2).sum ≤ 35 * m ^ 3) :
     ArithmeticPrimeCondition_3 T s m Q' K.J 𝒲 := by
   have arithmeticCondition : ArithmeticCondition_8 := filterInProof_2.arithmeticCondition varArithmetic
   have liouvilleInProof_2 : ArithmeticCondition_7 := filterInProof_2.liouvilleInProof_2 varArithmetic arithmeticCondition
@@ -101,7 +101,7 @@ theorem filterVarArithmetic_2 (K : RealDepData d T.n) (hK : K.Std) (hT : AtomRul
   obtain ⟨L, hL⟩ := liouvilleInProof_24 T a V s m Q' y e hN hT hQ hQ' hy hslImpl (liouvilleInProof_23 a hN hsh V)
     (liouvilleInProof_27 a hN hsh V) (congruence a hK hsh V) (liouville a hN hsh V)
   refine ⟨L, ?_⟩
-  let g : AtomRulesTheory.RelativeInequalityAt T → G.DepTightData T.dep (T.ι → ℤ) :=
+  let g : AtomRulesTheory.TaggedWeightedPoint T → G.DepTightData T.dep (T.ι → ℤ) :=
     G.DepTightData.map fun v : AtomRulesTheory.Pt T => polynomialMvPolynomial_4 a.q a.PrimrecConstCondition y e v.1
   have hok : ∀ x ∈ 𝒲.map (fun x => x.map g), x.ForAllDataInProof a.SubringLamCondition := by
     intro x hx
@@ -110,7 +110,7 @@ theorem filterVarArithmetic_2 (K : RealDepData d T.n) (hK : K.Std) (hT : AtomRul
       ((hw x₀ hx₀).mono fun i hi => ⟨hadm i.y.1, ⟨hi.1, hi.2.1⟩⟩)
   have heightLeFinrank : ((𝒲.map fun x => x.map g).map subalgebraMvPolynomial_2).sum ≤ K.Q := by
     rw [List.map_map]
-    have hf : (subalgebraMvPolynomial_2 ∘ fun x : submoduleInProof_6 (AtomRulesTheory.RelativeInequalityAt T) => x.map g) = subalgebraMvPolynomial_2 := funext fun x => atomSupEq g x
+    have hf : (subalgebraMvPolynomial_2 ∘ fun x : submoduleInProof_6 (AtomRulesTheory.TaggedWeightedPoint T) => x.map g) = subalgebraMvPolynomial_2 := funext fun x => atomSupEq g x
     rw [hf, hQ]
     exact hsum.trans (Nat.mul_le_mul_right _ (by norm_num))
   obtain ⟨P, hPW, realInProof_31, hPowBound_76, E', hEImpl, hred⟩ :=
@@ -172,7 +172,7 @@ theorem filterVarArithmetic_2 (K : RealDepData d T.n) (hK : K.Std) (hT : AtomRul
     exact hb
 
 theorem filterVarArithmetic {S : PrimesPminLogPminData d T.n} {b C : ℕ} {J t : ℝ} (pre : submoduleInProof_22 S b C J t (100 * m ^ 3))
-    (hT : AtomRulesTheory.OrderReductionHypotheses T s m) (tol : (100 * m ^ 3) ^ 12 ≤ Q') (hw : ∀ x ∈ 𝒲, x.ForAllDataInProof (AtomRulesTheory.RelativeInequalityAt.SubringLamCondition T m))
+    (hT : AtomRulesTheory.OrderReductionHypotheses T s m) (tol : (100 * m ^ 3) ^ 12 ≤ Q') (hw : ∀ x ∈ 𝒲, x.ForAllDataInProof (AtomRulesTheory.TaggedWeightedPoint.SubringLamCondition T m))
     (hsum : (𝒲.map subalgebraMvPolynomial_2).sum ≤ 35 * m ^ 3) : ArithmeticPrimeCondition_3 T s m Q' J 𝒲 :=
   have normLeEval : LamExpCondition := filterInProof_2.liouvilleInProof_30 varArithmetic
   have topEqLam : SubmoduleCondition_52 := filterInProof_2.liouvilleInProof_74 varArithmetic normLeEval

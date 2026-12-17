@@ -56,9 +56,9 @@ theorem memPtsSubgroupZMod (s3Impl : SiegelModularVarieties.NumberFieldIndepCond
   have t : ∀ (A : FlipCondition D.n ℝ) B, (AdelicGaloisAction.fromBlocksIdentity e A B).trace = A.trace + B.trace := fun A B => by
     simp [trace, ← e.sum_comp, fromBlocksIdentity_6]
   rw [(funext elimIdentity_16 : AdelicGaloisAction.degreeOfEqMinpoly e u u' ∘ e = _), (funext elimIdentity_16 : AdelicGaloisAction.degreeOfEqMinpoly e v v' ∘ e = _), fromBlocks_mulVec, singleIdentity_8, q,
-    AdelicGaloisAction.SubmoduleSystem.castIdentity_5 _ Int.cast_zero]
+    AdelicGaloisAction.ShimuraDatumOperations.castIdentity_5 _ Int.cast_zero]
   simp only [Sum.elim_comp_inl, Sum.elim_comp_inr, zero_mulVec, add_zero, zero_add, sumElim_dotProduct_sumElim, singleIdentity_8, traceIdentity_2, h.1, surjectiveMulVecEq,
-    AdelicGaloisAction.SubmoduleSystem.eIdentity_5, t]
+    AdelicGaloisAction.ShimuraDatumOperations.eIdentity_5, t]
   ring
 theorem submoduleMembership_114 (a : SubmoduleFrameSubalgebraEmbGraphData) {g : ℕ} {D : Dt} {b : Fin D.n → matrixSymplecticGroup g ℤ} {π} (h : AlgebraicNumbersMatrixIntermediate D b π) {c₁ : ℝ} (p₁ : 0 < c₁) :
     ∃ P : memPts D.n, (∀ k i, ∃ p q, |P⁻¹.1 k i| = |b i p q|) ∧ ∀ τ ∈ pNeEval g,
@@ -110,7 +110,7 @@ theorem subgroupZModLeX {D D' E : Dt} (e : Fin D.n ⊕ Fin D'.n ≃ Fin E.n) {x 
     (h' : ∀ i j, |B i j| ≤ x) (i j) : |AdelicGaloisAction.fromBlocksIdentity e A B i j| ≤ x := by
   obtain ⟨i, rfl⟩ := e.surjective i
   obtain ⟨j, rfl⟩ := e.surjective j
-  rw [AdelicGaloisAction.SubmoduleSystem.fromBlocksIdentity_6]
+  rw [AdelicGaloisAction.ShimuraDatumOperations.fromBlocksIdentity_6]
   rcases i with i | i <;> rcases j with j | j
   exacts [h i j, Int.natCast_nonneg x, Int.natCast_nonneg x, h' i j]
 
@@ -143,7 +143,7 @@ theorem containsSpecialLinearPolynomial (a : SubmoduleFrameSubalgebraEmbGraphDat
   have nu := up (evalGtIdentity (evalGtIdentity (evalIdentity_4 (Le.subInProof_2 (j := 0) le_rfl) n2Impl) (evalGtIdentity (ad (evalGtIdentity n2Impl (A hg)) n2Impl) (ad (evalIdentity_4 cg n2Impl) n1))) (ad (evalIdentity_4 ce n2Impl) n1)) (by norm_num)
   have expLeNorm := SiegelOptimalBounds.rBound 3 R
   have k := fun c c0 => memPtsSubgroupZMod a.G.f.conjInProof_19 p (c := c) c0 P₁ P ⟨AdelicGaloisAction.fromBlocksIdentity e P₁.1 P.1, AdelicGaloisAction.fromBlocksIdentity e P₁⁻¹.1 P⁻¹.1,
-    by rw [AdelicGaloisAction.SubmoduleSystem.eIdentity_5, P₁.mul_inv, P.mul_inv, AdelicGaloisAction.SubmoduleSystem.matrixEqOne_26], by rw [AdelicGaloisAction.SubmoduleSystem.eIdentity_5, P₁.inv_mul, P.inv_mul, AdelicGaloisAction.SubmoduleSystem.matrixEqOne_26]⟩ (π (OptimalSubvarieties.rankLeMinpoly x.1)) x.2 rfl
+    by rw [AdelicGaloisAction.ShimuraDatumOperations.eIdentity_5, P₁.mul_inv, P.mul_inv, AdelicGaloisAction.ShimuraDatumOperations.matrixEqOne_26], by rw [AdelicGaloisAction.ShimuraDatumOperations.eIdentity_5, P₁.inv_mul, P.inv_mul, AdelicGaloisAction.ShimuraDatumOperations.matrixEqOne_26]⟩ (π (OptimalSubvarieties.rankLeMinpoly x.1)) x.2 rfl
   replace q2Impl := q2Impl _ t.1 (k₁ _ t).1
   have dimInProof_3 := SiegelOptimalBounds.rBound 9 R
   generalize E 3 R = Q at *

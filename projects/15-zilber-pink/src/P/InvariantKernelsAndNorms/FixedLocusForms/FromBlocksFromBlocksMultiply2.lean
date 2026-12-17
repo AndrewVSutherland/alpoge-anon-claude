@@ -4,7 +4,7 @@ import P.InvariantKernelsAndNorms.FixedLocusForms.EvalAlgHomNoZeroDivisors
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.FixedLocusForms.hMap_24
-open Matrix SiegelModularVarieties SubmoduleSystem
+open Matrix SiegelModularVarieties TraceFormEmbeddings
 open W (aevalIff_2 matrixInProof_6 subgroupInProof_4 subgroupRingAut Pair DenMatrixCondition)
 open InvariantKernel (traceLeMul TrdegOverCondition instValuationSubringMax submonoidInProof_4 submonoidEnd_2 rangeInclusion DetToRCondition SubmoduleLiftCondition isAlgebraicIff)
 variable {m g g' X Y B : ℕ} {D : Dt} {ρ : Fin D.n → FlipCondition m ℚ} {ψ a e' e₂ : FlipCondition m ℚ} {z : FlipCondition m ℝ} {t : Fin 2 → FlipCondition D.n ℚ} {e : Fin 2 → FlipCondition m ℚ}

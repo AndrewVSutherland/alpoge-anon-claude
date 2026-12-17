@@ -59,15 +59,15 @@ open IsIntegralHomIsFiniteIffLocallyOfTheory
 variable {K : Type} [Field K] {X : Over (Spec (.of K))} {ι : Type} (c : OverSpecOpensData X ι)
 
 theorem OverSpecOpensData.existsRelativeInequalityAt {R : Type} [CommRing R] [IsLocalRing R] (P : Spec (.of R) ⟶ X.left) :
-    ∃ x, c.RelativeInequalityAt P x := by
+    ∃ x, c.IsHomogeneousCoordsOf P x := by
   have : P (IsLocalRing.closedPoint R) ∈ ⨆ j, c.U j := by rw [c.cover]; trivial
   obtain ⟨j, hj⟩ := TopologicalSpace.Opens.mem_iSup.1 this
   have h := (Scheme.preimage_eq_top_of_closedPoint_mem P hj).ge
   have e : ev P (c.U j) (c.t j j) = 1 := by rw [c.one, optionEquivLeftEqAeval h, map_one]
   exact ⟨fun i => ev P (c.U j) (c.t j i), j, h, by simp [e], fun i => by simp [e]⟩
 
-theorem OverSpecOpensData.RelativeInequalityAt.chartImpl {R : Type} [CommRing R] {P : Spec (.of R) ⟶ X.left} {x : ι → R}
-    (h : c.RelativeInequalityAt P x) (j : ι) : (⊤ ≤ P ⁻¹ᵁ c.U j ↔ IsUnit (x j)) ∧
+theorem OverSpecOpensData.IsHomogeneousCoordsOf.chartImpl {R : Type} [CommRing R] {P : Spec (.of R) ⟶ X.left} {x : ι → R}
+    (h : c.IsHomogeneousCoordsOf P x) (j : ι) : (⊤ ≤ P ⁻¹ᵁ c.U j ↔ IsUnit (x j)) ∧
       (IsUnit (x j) → ∀ i, x i = x j * ev P (c.U j) (c.t j i)) := by
   obtain ⟨k, h1, h2, h3⟩ := h
   have e : ⊤ ≤ P ⁻¹ᵁ c.U j ↔ IsUnit (x j) := by
@@ -76,8 +76,8 @@ theorem OverSpecOpensData.RelativeInequalityAt.chartImpl {R : Type} [CommRing R]
   refine ⟨e, fun u i => ?_⟩
   rw [h3 i, h3 j, c.mul R P j k i (e.2 u) h1, mul_assoc]
 
-theorem OverSpecOpensData.RelativeInequalityAt.smul {R : Type} [CommRing R] {P : Spec (.of R) ⟶ X.left} {x y : ι → R}
-    (h : c.RelativeInequalityAt P x) : c.RelativeInequalityAt P y ↔ ∃ a : Rˣ, y = a • x := by
+theorem OverSpecOpensData.IsHomogeneousCoordsOf.smul {R : Type} [CommRing R] {P : Spec (.of R) ⟶ X.left} {x y : ι → R}
+    (h : c.IsHomogeneousCoordsOf P x) : c.IsHomogeneousCoordsOf P y ↔ ∃ a : Rˣ, y = a • x := by
   constructor
   · rintro ⟨j, h1, ⟨b, hb⟩, h3⟩
     obtain ⟨k1Impl, k2Impl⟩ := h.chartImpl c j
@@ -91,15 +91,15 @@ theorem OverSpecOpensData.RelativeInequalityAt.smul {R : Type} [CommRing R] {P :
     simp only [Pi.smul_apply, Units.smul_def, smul_eq_mul]
     rw [h3 i, mul_assoc]
 
-theorem OverSpecOpensData.RelativeInequalityAt.map {R R' : Type} [CommRing R] [CommRing R'] (ψ : R →+* R')
-    {P : Spec (.of R) ⟶ X.left} {x : ι → R} (h : c.RelativeInequalityAt P x) :
-    c.RelativeInequalityAt (specMapImpl ψ ≫ P) fun i => ψ (x i) := by
+theorem OverSpecOpensData.IsHomogeneousCoordsOf.map {R R' : Type} [CommRing R] [CommRing R'] (ψ : R →+* R')
+    {P : Spec (.of R) ⟶ X.left} {x : ι → R} (h : c.IsHomogeneousCoordsOf P x) :
+    c.IsHomogeneousCoordsOf (specMapImpl ψ ≫ P) fun i => ψ (x i) := by
   obtain ⟨j, h1, h2, h3⟩ := h
   obtain ⟨k1Impl, k2Impl⟩ := depEqEval h1 ψ
   exact ⟨j, k1Impl, h2.map ψ, fun i => by rw [k2Impl, ← map_mul, ← h3]⟩
 
-theorem OverSpecOpensData.RelativeInequalityAt.ext {R : Type} [CommRing R] {e : K →+* R} {P Q : spec e ⟶ X} {x : ι → R}
-    (h : c.RelativeInequalityAt P.left x) (k : c.RelativeInequalityAt Q.left x) : P = Q := by
+theorem OverSpecOpensData.IsHomogeneousCoordsOf.ext {R : Type} [CommRing R] {e : K →+* R} {P Q : spec e ⟶ X} {x : ι → R}
+    (h : c.IsHomogeneousCoordsOf P.left x) (k : c.IsHomogeneousCoordsOf Q.left x) : P = Q := by
   obtain ⟨j, h1, h2, h3⟩ := h
   obtain ⟨k1Impl, k2Impl⟩ := k.chartImpl c j
   refine Over.OverMorphism.ext (IsIntegralHomIsFiniteIffLocallyOfTheory.ext (c.existsDifferentiableOnMetric j) h1 (k1Impl.2 h2) fun s => ?_)
@@ -107,9 +107,9 @@ theorem OverSpecOpensData.RelativeInequalityAt.ext {R : Type} [CommRing R] {e : 
   rw [hp R e P h1, hp R e Q (k1Impl.2 h2)]
   exact congrArg (eval₂ e · p) (funext fun i => h2.mul_left_cancel ((h3 i).symm.trans (k2Impl h2 i)))
 
-theorem OverSpecOpensData.RelativeInequalityAt.sizeBound {F Ω : Type} [Field F] [Field Ω] (e : K →+* F) (ψ : F →+* Ω)
-    {P : spec (ψ.comp e) ⟶ X} {x : ι → F} (h : c.RelativeInequalityAt P.left fun i => ψ (x i)) :
-    ∃ Q : spec e ⟶ X, c.RelativeInequalityAt Q.left x ∧ specMapImpl ψ ≫ Q.left = P.left := by
+theorem OverSpecOpensData.IsHomogeneousCoordsOf.sizeBound {F Ω : Type} [Field F] [Field Ω] (e : K →+* F) (ψ : F →+* Ω)
+    {P : spec (ψ.comp e) ⟶ X} {x : ι → F} (h : c.IsHomogeneousCoordsOf P.left fun i => ψ (x i)) :
+    ∃ Q : spec e ⟶ X, c.IsHomogeneousCoordsOf Q.left x ∧ specMapImpl ψ ≫ Q.left = P.left := by
   obtain ⟨j, h1, h2, h3⟩ := h
   have e1 : ∀ s, ∃ y, ψ y = linearMapAeval h1 s := fun s => by
     obtain ⟨p, hp⟩ := c.gen j s

@@ -7,7 +7,7 @@ set_option linter.all false
 variable [PureShimuraBounds.SizeBounds.Sc]
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.FixedLocusForms.SubmoduleSystem
+namespace PureShimura.FixedLocusForms.TraceFormEmbeddings
 open Matrix Finset Pointwise
 variable {m a b : ℕ} {T : ℝ} {x y : M m ℝ}
 section
@@ -18,9 +18,9 @@ theorem xEqSubmodule (m : ℕ) : PureShimuraBounds.SizeBounds.matrixInProof_7 (P
     (∀ x ∈ s, x ∈ matrixInProof_65.range ∧ Bd T 1 (π x)) → (∀ x ∈ Algebra.adjoin ℝ s, (∀ y ∈ Algebra.adjoin ℝ s, (x * y).trace = 0) → x = 0) →
     ∃ N w w' Δ, submoduleInProof_6 (N := N) (Algebra.adjoin ℝ s) (Submodule.span ℤ s ^ (m * m + 1)) π T c w w' Δ := by
   obtain ⟨k, hk⟩ : ∃ k, k = (1 + m) * (m * m + 1) := ⟨_, rfl⟩
-  try have hRelativeInequalityAtIdentity := PureShimuraBounds.SizeBounds.RelativeInequalityAt.eq hk
+  try have hRelativeInequalityAtIdentity := PureShimuraBounds.SizeBounds.IteratedSizeBoundAt.eq hk
   obtain ⟨l, hl⟩ : ∃ l, l = (m * m).factorial + (k + k + m + m) * (m * m) := ⟨_, rfl⟩
-  try have hRelativeInequalityAtIdentity := PureShimuraBounds.SizeBounds.RelativeInequalityAt.eq hl
+  try have hRelativeInequalityAtIdentity := PureShimuraBounds.SizeBounds.IteratedSizeBoundAt.eq hl
   refine ⟨l + k + m * m, fun s π T h o tr b nd => ?_⟩
   have finsuppAntidiagIffDegree : Monotone fun j => Submodule.span ℝ (s ^ j) := fun i j l => Submodule.span_mono (Set.pow_subset_pow_right o l)
   have fr : ∀ V : Submodule ℝ (M m ℝ), Module.finrank ℝ V ≤ m * m := fun V => V.finrank_le.trans_eq (by simp [Module.finrank_matrix])
@@ -93,4 +93,4 @@ theorem xEqSubmodule (m : ℕ) : PureShimuraBounds.SizeBounds.matrixInProof_7 (P
     simp [smul_mulVec]
   · rw [← sum_smul]
     exact congrArg (· • w i) ((congrFun (vecMul_vecMul c (matrixInProof_65 G) (matrixInProof_65 G).adjugate) i).trans (by simp [mul_adjugate, vecMul_smul])).symm
-end PureShimura.FixedLocusForms.SubmoduleSystem
+end PureShimura.FixedLocusForms.TraceFormEmbeddings

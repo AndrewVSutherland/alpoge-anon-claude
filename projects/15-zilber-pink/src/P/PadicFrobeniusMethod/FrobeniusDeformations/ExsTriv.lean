@@ -62,9 +62,9 @@ theorem triv : P.y = algebraicIndependentEqZero 1 P.y ∧ P.a = matrixInProof_10
 theorem matrixIdentity_378 : P.y = algebraicIndependentEqZero 1 P.y ∧ P.a = matrixInProof_10 p 1 * P.a * 1 ∧ P.E * idealEqFinrank (1 : FlipCondition D.n ℚ) = P.E := ⟨triv.1, triv.2.1.trans (mul_one _).symm, triv.2.2⟩
 theorem xIdentity_15 {R : Type} [CommRing R] {x x' : R →+* e.W} (h : e.ι.comp x = e.ι.comp x') : x = x' :=
   RingHom.ext fun r => injectiveInProof_4 _ (DFunLike.congr_fun h r)
-theorem relativeInequalityAt_12 (h : 𝔞.RelativeInequalityAt M P Q) (u : Eq P P') (v : Eq Q Q') : 𝔞.RelativeInequalityAt M P' Q' :=
+theorem relativeInequalityAt_12 (h : 𝔞.FrobeniusLinkedAtLevel M P Q) (u : Eq P P') (v : Eq Q Q') : 𝔞.FrobeniusLinkedAtLevel M P' Q' :=
   let ⟨_, _, a, a', x, x', s, t, w⟩ := h; ⟨_, _, a, a', x, x', mulLeftMulIdentity (mulIdentityAdjoinIff u) s, mulLeftMulIdentity (mulIdentityAdjoinIff v) t, w⟩
-theorem subringElim (h : 𝔞.RelativeInequalityAt M P Q) : Q.SubringLamCondition :=
+theorem subringElim (h : 𝔞.FrobeniusLinkedAtLevel M P Q) : Q.SubringLamCondition :=
   let ⟨_, _, _, _, _, _, _, t, w⟩ := h; traceIdentityDualPair (mulIdentityAdjoinIff t) ⟨(subringInProof_134 w).2.elim fun _ => evalEqZero_7, w.2.2.2.1.1⟩
 variable {a a' b a₁ a₂ : EtaleCoordinates e.w 𝒞 e.s (3 * L)} {x : a.R →+* e.W} {x' : a'.R →+* e.W} {x₁ : a₁.R →+* e.W} {x₂ : a₂.R →+* e.W}
 theorem evalEqFderiv (cp : L.Coprime p) (ha : a ∈ e.𝒜 _) (hb : b ∈ e.𝒜 _) (u : γ ∈ D.subMembership 3) {y z z' E E'} (o : a.subringInProof_3 z y E)
@@ -190,7 +190,7 @@ theorem existsExistsSingle (s₁ : 𝔞.MatrixTranslateIsSymmPhaseCases a a₁ x
     rwa [mul_assoc, mulEqOne_5 κ.submoduleSubgroup m₁.1, mul_one] at this)
   exact ⟨k, m, mulLeftMulIdentity t g⟩
 omit cp
-theorem xIdentity_22 (exs : SubalgebraSubtypeCondition (rfl : SubalgebraEndCondition_3 = subringInProof_10 _) e) (c : M.Coprime p) (f : frameInProof P 𝔞.h 𝔞.b) (h : 𝔞.RelativeInequalityAt M P Q) (m : P.a ∈ existsSingle D p 3)
+theorem xIdentity_22 (exs : SubalgebraSubtypeCondition (rfl : SubalgebraEndCondition_3 = subringInProof_10 _) e) (c : M.Coprime p) (f : frameInProof P 𝔞.h 𝔞.b) (h : 𝔞.FrobeniusLinkedAtLevel M P Q) (m : P.a ∈ existsSingle D p 3)
     (m' : Q.a ∈ existsSingle D p 3) {a a' : EtaleCoordinates e.w 𝒞 e.s (3 * M ^ 2)} (ha : a ∈ e.𝒜 _) (ha' : a' ∈ e.𝒜 _) {x E x' E'} (o : a.subringInProof_3 x P.y E)
     (o' : a'.subringInProof_3 x' Q.y E') : ∃ x₀ x₀', x = e.ι.comp x₀ ∧ x' = e.ι.comp x₀' ∧ 𝔞.MatrixTranslateIsSymmPhaseCases a a' x₀ x₀' P Q := by
   obtain ⟨P', Q', b, b', z, z', u, v, s⟩ := h

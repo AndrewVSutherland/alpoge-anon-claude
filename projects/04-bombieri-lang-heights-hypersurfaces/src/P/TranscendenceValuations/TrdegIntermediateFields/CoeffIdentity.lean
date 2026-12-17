@@ -4,7 +4,7 @@ set_option autoImplicit false
 noncomputable section
 namespace UniformPoints.RangeSubsetIffTowerTopOfSubalgebraTheory.C
 open IntermediateField Set
-open UniformBounds (subringInProof_4 RelativeInequalityAt subalgebraInProof_8 KillKillData IooCarrierCondition ht oneBound_2 heightBound valuePos_14)
+open UniformBounds (subringInProof_4 BoundedByJacobianPower subalgebraInProof_8 KillKillData IooCarrierCondition ht oneBound_2 heightBound valuePos_14)
 open UniformPoints.C (submoduleInProof_30 AddSubgroupEncardCondition submoduleInProof_2 submoduleInProof_8)
 open UniformBoundedness.ReductionModP.J (evalInProof)
 open Fintype (card)
@@ -13,15 +13,15 @@ open scoped Classical
 theorem coeffIdentity_23 (selImpl : UniformPoints.C.ValuationSubringTranscendental) (inlEqElim : UniformPoints.C.CharZeroMulIdentityCondition) (ext : UniformPoints.C.PtsMatrixCondition) (mvPolynomialEqT : UniformPoints.C.CardAlgOfSizeCondition) (uniformPoints_9 : UniformPoints.C.SubmoduleSubalgebraCondition_2) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (valuationIff : UniformBounds.RelativeInequalityAtValuation) (uniformBounds : UniformBounds.UpdateSubringCondition) (uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition) : UniformPoints.C.CardConditionCardCondition := by
   intro d B hp k K _ _ _ _ fg σ _ _ z D isHomogeneousIdentity _ Θ b w finsuppStrictBound algebraMapIdentity_5 cs hValueNeZero_37 kl tb
   obtain ⟨μ, valueNeZero_2, μ1, μ2, hAbsLeIdentity_4⟩ : ∃ μ : ValuationSubring K → ℕ, (∀ O, (∀ o, b o ∈ O) → 0 < μ O ∧ μ O ≤ w) ∧ (∀ O, ¬ (∀ o, b o ∈ O) → μ O = 0) ∧
-      (∀ O, (∀ o, b o ∈ O) → RelativeInequalityAt D O 1 Θ 1 → μ O = 1) ∧ ∀ O, (∀ o, b o ∈ O) → ¬ RelativeInequalityAt D O 1 Θ 1 → μ O = w :=
-    ⟨fun O => if ∀ o, b o ∈ O then if RelativeInequalityAt D O 1 Θ 1 then 1 else w else 0, fun O q => by simp only [if_pos q]; split_ifs <;> omega, fun O q => if_neg q,
+      (∀ O, (∀ o, b o ∈ O) → BoundedByJacobianPower D O 1 Θ 1 → μ O = 1) ∧ ∀ O, (∀ o, b o ∈ O) → ¬ BoundedByJacobianPower D O 1 Θ 1 → μ O = w :=
+    ⟨fun O => if ∀ o, b o ∈ O then if BoundedByJacobianPower D O 1 Θ 1 then 1 else w else 0, fun O q => by simp only [if_pos q]; split_ifs <;> omega, fun O q => if_neg q,
       fun O q q' => (if_pos q).trans (if_pos q'), fun O q q' => (if_pos q).trans (if_neg q')⟩
   have singleMembership : AddSubgroupEncardCondition k μ := ⟨insert Θ (Finset.univ.image b ∪ Finset.univ.image z), fun O _ h => μ2 O (fun o => h _ (by simp)) ⟨z, fun i => h _ (by simp), by
     rw [valuationLeOne_11 isHomogeneousIdentity, map_one, one_pow, one_mul]
     exact (O.valuation_le_one_iff _).2 (h _ (by simp))⟩⟩
   have gb : ∀ o, b o * Θ ^ w ∈ submoduleInProof_30 D μ w := fun o => (((uniformPoints_9 k K fg σ z D isHomogeneousIdentity).1 μ w).1 _).2 fun O comapInProof π un => by
     by_cases q : ∀ o, b o ∈ O
-    · by_cases q' : RelativeInequalityAt D O 1 Θ 1
+    · by_cases q' : BoundedByJacobianPower D O 1 Θ 1
       · have := (q'.pow w).smul (g' := b o) (γ' := 1) (by rw [one_pow, mul_one]; exact (O.valuation_le_one_iff _).2 (q o))
         rw [mul_one] at this
         exact relativeInequalityAt_9 un (r := 0) (by rwa [pow_zero, mul_one]) (Nat.zero_le _)
@@ -128,7 +128,7 @@ theorem coeffIdentity_23 (selImpl : UniformPoints.C.ValuationSubringTranscendent
   have x1 : φ (x i) = h := by rw [MvPolynomialIdealCondition, dif_pos rfl, mul_one]
   have x2Impl := (valuationIff_44 lo _).1 (x1.trans_ne h0)
   have valueNeZero_6 : (u i * (Θ / evalInProof D u)) ^ N ≠ 0 := pow_ne_zero _ (mul_ne_zero un.1 (div_ne_zero hValueNeZero_37 J0Impl))
-  have fa : ∀ j U, KillKillData k U → ∀ π, IooCarrierCondition U π → RelativeInequalityAt D U N (x j / (u i * (Θ / evalInProof D u)) ^ N * Θ ^ N * π ^ (N - N ⌈/⌉ ν U)) 1 := fun j U d π p => (ch U _ _ _).2 (by
+  have fa : ∀ j U, KillKillData k U → ∀ π, IooCarrierCondition U π → BoundedByJacobianPower D U N (x j / (u i * (Θ / evalInProof D u)) ^ N * Θ ^ N * π ^ (N - N ⌈/⌉ ν U)) 1 := fun j U d π p => (ch U _ _ _).2 (by
     convert submonoidInProof j U d π p using 1
     have := un.1
     rw [← G2, mul_pow, div_pow]

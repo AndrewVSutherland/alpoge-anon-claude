@@ -136,7 +136,7 @@ theorem valuationLtOne_77 {τ : valuationSubringArithmeticAction} (l : O ≤ V.t
   have := V.valuation.map_sub_lt (t0 x hx) k
   rwa [show τ x - x - (τ y - y) * a = τ y * (τ a - a) by rw [← b, map_mul]; ring, map_mul,
     V.valuation.map_eq_of_sub_lt ((t0 y hy).trans_eq c.symm), c, one_mul] at this
-theorem proveClosedDistanceConstraints {N : Subgroup (EEImpl e)} {b : Finset ℂ} (c : ∀ σ : EEImpl e, (∀ x ∈ b, σ.1 x = x) → σ ∈ N) (τ : valuationSubringArithmeticAction)
+theorem memOfFinsetApproxOpenSubgroup {N : Subgroup (EEImpl e)} {b : Finset ℂ} (c : ∀ σ : EEImpl e, (∀ x ∈ b, σ.1 x = x) → σ ∈ N) (τ : valuationSubringArithmeticAction)
     (k : ∀ F : Finset ℂ, ∃ σ ∈ N.map (EEImpl e).subtype, ∀ a ∈ F, σ a = τ a) : τ ∈ N.map (EEImpl e).subtype := by
   have a : τ ∈ EEImpl e := fun f => by
     obtain ⟨_, ⟨σ, -, rfl⟩, x⟩ := k {e f}
@@ -158,7 +158,7 @@ theorem valuationLtOne_6 : UniformCmpCondition := fun p _ u e t O _ A _ n ρ ε 
   obtain ⟨b, -, c⟩ := r.2.2 ε ε0
   obtain ⟨k, hk⟩ : ∃ k : O →+* O, ∀ a, (k a).1 = h a := ⟨h.toRingHom.restrict O O (adjoinLeSubmodule A baseSuppIdentity), fun _ => rfl⟩
   obtain ⟨_, ⟨σ, g, rfl⟩, hσ⟩ := conj A.alg (G := N.map (EEImpl e).subtype) (by rintro _ ⟨σ, -, rfl⟩ _ ⟨f, rfl⟩; exact σ.2 f)
-    (by rintro _ ⟨σ, -, rfl⟩; exact adjoinLeSubmodule A σ.2) (proveClosedDistanceConstraints fun σ x => (pairIdentity σ).2 fun i j => (c σ.1 σ.2 x i j).le) s (s.comp k) fun a z => by
+    (by rintro _ ⟨σ, -, rfl⟩; exact adjoinLeSubmodule A σ.2) (memOfFinsetApproxOpenSubgroup fun σ x => (pairIdentity σ).2 fun i j => (c σ.1 σ.2 x i j).le) s (s.comp k) fun a z => by
     rw [RingHom.comp_apply, s1, hk]
     replace z : ∀ σ ∈ N, σ.1 a = a := fun σ g => z _ ⟨σ, g, rfl⟩
     have m : h a - a ∈ Bp O N := ⟨⟨0, mul_mem (valuationSubringInProof_12 0) (sub_mem (adjoinLeSubmodule A baseSuppIdentity _ a.2) a.2)⟩, fun σ g => by

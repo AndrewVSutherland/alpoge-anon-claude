@@ -29,7 +29,7 @@ theorem gen (k : ℕ) (i i' : S.ι) (h : (G.σ ^ k) i = i') : ∃ φ : S.K i ≃
     · rw [pow_succ', Equiv.Perm.mul_apply, h2, G.colIdentity]
       exact congrArg (Sigma.mk _) (PlaceImpl.pEqQ_8 (by ext a; rfl))
 
-theorem toPIdentity {k : ℕ} {i : S.ι} {φ ψ : S.K i ≃ₐ[L] S.K i} (h : G.RelativeInequalityAt k i φ) (h' : ∀ f, (G.Φ ^ k) f i = ψ (f i)) :
+theorem toPIdentity {k : ℕ} {i : S.ι} {φ ψ : S.K i ≃ₐ[L] S.K i} (h : G.PowFixesComponentVia k i φ) (h' : ∀ f, (G.Φ ^ k) f i = ψ (f i)) :
     ψ = φ := AlgEquiv.ext fun y => by
   simpa using (h' (Pi.single i y)).symm.trans (h.2.1 (Pi.single i y))
 
@@ -40,7 +40,7 @@ theorem lamColIdentity : SchemeSettingIsCMConditionCondition_4 := by
   intro hC hS hA L _ S G e ζ lam D
   obtain ⟨hd, hcu, -, hfarImpl, hPar_8, -, hiso⟩ := hS L S
   obtain ⟨n1, n2Impl⟩ := (hiso S G.I).2 fun β => by rw [← G.colIdentity, ← G.colIdentity, G.topInProof]
-  have k6 : ∀ (k : ℕ) i, (G.σ ^ k) i = i → ∃ φ, G.RelativeInequalityAt k i φ := fun k i h =>
+  have k6 : ∀ (k : ℕ) i, (G.σ ^ k) i = i → ∃ φ, G.PowFixesComponentVia k i φ := fun k i h =>
     have ⟨φ, h1, h2⟩ := gen G k i i h
     ⟨φ, h, h1, h2⟩
   have k1Impl : G.σ ^ e = 1 := Equiv.ext fun i => by
@@ -59,7 +59,7 @@ theorem lamColIdentity : SchemeSettingIsCMConditionCondition_4 := by
     induction k with
     | zero => rfl
     | succ k ih => rw [pow_succ', Equiv.Perm.mul_apply, (k4 _).1, ih]
-  have finrankEqSubmodule : ∀ k i φ, G.RelativeInequalityAt k i φ → ∀ m, G.RelativeInequalityAt (k * m) i (φ ^ m) := fun k i φ h m => by
+  have finrankEqSubmodule : ∀ k i φ, G.PowFixesComponentVia k i φ → ∀ m, G.PowFixesComponentVia (k * m) i (φ ^ m) := fun k i φ h m => by
     obtain ⟨ψ, hψ⟩ := k6 (k * m) i (by rw [pow_mul]; exact Equiv.Perm.pow_apply_eq_self_of_apply_eq_self h.1 m)
     rwa [toPIdentity G hψ (ψ := φ ^ m) ?_]
     clear hψ

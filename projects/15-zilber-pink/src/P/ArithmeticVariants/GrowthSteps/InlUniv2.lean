@@ -6,7 +6,7 @@ namespace Arithmetic.Variants.PointsImpl.HeightTransferCondition_2
 open MvPolynomial NumberField AbcStatement Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.GrowthSteps Arithmetic.V.GrowthSteps.InverseInverseMulCancelRightTheory
 open Arithmetic.V.EffectiveLogDerivatives.TopologicalSpaceENNRealCondition (subst)
 open Arithmetic.V.GrowthSteps.EtaleVarsRenameTheory (elimIdentity_9)
-open Arithmetic.RelativeForm (RelativeInequalityAt)
+open Arithmetic.RelativeForm (EtalePointTangentFrames)
 
 private theorem aevalEqDerivation_7 {γ ι F : Type} [Field F] (c : γ → F) (y : ι → F)
     (P : MvPolynomial (γ ⊕ ι) ℤ) : aeval y (subst c P) = derivationInProof_2 c y P := by

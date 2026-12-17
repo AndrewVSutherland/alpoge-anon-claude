@@ -194,7 +194,7 @@ theorem init : UniformBounds.CardAevalIdentityCondition := by
     obtain ⟨i, rfl⟩ := List.mem_iff_get.1 hc
     exact heightBound (algebraMap Ω L ∘ (T ++ Finset.univ.toList.map t).get) O i
   have H1 := oneBound_2 (algebraMap Ω L ∘ (T ++ Finset.univ.toList.map t).get) O
-  show RelativeInequalityAt D' O m _ (ht (algebraMap Ω L ∘ (T ++ Finset.univ.toList.map t).get) O ^ _)
+  show BoundedByJacobianPower D' O m _ (ht (algebraMap Ω L ∘ (T ++ Finset.univ.toList.map t).get) O ^ _)
   generalize ht (algebraMap Ω L ∘ (T ++ Finset.univ.toList.map t).get) O = H at hb H1 ⊢
   have f : ∀ i, ∃ u : κ → R, (∀ b, ι i (u b) ∈ O) ∧
       O.valuation (ι i (g (J i))) ≤ H ^ T.length * O.valuation (ι i (evalInProof D u)) ^ m := fun i => by

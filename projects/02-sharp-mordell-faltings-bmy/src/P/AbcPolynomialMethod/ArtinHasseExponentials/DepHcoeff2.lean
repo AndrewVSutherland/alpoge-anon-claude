@@ -1,7 +1,7 @@
 import P.AbcPolynomialMethod.ArtinHasseExponentials.PrimeDepCondition
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepWittVectorTheory_2
+namespace Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepWittVectorTheory_2
 open ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials.ProdEqOneDepTheory MvPolynomial
 
 namespace PrimeDepCondition_31
@@ -59,4 +59,4 @@ theorem depHcoeff (h1 : PrimeDepCondition_26) (h2 : PrimeDepCondition_29) (h3 : 
       ← h4 p dep c K A (evalEqZero_3 ht f) D n h hc y x hxy, ← map_sub]
     exact (iteratedPreimageIff ht).1 (h5 p dep c K A (evalEqZero_3 ht f) D n M' ν g h hc y)
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepWittVectorTheory_2
+end Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepWittVectorTheory_2

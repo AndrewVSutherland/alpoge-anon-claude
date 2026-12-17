@@ -185,10 +185,10 @@ private lemma epsilonIff {w : ℕ} (hX : card X < 2 ^ w) {μ σ : X → X} (hμ 
 lemma submoduleSystemIdentity_17 [Fintype submoduleSubmonoidEnd] [Fintype subringInProof_43] {w : ℕ} (hX : card X < 2 ^ w) {T : (ι → F) → X → submoduleSubmonoidEnd → F}
     {S : (ι → F) → X → subringInProof_43 → F} {r r' o : (ι → F) → X → F} (hT : ∀ z k, CompCondition (T · z k)) (hS : ∀ z k, CompCondition (S · z k))
     (hr : ∀ z, CompCondition (r · z)) (hr' : ∀ z, CompCondition (r' · z)) (ho : ∀ z, CompCondition (o · z)) (μ σ : (ι → F) → X → X) :
-    SubmoduleSystem (fun x => FlipCondition (T x) (r x) (μ x) ∧ FlipCondition (S x) (r' x) (σ x))
+    SumProductDefinableOn (fun x => FlipCondition (T x) (r x) (μ x) ∧ FlipCondition (S x) (r' x) (σ x))
       (20000 * card X * (card submoduleSubmonoidEnd + card subringInProof_43 + w + 1) * (w + 2) ^ 2) fun x => ∀ z, o x z = resultantIffRoots (μ x) (σ x) z := by
   rcases isEmpty_or_nonempty X with hXe | hValuePos_32
-  · exact SubmoduleSystem.mono (SubmoduleSystem.subringLinearMap (submoduleGt (s := 0) (p := fun z x => o x z = resultantIffRoots (μ x) (σ x) z) fun z => isEmptyElim z)
+  · exact SumProductDefinableOn.mono (SumProductDefinableOn.subringLinearMap (submoduleGt (s := 0) (p := fun z x => o x z = resultantIffRoots (μ x) (σ x) z) fun z => isEmptyElim z)
       fun _ _ => Iff.rfl) (by simp) (fun _ _ => trivial) fun _ _ => Iff.rfl
   have hw : 0 < w := by
     rcases Nat.eq_zero_or_pos w with rfl | h
@@ -210,11 +210,11 @@ lemma submoduleSystemIdentity_17 [Fintype submoduleSubmonoidEnd] [Fintype subrin
     (b := fun y q => y (.inr (2, z, q.1, q.2))) (fun _ => lb _) (fun _ => lb _))
     (submoduleSubmoduleGt_5.submoduleGt_7 w (a := fun (y : ι ⊕ Fin 3 × X × Fin 3 × Fin w → F) t => y (.inr (0, z, 0, t))) (b := fun y t => y (.inr (1, z, 0, t)))
       (ci := fun _ => 0) (co := fun y => o (fun i => y (.inl i)) z) (fun _ => lb _) (fun _ => lb _) (lc 0) (lit (ho z)))
-  have H := SubmoduleSystem.depGt (P := fun y => FlipCondition (T fun i => y (.inl i)) (r fun i => y (.inl i)) (μ fun i => y (.inl i)) ∧
+  have H := SumProductDefinableOn.depGt (P := fun y => FlipCondition (T fun i => y (.inl i)) (r fun i => y (.inl i)) (μ fun i => y (.inl i)) ∧
       FlipCondition (S fun i => y (.inl i)) (r' fun i => y (.inl i)) (σ fun i => y (.inl i)))
-    (SubmoduleSystem.depGt (SubmoduleSystem.mono H1 le_rfl (fun _ h => h.1) fun _ _ => Iff.rfl) (SubmoduleSystem.mono H2 le_rfl (fun _ h => h.1.2) fun _ _ => Iff.rfl))
-    (SubmoduleSystem.subringLinearMap H3Impl fun _ _ => Iff.rfl)
-  refine SubmoduleSystem.mono (SubmoduleSystem.elim H (fun x q => valuationLeOne w (epsilonInProof_3 (μ x ∘ σ x) (![q.2.1, μ x q.2.1, μ x (σ x q.2.1)] q.1) q.2.2.1) q.2.2.2)
+    (SumProductDefinableOn.depGt (SumProductDefinableOn.mono H1 le_rfl (fun _ h => h.1) fun _ _ => Iff.rfl) (SumProductDefinableOn.mono H2 le_rfl (fun _ h => h.1.2) fun _ _ => Iff.rfl))
+    (SumProductDefinableOn.subringLinearMap H3Impl fun _ _ => Iff.rfl)
+  refine SumProductDefinableOn.mono (SumProductDefinableOn.elim H (fun x q => valuationLeOne w (epsilonInProof_3 (μ x ∘ σ x) (![q.2.1, μ x q.2.1, μ x (σ x q.2.1)] q.1) q.2.2.1) q.2.2.2)
     ?_) ?_ (fun _ h => h) fun _ _ => Iff.rfl
   · intro x b hP
     simp only [Sum.elim_inl, Sum.elim_inr]

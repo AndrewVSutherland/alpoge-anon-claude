@@ -8,7 +8,7 @@ namespace ProjectiveDynamics.CurveOrbitUltraproduct
 open MvPolynomial hiding funext
 open IntermediateField FunctionFieldHeights
 open ValuationHeightToolkit (totalDegreeEqAeval algebraicIndependentEqZero cardinalLeTrdeg cardinalBound)
-open ProjectiveDynamics.FramePlaceDimDimData (Lift MvPolynomialAevalCondition DifferentiableOnIccCondition opt proveClosedDistanceConstraints)
+open ProjectiveDynamics.FramePlaceDimDimData (Lift MvPolynomialAevalCondition DifferentiableOnIccCondition opt integralElemMemRangeOfAlgClosed)
 noncomputable section
 variable {κ Ω τ : Type} [Field κ] [Field Ω] [Algebra κ Ω] {x : Fin 3 → Ω}
 

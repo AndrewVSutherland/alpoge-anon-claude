@@ -2,7 +2,7 @@ import P.AbcPolynomialMethod.WittExtensionAxioms.ArithmeticAllDegreesFormConditi
 
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFactTheory_2
+namespace Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepFactTheory_2
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits ArithmeticProofFramework.PrimePowerModules ArithmeticProofFramework.PrimePowerModules.WittCellGeometry Arithmetic.AllDegreesForm RadialMetricAction
 
 variable {ι : Type} [DecidableEq ι] {dep : ι → ℕ}
@@ -59,4 +59,4 @@ theorem depCone : PrimeNeZeroCondition_78 := by
       · exact absurd ⟨(), h.1.symm⟩ hγ
       · rfl
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFactTheory_2
+end Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepFactTheory_2

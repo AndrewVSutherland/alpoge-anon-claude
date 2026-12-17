@@ -6,7 +6,7 @@ open Metric Filter Topology Arithmetic.Hyperbolic
 
 namespace ProjectiveVarieties
 
-theorem SupportCompSubsetLeMemNhdsTheory.logGt_4 (z : QualitativeNaturalAbc) {n : ℕ} (m : ℕ) {Z : UniformlyEncardCondition n} {W : Space n × ℂ → ℝ} (h : IntegralIdentityLogCondition Z W) {ε : ℝ} (hε : 0 < ε) :
+theorem SupportCompSubsetLeMemNhdsTheory.logGt_4 (z : ExplicitBoundsAndL2Inputs) {n : ℕ} (m : ℕ) {Z : UniformlyEncardCondition n} {W : Space n × ℂ → ℝ} (h : IntegralIdentityLogCondition Z W) {ε : ℝ} (hε : 0 < ε) :
     Z.ExpConditionCondition fun q => m * Real.log (max (W q) ε) := fun U t s => by
   have c := SupportCompSubsetLeMemNhdsTheory.analyticAtEqDet (h.2.2.1 U t s) m hε
   have wt : ExpCondition U fun ξ => m * Real.log (max (W (ξ, t ξ)) ε) := ⟨c.upperSemicontinuousOn, fun y hy =>
@@ -16,7 +16,7 @@ theorem SupportCompSubsetLeMemNhdsTheory.logGt_4 (z : QualitativeNaturalAbc) {n 
   exact (mul_le_mul_of_nonneg_left (((z.birationalInProof_8 n U _ s.1 p.1).1 p.2).2 y v hvImpl) m.cast_nonneg).trans_eq
     (Real.circleAverage_fun_smul (a := (m : ℝ))).symm
 
-theorem qualitativeNaturalAbc_10 : QualitativeNaturalAbc → SpaceClosedBallCondition_3 → SpaceNNRealCondition_3 → SpaceNNRealCondition_2 := fun z T M n m Z W h => by
+theorem qualitativeNaturalAbc_10 : ExplicitBoundsAndL2Inputs → SpaceClosedBallCondition_3 → SpaceNNRealCondition_3 → SpaceNNRealCondition_2 := fun z T M n m Z W h => by
   obtain ⟨q, hq, pos⟩ := h.2.1
   obtain ⟨a₀, ha₀⟩ := (z.openPartialHomeomorphEqTarget n 0 0 Z Fin.elim0).2.2.exists
   obtain ⟨-, -, t, sh, e, -⟩ := ha₀ q hq

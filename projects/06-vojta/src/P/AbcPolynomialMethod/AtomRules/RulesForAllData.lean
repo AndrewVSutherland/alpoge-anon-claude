@@ -32,16 +32,16 @@ theorem flatMapLeSum {α β : Type} (g : α → List β) (c : β → ℕ) (b : �
 theorem rulesForAllData : ArithmeticCondition_146 := by
   intro hW hS hM hR hQ T s m h
   have hk : T.k ≤ m := h.k
-  have hMaxIdentityIdentity : ∀ r ∈ T.rules, (up T s true r.S).ForAllDataInProof (RelativeInequalityAt.SubringLamCondition T m) := fun r hr =>
+  have hMaxIdentityIdentity : ∀ r ∈ T.rules, (up T s true r.S).ForAllDataInProof (TaggedWeightedPoint.SubringLamCondition T m) := fun r hr =>
     (hM T s m h r.z r.T r.θ (h.wf.rule r hr).1).mono fun _ ha => ha.1
-  have hForAllDataIdentity_2 : ∀ r ∈ T.rules, (up T s false (r.K T.o)).ForAllDataInProof (RelativeInequalityAt.SubringLamCondition T m) := fun r hr =>
+  have hForAllDataIdentity_2 : ∀ r ∈ T.rules, (up T s false (r.K T.o)).ForAllDataInProof (TaggedWeightedPoint.SubringLamCondition T m) := fun r hr =>
     (hS T s m h _ (h.wf.rule r hr).2.1).mono fun _ ha => ha.1
-  have hForAllDataIdentity_3 : ∀ r ∈ T.rules, ∀ f ∈ r.pl, (up T s false f.P).ForAllDataInProof (RelativeInequalityAt.SubringLamCondition T m) := fun r hr f hf =>
+  have hForAllDataIdentity_3 : ∀ r ∈ T.rules, ∀ f ∈ r.pl, (up T s false f.P).ForAllDataInProof (TaggedWeightedPoint.SubringLamCondition T m) := fun r hr f hf =>
     (hS T s m h _ ((hR T h.wf r hr).2 f hf).1).mono fun _ ha => ha.1
   have hRules_2 : ∀ r ∈ T.rules, ∀ f ∈ r.pl,
-      (up T s true (.atom (.t r.z {f.ϖ} r.θ))).ForAllDataInProof (RelativeInequalityAt.SubringLamCondition T m) := fun r hr f hf =>
+      (up T s true (.atom (.t r.z {f.ϖ} r.θ))).ForAllDataInProof (TaggedWeightedPoint.SubringLamCondition T m) := fun r hr f hf =>
     (hM T s m h r.z {f.ϖ} r.θ ((hQ T h.wf T.k le_rfl r hr).2.2.2.2.2.2 f hf).2.2.2.2).mono fun _ ha => ha.1
-  have hallImpl : ∀ x ∈ uniformMordellCountSharpEqRoot T s, x.ForAllDataInProof (RelativeInequalityAt.SubringLamCondition T m) := by
+  have hallImpl : ∀ x ∈ uniformMordellCountSharpEqRoot T s, x.ForAllDataInProof (TaggedWeightedPoint.SubringLamCondition T m) := by
     intro x hx
     obtain ⟨r, hr, hx⟩ := List.mem_flatMap.1 hx
     rcases List.mem_cons.1 hx with rfl | hx

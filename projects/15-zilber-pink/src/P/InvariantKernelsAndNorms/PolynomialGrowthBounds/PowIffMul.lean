@@ -56,7 +56,7 @@ theorem powIffMul_2 (w : MvPolynomialTopCondition_8) (h : MvPolynomialTopConditi
   obtain ⟨c1, h⟩ := matrixSubring_31 h n
   obtain ⟨c2, z⟩ := z n
   obtain ⟨c3Impl, w⟩ := w n
-  obtain ⟨b, hRelativeInequalityAtIdentity, b1Impl, b2Impl⟩ : ∃ b, PureShimuraBounds.SizeBounds.RelativeInequalityAt (PureShimuraBounds.SizeBounds.subringInProof_5 (max ((c0 + 1 + 1) * n) (3 * c3Impl + (1 + (n * 3 + 7))))) (PureShimuraBounds.SizeBounds.subringInProof_5 b) 0 ∧
+  obtain ⟨b, hRelativeInequalityAtIdentity, b1Impl, b2Impl⟩ : ∃ b, PureShimuraBounds.SizeBounds.IteratedSizeBoundAt (PureShimuraBounds.SizeBounds.subringInProof_5 (max ((c0 + 1 + 1) * n) (3 * c3Impl + (1 + (n * 3 + 7))))) (PureShimuraBounds.SizeBounds.subringInProof_5 b) 0 ∧
     (c0 + 1 + 1) * n ≤ b + 1 ∧ 3 * c3Impl + (1 + (n * 3 + 7)) ≤ b := ⟨_, .differentiableOnGtEval le_rfl, (le_max_left _ _).trans (Nat.le_succ _), le_max_right _ _⟩
   refine ⟨(c1 + 1) * ((b + 3) * c2), fun W D H l φ ψ c q Γ I v => ?_⟩
   obtain ⟨y, polynomialMvPolynomial⟩ := h W H I.o'

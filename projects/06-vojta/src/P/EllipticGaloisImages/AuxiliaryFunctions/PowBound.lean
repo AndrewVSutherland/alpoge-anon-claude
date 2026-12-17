@@ -86,18 +86,18 @@ theorem powBoundInProof_598 (E : ∀ g : SL(2, ZMod p), iccZModIcc 0 c (g.1 * ψ
     SL(2, ZMod p)), matrixEqRange_3 (U := ψ), mul_add, mul_left_comm _ (y / p ^ (4 - i) : ℝ), ← mul_sum _ _ (y / p ^ (4 - i) : ℝ), mul_zero, neg_zero,
     exp_zero, one_mul, sum_const, card_univ, nsmul_eq_mul] at all
   obtain ⟨β, hValuePos_27, b1Impl, b2Impl, b3Impl⟩ : ∃ β : ℝ, 0 ≤ β ∧ ext 0 ψ N₀ none = 10 ^ 6 * N₀ * β ∧ (∀ u ≠ 0, nonnegativeInProof ψ (elimInProof_7 0 none u) ≤
-      Fintype.card SL(2, ZMod p) * if i = 2 then β else 1) ∧ ∀ u ≠ 0, nonnegativeInProof (SubmoduleSystem ψ) (elimInProof_7 0 none u) ≤
+      Fintype.card SL(2, ZMod p) * if i = 2 then β else 1) ∧ ∀ u ≠ 0, nonnegativeInProof (DetPairingOrthogonal ψ) (elimInProof_7 0 none u) ≤
       Fintype.card SL(2, ZMod p) * (2 * p ^ (4 - i) / p ^ 2 * β) := by
     rw [ext]
     by_cases k : ∃ u ≠ 0, CardZModCondition.notInPrime ψ (elimInProof_7 0 none u)
     · refine ⟨1, zero_le_one, by rw [if_pos k]; push_cast; ring, fun u _ => by simpa using nonnegativeLeCard _ _, fun u a => le_trans (by simp)
-        ((evalEqZero_3 (W := SubmoduleSystem ψ) (fun _ : Unit => elimInProof_7 0 none u) (fun _ => (lIdentity_7 a _).1) fun _ _ _ => rfl).trans
+        ((evalEqZero_3 (W := DetPairingOrthogonal ψ) (fun _ : Unit => elimInProof_7 0 none u) (fun _ => (lIdentity_7 a _).1) fun _ _ _ => rfl).trans
         ((mul_le_mul_of_nonneg_right (detLeFinrank_2 _ _) (by positivity)).trans_eq (by rw [finrankIdentity_25 ψ, hψ.1]; ring)))⟩
     · have z : ∀ W : Sub p, (∀ X ∈ W, CardZModCondition.notInPrime ψ X) → ∀ u ≠ 0, nonnegativeInProof W (elimInProof_7 0 none u) = 0 := fun W a u b => by
         rw [nonnegativeInProof, filter_false_of_mem, card_empty, Nat.cast_zero]
         exact fun g _ e => k ⟨_, mt (eq_zero_of_mulVec_eq_zero (g.2.trans_ne one_ne_zero)) b,
           a _ (by simpa only [elimInProof_7, if_true, mul_vecMulVec] using e)⟩
-      refine ⟨0, le_rfl, by simp [if_neg k], fun u a => ?_, fun u a => by simp [z (SubmoduleSystem ψ) (fun _ => .inl) u a]⟩
+      refine ⟨0, le_rfl, by simp [if_neg k], fun u a => ?_, fun u a => by simp [z (DetPairingOrthogonal ψ) (fun _ => .inl) u a]⟩
       split_ifs with e
       exacts [by simp [z ψ (fun _ b => .inr ⟨hψ.1.trans e, b⟩) u a], by simpa using nonnegativeLeCard _ _]
   have y1Impl : (1 : ℝ) ≤ y := Nat.one_le_cast.2 y1Impl
@@ -105,21 +105,21 @@ theorem powBoundInProof_598 (E : ∀ g : SL(2, ZMod p), iccZModIcc 0 c (g.1 * ψ
   have a1 := iccLeCard (v := 2 * π / √y) (by positivity) (by positivity) m₀ b2Impl
   have a2 := iccLeCard (v := 2 * π * √y / p ^ 2) (by positivity) (by positivity) m₀ b3Impl
   have d1 := detLeFinrank 0 (.inr (detDistinct hψ).1)
-  have d2 := detLeFinrank_2 (SubmoduleSystem ψ) 0
+  have d2 := detLeFinrank_2 (DetPairingOrthogonal ψ) 0
   have d3 := fun e => detLeFinrank 0 (.inr ((detDistinct hψ).2 e))
   have f := fun W : Sub p => evalEqZero_3 (W := W) _ (fun l => (lIdentity_7 e1 l).1) fun l l' => (lIdentity_7 e1 l').2 l _
   have f1 := (f ψ).trans (mul_le_mul_of_nonneg_right ((le_div_iff₀ (by positivity)).2 d1) (by positivity))
-  have f2 := (f (SubmoduleSystem ψ)).trans (mul_le_mul_of_nonneg_right d2 (by positivity))
+  have f2 := (f (DetPairingOrthogonal ψ)).trans (mul_le_mul_of_nonneg_right d2 (by positivity))
   simp only [finrankIdentity_25 ψ, hψ.1, nonnegativeInProof, div_pow, mul_pow _ (√y), sq_sqrt (zero_le_one.trans y1Impl)] at a1 a2 d1 d2 d3 f1 f2
   have hi : i = 3 ∨ i = 2 := hψ.2.imp And.left And.left
   have x : ∑ l, (ext 0 ψ N₀ l : ℝ) ≤ 8 * (10 ^ 6 * N₀) := by
     have : #{l | ∃ u ≠ 0, CardZModCondition.notInPrime ψ (elimInProof_7 0 l u)} ≤ 8 := by
       rcases hi with rfl | rfl
       · exact ((card_le_card (monotone_filter_right _ fun l _ ⟨u, a, b⟩ => ⟨u, a, b.resolve_right fun e =>
-          absurd (hψ.1.symm.trans e.1) (by simp)⟩)).trans (elimBound_23 (W := SubmoduleSystem ψ) (d2.trans (by norm_num; linarith)))).trans (by omega)
+          absurd (hψ.1.symm.trans e.1) (by simp)⟩)).trans (elimBound_23 (W := DetPairingOrthogonal ψ) (d2.trans (by norm_num; linarith)))).trans (by omega)
       · exact (card_le_card fun l a => let ⟨u, a, b⟩ := (mem_filter.1 a).2; mem_union.2 (b.imp
           (fun b => mem_filter.2 ⟨mem_univ _, u, a, b⟩) fun b => mem_filter.2 ⟨mem_univ _, u, a, b.2⟩)).trans
-          ((card_union_le _ _).trans (add_le_add (elimBound_23 (W := SubmoduleSystem ψ) (le_of_mul_le_mul_right ((d3 rfl).trans_eq (by ring)) (by positivity)))
+          ((card_union_le _ _).trans (add_le_add (elimBound_23 (W := DetPairingOrthogonal ψ) (le_of_mul_le_mul_right ((d3 rfl).trans_eq (by ring)) (by positivity)))
             (elimBound_23 (W := ψ) (le_of_mul_le_mul_right (d1.trans_eq (by ring)) (by positivity)))))
     simp only [ext, ← Nat.cast_sum, ← sum_filter, sum_const, smul_eq_mul]
     exact_mod_cast Nat.mul_le_mul_right _ (by convert this)

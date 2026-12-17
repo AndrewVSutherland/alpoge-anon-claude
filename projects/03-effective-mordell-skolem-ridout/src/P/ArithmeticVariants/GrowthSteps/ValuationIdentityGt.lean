@@ -47,7 +47,7 @@ theorem valueEqZero_364 (w : Option Nat.Primes) : elimPadicNorm w 0 = 0 := by
   rcases w with _ | p <;> simp [elimPadicNorm]
 
 theorem valuationIdentityGt_4 (𝓛 : IsAlgClosedCharZeroCondition_2 σ r) (x : σ ⊕ Fin r → ℚ) (V : Matrix σ (σ ⊕ Fin r) ℚ)
-    (A : Matrix (Fin 𝓛.s) (σ ⊕ Fin r) ℚ) (isIntegralInProof_181 : 𝓛.RelativeInequalityAt x V A) (ρ : Fin r → MvPolynomial (σ ⊕ Fin r) ℤ)
+    (A : Matrix (Fin 𝓛.s) (σ ⊕ Fin r) ℚ) (isIntegralInProof_181 : 𝓛.EtalePointTangentFrames x V A) (ρ : Fin r → MvPolynomial (σ ⊕ Fin r) ℤ)
     (hρ : ∀ i, 𝓛.ρ i = rename .inr (ρ i)) (𝒮 : FieldCharZeroCharZeroData γ 𝓛.s (σ ⊕ Fin r)) (c : γ → ℚ) (ϑ : ℚ)
     (hcoord : 𝒮.coordImpl c (fun i => x (.inl (𝓛.e i))) ϑ = x)
     (hA : ∀ j l, 𝒮.valuationIdentity_9 c (fun i => x (.inl (𝓛.e i))) ϑ (Sum.elim 0 (Pi.single j 1)) l = A j l / x l)

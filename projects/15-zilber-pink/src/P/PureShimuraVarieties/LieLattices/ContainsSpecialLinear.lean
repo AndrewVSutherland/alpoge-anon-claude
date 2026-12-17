@@ -113,14 +113,14 @@ attribute [instance] EtaleCoordinates.ring
 variable {v C s} {M M' : ℕ} (a : EtaleCoordinates v C s M) (b : EtaleCoordinates v C s M')
 def Flat (η : b.R →+* a.R) (G : FlipCondition s.N a.R) : Prop := ∀ i,
   G.map (a.d i) + G * ad s.L a.R (a.A i) = ad s.L a.R (∑ j, a.d i (η (b.t j)) • fun c => η (b.A j c)) * G
-def RelativeInequalityAt (k : ℕ) (η : b.R →+* a.R) (G : FlipCondition s.N a.R) (α : FlipCondition D.n ℚ) (x : a.R →+* v.V) (y : MatrixMvPolynomialCondition D.n ℝ) : Prop :=
+def ChartFrameTransition (k : ℕ) (η : b.R →+* a.R) (G : FlipCondition s.N a.R) (α : FlipCondition D.n ℚ) (x : a.R →+* v.V) (y : MatrixMvPolynomialCondition D.n ℝ) : Prop :=
   ∃ E E', a.subringInProof_3 x y E ∧ b.subringInProof_3 (x.comp η) (algebraicIndependentEqZero α y) E' ∧ (k : ℂ) • (E' * idealEqFinrank α) = G.map (fun f => (x f : ℂ)) * E
 def Lift (φ : a.R →+* a.R) : Prop := ∀ f, φ f - f ^ p ∈ Ideal.span {(p : a.R)}
 def polynomialInProof_2 (φ : a.R →+* a.R) (G : FlipCondition s.N a.R) : Prop := Flat a a φ G ∧ FrameMatrixCondition s (p : a.R) G ∧
   ∃ g : GL (Fin s.N) a.R, G = diagonal (fun c => (p : a.R) ^ (2 - s.w c : ℕ)) * g.1
 def AddSubgroupMonoEqZeroOfNegEqZeroOf {R : Type} [CommRing R] (G : FlipCondition s.N R) : Prop := ∀ c c', s.w c < s.w c' → G c c' = 0
 def Over (η : b.R →+* a.R) (c : GL (Fin s.N) a.R) (α : FlipCondition D.n ℚ) : Prop := Flat a b η c.1 ∧ AddSubgroupMonoEqZeroOfNegEqZeroOf c.1 ∧ FrameMatrixCondition s 1 c.1 ∧
-  ∀ x y E, a.subringInProof_3 x y E → RelativeInequalityAt a b 1 η c.1 α x y
+  ∀ x y E, a.subringInProof_3 x y E → ChartFrameTransition a b 1 η c.1 α x y
 def supportMemIdeal : List (Fin s.m) → FlipCondition s.N a.R
   | [] => 1
   | i :: l => (supportMemIdeal l).map (a.d i) + supportMemIdeal l * ad s.L a.R (a.A i)
@@ -145,7 +145,7 @@ structure EtaleCoordinatesAllSubringLiftData (δ : FlipCondition D.n ℚ) (𝒜 
     φ'.comp η = η.comp φ ∧ (Φ b φ).map η * c.1 = c.1.map φ' * Φ a φ'
   phi : ∀ M, ∀ a ∈ 𝒜 M, IsDomain (a.R ⧸ Ideal.span {(p : a.R)}) ∧ (∃ x y E, a.subringInProof_3 x y E) ∧ ∀ φ, Lift a φ → polynomialInProof_2 a φ (Φ a φ)
   ord : ∀ a ∈ 𝒜 3, ∀ φ, Lift a φ → AddSubgroupMonoEqZeroOfNegEqZeroOf (Φ a φ) → ∀ x y E, a.subringInProof_3 x y E →
-    ∃ γ ∈ D.subMembership 3, frameInProof v C (δ * isAlgebraicIff γ.1) y ∧ RelativeInequalityAt a a p φ (Φ a φ) (δ * isAlgebraicIff γ.1) x y
+    ∃ γ ∈ D.subMembership 3, frameInProof v C (δ * isAlgebraicIff γ.1) y ∧ ChartFrameTransition a a p φ (Φ a φ) (δ * isAlgebraicIff γ.1) x y
   can : ∀ M, ∀ a ∈ 𝒜 M, ∀ φ x y E, Lift a φ → a.subringInProof_3 x y E →
     IsUnit (x (Matrix.of fun c c' : {c // s.w c = 2} => Φ a φ c.1 c'.1).det) →
     ∃ b ∈ 𝒜 M, ∃ η c x' φ', Over b a η c 1 ∧ (∃ E', b.subringInProof_3 x' y E') ∧ RingHom.comp x' η = x ∧ Lift b φ' ∧ AddSubgroupMonoEqZeroOfNegEqZeroOf (Φ b φ')

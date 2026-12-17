@@ -178,20 +178,20 @@ theorem filterInProof_2 : BirationalData where
   dimensionInProof_73 := algebraicGeometryIsDiscrete
   dimensionInProof_105 := genusAndEq
 
-theorem szpiroCount : EffectiveCaseTorsionCondition := filterInProof_2.top coreInProof_3
+theorem curveFunctionFieldFacts : EffectiveCaseTorsionCondition := filterInProof_2.top coreInProof_3
 
-theorem functionFieldGenusAndPoints : FunctionFieldGenusAndPoints := szpiroCount.uniformMordellCountSharpEqRoot
+theorem functionFieldGenusAndPoints : FunctionFieldGenusAndPoints := curveFunctionFieldFacts.uniformMordellCountSharpEqRoot
 
-theorem szpiroCount_3 : PerfectFieldSmoothCurveCondition := szpiroCount.szpiroCount_3
+theorem szpiroCount_3 : PerfectFieldSmoothCurveCondition := curveFunctionFieldFacts.szpiroCount_3
 
-theorem szpiroCount_4 : NumberFieldSmoothCurveCondition_2 := szpiroCount.szpiroCount_4
+theorem szpiroCount_4 : NumberFieldSmoothCurveCondition_2 := curveFunctionFieldFacts.szpiroCount_4
 
-theorem detCastDet : InjectiveSupportMonomialCondition := szpiroCount.detCastDet
+theorem detCastDet : InjectiveSupportMonomialCondition := curveFunctionFieldFacts.detCastDet
 
-theorem szpiroCount_6 : PerfectFieldSmoothCurveCondition_3 := szpiroCount.szpiroCount_6
+theorem szpiroCount_6 : PerfectFieldSmoothCurveCondition_3 := curveFunctionFieldFacts.szpiroCount_6
 
-theorem birationalGtAck : BirationalImpl := szpiroCount.birational
+theorem birationalGtAck : BirationalImpl := curveFunctionFieldFacts.birational
 
-theorem szpiroCount_5 : PerfectFieldIsFunctionFieldCondition := szpiroCount.szpiroCount_5
+theorem szpiroCount_5 : PerfectFieldIsFunctionFieldCondition := curveFunctionFieldFacts.szpiroCount_5
 
 end Arithmetic.SmoothCurve

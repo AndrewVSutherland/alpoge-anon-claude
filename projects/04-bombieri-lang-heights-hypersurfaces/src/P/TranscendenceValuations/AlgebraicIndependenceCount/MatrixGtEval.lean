@@ -47,7 +47,7 @@ theorem matrixGtEval (uniformPoints_50 : UniformPoints.S.MvPolynomialTotalDegree
       rfl
   choose p p0 hp using this
   obtain ⟨H, h1, h2⟩ := hom R r2 (natDegreeEqQ β) (totalDegreeLeOne_5 β)
-  obtain ⟨T, t1, t2⟩ := proveClosedDistanceConstraints k fun _ : Unit => H
+  obtain ⟨T, t1, t2⟩ := descendEquationsToBaseField k fun _ : Unit => H
   obtain ⟨𝒵, z1Impl, z2Impl, powMemAddSubmonoid⟩ := uniformPoints_50 k _ _ T fun A m => (t1 A m).elim fun _ l => l.trans h1
   simp only [Fintype.card_prod, Fintype.card_option, Fintype.card_fun, Fintype.card_fin] at z1Impl
   choose Z m1 prodEqMul using fun j => mem_sUnion.1 (z2Impl.ge ((t2 (p j)).1 fun _ => (h2 _ (p0 j)).2 (by

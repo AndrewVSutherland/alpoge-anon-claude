@@ -197,7 +197,7 @@ theorem liftCondition_104 : LiftCondition_133 := by
   have hBasisIdentity_2 : IndexMatrixCondition s Y.τ := ⟨Y.basis.1, hns, r, hw.1, w, hw.2, hAevalIdentity_54⟩
   have hFilterConditionIdentity_6 : Y.FilterCondition z' (G s) := fun f hf => (hvalImpl f (algOfSize hPowBoundIdentity_27 hf)).1
   obtain ⟨hb0Impl, hbs, r₂, t, ht, htv, hRegAtEqSubsetAdjoin⟩ := hb'
-  have isIntegralInProof_181 : Y.RelativeInequalityAt Y.IsDivisorialValuationCondition z'.val (.inr w') s m b' := by
+  have isIntegralInProof_181 : Y.HasPlaceIntegralWitness Y.IsDivisorialValuationCondition z'.val (.inr w') s m b' := by
     refine ⟨hb0Impl, hbs, r₂, t, ht, fun j => ?_, hRegAtEqSubsetAdjoin⟩
     have h1 := htv j
     change v (z.val (ι (t j))) ≤ 1 at h1

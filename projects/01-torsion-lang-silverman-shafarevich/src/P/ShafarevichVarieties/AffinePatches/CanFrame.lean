@@ -38,7 +38,7 @@ theorem submoduleCanMap : CramerGeneratesSolutionsGlobalData → UniformBoundsVa
   obtain ⟨hPowNeZeroDistinct, -, differentiableAtEqToP⟩ := cc N n a b e d E E R J (algebraMap E R) G γ l S x D hG can o hp.one
     (fun i c => (D i).map_algebraMap c) hp.frame.dual
   have key : ∀ (k : ℕ) (f : AddSubmonoidSubmoduleCarrier N E) (O : ValuationSubring R), f.IsHomogeneous (b * k) → Over E O →
-      UniformBounds.RelativeInequalityAt D O (a * k) (aeval x f / aeval x (gam γ l S) ^ k) 1 := by
+      UniformBounds.BoundedByJacobianPower D O (a * k) (aeval x f / aeval x (gam γ l S) ^ k) 1 := by
     intro k f O hf pMemIdeal
     have : Nonempty (Fin N) := ⟨l⟩
     obtain ⟨l', hl⟩ := Finite.exists_max fun j => O.valuation (x j)

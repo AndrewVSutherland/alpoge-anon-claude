@@ -64,7 +64,7 @@ variable {σ : Type} [Fintype σ] [DecidableEq σ] {s r r' : ℕ} {𝓛 : IsAlgC
   {V : Matrix σ (σ ⊕ Fin r) ℚ} {A : Matrix (Fin 𝓛.s) (σ ⊕ Fin r) ℚ}
   {ν : Matrix (Fin r') (σ ⊕ Fin r) ℚ}
 
-theorem exists_etaleChart (isIntegralInProof_181 : 𝓛.RelativeInequalityAt x V A) (w : AbsoluteValue ℚ ℝ) (infinitePlaceInProof : EtaleCoordinates σ s 𝓛.s r)
+theorem exists_etaleChart (isIntegralInProof_181 : 𝓛.EtalePointTangentFrames x V A) (w : AbsoluteValue ℚ ℝ) (infinitePlaceInProof : EtaleCoordinates σ s 𝓛.s r)
     (u : Bool × Bool → ℚˣ) (D l' : ℕ)
     {W : ℕ} (setoidInProof : infinitePlaceInProof.ShiftCondition W) (hu : ∀ b, w (u (b, infinitePlaceInProof.real)) ≤ 1)
     (hw : if infinitePlaceInProof.real then w 2 = 2 else IsNonarchimedean w)

@@ -16,7 +16,7 @@ theorem aevalIdentity_3 {w : κ → L} {S : τ → κ} (F : FamImpl g (w ∘ S) 
       (∀ (Ω : Type) [Field Ω] (φ : L →+* Ω) (u : Λ → Ω), aeval (Sum.elim (φ ∘ w) u) (constantCoeffEqAdd S P W) = 0) ∧
       ∀ (Ω : Type) [Field Ω] [CharZero Ω] (a : Ω) (t : τ → Ω) (lam : Λ → ℚ), AlgebraicIndependent ℤ t →
         aeval (fun o : Option _ => o.elim a (Sum.elim t fun l => (lam l : Ω))) W = 0 → (a = 0 ↔ aeval (Sum.elim w fun l => (lam l : L)) P = 0) := by
-  obtain ⟨K, _, _, -, φ, i⟩ := proveClosedDistanceConstraints (MvPolynomial Λ L)
+  obtain ⟨K, _, _, -, φ, i⟩ := existsAlgClosedCharZeroEmbedding (MvPolynomial Λ L)
   have I := CastLeTopUniqueTheory.gen (aEqZero_3.1 F.1) i
   have n := F.2.1
   have a : ∀ l, AlgOfSize g (φ.comp C ∘ w ∘ S) (φ (C (w l))) := fun l => (F.2.2 l).imp fun H h => ⟨h.1, h.2.1, by
@@ -134,7 +134,7 @@ theorem mvPolynomialEqAeval_2 : SubringCharZeroCondition_3 := by
   intro L τ κ Λ ι _ _ _ _ _ _ g w S lam F f c b h
   choose W rootsInProof_2 z r using fun a => aevalIdentity_3 f c (b a)
   obtain ⟨E, _, _, mu, s, p⟩ := aevalIff_12 lam (c.trans (xBound_2 16 g))
-  obtain ⟨K, _, _, _, ψ, -⟩ := proveClosedDistanceConstraints L
+  obtain ⟨K, _, _, _, ψ, -⟩ := existsAlgClosedCharZeroEmbedding L
   have I := aEqZero_3.1 (algebraicIndependent_6 ψ f.1)
   have l : T 31 (T 16 g) ≤ T 48 g := addBound_16 le_rfl
   replace p : ∀ a i m, aeval (fun l => (lam l : K)) ((sumAlgEquiv ℤ τ Λ ((optionEquivLeft ℤ _ (W a)).coeff i)).coeff m) = 0 ↔ aeval mu _ = 0 :=

@@ -109,7 +109,7 @@ def SubringCoreConditionCondition : Prop := ∀ g M, subringInProof g M → ∀ 
 def ValuationSubringComapCondition : Prop := ∀ g M (E F : Type) [Field E] [Field F] (ι : E →+* F) (O : ValuationSubring F) l v v' (ω z : E)
   (U U' : LtImpl g → E) (t : PrimrecPrimrecRelCondition g M), ((O.comap ι).valuation z < 1 ↔ O.valuation (ι z) < 1) ∧
   (SubmonoidSubmoduleCondition ω U U' (O.comap ι) ↔ SubmonoidSubmoduleCondition (ι ω) (ι ∘ U) (ι ∘ U') O) ∧
-  (SubmoduleSystem l v v' ω z U U' (O.comap ι) t ↔ SubmoduleSystem l v v' (ι ω) (ι z) (ι ∘ U) (ι ∘ U') O t)
+  (ThetaSymplecticWitness l v v' ω z U U' (O.comap ι) t ↔ ThetaSymplecticWitness l v v' (ι ω) (ι z) (ι ∘ U) (ι ∘ U') O t)
 def ValuationLamCondition {n : ℕ} (r : ℝ) (y : Fin n → ℂ) (u₀ : ℂ) (O : ValuationSubring ℂ) : Prop := u₀ ∈ HsInProof ∧
   (∀ f, AnalyticOnNhdPolynomialCondition r y f → f u₀ = 0 → ∀ u ∈ HsInProof, f u = 0) ∧ ∀ f f' ρ ρ', AnalyticOnNhdPolynomialCondition r y f → AnalyticOnNhdPolynomialCondition r y f' → TendstoComapCondition f ρ → TendstoComapCondition f' ρ' →
     (O.valuation (f u₀) ≤ O.valuation (f' u₀) ↔ ρ' ≤ ρ)
@@ -125,7 +125,7 @@ def SubringCharZeroCondition_7 : Prop := ∀ g M m n, subringInProof g M → ∀
   (t.isLeft → κ ∈ adjoinLeSubmodule g M ∧ CoreCondition 32 κ.1 1 ∧ ∃ b, spanBound M (sym b) c₀ ≠ 0 ∧ subfieldInProof_3 (fun u => symSubmatrix false (β u).1) b ∧
     subfieldInProof_3 (fun u => symSubmatrix true (β u).1) (submoduleInProof_13 κ b)) →
   (t.isLeft → SubmonoidSubmoduleCondition ((β u₀).2 I.ζ) (detNeAlgebraMap l c₀ (linearIndependentIff (inrIdentity γ.1 (β u₀)))) (detNeAlgebraMap l c₀ (spanIff (inrIdentity γ.1 (β u₀)))) O) ∧
-  (SubmoduleSystem l v v' ((β u₀).2 I.ζ) ((β u₀).2 I.z) (detNeAlgebraMap l c₀ (linearIndependentIff (inrIdentity γ.1 (β u₀)))) (detNeAlgebraMap l c₀ (spanIff (inrIdentity γ.1 (β u₀)))) O t →
+  (ThetaSymplecticWitness l v v' ((β u₀).2 I.ζ) ((β u₀).2 I.z) (detNeAlgebraMap l c₀ (linearIndependentIff (inrIdentity γ.1 (β u₀)))) (detNeAlgebraMap l c₀ (spanIff (inrIdentity γ.1 (β u₀)))) O t →
     lam ρ l v v' κ R γ t)
 def DisjointNcardCondition : Prop := ∀ (Ω : Type) [Finite Ω] (k K c : ℕ) (A : Fin k → Set Ω) (B : Set Ω),
   (∀ i i', A i = A i' ∨ Disjoint (A i) (A i')) → (∀ i, (B ∩ A i).ncard * K ≤ c * (A i).ncard) →

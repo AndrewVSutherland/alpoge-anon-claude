@@ -261,6 +261,12 @@ constant corresponds to exactly one, of the same kind and in the same file at th
 the edited files, where lines moved and one lemma was added, and three theorems of project 01 that two files both
 state (Lean keeps one copy, and which one depends on the order of imports).
 
+After these runs, 137 declarations and namespaces that had inherited a word from an unrelated declaration were
+renamed (step 5 of [How this edition was made](README.md#how-this-edition-was-made), basis
+`Inherited word replaced` in [`names/renames.tsv`](names/renames.tsv)). Only identifier spellings changed, in
+1,627 files, and `tools/check_final.py` applies the new replacements, but this tree has not been built: the results
+above are for the tree before that change.
+
 Projects 14 and 15 were first run from the final files with three lines still uncorrected in files that no proof
 file imports (see above); those runs, which built only what the proof files import, passed every check. Both
 projects were then run again from the corrected files, with the additional `lake build` of every file, and the

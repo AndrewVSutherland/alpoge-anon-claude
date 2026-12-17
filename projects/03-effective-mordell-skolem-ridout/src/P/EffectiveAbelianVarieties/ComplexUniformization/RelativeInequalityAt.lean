@@ -34,7 +34,7 @@ structure OverSpecOpensData (X : Over (Spec (.of K))) (ι : Type) where
     (e : K →+* R) (P : spec e ⟶ X), ⊤ ≤ P.left ⁻¹ᵁ U j →
       ev P.left (U j) s = eval₂ e (fun i => ev P.left (U j) (t j i)) p
 
-def OverSpecOpensData.RelativeInequalityAt {X : Over (Spec (.of K))} {ι : Type} (c : OverSpecOpensData X ι) {R : Type} [CommRing R]
+def OverSpecOpensData.IsHomogeneousCoordsOf {X : Over (Spec (.of K))} {ι : Type} (c : OverSpecOpensData X ι) {R : Type} [CommRing R]
     (P : Spec (.of R) ⟶ X.left) (x : ι → R) : Prop :=
   ∃ j, ⊤ ≤ P ⁻¹ᵁ c.U j ∧ IsUnit (x j) ∧ ∀ i, x i = x j * ev P (c.U j) (c.t j i)
 

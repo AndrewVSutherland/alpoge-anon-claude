@@ -18,7 +18,7 @@ theorem addBoundLie [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl Dt] 
   have dimInProof_2 := valuationPrimesSubmoduleSubmodule lieInProof_3 lieInProof_6 addBound_3 (antisymmPowBound lieInProof_3 lieInProof_6 continuousContinuous)
   obtain ⟨c₀, el⟩ := el D
   obtain ⟨K, hK⟩ : ∃ K, K = ∑ i, ∑ j, (isKillingDistinct D.L ℤ i j).natAbs := ⟨_, rfl⟩
-  have hRelativeInequalityAtIdentity_11 := PureShimuraBounds.T.RelativeInequalityAt.differentiableOnGtEval hK.le
+  have hRelativeInequalityAtIdentity_11 := PureShimuraBounds.T.IteratedSizeBoundAt.differentiableOnGtEval hK.le
   refine ⟨(K + 2 + 1 + 1) * c₀ + 1, fun y U t B E q e x 𝔱 δ R F gp fa tr rtImpl => ?_⟩
   have nInProof_4 := gp.evalInProof_2.1.1
   have s := integralBoundAevalIdentity dimInProof_2 nInProof_4

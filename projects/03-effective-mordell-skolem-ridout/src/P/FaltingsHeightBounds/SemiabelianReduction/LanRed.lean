@@ -34,7 +34,7 @@ theorem xIdentity_199 {s : Set (ValuationSubringIdealCondition_2 k)} (σ : subgr
     (hx : x ∈ insert (existsArithmeticAbelianHeights k) s ∪ {x | IsAlgebraic k x}) : σ.1 x = x :=
   (mem_fixingSubgroup_iff _).1 σ.2 x hx
 
-theorem xMemAbcAndLogarithmicRadicalBound_2 {x : ValuationSubringIdealCondition_2 k} (hx : IsAlgebraic k x) : x ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k) := by
+theorem xMemAbcAndLogarithmicRadicalBound_2 {x : ValuationSubringIdealCondition_2 k} (hx : IsAlgebraic k x) : x ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k) := by
   show x ∈ integralClosure _ _
   rw [mem_integralClosure_iff]
   exact hx.isIntegral.tower_top

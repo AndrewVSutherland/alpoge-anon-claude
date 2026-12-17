@@ -7,7 +7,7 @@ set_option maxSynthPendingDepth 3
 noncomputable section
 namespace PureShimura.FrobeniusCongruences
 open Matrix PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof PureShimura.IntegralExpansions PureShimura.IntegralExpansions.P PureShimura.HeckeFrobenius PureShimura.HeckeFrobenius.Q
-open PureShimura.AdelicGaloisAction.SubmoduleSystem (mulIdentity_7)
+open PureShimura.AdelicGaloisAction.ShimuraDatumOperations (mulIdentity_7)
 open PureShimura.AdelicGaloisAction (isAlgebraicIff expSym_3 isSymmInProof expSym_2 expSym_5 expSym_4 linExpSym)
 open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv ContainsSpecialLinearImpl algebraicIndependentEqZero)
 open LieSubmoduleSubmoduleCondition_2 (submoduleInProof_44 modularFormInProof)
