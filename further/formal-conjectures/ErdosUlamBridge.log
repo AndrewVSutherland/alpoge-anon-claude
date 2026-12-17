@@ -18,3 +18,15 @@ def FC.ErdosUlamProblem.solymosi_de_zeeuw_statement : Prop :=
 'ErdosUlamBridge.fc_not_erdos_ulam_of_alpoge_generalPosition_variant' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+def FC.Erdos212.erdos_212_statement : Prop :=
+∃ u, Dense u ∧ u.Pairwise fun c₁ c₂ => dist c₁ c₂ ∈ Set.range Rat.cast
+def FC.Erdos213.erdos_213_statement : Prop :=
+∀ n ≥ 4, FC.Erdos213.Erdos213For n
+'ErdosUlamBridge.erdos212_iff_erdos_ulam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosUlamBridge.erdos213_of_erdos212' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosUlamBridge.fc_not_erdos212_of_alpoge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosUlamBridge.fc_not_erdos212_of_alpoge_variant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosUlamBridge.erdos213_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosUlamBridge.generalPosition_iff_not_erdos213For' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosUlamBridge.fc_not_erdos213_of_alpoge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosUlamBridge.fc_not_erdos213_of_alpoge_variant' depends on axioms: [propext, Classical.choice, Quot.sound]
