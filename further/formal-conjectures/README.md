@@ -28,6 +28,7 @@ pins; where a copied declaration needed an adjustment for that, the file's heade
 | `FactorialBridge.lean` | `ExplicitAbcConsequences` (parts 6 and 9) | `Erdos393.erdos_393`; the negation of `erdos_393.variants.infinitely_often_one`; `Erdos977.erdos_977.variants.factorial` |
 | `PowerFreeBridge.lean` | `PowerFreeValuesDyadic` | `Erdos978.erdos_978.parts.ii`, `.parts.iii` and `.variants.sub_two` |
 | `ManyTermAbcBridge.lean` | `ManyTermAbc` (used for three terms over ℚ) | `ABC.abc`, `abc.variants.lt_constant_mul`, `abc.variants.quality` |
+| `Erdos373Bridge.lean` | `AbcInequalityRationals` | `Erdos373.erdos_373`; `ABC.abc`, `abc.variants.lt_constant_mul`, `abc.variants.quality` |
 
 **Partial results: a bound or a restricted range, not the Formal Conjectures statement**
 
