@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Rename the declarations that inherited a word read off another declaration with the same release code.
 
-The readable edition gives every code of the release one word, used wherever the code occurs (names/identifiers.tsv).
+The release codes each component of a name separately, so declarations in different namespaces whose last components
+were spelled alike share a code (`w351061.w588642`, the relative abc inequality, and `w439130.E.w541061.w588642`, an
+unrelated abbreviation). The readable edition gives every code one word, used wherever the code occurs
+(names/identifiers.tsv).
 Where that word was taken from one particular declaration (evidence `reviewed definition`, `published theorem type`,
 `published target`, and a few `signature` words that name a statement), every other declaration that shares the code
 carries the same word: `abc_and_logarithmicRadicalBound` names the abc theorem once and valuation subrings
@@ -23,8 +26,10 @@ changed or that no proof imports (names/unimported-files.tsv) must be resolved, 
 The layout rule of tools/final/rename.py is kept: when a name before `by` or `calc` on a line gets longer, the later
 lines that continue that block and start at or right of its first tactic are moved right by as much.
 
-usage: fix_inherited_words.py <repository root> [--files] [--write] [--fixes TABLE]
+usage: fix_inherited_words.py <repository root> [--files] [--write] [--review] [--fixes TABLE]
   --files  print the files of projects/ that the run reads (for a sparse checkout) and stop
+  --review also list every renamed occurrence that no dependency of its declaration backs (namespace, end, open,
+           variable lines, and uses the graphs do not record)
   --write  write projects/ and names/occurrences/ (default: resolve, check and report only)
   --fixes  read the new names from TABLE (same columns as renames.tsv) instead of names/renames.tsv
 """

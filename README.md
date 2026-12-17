@@ -372,9 +372,12 @@ its declarations.
 
    The final tree was then built and verified in full on 16 December; those are the results reported under
    [Verification](#verification).
-5. **Inherited words replaced.** The dictionary gives a code one word wherever it occurs. Some words were read off
-   one declaration (a reviewed definition, or a name, type or target in the published statements), and every other
-   declaration with the same code carried the word as well; step 4 left most of these alone. So
+5. **Inherited words replaced.** The release codes each component of a name separately, so declarations in
+   different namespaces whose last components were spelled alike share a code: `w351061.w588642`, the relative abc
+   inequality `AbcStatement.RelativeInequalityAt`, and `w439130.E.w541061.w588642`, an abbreviation in another file,
+   are unrelated. The dictionary gives a code one word wherever it occurs. Some words were read off one declaration
+   (a reviewed definition, or a name, type or target in the published statements), and every other declaration with
+   the same code carried the word as well; step 4 left most of these alone. So
    `abc_and_logarithmicRadicalBound` named eight subrings cut out by an absolute value, such as {a | w a ≤ 1} in a
    number field, and two integral closures; `RelativeInequalityAt` named 46 declarations and namespaces besides
    the relative abc inequality; and `parameterInProof_3.szpiroConjectureSharpOverField`, cited by a proof file, is a
