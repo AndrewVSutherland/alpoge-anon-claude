@@ -38,7 +38,7 @@ theorem filterInProof_2 : BirationalData where
   eraseInProof_12 := chainCard
   eraseInProof_9 := hopenHanti_2
 
-theorem transpositionSystemFacts : CMFieldPropertiesImpl := by
+theorem transpositionSystemFacts : OrderNormalFormInputs := by
   have o := Order.filterInProof_2
   have normalForm := o.normalForm
   have branch := o.branch normalForm

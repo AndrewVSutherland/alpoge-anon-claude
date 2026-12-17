@@ -3,7 +3,7 @@ import P.TranscendenceValuations.ResidueMaps.TransitionMap
 set_option autoImplicit false
 namespace UniformBounds.CeilDivEqAddPredDivValRevTheory
 theorem valuationEqOne_2 {k K σ : Type} [Field k] [Field K] [Algebra k K] [Fintype σ] [DecidableEq σ] {D : σ → Derivation k K K} {O : ValuationSubring K} {m n : ℕ} {g π : K}
-    {γ : O.ValueGroup} (h : π ≠ 0) : RelativeInequalityAt D O m (g * π ^ n) γ ↔ RelativeInequalityAt D O m g (γ * O.valuation π⁻¹ ^ n) := by
+    {γ : O.ValueGroup} (h : π ≠ 0) : BoundedByJacobianPower D O m (g * π ^ n) γ ↔ BoundedByJacobianPower D O m g (γ * O.valuation π⁻¹ ^ n) := by
   refine ⟨fun a => ?_, fun a => ?_⟩
   · have := a.smul (g' := π⁻¹ ^ n) le_rfl
     rwa [mul_left_comm, ← mul_pow, inv_mul_cancel₀ h, one_pow, mul_one, map_pow, mul_comm] at this

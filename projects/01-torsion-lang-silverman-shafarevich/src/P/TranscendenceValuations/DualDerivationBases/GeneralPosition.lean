@@ -62,10 +62,10 @@ theorem trdegEqCardinal {y : T → Q} {W : Set Q} (b : AlgebraicIndependent E y)
   refine (i.map' (f := IntermediateField.val _) Subtype.val_injective).transcendental_adjoin (s := Set.range j) c ?_
   rw [← Set.range_comp, Function.comp_assoc, e]
   exact (IntermediateField.adjoin_le_iff (T := F)).2 a (w k).2
-def RelativeInequalityAt (I : Ideal (MvPolynomial ι Q)) (K : ℕ → IntermediateField E Q) (o : ι) (n : ℕ) (z : ι → Q) : Prop :=
+def NormalizedGenericZeroAt (I : Ideal (MvPolynomial ι Q)) (K : ℕ → IntermediateField E Q) (o : ι) (n : ℕ) (z : ι → Q) : Prop :=
   GeneralPositionImpl I (K n) z ∧ (∀ P ∈ I, aeval z P = 0) ∧ z o = 1 ∧ ∀ j, z j ∈ K (n + 1)
 variable {K : ℕ → IntermediateField E Q} {τ : Λ → ℕ} {p : Λ → ι → Q} (finsuppAntidiagIffDegree : Monotone K) (i : Function.Injective τ)
-  (h : ∀ l, RelativeInequalityAt I K o (τ l) (p l))
+  (h : ∀ l, NormalizedGenericZeroAt I K o (τ l) (p l))
 include finsuppAntidiagIffDegree i h
 theorem succLeOfLtLtOfNeMem {a l : Λ} {s : Finset Λ} (n : a ∉ s) (u : ∀ x ∈ s, τ x ≤ τ a) (m : l ∈ s) (j) : p l j ∈ K (τ a) :=
   finsuppAntidiagIffDegree (Nat.succ_le_of_lt ((u l m).lt_of_ne fun e => n (i e ▸ m))) ((h l).2.2.2 j)

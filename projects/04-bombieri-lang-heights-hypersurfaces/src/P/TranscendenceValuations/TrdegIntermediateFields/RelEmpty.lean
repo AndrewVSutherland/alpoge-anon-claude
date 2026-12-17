@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 namespace UniformPoints.IsLocalHomRatFuncTheory.C
 open IntermediateField Set Module Submodule UniformPoints.C
-open UniformBounds (subringInProof_4 IntermediateFieldCharZeroCondition RelativeInequalityAt SubalgebraDerivationCondition KillKillData IsTranscendenceBasisValuation IooCarrierCondition AdjoinDerivationCondition ht aevalIdentity_2 finrankBound)
+open UniformBounds (subringInProof_4 IntermediateFieldCharZeroCondition BoundedByJacobianPower SubalgebraDerivationCondition KillKillData IsTranscendenceBasisValuation IooCarrierCondition AdjoinDerivationCondition ht aevalIdentity_2 finrankBound)
 open DynamicalSetting (AlgebraicClosureCarrier)
 theorem sMemEval (uniformPoints_38 : ValuationSubringInsertCondition_2) (finiteDimensionalEqFinrank : SubmoduleLamCondition) (uniformPoints_6 : ValuationSubringOverCondition_3) (uniformPoints_17 : ValuationSubringOverCondition_6) (hcnImpl : AlgebraMapMatrixCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (pderivGt : UniformBounds.MvPolynomialCardCondition) {k L S M S' σ τ : Type} [Field k] [Algebra AlgebraicClosureCarrier k]
     [Field L] [Field S] [Field M] [Field S'] [Algebra k L] [Algebra L M] [Algebra k M] [IsScalarTower k L M] [Algebra k S] [Algebra S S'] [Algebra k S']

@@ -333,11 +333,11 @@ variable {K : intermediateFieldInProof_5} [NumberField K] {e : AlgebraicClosureC
 
 private theorem latticeLeSubmodule (s₀ : s ≠ 0) (hs : Even s) (cont : X.AlgebraicNumbersActionCondition e) {κ : ℂ}
     (infinitePlaceInProof : κ ≠ 0)
-    (hκ : ∀ a, κ * expInProof_6 X.Ω (explicitBounds_6 a) ∈ (abc_and_logarithmicRadicalBound ι).toSubring.map e) :
+    (hκ : ∀ a, κ * expInProof_6 X.Ω (explicitBounds_6 a) ∈ (padicEmbeddingValuationSubring ι).toSubring.map e) :
       ∃ (n : ℕ) (Φ : Fin n → FinInProof (Fin g) → ℂ),
       (∀ i, ActionCondition X.Ω X.lattice (s ^ 2) (Φ i) ∧
         (∀ σ, ActionCondition_2 σ.1 (X.action σ) (Φ i) (Φ i)) ∧
-        ∀ a, Φ i (explicitBounds_6 a) ∈ (abc_and_logarithmicRadicalBound ι).toSubring.map e) ∧
+        ∀ a, Φ i (explicitBounds_6 a) ∈ (padicEmbeddingValuationSubring ι).toSubring.map e) ∧
       submoduleInProof_79 X.Ω X.lattice (s ^ 2) ≤ Submodule.span ℂ (Set.range Φ) := by
   classical
   obtain ⟨ρ, conj, heightConjectureIffRoot⟩ := X.actionIdentity s₀ hs
@@ -354,7 +354,7 @@ private theorem latticeLeSubmodule (s₀ : s ≠ 0) (hs : Even s) (cont : X.Alge
         rfl⟩))
     · rw [c₀ b d, zero_smul]
       exact zero_mem _
-  have root (t : ℚ) : ε t ∈ abc_and_logarithmicRadicalBound ι :=
+  have root (t : ℚ) : ε t ∈ padicEmbeddingValuationSubring ι :=
     ((pow_eq_one_iff_of_nonneg (norm_nonneg _) (n := 2 * t.den) (by
     positivity)).1 (by
       rw [← norm_pow, ← map_pow, show ε t ^ _ = 1 from e.injective (by
@@ -363,7 +363,7 @@ private theorem latticeLeSubmodule (s₀ : s ≠ 0) (hs : Even s) (cont : X.Alge
           rw [Rat.cast_def]
           field_simp
           ring), expEqOne]), map_one, norm_one])).le
-  choose y y₁ y₂ using fun b a => show (G b).1 (explicitBounds_6 a) ∈ (abc_and_logarithmicRadicalBound ι).toSubring.map e by
+  choose y y₁ y₂ using fun b a => show (G b).1 (explicitBounds_6 a) ∈ (padicEmbeddingValuationSubring ι).toSubring.map e by
     convert mul_mem (show _ ∈ Subring.map e _ from ⟨_,
       root (explicitBounds_7 (explicitBounds_9 b.1) (s • a)),
       rfl⟩) (hκ (s • a + explicitBounds_9 b.1)) using 1
@@ -402,7 +402,7 @@ private theorem latticeLeSubmodule (s₀ : s ≠ 0) (hs : Even s) (cont : X.Alge
     exact q.trans (by rw [(mul_eq_right₀ (a₂ b)).1 v.symm, one_smul])
   have scale (Ψ : submoduleInProof_79 X.Ω X.lattice (s ^ 2)) (h : ∀ a,
     IsAlgebraic ℚ (Ψ.1 (explicitBounds_6 a))) :
-      ∃ N : ℕ, N ≠ 0 ∧ ∀ a, N * Ψ.1 (explicitBounds_6 a) ∈ (abc_and_logarithmicRadicalBound ι).toSubring.map e := by
+      ∃ N : ℕ, N ≠ 0 ∧ ∀ a, N * Ψ.1 (explicitBounds_6 a) ∈ (padicEmbeddingValuationSubring ι).toSubring.map e := by
     choose z hz using fun a => GroundNumberFieldCondition.xIdentity_10 e (h a)
     have : z ∈ Submodule.span AlgebraicClosureCarrier (Set.range y) := by
       refine vMemSubmodule e ?_
@@ -416,7 +416,7 @@ private theorem latticeLeSubmodule (s₀ : s ≠ 0) (hs : Even s) (cont : X.Alge
     refine ⟨p ^ j, pow_ne_zero _ (Fact.out : p.Prime).ne_zero, fun a =>
       ⟨(p ^ j : ℕ) * (∑ b, c b • y b) a, ?_, by
       rw [map_mul, map_natCast, hz]⟩⟩
-    change _ ∈ abc_and_logarithmicRadicalBound ι
+    change _ ∈ padicEmbeddingValuationSubring ι
     rw [Finset.sum_apply, Finset.mul_sum]
     refine sum_mem fun b _ => ?_
     rw [Pi.smul_apply, smul_eq_mul, ← mul_assoc]

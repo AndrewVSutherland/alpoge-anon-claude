@@ -14,7 +14,7 @@ private def dotProductMulVecZeroIff (c : MatrixLinearIndependentCondition A.X (F
 
 private theorem pEqQ_26 {c : MatrixLinearIndependentCondition A.X (Fin m)} {P Q : Pt A σ} {x : Fin m → ℂ}
     (h : c.AevalIdentityCondition P.xIdentity_2 x) (k : c.AevalIdentityCondition Q.xIdentity_2 x) : P = Q :=
-  Pt.ext (congrArg (·.left) (ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.ext (dotProductMulVecZeroIff c) (P := P.hom) (Q := Q.hom) h k))
+  Pt.ext (congrArg (·.left) (ChartsAndUniformization.OverSpecOpensData.IsHomogeneousCoordsOf.ext (dotProductMulVecZeroIff c) (P := P.hom) (Q := Q.hom) h k))
 
 open Filter Topology in
 private theorem vEqZero_27 {Λ : AddSubgroup (Fin g → ℂ)} (hΛ : DiscreteTopology Λ) {v : Fin g → ℂ}

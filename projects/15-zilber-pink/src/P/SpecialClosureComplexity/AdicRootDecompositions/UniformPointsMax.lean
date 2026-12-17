@@ -19,7 +19,7 @@ theorem uniformPointsMax_2 [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedIm
   obtain ⟨C, hC⟩ := hc₀ c (le_of_max_le_left hc)
   obtain ⟨T', hT'⟩ : ∃ T' : ℕ, T' = (2 * c + 1) ^ D.n * ((2 * c + 1) ^ D.n * (D.n * (D.n * ((2 * c + 1) ^ D.n * 2)))) :=
     ⟨_, rfl⟩
-  have hRelativeInequalityAtIdentity_5 := PureShimuraBounds.T.RelativeInequalityAt.differentiableOnGtEval hT'.le
+  have hRelativeInequalityAtIdentity_5 := PureShimuraBounds.T.IteratedSizeBoundAt.differentiableOnGtEval hT'.le
   refine ⟨2 * c * C + 8 * c ^ 2 * T', fun i q s => ?_⟩
   classical
   beta_reduce
@@ -36,7 +36,7 @@ theorem uniformPointsMax_2 [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedIm
   have key : ∀ l : PrImpl, ∃ (v : valuationSubringInProof l) (h x E F hw : MatrixMvPolynomialCondition D.n ℂ) (B : Prop) (r : ℝ) (a : ℕ), l ∈ ContainsSpecialLinearImpl →
       (isKillingDistinct D.L ℂ).det ≠ 0 ∧ TotalDegreeValuationSubringCondition s.R (integralBound i.divisorsInProof_3) c i.e s.μ h x E F hw B ∧
       (¬ l.1 ∣ i.p * i.p' ∧ 0 < a ∧ l.1 ^ a ∣ i.N ∧ 0 < r ∧ r * l.1 ^ (2 * a - 2) < 1 ∧ r ^ c ^ 3 * l.1 ^ a ≤ 1 ∧
-        RelativeInequalityAt D.L v.toVal (integralBound i.𝔱) c i.e i.ψ h hw r) ∧
+        FiltrationStabilizerIndexBound D.L v.toVal (integralBound i.𝔱) c i.e i.ψ h hw r) ∧
       i.N.factorization l ≤ 2 * c * C * q.factorization l + 8 * c ^ 2 * a := by
     intro l
     by_cases hl : l ∈ ContainsSpecialLinearImpl

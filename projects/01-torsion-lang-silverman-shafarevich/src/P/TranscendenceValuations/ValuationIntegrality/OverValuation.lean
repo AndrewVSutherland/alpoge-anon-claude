@@ -7,7 +7,7 @@ set_option autoImplicit false
 noncomputable section
 namespace UniformPoints
 open MvPolynomial IntermediateField Set GT Module
-open UniformBounds (CharZeroCondition_5 IsAlgClosedCharZeroCondition_5 DerivationSubringCondition FrameElimCondition_2 subringInProof_4 IntermediateFieldCharZeroCondition RelativeInequalityAt TwoFamGenSymData IsTranscendenceBasisValuation IooCarrierCondition DifferentiableOnIccCondition ratFuncSubmodule subringInProof NumberFieldHeightOneSpectrum ht submoduleInProof_153)
+open UniformBounds (CharZeroCondition_5 IsAlgClosedCharZeroCondition_5 DerivationSubringCondition FrameElimCondition_2 subringInProof_4 IntermediateFieldCharZeroCondition BoundedByJacobianPower TwoFamGenSymData IsTranscendenceBasisValuation IooCarrierCondition DifferentiableOnIccCondition ratFuncSubmodule subringInProof NumberFieldHeightOneSpectrum ht submoduleInProof_153)
 open SmoothHypersurfaces.EffectiveFormImpl (affineHeightIdeal)
 open ValuationHeightToolkit (colLeSpan Over)
 open UniformBoundedness.ReductionModP.J (evalInProof)
@@ -24,7 +24,7 @@ def SubringUnivCondition (O : ValuationSubring K) (y : σ → K) : Prop := (∀ 
 variable {k} (D : σ → Derivation k K K)
 def VoImpl (s l : ℕ) (x : ι → K) (u : K) : Prop := 0 < l ∧ u ≠ 0 ∧ TwoFamGenSymData D l (fun O => (ht x O)⁻¹) u ∧ ∀ b > 0, finrank k (ratFuncSubmodule D (l * b)) ≤ (s * b) ^ card σ
 def ValuationSubringRelativeInequality (c : ℕ) (x : ι → K) : Prop := ∀ m > 0, ∃ g ≠ 0, TwoFamGenSymData D m (fun O => ht x O ^ c) g
-def singleIdentityLeD (l : ℕ) (O : ValuationSubring K) (π : K) : Prop := ∀ j, ∀ t ∈ ratFuncSubmodule D (l * j), RelativeInequalityAt D O (l * j) t (O.valuation π ^ j)
+def singleIdentityLeD (l : ℕ) (O : ValuationSubring K) (π : K) : Prop := ∀ j, ∀ t ∈ ratFuncSubmodule D (l * j), BoundedByJacobianPower D O (l * j) t (O.valuation π ^ j)
 end uniformMordellCountSharpEqRoot
 def IsTranscendenceBasisSubringCondition (s : ℕ) (p : ∀ (k K σ : Type) [Field k] [Field K] [Algebra k K] [Fintype σ] [DecidableEq σ], (σ → Derivation k K K) → ∀ M, (Fin M → K) → ℕ → Prop) : Prop :=
   FrameElimCondition_2 fun k K σ _ _ _ _ _ _ D => IsAlgClosed k → Nonempty σ → ∀ M ≤ s, ∀ (x : Fin M → K) l u, 1 ∈ range x → adjoin k (range x) = ⊤ → subringInProof_5 k σ x → ValuationSubmonoidCondition k s x → VoImpl D s l x u → ValuationSubringRelativeInequality D s x → p k K σ D M x l
@@ -38,10 +38,10 @@ def IsTranscendenceBasisValuation_2 : Prop := FinrankConditionDimCondition fun k
   IsTranscendenceBasisValuation k O u i → (∀ j ≠ i, u j ∈ range ξ) → SubringUnivCondition k O (ξ ∘ J)
 def AdjoinRangeCondition_3 : Prop := FinrankConditionDimCondition fun k K σ _ _ _ _ _ _ _ _ ξ => ∀ Δ ∈ Algebra.adjoin k (range ξ), ∀ a, let p := fun O : ValuationSubring K => (∀ l, ξ l ∈ O) ∧ O.valuation Δ = 1 ∧ a ∉ O
   (∃ O, Over k O ∧ p O) → ∃ (O : _) (u : σ → K) (i : σ), IsTranscendenceBasisValuation k O u i ∧ (∀ j ≠ i, u j ∈ range ξ) ∧ p O
-def OverEvalCondition_2 : Prop := FrameElimCondition_2 fun k K σ _ _ _ _ _ _ D => ∀ O (y : σ → K), Over k O → SubringUnivCondition k O y → evalInProof D y ≠ 0 ∧ (∀ m g γ, RelativeInequalityAt D O m g γ ↔ O.valuation g ≤ γ * O.valuation (evalInProof D y) ^ m) ∧
+def OverEvalCondition_2 : Prop := FrameElimCondition_2 fun k K σ _ _ _ _ _ _ D => ∀ O (y : σ → K), Over k O → SubringUnivCondition k O y → evalInProof D y ≠ 0 ∧ (∀ m g γ, BoundedByJacobianPower D O m g γ ↔ O.valuation g ≤ γ * O.valuation (evalInProof D y) ^ m) ∧
   ∀ π, IooCarrierCondition O π → ∀ p ≠ (0 : MvPolynomial σ k), O.valuation π ^ p.totalDegree ≤ O.valuation (aeval y p)
 def SubringSpanBoundCondition : Prop := FinrankConditionDimCondition fun k _ σ ι _ _ _ _ _ _ D x => IsAlgClosed k → 1 ∈ range x → subringInProof_5 k σ x → (∀ O b, RangeIsAlgClosedCondition k x σ O b → ∃ J : σ → ι, SubringUnivCondition k O fun a => x (J a) / x b) ∧
-  ∀ m g, (∀ O b, RangeIsAlgClosedCondition k x σ O b → RelativeInequalityAt D O m g 1) → g ∈ ratFuncSubmodule D m
+  ∀ m g, (∀ O b, RangeIsAlgClosedCondition k x σ O b → BoundedByJacobianPower D O m g 1) → g ∈ ratFuncSubmodule D m
 def ValuationSubringOverCondition (b : ℕ) {n : ℕ} (P : MvPolynomial (Fin (n + 1)) ℂ) : Prop := ∃ M ≤ b, ∃ (A : Fin (M + 1) → MvPolynomial (Fin (n + 1)) ℂ) (Q : Option (Fin (n + 1)) → MvPolynomial (Fin (M + 1)) ℂ)
   (F : Fin (M + 1) → Fin b → MvPolynomial (Fin (M + 1)) ℂ), (∀ i, (A i).totalDegree ≤ b) ∧ (∀ o, (Q o).totalDegree ≤ b) ∧ (∀ c l, (F c l).totalDegree ≤ b) ∧
   let im := fun z c q => eval z P = 0 ∧ eval z (A c) ≠ 0 ∧ ∀ i, eval z (A c) * q i = eval z (A i)

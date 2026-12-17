@@ -73,7 +73,7 @@ end
 variable (A : W.FinFiniteDimensionalAlgebraicData H N)
 include A
 theorem existsMatrixTrace (mvPolynomialEval_4 : IsNoetherianRingFiniteTypeCondition) {R : Type} [CommRing R] (δ : W.CardSubMembershipCondition v M R) (e : j = δ.j) : ∃ φ : W.S j →+* R, φ.Etale ∧
-    (∀ b, φ b = δ.φ ⟨b.1, e ▸ b.2⟩) ∧ ∀ x y, δ.RelativeInequalityAt x y → W.Pt y (comapIffValuation_3 v (RingHom.comp x φ)) := by
+    (∀ b, φ b = δ.φ ⟨b.1, e ▸ b.2⟩) ∧ ∀ x y, δ.PointOfChartSpecialization x y → W.Pt y (comapIffValuation_3 v (RingHom.comp x φ)) := by
   subst e
   exact ⟨δ.φ, (etaleIff A mvPolynomialEval_4 _).1 δ.grImpl.1, fun _ => rfl, fun _ _ h => h.finrankBound δ.mulMemToSubmodule.le⟩
 variable (P : W.PrimeSubgroupEquivEtaleLamToData N v)

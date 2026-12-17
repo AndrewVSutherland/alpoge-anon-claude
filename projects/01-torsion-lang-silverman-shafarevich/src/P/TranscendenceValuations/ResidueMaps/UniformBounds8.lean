@@ -63,7 +63,7 @@ theorem _root_.UniformBounds.CeilDivEqAddPredDivValRevTheory.subringElim_3 {μ :
     have aH := mulLeSubmodule_2 (mulLeSubmodule_2 (powLeSubmodule elimInProof_8 (1 + (N + i) * m)) hSubmoduleBound) (powLeSubmodule botGt (Fintype.card τ * (m + 2) * (N + i)))
     have nm := ackBound (c := c) (q := Fintype.card τ) (m := m) (c' := max (c - 1) ((Fintype.card τ + 1) * (m + 2))) (Nat.le_add_of_sub_le (le_max_left _ _)) (le_max_right _ _)
     refine (UniformBounds.CeilDivEqAddPredDivValRevTheory.valuationEqOne_2 hπ.1).2 ?_
-    show RelativeInequalityAt D₂ O (m + 2) g (ht (algebraMap Ω L ∘ b) O ^ max (c - 1) ((Fintype.card τ + 1) * (m + 2)) * O.valuation π⁻¹ ^ (m + 2 - (m + 2) ⌈/⌉ μ I L ι O))
+    show BoundedByJacobianPower D₂ O (m + 2) g (ht (algebraMap Ω L ∘ b) O ^ max (c - 1) ((Fintype.card τ + 1) * (m + 2)) * O.valuation π⁻¹ ^ (m + 2 - (m + 2) ⌈/⌉ μ I L ι O))
     have subringInProof_8 := UniformBounds.CeilDivEqAddPredDivValRevTheory.flat m (μ I L ι O) ((m + 2) * (N + i))
     have u1 : 1 < O.valuation π⁻¹ := by rw [map_inv₀]; exact (one_lt_inv₀ (O.valuation.pos_iff.2 hπ.1)).2 hπ.2.1
     generalize max (c - 1) ((Fintype.card τ + 1) * (m + 2)) = e at nm ⊢

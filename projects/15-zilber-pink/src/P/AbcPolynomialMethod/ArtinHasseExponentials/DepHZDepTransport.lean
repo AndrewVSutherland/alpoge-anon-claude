@@ -5,9 +5,9 @@ import P.AbcPolynomialMethod.ArtinHasseExponentials.KeyEval
 import P.AbcPolynomialMethod.ArtinHasseExponentials.IsomRelIdentity
 import P.AbcPolynomialMethod.ArtinHasseExponentials.DepHE
 
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl
+namespace Arithmetic.AllDegreesForm.MixedDepthWittComparison
 
 theorem depHZDepTransport : PrimeNeZeroCondition_58 :=
   depHZ (depTransport matrixInProof_226 (keyEval_2 lowEval)) (depHE matrixInProof_226)
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl
+end Arithmetic.AllDegreesForm.MixedDepthWittComparison

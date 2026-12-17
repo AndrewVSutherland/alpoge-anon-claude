@@ -5,7 +5,7 @@ import P.InvariantKernelsAndNorms.TraceFormEmbeddings.TraceSumGet
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.FixedLocusForms.CentralizerPairTheory
-open Matrix NormedSpace Filter Topology SubmoduleSystem PureShimura.L PureShimura.GaloisActionOnPoints.TraceZeroMulVecInjectiveTheory
+open Matrix NormedSpace Filter Topology TraceFormEmbeddings PureShimura.L PureShimura.GaloisActionOnPoints.TraceZeroMulVecInjectiveTheory
 open W (aevalIff_2 matrixInProof_6 TrdegOverCondition_2 IsStarProjectionCondition subgroupInProof_4 Pair PrimeMatrixCondition matrixInProof_7)
 open InvariantKernel (instValuationSubringMax CardSubMembershipCondition)
 open InvariantKernel.A

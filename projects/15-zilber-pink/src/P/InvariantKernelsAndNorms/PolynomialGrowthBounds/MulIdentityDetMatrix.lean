@@ -24,7 +24,7 @@ theorem mulIdentityDetMatrix (ch : N.EqvSymCondition) (hc : Lie.PtsBijOnConditio
   obtain ⟨c₂, H₂⟩ := mulIdentity_28 n
   obtain ⟨c₃, H₃⟩ := detMatrix D₀ isUnitComap.existsMvPolynomialIdeal.1 n
   obtain ⟨j, hj⟩ := Nat.exists_eq_add_one_of_ne_zero (mul_pos p₀ c₂.succ_pos).ne'
-  have hRelativeInequalityAtIdentity := PureShimuraBounds.SizeBounds.RelativeInequalityAt.differentiableOnGtEval (j.le_succ.trans hj.ge)
+  have hRelativeInequalityAtIdentity := PureShimuraBounds.SizeBounds.IteratedSizeBoundAt.differentiableOnGtEval (j.le_succ.trans hj.ge)
   obtain ⟨e, he⟩ : PureShimuraBounds.SizeBounds.PbImpl fun W => W ^ c₁ * (j + 1) + W ^ c₃ * (W ^ n ^ 2 * (W ^ c₁ * (j + 1) + 1) ^ n) := .subringLinearMap <| show PbImpl _ from by pb
   refine ⟨e, (), trivial, fun D ι X t siImpl hn toAffinePoint _ M p d => ?_⟩
   obtain ⟨c, -⟩ := addBound_2 D

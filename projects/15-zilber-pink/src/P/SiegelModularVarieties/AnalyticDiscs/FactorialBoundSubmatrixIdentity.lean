@@ -704,7 +704,7 @@ theorem factorialBoundSubmatrixIdentity (en : GaloisOrbitLemmas.ContainsSpecialL
   rw [← (arithmeticActionIdentity_52 l2Impl prodEqMul modelInProof hγ hδ (D.mem hT₀)).2] at hG
   generalize γ * δ = κ at pp hJImpl z0 hG
   generalize γ₀ * δ₀ = infinitePlaceInProof at pp
-  have pc : ∀ ω, SubmoduleSystem (mulAutConj κ ρ ω) (mulAutConj infinitePlaceInProof π ω) := fun ω => (pp.mul l2Impl prodEqMul (D.baseVarInProof_4 ω)).mul l2Impl prodEqMul (pp.fderivIdentity l2Impl prodEqMul)
+  have pc : ∀ ω, BoundaryStabilizerBlock (mulAutConj κ ρ ω) (mulAutConj infinitePlaceInProof π ω) := fun ω => (pp.mul l2Impl prodEqMul (D.baseVarInProof_4 ω)).mul l2Impl prodEqMul (pp.fderivIdentity l2Impl prodEqMul)
   have singleIdentity : ∀ ω, arithmeticActionImpl (mulAutConj κ ρ ω).1 (arithmeticActionImpl κ.1 (tLeNatAbs lam (a.β t₀))) = arithmeticActionImpl κ.1 (arithmeticActionImpl (ρ ω).1 (tLeNatAbs lam (a.β t₀))) := fun ω => by
     rw [← (arithmeticActionIdentity_52 l2Impl prodEqMul modelInProof (pc ω).1 pp.1 (D.mem hT₀)).2, ← (arithmeticActionIdentity_52 l2Impl prodEqMul modelInProof pp.1 (D.baseVarInProof_4 ω).1 (D.mem hT₀)).2,
       GaloisOrbitLemmas.mulIdentity_386, inv_mul_cancel_right]

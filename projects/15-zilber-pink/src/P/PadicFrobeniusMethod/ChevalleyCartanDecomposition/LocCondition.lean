@@ -28,12 +28,12 @@ def IsAlgebraicLocCondition : Prop := (∀ a : ℂ, IsAlgebraic ℚ a → ∃ c,
   (∀ (s₀ d : e.W) (s : ℂ), IsUnit s₀ → (p : e.W) ∣ d - s₀ ^ 2 → s ^ 2 = e.ι d → ∃ w, (e.ι w : ℂ) = s ∧ ((p : e.W) ∣ w - s₀ ∨ (p : e.W) ∣ w + s₀)) ∧
   ∃ ζ : e.Wˣ, e.toRingHomSubtype ζ = ζ⁻¹.1 ∧ ∀ k : ℤ, ¬ (p + 1 : ℤ) ∣ k → IsUnit ((ζ ^ k).1 - 1)
 def MatrixValuationSubringCondition : Prop := ∀ (D : Dt) p (v : matrixInProof_3.valuationSubringInProof p) (g g' : FlipCondition D.n ℂ), ∀ y ∈ D.X, p.Prime → L.MvPolynomialIsHomogeneousCondition D.L g → g * g' = 1 → (∀ σ : valuationSubringArithmeticAction, g.map σ = g) →
-  g *ᵥ comapIdentity y = comapIdentity y → (∀ i j, g i j ∈ v.V ∧ g' i j ∈ v.V) → ∃ θ, idealEqFinrank θ = g ∧ SubmoduleSystem D p θ ∧ algebraicIndependentEqZero θ y = y
+  g *ᵥ comapIdentity y = comapIdentity y → (∀ i j, g i j ∈ v.V ∧ g' i j ∈ v.V) → ∃ θ, idealEqFinrank θ = g ∧ PIntegralAutomorphism D p θ ∧ algebraicIndependentEqZero θ y = y
 def SubmoduleCardCondition_2 : Prop := SubgroupTopCondition_2 fun {D _ p _} e _ => (∃ P P' : FlipCondition D.n e.W, padicIntDistinct e P = e.P₀ ∧ padicIntDistinct e P' = e.P₀⁻¹) ∧ ∀ (J : Set (Fin D.n)) (x : MatrixMvPolynomialCondition D.n e.W) (k : ℕ),
   (∀ (σ : valuationSubringArithmeticAction) i j, (e.P₀⁻¹ * e.P₀.map σ) i j ≠ 0 → (i ∈ J ↔ j ∈ J)) → (∀ i, e.toRingHomSubtype (x i) = x i ∧ (i ∉ J → x i = 0)) →
   ∃ (a : MatrixMvPolynomialCondition D.n ℚ) (x' : MatrixMvPolynomialCondition D.n e.W), comapIdentity (isAdicCompleteIdeal a) = (e.P₀ *ᵥ fun i => (e.ι (x' i) : ℂ)) ∧
     ∀ i, e.toRingHomSubtype (x' i) = x' i ∧ (i ∉ J → x' i = 0) ∧ (p : e.W) ^ k ∣ x' i - x i
-def PtsTailGtCondition : Prop := SubgroupTopCondition_2 fun {D _ p _} e _ => ∀ ν (z : e.Wˣ) (k : ℕ), e.toRingHomSubtype z = z → ∃ (θ : FlipCondition D.n ℚ) (u : Fin e.l₀ → e.Wˣ), SubmoduleSystem D p θ ∧
+def PtsTailGtCondition : Prop := SubgroupTopCondition_2 fun {D _ p _} e _ => ∀ ν (z : e.Wˣ) (k : ℕ), e.toRingHomSubtype z = z → ∃ (θ : FlipCondition D.n ℚ) (u : Fin e.l₀ → e.Wˣ), PIntegralAutomorphism D p θ ∧
   algebraicIndependentEqZero θ D.y₀ = D.y₀ ∧ idealEqFinrank θ * e.P₀ = e.P₀ * padicIntDistinct e (logBound_4 e.H₀ u) ∧ (∀ k, e.toRingHomSubtype (u k) = u k) ∧ ∀ w, (p : e.W) ^ k ∣ (subMemSubmodule u w).1 - (z ^ (w ⬝ᵥ ν)).1 ∧
     ((∀ (σ : valuationSubringArithmeticAction) V, arithmeticRoth e.H₀ e.H₀ (e.P₀⁻¹ * e.P₀.map σ) V → (w ᵥ* V) ⬝ᵥ ν = 0) → subMemSubmodule u w = 1)
 def LocCondition_3 : Prop := SubringCountableCondition → SubgroupTopCondition_4 → PtsTailGtCondition → SubmoduleSystemLogBoundCondition

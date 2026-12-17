@@ -14,7 +14,7 @@ structure MatrixClassesData {σ Φ ψ Ξ : Type} [Fintype σ] [DecidableEq σ] {
     (A : Matrix (Fin 𝓛.s) (σ ⊕ Fin r) ℚ) (ν : Matrix (Fin r') (σ ⊕ Fin r) ℚ) (q : Φ → ℚ) (nm : Ξ → Φ) : Prop where
   size : 𝓛.CardNatAbsCondition g
   degree : ∀ i, (subst 𝓛.c (𝓛.ρ i)).totalDegree ≤ 2 ^ δ
-  point : 𝓛.RelativeInequalityAt x V A
+  point : 𝓛.EtalePointTangentFrames x V A
   normal : ∀ b, 𝓛.DerivationPderivCondition x (ν b)
   names : 𝒩.name.map (fun o => o.elim 0 q) = arithmeticRelativeForm 𝒩.ε x V A ν
   named : ∀ k φ, evalEqUniv 𝒩.name k = some φ → φ ∈ Set.range nm

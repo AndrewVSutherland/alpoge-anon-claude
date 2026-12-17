@@ -8,11 +8,11 @@ open IntermediateField GT ValuationHeightToolkit UniformBoundedness.ReductionMod
 variable {k K σ σ' ι : Type} [Field k] [Field K] [Algebra k K] [Fintype σ] [DecidableEq σ] [Fintype σ'] [DecidableEq σ'] [Fintype ι]
   {z : σ → K} {D : σ → Derivation k K K} {z' : σ' → K} {D' : σ' → Derivation k K K} {m : ℕ} {g : K}
 
-theorem iffRelativeInequalityAt : g ∈ ratFuncSubmodule D m ↔ ∀ O, KillKillData k O → RelativeInequalityAt D O m g 1 := submoduleIff_5
+theorem iffRelativeInequalityAt : g ∈ ratFuncSubmodule D m ↔ ∀ O, KillKillData k O → BoundedByJacobianPower D O m g 1 := submoduleIff_5
 theorem evalIdentity_287 (D : σ → Derivation k K K) (e : σ' ≃ σ) (u : σ → K) : evalInProof (D ∘ e) (u ∘ e) = evalInProof D u :=
   Matrix.det_submatrix_equiv_self e (Matrix.of fun a b => D a (u b))
 theorem relativeInequalityAtIff (D : σ → Derivation k K K) (e : σ' ≃ σ) {O : ValuationSubring K} {γ : O.ValueGroup} :
-    RelativeInequalityAt (D ∘ e) O m g γ ↔ RelativeInequalityAt D O m g γ :=
+    BoundedByJacobianPower (D ∘ e) O m g γ ↔ BoundedByJacobianPower D O m g γ :=
   ⟨fun ⟨u, p, q⟩ => ⟨u ∘ e.symm, fun _ => p _, by
       have : (u ∘ e.symm) ∘ e = u := funext fun i => congrArg u (e.symm_apply_apply i)
       rwa [← evalIdentity_287 D e, this]⟩,
@@ -30,7 +30,7 @@ theorem mulIff_42 {x : ι → K} : TwoFamGenSymData D m (fun O => (ht x O)⁻¹)
   refine ⟨fun h => ⟨fun O o => (h O o).mono (inv_le_one_of_one_le₀ (oneBound_2 _ _)), fun i O o => (h O o).smul
     ((mul_inv_le_iff₀ (valuePos_14 _ _)).2 (by rw [one_mul]; exact heightBound x O i))⟩, fun h O o => ?_⟩
   obtain ⟨β, hβ, b0Impl, e⟩ := valuationDistinct x O
-  have a : RelativeInequalityAt D O m (β * g) 1 := by
+  have a : BoundedByJacobianPower D O m (β * g) 1 := by
     rcases hβ with rfl | ⟨i, rfl⟩
     · rw [one_mul]; exact h.1 O o
     · exact h.2 i O o
@@ -55,7 +55,7 @@ theorem condEqMonomial (τ : K →ₐ[k] MvPowerSeries σ K) (y : σ → K) (h :
   simp only [freeAlgebraLePow, _root_.map_prod, Finset.prod_mul_distrib]
 variable [CharZero k]
 theorem differentiableAtEqToP (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (h : subringInProof_4 z D) (h' : subringInProof_4 z' D') :
-    ∃ c ≠ 0, ∀ (O : ValuationSubring K) m g γ, RelativeInequalityAt D O m g γ ↔ RelativeInequalityAt D' O m (c ^ m * g) γ := by
+    ∃ c ≠ 0, ∀ (O : ValuationSubring K) m g γ, BoundedByJacobianPower D O m g γ ↔ BoundedByJacobianPower D' O m (c ^ m * g) γ := by
   obtain ⟨e⟩ := cardinalCardinalMkEqTrdegEquiv h.tb h'.tb
   obtain ⟨c, c0, hc⟩ : ∃ c ≠ 0, ∀ u, evalInProof (D' ∘ e) u = c * evalInProof D u :=
     have := (vEqZero k K h.fg σ z h.tb).2 _ _ (subringInProof_97 h' e)

@@ -85,7 +85,7 @@ theorem prodGt (p : MvPolynomial ι K) (d : ℕ) : (fun y : ι → K => (aeval (
       convert this _ (hp d) using 1
       ext y
       rw [map_mul, aeval_X, ← mul_assoc, Polynomial.coeff_mul_X, Polynomial.coeff_mul_C]
-theorem proveClosedDistanceConstraints [Infinite K] {T : Type} (x : T → ι → K) (S : Set T) (y : ι → K) (h : ∀ d (q : (Fin d → ι) → K), (∀ a ∈ S, q ⬝ᵥ (fun w => ∏ j, x a (w j)) = 0) → q ⬝ᵥ (fun w => ∏ j, y (w j)) = 0)
+theorem vanishesOnLineOfMonomialRelations [Infinite K] {T : Type} (x : T → ι → K) (S : Set T) (y : ι → K) (h : ∀ d (q : (Fin d → ι) → K), (∀ a ∈ S, q ⬝ᵥ (fun w => ∏ j, x a (w j)) = 0) → q ⬝ᵥ (fun w => ∏ j, y (w j)) = 0)
     {p : MvPolynomial ι K} (hp : ∀ a ∈ S, ∀ c : K, eval (c • x a) p = 0) (c : ℂ) : eval₂ e (c • (e ∘ y)) p = 0 := by
   have : aeval (fun i => Polynomial.C (y i) * Polynomial.X) p = 0 := Polynomial.ext fun d => by
     obtain ⟨q, hq⟩ := (Submodule.mem_span_range_iff_exists_fun K).1 (prodGt p d)

@@ -26,12 +26,12 @@ def DivisorAckermannBounds : Prop := ∀ s n : ℕ,
 
 theorem ackCondition_13 (line : AckCondition) (point : GenusImpl.AckCondition_4) (pair : AckCondition_5) :
     HeightAckermannBounds := fun s =>
-  ⟨fun n le => goodLogBound_4 szpiroCount topFilter_3 CoversAndRothBounds.univIdentity_4 (by positivity) (line s n le).2.1,
-    fun g pos => ⟨fun le => ⟨goodLogBound_3 szpiroCount topFilter_3 pos (point s g pos le),
-        goodLogBound szpiroCount topFilter_3 pos ((SharpnessExamples.addIff_11 _ _ _ _).1
+  ⟨fun n le => goodLogBound_4 curveFunctionFieldFacts topFilter_3 CoversAndRothBounds.univIdentity_4 (by positivity) (line s n le).2.1,
+    fun g pos => ⟨fun le => ⟨goodLogBound_3 curveFunctionFieldFacts topFilter_3 pos (point s g pos le),
+        goodLogBound curveFunctionFieldFacts topFilter_3 pos ((SharpnessExamples.addIff_11 _ _ _ _).1
           (DiscFormComparison.filterInProof_2.top GenusImpl.NormalForms.framePre g s _ _ pos (point s g pos le)))⟩,
-      fun n le => ⟨goodLogBound_2 szpiroCount topFilter_3 pos (pair s g n pos le).2,
-        injGood szpiroCount topFilter_3 pos (MarkedCurves.ValuationSubringSubfieldDerivation.factorialConditionMonicCondition.1 g n s _ _ pos (pair s g n pos le).1)⟩⟩⟩
+      fun n le => ⟨goodLogBound_2 curveFunctionFieldFacts topFilter_3 pos (pair s g n pos le).2,
+        injGood curveFunctionFieldFacts topFilter_3 pos (MarkedCurves.ValuationSubringSubfieldDerivation.factorialConditionMonicCondition.1 g n s _ _ pos (pair s g n pos le).1)⟩⟩⟩
 
 theorem heightAckermannBounds : HeightAckermannBounds := ackCondition_13 MilnorWood.maxLeIoi genusInProof_7 jumpAckDescends
 

@@ -12,8 +12,8 @@ instance [Bd S (subringInProof_5 (Fintype.card α * Fintype.card β)) i] : Bd S 
 instance [DecidableEq α] [Bd S (subringInProof_5 (Fintype.card β ^ Fintype.card α)) i] : Bd S (subringInProof_5 (Fintype.card (α → β))) i :=
   .evalIdentity_31 (T := subringInProof_5 (Fintype.card β ^ Fintype.card α)) fun _ h => Fintype.card_fun.trans_le h
 omit [Fintype α] [Fintype β] in
-theorem relativeInequalityAtSubring_2 {M : Matrix α β ℤ} (h : ∀ i j, (M i j).natAbs ≤ b) : RelativeInequalityAt (subringInProof_5 b) (subringInProof_5 M) 0 := ⟨fun _ e i j => (h i j).trans e⟩
-theorem relativeInequalityAtSubring_3 {H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData n l} (σ : ChevalleyGroups.Std H) : RelativeInequalityAt (subringInProof_5 n) (subringInProof_5 H.wt) 0 := ⟨fun _ e i j => ((subalgebraInProof_2.heightLogHeight σ i).2 j).le.trans e⟩
+theorem relativeInequalityAtSubring_2 {M : Matrix α β ℤ} (h : ∀ i j, (M i j).natAbs ≤ b) : IteratedSizeBoundAt (subringInProof_5 b) (subringInProof_5 M) 0 := ⟨fun _ e i j => (h i j).trans e⟩
+theorem relativeInequalityAtSubring_3 {H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData n l} (σ : ChevalleyGroups.Std H) : IteratedSizeBoundAt (subringInProof_5 n) (subringInProof_5 H.wt) 0 := ⟨fun _ e i j => ((subalgebraInProof_2.heightLogHeight σ i).2 j).le.trans e⟩
 theorem matrixGtUpperBounds_2 {j : ℕ} {α : Type 1} [SizedImpl α] {s : Set α} (f : s.Finite) (c : α → ℕ) (b : ∀ a ∈ s, Bd S (subringInProof_5 a) i)
     [h : ∀ a, Bd (S.depGt (subringInProof_5 a)) (subringInProof_5 (c a)) j] : matrixInProof_7 S (Nat.add j i) subringInProof_5 fun z => z ∈ upperBounds (c '' s) :=
   .intro (f.toFinset.sup c) (b := ⟨fun R t => Finset.sup_le fun a m => ((h a).le _ ⟨S.mono t (rBound_3 i R),

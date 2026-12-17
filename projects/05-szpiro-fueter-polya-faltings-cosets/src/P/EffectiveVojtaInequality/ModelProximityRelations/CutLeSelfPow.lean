@@ -300,8 +300,8 @@ private theorem boundedDegreeMvPolynomial_26 {γ τ : Type} [Fintype τ] [Decida
 
 private theorem relativeInequalityAtEqCard_2 (cut : CutOutInWeightImpl) {σ F : Type} [Fintype σ] [Field F]
     [CharZero F] {g N : ℕ} (hN : 2 ^ g * g ≤ N) (S : MvPolynomialSmallAevalIsLeftData σ) (c : S.γ → F) (t : σ → F)
-    (hS : S.CardNatAbsCondition g) (isIntegralInProof_181 : S.RelativeInequalityAt c t) (hex : Exceptional g (S.vEqAlgebraicIndependent c t)) :
-    ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition N ∧ S'.RelativeInequalityAt c' t ∧ (∀ j', ∃ j, c' j' = c j) ∧
+    (hS : S.CardNatAbsCondition g) (isIntegralInProof_181 : S.EtaleParamsAndPoint c t) (hex : Exceptional g (S.vEqAlgebraicIndependent c t)) :
+    ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition N ∧ S'.EtaleParamsAndPoint c' t ∧ (∀ j', ∃ j, c' j' = c j) ∧
       (S'.T.card < S.T.card ∨ S'.T = S.T ∧ S'.U.card < S.U.card) := by
   classical
   obtain ⟨H, hH0, boundedDegree_138, cardFinset⟩ := hex
@@ -366,9 +366,9 @@ private theorem relativeInequalityAtEqCard_2 (cut : CutOutInWeightImpl) {σ F : 
 
 private theorem relativeInequalityAtLtCard_3 (cut : CutOutInWeightImpl) {σ F : Type} [Fintype σ] [Field F]
     [NumberField F] {g N : ℕ} (hσ : Fintype.card σ ≤ g) (hN : 2 ^ g * (g + 2) ^ (g + 2) ≤ N)
-    (S : MvPolynomialSmallAevalIsLeftData σ) (c : S.γ → F) (t : σ → F) (hS : S.CardNatAbsCondition g) (isIntegralInProof_181 : S.RelativeInequalityAt c t) (r : ℝ)
+    (S : MvPolynomialSmallAevalIsLeftData σ) (c : S.γ → F) (t : σ → F) (hS : S.CardNatAbsCondition g) (isIntegralInProof_181 : S.EtaleParamsAndPoint c t) (r : ℝ)
     (hrel : MvPolynomialAevalCondition_2 g r fun i : S.T => t i) :
-    ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition N ∧ S'.RelativeInequalityAt c' t ∧
+    ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition N ∧ S'.EtaleParamsAndPoint c' t ∧
       (∀ j', (∃ j, c' j' = c j) ∨ ht (c' j') ≤ r) ∧ S'.T.card < S.T.card := by
   classical
   obtain ⟨P, hP0, hPdeg, hCoeffEqBy_9, hPz⟩ := hrel

@@ -224,7 +224,7 @@ theorem PadEtaleLamValuationBoundLeData.existsIdealSpan_2 (o : PadEtaleLamValuat
         Ideal.Quotient.eq_zero_iff_mem.2 (hMemOfDvdIdentity ⟨_, rfl⟩), show (o.distBound_5.Y (valuationBound_13 hp h) x u).map (Ideal.Quotient.mk I) =
           (1 : FlipCondition _ A).map (Ideal.Quotient.mk I) from Matrix.ext fun r c => Ideal.Quotient.eq.2
             (hMemOfDvdIdentity ((o.distBound_5.idealSpanDvdSub (valuationBound_13 hp h) x u).2 r c))]
-      simp [ex, L.valueEqZero, renameEqCoeff, SubmoduleSystem]
+      simp [ex, L.valueEqZero, renameEqCoeff, weightProjectionIdempotent]
     · rw [matrixInProof_40, mulVec_diagonal, Pi.zero_apply]
       split_ifs with c
       · refine mul_eq_zero_of_right _ (by_contra fun z => z ?_)

@@ -17,7 +17,7 @@ theorem differentiableOnIdentity_2 : subringConditionYPairCondition_2 := subring
   SiegelModularVarieties.hcommSubmodule, arithmeticActionImpl⟩
 theorem matrixMatrix_4 : LieMvPolynomialCondition_3 := LieMvPolynomialCondition_3.matrixMatrix_4 arithmeticActionImpl (coefficientNormInProof_6 ⟨⟩) (submoduleMatrix_39 ⟨⟩) (submoduleMatrixCoefficientNorm_2 ⟨⟩) (allDataSubmoduleMatrix ⟨⟩) (submoduleMatrixIdealCondition_3 ⟨⟩)
 theorem rangeEqIdeal : QuantitativeImpl := submoduleInProof_22.szpiro_2 (BijectiveFderivCondition.algebraMapEqSingle (submoduleMatrixIdealCondition ⟨⟩)) differentiableOnIdentity_2 matrixMatrix_4 PtsTailGtCondition.idealEqLog
-theorem isNonarchimedeanIff : LieSubalgebraSubgroupCondition := SubfieldOverCondition.theoremProved (coefficientNormInProof_6 ⟨⟩) arithmeticActionImpl (LieSymplecticGroupCondition.theoremProved (coefficientNormInProof_6 ⟨⟩) (subfieldInProof_54 ⟨⟩))
+theorem isNonarchimedeanIff : LieSubalgebraSubgroupCondition := SubfieldOverCondition.normalizingGroupAutomorphyData (coefficientNormInProof_6 ⟨⟩) arithmeticActionImpl (LieSymplecticGroupCondition.normalizerCongruenceConjugation (coefficientNormInProof_6 ⟨⟩) (subfieldInProof_54 ⟨⟩))
 theorem rootInProof_4 : SubgroupFormsCondition := ⟨rangeEqIdeal, isNonarchimedeanIff⟩
 
 end SubdomainZilberPink.ArithmeticCondition_6

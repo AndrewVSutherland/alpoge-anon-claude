@@ -86,18 +86,18 @@ theorem depLogBound (h : OrderReductionHypotheses T s m) (U : Finset T.ι) {θ :
   rw [abs_le]; constructor <;> linarith
 
 theorem relativeInequalityAtIntegral (h : OrderReductionHypotheses T s m) (β : G.FamElimInrDepNilData T.dep) {α : ℝ} (hα : |α| ≤ 2 * (m : ℝ) ^ 3) :
-    RelativeInequalityAt.SubringLamCondition T m (G.UltrafilterTendstoAtTopRepData.integralIdentity (V := Pt T) T.dep β α) ∧ RelativeInequalityAt.DistCondition T (G.UltrafilterTendstoAtTopRepData.integralIdentity (V := Pt T) T.dep β α) := by
+    TaggedWeightedPoint.SubringLamCondition T m (G.UltrafilterTendstoAtTopRepData.integralIdentity (V := Pt T) T.dep β α) ∧ TaggedWeightedPoint.DistCondition T (G.UltrafilterTendstoAtTopRepData.integralIdentity (V := Pt T) T.dep β α) := by
   refine ⟨?_, rfl, le_rfl⟩
-  unfold RelativeInequalityAt.SubringLamCondition
+  unfold TaggedWeightedPoint.SubringLamCondition
   refine ⟨fun β' => ⟨singleDep β β', singleDep β β'⟩, ⟨β, Or.inl ?_⟩, hα, fun _ => h.wf.zero⟩
   show (1 : ℝ≥0) / 2 ≤ (Pi.single β (1 : ℝ≥0) : G.FamElimInrDepNilData T.dep → ℝ≥0) β
   rw [Pi.single_eq_same]
   exact oneBound_132
 
 theorem relativeInequalityAtSingle (h : OrderReductionHypotheses T s m) (β : G.FamElimInrDepNilData T.dep) :
-    RelativeInequalityAt.SubringLamCondition T m (⟨0, 0, Pi.single β 1, 0⟩ : RelativeInequalityAt T) ∧ RelativeInequalityAt.DistCondition T (⟨0, 0, Pi.single β 1, 0⟩ : RelativeInequalityAt T) := by
+    TaggedWeightedPoint.SubringLamCondition T m (⟨0, 0, Pi.single β 1, 0⟩ : TaggedWeightedPoint T) ∧ TaggedWeightedPoint.DistCondition T (⟨0, 0, Pi.single β 1, 0⟩ : TaggedWeightedPoint T) := by
   refine ⟨?_, rfl, fun _ => zero_le⟩
-  unfold RelativeInequalityAt.SubringLamCondition
+  unfold TaggedWeightedPoint.SubringLamCondition
   refine ⟨fun β' => ⟨zero_le_one, singleDep β β'⟩, ⟨β, Or.inr ?_⟩, ?_, fun _ => h.wf.zero⟩
   · show (1 : ℝ≥0) / 2 ≤ (Pi.single β (1 : ℝ≥0) : G.FamElimInrDepNilData T.dep → ℝ≥0) β
     rw [Pi.single_eq_same]
@@ -110,9 +110,9 @@ theorem relativeInequalityAtSingle (h : OrderReductionHypotheses T s m) (β : G.
 
 theorem relativeInequalityAt_28 (h : OrderReductionHypotheses T s m) {ω : T.ι → ℝ≥0} {γ : ℝ} (hω : ∀ l, ω l ≤ 1) (hScIdentity_4 : ∃ l, 1 / 2 ≤ ω l)
     (hγ : |γ * s.N| ≤ 2 * (m : ℝ) ^ 3) :
-    RelativeInequalityAt.SubringLamCondition T m (G.UltrafilterTendstoAtTopRepData.aevalEqRange (V := Pt T) T.dep s ω γ) ∧ RelativeInequalityAt.DistCondition T (G.UltrafilterTendstoAtTopRepData.aevalEqRange (V := Pt T) T.dep s ω γ) := by
+    TaggedWeightedPoint.SubringLamCondition T m (G.UltrafilterTendstoAtTopRepData.aevalEqRange (V := Pt T) T.dep s ω γ) ∧ TaggedWeightedPoint.DistCondition T (G.UltrafilterTendstoAtTopRepData.aevalEqRange (V := Pt T) T.dep s ω γ) := by
   refine ⟨?_, rfl, fun _ => zero_le⟩
-  unfold RelativeInequalityAt.SubringLamCondition
+  unfold TaggedWeightedPoint.SubringLamCondition
   obtain ⟨l, hl⟩ := hScIdentity_4
   obtain ⟨β, hβ⟩ := rangeIdentity h.wf l
   refine ⟨fun β' => ⟨zero_le_one, hω _⟩, ⟨β, Or.inr ?_⟩, hγ, fun _ => h.wf.zero⟩
@@ -122,8 +122,8 @@ theorem relativeInequalityAt_28 (h : OrderReductionHypotheses T s m) {ω : T.ι 
 
 theorem relativeInequalityAt_27 (h : OrderReductionHypotheses T s m) {y : Pt T} {U : Finset T.ι} {θ : ℝ} (hU : U.Nonempty) (hValuePos_26 : 0 ≤ θ)
     (hθ : θ ≤ T.k) (hy : y.2 = false → y.1 ∈ T.small) :
-    RelativeInequalityAt.SubringLamCondition T m (G.UltrafilterTendstoAtTopRepData.isOpenMemTarget (V := Pt T) T.dep s y U θ) := by
-  unfold RelativeInequalityAt.SubringLamCondition
+    TaggedWeightedPoint.SubringLamCondition T m (G.UltrafilterTendstoAtTopRepData.isOpenMemTarget (V := Pt T) T.dep s y U θ) := by
+  unfold TaggedWeightedPoint.SubringLamCondition
   obtain ⟨l, hl⟩ := hU
   obtain ⟨β, hβ⟩ := rangeIdentity h.wf l
   have hk : (T.k : ℝ) ≤ m := by exact_mod_cast h.k
@@ -136,8 +136,8 @@ theorem relativeInequalityAt_27 (h : OrderReductionHypotheses T s m) {y : Pt T} 
     exact oneBound_132
 
 theorem depInProof_64 (h : OrderReductionHypotheses T s m) :
-    (G.UltrafilterTendstoAtTopRepData.M (V := Pt T) T.dep s).ForAllDataInProof (fun a => RelativeInequalityAt.SubringLamCondition T m a ∧ RelativeInequalityAt.DistCondition T a) := by
-  have hDepIdentity_5 : ∀ β, (G.UltrafilterTendstoAtTopRepData.depInProof_7 (V := Pt T) T.dep s β).ForAllDataInProof (fun a => RelativeInequalityAt.SubringLamCondition T m a ∧ RelativeInequalityAt.DistCondition T a) :=
+    (G.UltrafilterTendstoAtTopRepData.M (V := Pt T) T.dep s).ForAllDataInProof (fun a => TaggedWeightedPoint.SubringLamCondition T m a ∧ TaggedWeightedPoint.DistCondition T a) := by
+  have hDepIdentity_5 : ∀ β, (G.UltrafilterTendstoAtTopRepData.depInProof_7 (V := Pt T) T.dep s β).ForAllDataInProof (fun a => TaggedWeightedPoint.SubringLamCondition T m a ∧ TaggedWeightedPoint.DistCondition T a) :=
     fun β => ⟨relativeInequalityAtIntegral h β (powBoundInProof_1506 h), relativeInequalityAtSingle h β⟩
   obtain ⟨l⟩ := h.wf.ne
   obtain ⟨β₀, -⟩ := rangeIdentity h.wf l
@@ -152,7 +152,7 @@ theorem depInProof_64 (h : OrderReductionHypotheses T s m) :
   · exact (submoduleInProof_6.submoduleIffForAllData ..).2 ⟨hDepIdentity_5 _, List.forall_mem_map.2 fun β _ => hDepIdentity_5 β⟩
 
 theorem depInProof_57 (h : OrderReductionHypotheses T s m) :
-    (G.UltrafilterTendstoAtTopRepData.idealMvPowerSeries (V := Pt T) T.dep s).ForAllDataInProof (fun a => RelativeInequalityAt.SubringLamCondition T m a ∧ RelativeInequalityAt.DistCondition T a) := by
+    (G.UltrafilterTendstoAtTopRepData.idealMvPowerSeries (V := Pt T) T.dep s).ForAllDataInProof (fun a => TaggedWeightedPoint.SubringLamCondition T m a ∧ TaggedWeightedPoint.DistCondition T a) := by
   obtain ⟨l⟩ := h.wf.ne
   exact ⟨depInProof_64 h, (submoduleInProof_6.forAllData ..).2 ⟨relativeInequalityAt_28 h (fun _ => le_rfl) ⟨l, oneBound_132⟩
     (mulLePow_121 h zero_le_one (logBound_2 h)), List.forall_mem_map.2 fun β _ => relativeInequalityAtIntegral h β (addLePow_205 h)⟩⟩
@@ -166,7 +166,7 @@ theorem depInProof_43 : ArithmeticOrderReductionHypotheses_5 := fun _ _ _ h => �
 theorem relativeInequalityAtDistCondition : ArithmeticOrderReductionHypotheses_4 := by
   intro T s m h x hx
   have hk : (T.k : ℝ) ≤ m := by exact_mod_cast h.k
-  have hfix : ∀ a : RelativeInequalityAt T, RelativeInequalityAt.SubringLamCondition T m a ∧ RelativeInequalityAt.DistCondition T a → RelativeInequalityAt.SubringLamCondition T m a ∧ RelativeInequalityAt.relativeInequalityAt_2 T none a :=
+  have hfix : ∀ a : TaggedWeightedPoint T, TaggedWeightedPoint.SubringLamCondition T m a ∧ TaggedWeightedPoint.DistCondition T a → TaggedWeightedPoint.SubringLamCondition T m a ∧ TaggedWeightedPoint.relativeInequalityAt_2 T none a :=
     fun a ha => ⟨ha.1, by show a.y.2 = false; rw [ha.2.1]; rfl⟩
   refine submoduleInProof_6.ForAllDataInProof.accCard (fun ℓ hℓ => ?_) hx
   cases ℓ with
@@ -182,7 +182,7 @@ theorem relativeInequalityAtDistCondition : ArithmeticOrderReductionHypotheses_4
 theorem hokRelativeInequalityAt : ArithmeticOrderReductionHypotheses_6 := by
   intro T s m h z U θ hok
   have hok' : U.Nonempty ∧ 0 ≤ θ ∧ θ ≤ (T.k : ℝ) := hok
-  have hfix : ∀ a : RelativeInequalityAt T, RelativeInequalityAt.SubringLamCondition T m a ∧ RelativeInequalityAt.DistCondition T a → RelativeInequalityAt.SubringLamCondition T m a ∧ RelativeInequalityAt.relativeInequalityAt_2 T (some z) a :=
+  have hfix : ∀ a : TaggedWeightedPoint T, TaggedWeightedPoint.SubringLamCondition T m a ∧ TaggedWeightedPoint.DistCondition T a → TaggedWeightedPoint.SubringLamCondition T m a ∧ TaggedWeightedPoint.relativeInequalityAt_2 T (some z) a :=
     fun a ha => ⟨ha.1, Or.inr ha.2⟩
   exact ⟨⟨submoduleInProof_6.ForAllDataInProof.mono hfix (depInProof_64 h),
     ⟨relativeInequalityAt_27 h hok'.1 hok'.2.1 hok'.2.2 (fun e => by simp at e), Or.inl rfl⟩⟩, submoduleInProof_6.ForAllDataInProof.mono hfix (depInProof_57 h)⟩

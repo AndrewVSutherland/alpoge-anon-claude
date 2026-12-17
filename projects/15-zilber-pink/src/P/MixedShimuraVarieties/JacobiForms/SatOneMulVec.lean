@@ -7,7 +7,7 @@ import P.PureShimuraVarieties.HermitianSymmetricDomains.OneSymmTransSelf
 set_option autoImplicit false
 noncomputable section
 namespace MixedShimura.EvalPderivCondition
-open PureShimura SubmoduleFinAttributeCandData Matrix PureShimura.AdelicGaloisAction.SubmoduleSystem
+open PureShimura SubmoduleFinAttributeCandData Matrix PureShimura.AdelicGaloisAction.ShimuraDatumOperations
 
 theorem mulVecLinIff (x : LieCanonicalHeightsAddBoundGraphData) {D : Dt} {γ : memPts D.n} (h : γ ∈ D.subMembership 1) (U : CoeffConstantZeroCondition D.n) (y : MatrixMvPolynomialCondition D.n ℝ) :
     D.IntegralIdentityLogCondition U y ↔ D.IntegralIdentityLogCondition (U.map (algebraMapIffMul γ).mulVecLin) (arithmeticAction γ y) := by

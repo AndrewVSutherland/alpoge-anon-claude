@@ -151,8 +151,8 @@ end
 theorem MulActionAlgebraicNumbersInjAddData.evalIdentity_253 {k : snocLast} {G ι : Type} [Finite ι] [MulAction (DualCondition k) G] {x : G → ι → AlgebraicNumbers}
     (h : MulActionAlgebraicNumbersInjAddData k x) : ∃ (X : Over (Spec (.of k))) (_ : IsProper X.hom)
       (_ : GeometricallyIntegral X.hom) (c : OverSpecOpensData X ι) (θ : (spec (algebraMap k AlgebraicNumbers) ⟶ X) ≃ G),
-      (∀ P, c.RelativeInequalityAt P.left (x (θ P))) ∧ ∀ (R : Type) [CommRing R] (e : k →+* R) (y : ι → R),
-        (∃ j, IsUnit (y j)) → ((∃ P : spec e ⟶ X, c.RelativeInequalityAt P.left y) ↔ ∀ (p : MvPolynomial ι k) d,
+      (∀ P, c.IsHomogeneousCoordsOf P.left (x (θ P))) ∧ ∀ (R : Type) [CommRing R] (e : k →+* R) (y : ι → R),
+        (∃ j, IsUnit (y j)) → ((∃ P : spec e ⟶ X, c.IsHomogeneousCoordsOf P.left y) ↔ ∀ (p : MvPolynomial ι k) d,
           p.IsHomogeneous d → (∀ a, eval₂ (algebraMap k AlgebraicNumbers) (x a) p = 0) → eval₂ e y p = 0) := by
   obtain ⟨A, _, _, π, hπ, z⟩ : ∃ (A : Type) (_ : CommRing A) (_ : Algebra k A)
       (π : MvPolynomial ι k →ₐ[k] A), Function.Surjective π ∧ ∀ p, π p = 0 ↔ p ∈ idealMvPolynomial_57 k x :=
@@ -173,14 +173,14 @@ theorem MulActionAlgebraicNumbersInjAddData.evalIdentity_253 {k : snocLast} {G �
   have un : ∀ y : ι → AlgebraicNumbers, y ≠ 0 → ∃ j, IsUnit (y j) := fun y hy =>
     (Function.ne_iff.1 hy).imp fun _ => Ne.isUnit
   have pts : ∀ (R : Type) [CommRing R] (e : k →+* R) (y : ι → R), (∃ j, IsUnit (y j)) →
-      ((∃ P : spec e ⟶ overSpec_10 _, (overSpec_9 g hπ).RelativeInequalityAt P.left y) ↔ ∀ (p : MvPolynomial ι k) d,
+      ((∃ P : spec e ⟶ overSpec_10 _, (overSpec_9 g hπ).IsHomogeneousCoordsOf P.left y) ↔ ∀ (p : MvPolynomial ι k) d,
         p.IsHomogeneous d → (∀ a, eval₂ (algebraMap k AlgebraicNumbers) (x a) p = 0) → eval₂ e y p = 0) :=
     fun R _ e y hy => (evalEqZero_65 g hπ hk e hy).trans (forall₃_congr fun p d hp => imp_congr_left
       ((z p).trans (algebraicNumbersIff_7.trans ⟨fun H a => by simpa using H a 1, fun H a c => by
         rw [evalIdentity_49 hp, H, mul_zero]⟩)))
   choose P hP using fun a => (pts _ (algebraMap k AlgebraicNumbers) (x a) (un _ (h.ne a))).2 fun _ _ _ H => H a
   have bij : Function.Bijective P := ⟨fun a b e => by
-    obtain ⟨u, hu⟩ := (OverSpecOpensData.RelativeInequalityAt.smul _ (hP b)).1 (e ▸ hP a)
+    obtain ⟨u, hu⟩ := (OverSpecOpensData.IsHomogeneousCoordsOf.smul _ (hP b)).1 (e ▸ hP a)
     exact h.inj a b u hu, fun Q => by
     obtain ⟨y, hy⟩ := (overSpec_9 g hπ).existsRelativeInequalityAt Q.left
     have y1Impl : ∃ j, IsUnit (y j) := hy.imp fun _ H => H.2.1
@@ -189,7 +189,7 @@ theorem MulActionAlgebraicNumbersInjAddData.evalIdentity_253 {k : snocLast} {G �
       rw [MvPolynomial.eval_map, ← sum_homogeneousComponent p, eval₂_sum]
       exact Finset.sum_eq_zero fun n _ => (evalEqZero_65 g hπ hk _ y1Impl).1 ⟨Q, hy⟩ _ n
         (homogeneousComponent_isHomogeneous n p) (hk p n ((z p).2 hp))) hf
-    exact ⟨a, OverSpecOpensData.RelativeInequalityAt.ext _ ((OverSpecOpensData.RelativeInequalityAt.smul _ (hP a)).2
+    exact ⟨a, OverSpecOpensData.IsHomogeneousCoordsOf.ext _ ((OverSpecOpensData.IsHomogeneousCoordsOf.smul _ (hP a)).2
       ⟨Units.mk0 c (left_ne_zero_of_smul y0Impl), rfl⟩) hy⟩⟩
   obtain ⟨a⟩ := h.nonempty
   obtain ⟨j, hj⟩ := un _ (h.ne a)

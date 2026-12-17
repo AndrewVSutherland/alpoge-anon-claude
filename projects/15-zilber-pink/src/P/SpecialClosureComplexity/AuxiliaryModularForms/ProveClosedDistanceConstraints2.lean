@@ -61,7 +61,7 @@ theorem polynomialIdentity_7 {R I : Type} [CommRing R] [Algebra ℂ R] [Fintype 
     rw [Polynomial.coeff_eq_zero_of_natDegree_lt ((Polynomial.natDegree_multiset_prod_X_sub_C_eq_card _).trans_lt l)]
     exact zero_mem T
 
-theorem proveClosedDistanceConstraints {S : EvenAevalIdentityValuationData} (cn : AutomorphicForms.BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (autInProof_2 : IsDomainSubmoduleCondition) (singleIdentity_5 : UniformBoundsSubringCondition S) : ValuationSubringCondition_2 S := fun n => by
+theorem gradedAlgebraRankPolyBound {S : EvenAevalIdentityValuationData} (cn : AutomorphicForms.BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (autInProof_2 : IsDomainSubmoduleCondition) (singleIdentity_5 : UniformBoundsSubringCondition S) : ValuationSubringCondition_2 S := fun n => by
   obtain ⟨c, hc⟩ := mNePolynomial (.X * 3 ^ n ^ 2 * .X ^ n * (n + 2) ^ (n + 1))
   simp only [map_add, map_mul, map_pow, map_natCast, map_ofNat, Polynomial.aeval_X] at hc
   refine ⟨c, fun D Γ M w Ξ Y s 𝔇 β h x _ totalDegreeIffEval ch dl _ => ?_⟩

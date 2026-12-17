@@ -90,7 +90,7 @@ theorem normLeBoundedContinuousFunction (tau : PrimeCoprimeCondition_2) (denseIn
   replace smImpl : Dense {v | ∃ O, IsOpen O ∧ 1 ∈ O ∧ R.submoduleMatrix_2 (q ⁻¹' O) v} := smImpl.mono fun w h => h.elim fun j f =>
     ⟨_, isOpen_lt (comapIffValuation.sub continuous_const).norm continuous_const, show ‖(1 : FlipCondition D.n ℚ_[r]) - 1‖ < ‖(r : ℚ_[r])‖ ^ j by
       rw [sub_self, norm_zero]; exact pow_pos tendstoGtAtTop j, fun δ m => f δ (subMembershipPos addBound ((ha _).2 ⟨δ, rfl⟩) (by rw [← hp, ← hq]; exact m))⟩
-  obtain ⟨π, p1, p2⟩ := proveClosedDistanceConstraints Δ G q R dq (smImpl.mono fun w h => h.imp fun O o => ⟨o.1.mem_nhds o.2.1, o.2.2⟩)
+  obtain ⟨π, p1, p2⟩ := extendIsometricRepOfDenseRange Δ G q R dq (smImpl.mono fun w h => h.imp fun O o => ⟨o.1.mem_nhds o.2.1, o.2.2⟩)
   obtain ⟨x, hx, ex⟩ := xIdentity_41 T G aevalInProof_93
   obtain ⟨y, hy⟩ : ∃ y, y = ![x 0 1 1, x 1 2 1, x 2 0 (r : ℚ_[r])⁻¹] := ⟨_, rfl⟩
   obtain ⟨u₀, pairIdentity, starIdentitySubEqAddNeg⟩ : ∃ u₀, (∀ i, π (y i) u₀ = u₀) ∧ ∀ w, (∀ i, π (y i) w = w) → ⟪w, u - u₀⟫ = 0 := by

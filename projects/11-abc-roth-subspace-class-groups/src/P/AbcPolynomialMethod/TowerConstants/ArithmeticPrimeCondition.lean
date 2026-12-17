@@ -24,7 +24,7 @@ open Arithmetic.G (FamElimInrDepNilData matrixInProof_2)
 open ArithmeticProofFramework.PrimePowerModules (submoduleInProof_6)
 open ArithmeticProofFramework.PrimePowerModules.WittCellGeometry (subalgebraMvPolynomial_2 atomSupEq)
 
-def ArithmeticPrimeCondition_3 (T : FinDecDepRulesData) (s : PrimePowerModules.UltrafilterTendstoAtTopRepData) (m Q : ℕ) (J : ℝ) (𝒲 : List (submoduleInProof_6 (AtomRulesTheory.RelativeInequalityAt T))) : Prop :=
+def ArithmeticPrimeCondition_3 (T : FinDecDepRulesData) (s : PrimePowerModules.UltrafilterTendstoAtTopRepData) (m Q : ℕ) (J : ℝ) (𝒲 : List (submoduleInProof_6 (AtomRulesTheory.TaggedWeightedPoint T))) : Prop :=
   ∀ M : ℤ, M ≠ 0 → Arithmetic.intLogHeight M ≤ m * J → ∃ q : ℕ, q.Prime ∧ ¬ (q : ℤ) ∣ M ∧ (q : ℝ) ≤ 2 * J ^ 10 ∧
     ∀ y e, Arithmetic.E.AdmLogSmallRulesData T Q J q y e →
     ∃ L : AtomRulesTheory.RelativeInequalityAtArithmeticData T s m (fun v l => Arithmetic.intLogHeight (y v l) / J) (35 * m ^ 3) (1 / (1200 * (m : ℝ) ^ 6)),
@@ -34,10 +34,10 @@ def ArithmeticPrimeCondition_3 (T : FinDecDepRulesData) (s : PrimePowerModules.U
           ∀ y' : T.V → T.ι → ℤ, (∀ v, Arithmetic.E.ZMODCondition q ((p : ℤ) ^ T.n) (y v) (e v) (y' v)) →
             L.DepForAllDataCondition_2 T 𝒲 ζ σ E fun v l => ((y' v l : ℤ) : ZMod (p ^ T.n))
 
-variable {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {T : FinDecDepRulesData} {s : PrimePowerModules.UltrafilterTendstoAtTopRepData} {m Q' : ℕ} {𝒲 : List (submoduleInProof_6 (AtomRulesTheory.RelativeInequalityAt T))}
+variable {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {T : FinDecDepRulesData} {s : PrimePowerModules.UltrafilterTendstoAtTopRepData} {m Q' : ℕ} {𝒲 : List (submoduleInProof_6 (AtomRulesTheory.TaggedWeightedPoint T))}
 
 theorem filterVarArithmetic_2 (K : ExplicitBounds.PrimeLevels.LevelLevelData d T.n) (hK : K.BaseAlgebraMapCondition) (hT : AtomRulesTheory.OrderReductionHypotheses T s m) (hQ : K.Q = 100 * m ^ 3)
-    (hQ' : K.Q ^ 12 ≤ Q') (hw : ∀ x ∈ 𝒲, x.ForAllDataInProof (AtomRulesTheory.RelativeInequalityAt.SubringLamCondition T m)) (hsum : (𝒲.map subalgebraMvPolynomial_2).sum ≤ 35 * m ^ 3) :
+    (hQ' : K.Q ^ 12 ≤ Q') (hw : ∀ x ∈ 𝒲, x.ForAllDataInProof (AtomRulesTheory.TaggedWeightedPoint.SubringLamCondition T m)) (hsum : (𝒲.map subalgebraMvPolynomial_2).sum ≤ 35 * m ^ 3) :
     ArithmeticPrimeCondition_3 T s m Q' K.J 𝒲 := by
   have hN : K.AddBoundPowBoundLevelLamLevelData := hK.levelInProof_4
   obtain ⟨hsh, hlen, -⟩ := ExplicitBounds.PrimeLevels.depEqMul (K := K) (explicitBounds_69 hT) hQ
@@ -57,7 +57,7 @@ theorem filterVarArithmetic_2 (K : ExplicitBounds.PrimeLevels.LevelLevelData d T
   obtain ⟨L, hL⟩ := V.submoduleEqAevalDistinct T s m Q' y e hK (explicitBounds_69 hT) hQ hQ' hy fun r hr =>
     rulesInProof_11 r.ω (List.mem_map.2 ⟨r, hr, rfl⟩) fun l => (hy.wt r hr l).imp_right And.left
   refine ⟨carrierValue L, ?_⟩
-  let g : AtomRulesTheory.RelativeInequalityAt T → G.DepTightData T.dep (T.ι → ℤ) :=
+  let g : AtomRulesTheory.TaggedWeightedPoint T → G.DepTightData T.dep (T.ι → ℤ) :=
     G.DepTightData.map fun v : AtomRulesTheory.Pt T => ExplicitBounds.PrimeLevels.aevalDistinct_3 a.q a.naturalInProof_13 y e v.1
   have hok : ∀ x ∈ 𝒲.map (·.map g), x.ForAllDataInProof a.DepConditionCondition_24 := by
     intro x hx
@@ -129,7 +129,7 @@ theorem filterVarArithmetic_2 (K : ExplicitBounds.PrimeLevels.LevelLevelData d T
     rwa [hL', ← h2]
 
 theorem filterVarArithmetic {S : ExplicitBounds.RootAckPrimesLogSizesData d T.n} {b C : ℕ} {J t : ℝ} (pre : ExplicitBounds.PrimeLevels.NumFactorialBoundRootAckLevelData S b C J t (100 * m ^ 3))
-    (hT : AtomRulesTheory.OrderReductionHypotheses T s m) (tol : (100 * m ^ 3) ^ 12 ≤ Q') (hw : ∀ x ∈ 𝒲, x.ForAllDataInProof (AtomRulesTheory.RelativeInequalityAt.SubringLamCondition T m))
+    (hT : AtomRulesTheory.OrderReductionHypotheses T s m) (tol : (100 * m ^ 3) ^ 12 ≤ Q') (hw : ∀ x ∈ 𝒲, x.ForAllDataInProof (AtomRulesTheory.TaggedWeightedPoint.SubringLamCondition T m))
     (hsum : (𝒲.map subalgebraMvPolynomial_2).sum ≤ 35 * m ^ 3) : ArithmeticPrimeCondition_3 T s m Q' J 𝒲 :=
   filterVarArithmetic_2 (ExplicitBounds.PrimeLevels.levelInProof_6 S b J t (100 * m ^ 3))
     ⟨pre.levelInProof_4, pre.levelInProof_7, pre.levelInProof_9, pre.levelInProof_10⟩

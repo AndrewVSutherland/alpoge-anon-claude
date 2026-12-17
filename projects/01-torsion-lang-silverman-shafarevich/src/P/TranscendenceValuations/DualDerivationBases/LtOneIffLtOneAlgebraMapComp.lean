@@ -28,7 +28,7 @@ theorem valuationIdentity_2 {O : ValuationSubring K} (d : IsDiscreteValuationRin
   rw [show a = π * c from congrArg Subtype.val e, map_mul]
   exact mul_le_of_le_one_right' (O.valuation_le_one c)
 theorem detLog {z : Fin n → K} {D : Fin n → Derivation k K K} (f : subringInProof_4 z D)
-    (G : ∀ O, KillKillData k O → ∀ π, IooCarrierCondition O π → RelativeInequalityAt D O (m + 1) (g * π ^ m) 1) {O : ValuationSubring K} (d : KillKillData k O) :
+    (G : ∀ O, KillKillData k O → ∀ π, IooCarrierCondition O π → BoundedByJacobianPower D O (m + 1) (g * π ^ m) 1) {O : ValuationSubring K} (d : KillKillData k O) :
     ∃ (h : Fin n → K) (π : K), π ≠ 0 ∧ O.valuation π < 1 ∧ O.valuation (g * π ^ m) ≤ O.valuation (evalInProof D h ^ (m + 1)) ∧
       O.valuation (∏ j, h j) ≤ O.valuation π := by
   obtain ⟨π, u⟩ := valuationIdentity_2 d.1
@@ -42,7 +42,7 @@ theorem detLog {z : Fin n → K} {D : Fin n → Derivation k K K} (f : subringIn
 
 theorem idealMemAdjoin (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds : UpdateSubringCondition) [Algebra K L] [IsScalarTower k K L] [Algebra.IsAlgebraic K L] {z : Fin (n + 1) → K} {D : Fin (n + 1) → Derivation k K K}
     (f : subringInProof_4 z D) {D' : Fin (n + 1) → Derivation k L L} (c : ∀ b a, D' b (algebraMap K L a) = algebraMap K L (D b a)) (g0Impl : g ≠ 0)
-    (G : ∀ O, KillKillData k O → ∀ π, IooCarrierCondition O π → RelativeInequalityAt D O (m + 1) (g * π ^ m) 1) (U : ValuationSubring L) (u : Fin (n + 1) → L) (u0 : u 0 ≠ 0)
+    (G : ∀ O, KillKillData k O → ∀ π, IooCarrierCondition O π → BoundedByJacobianPower D O (m + 1) (g * π ^ m) 1) (U : ValuationSubring L) (u : Fin (n + 1) → L) (u0 : u 0 ≠ 0)
     (p : U.valuation (u 0) < 1) (q : ∀ P : MvPolynomial (Fin n) k, P ≠ 0 → U.valuation (aeval (fun i => u i.succ) P) = 1) :
     U.valuation (algebraMap K L g) < U.valuation (valuationEqMatrix D' u) ^ (m + 1) := by
   obtain ⟨R, submoduleZMod_10, matrixInProof_60⟩ : ∃ R : IntermediateField K L, FiniteDimensional K R ∧ ∀ i, u i ∈ R :=
@@ -114,12 +114,12 @@ theorem evalIdentity_246 (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds
       U.valuation (aeval (fun i => u i.succ) P) = 1) → U.valuation g < U.valuation (valuationEqMatrix D u) ^ m) →
     ∀ U : ValuationSubring L, Over k U → U ≠ ⊤ → ∃ ζ, valuationEqMatrix D ζ ≠ 0 ∧ U.valuation g < U.valuation (valuationEqMatrix D ζ) ^ m)
     {σ : Type} [Fintype σ] [DecidableEq σ] {z : σ → K} {D : σ → Derivation k K K} (f : subringInProof_4 z D) (g0Impl : g ≠ 0)
-    (G : ∀ O, KillKillData k O → ∀ π, IooCarrierCondition O π → RelativeInequalityAt D O (m + 1) (g * π ^ m) 1) (O : ValuationSubring K) (o : Over k O) :
+    (G : ∀ O, KillKillData k O → ∀ π, IooCarrierCondition O π → BoundedByJacobianPower D O (m + 1) (g * π ^ m) 1) (O : ValuationSubring K) (o : Over k O) :
     ∃ (l : ℕ) (e : Fin l → K) (h : σ → K), (∀ j, e j ∈ O) ∧ (∀ i, IntermediateFieldBaseSubmoduleSum e (h i)) ∧ g = (∏ j, e j) * (evalInProof D h / ∏ c, h c) ^ (m + 1) := by
   obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin σ
   have j : ∀ u, evalInProof (D ∘ e.symm) (u ∘ e.symm) = evalInProof D u := fun u => Matrix.det_submatrix_equiv_self e.symm (.of fun a b => D a (u b))
   have f' : subringInProof_4 (z ∘ e.symm) (D ∘ e.symm) := ⟨f.fg, f.tb.comp_equiv _, fun a b => (f.dual _ _).trans (if_congr e.symm.apply_eq_iff_eq rfl rfl)⟩
-  have G' : ∀ O, KillKillData k O → ∀ π, IooCarrierCondition O π → RelativeInequalityAt (D ∘ e.symm) O (m + 1) (g * π ^ m) 1 := fun O d π u =>
+  have G' : ∀ O, KillKillData k O → ∀ π, IooCarrierCondition O π → BoundedByJacobianPower (D ∘ e.symm) O (m + 1) (g * π ^ m) 1 := fun O d π u =>
     (G O d π u).elim fun u h => ⟨u ∘ e.symm, fun _ => h.1 _, (j u).symm ▸ h.2⟩
   obtain ⟨ι, _, ε, h, p, r, s⟩ := fin (m := m) f' g0Impl (fun V o ne => by
     cases n with

@@ -29,7 +29,7 @@ namespace FrameFrameHeightOneSpectrumTrivData
 variable (S : FrameFrameHeightOneSpectrumTrivData F K Φ)
 
 def tailGt (E : Submodule F K) (k : ℕ) (l : HeightOneSpectrum (𝓞 F)) : Submodule (𝓞 F) K where
-  carrier := {s | s ∈ E ∧ ∀ c ∈ S.heightOneSpectrum_8 l, (S.frame c).triv k s ∈ (S.frame c).abc_and_logarithmicRadicalBound l}
+  carrier := {s | s ∈ E ∧ ∀ c ∈ S.heightOneSpectrum_8 l, (S.frame c).triv k s ∈ (S.frame c).integralClosureAtPlace l}
   zero_mem' := ⟨zero_mem _, fun c _ => by rw [map_zero]; exact zero_mem _⟩
   add_mem' h h' := ⟨add_mem h.1 h'.1, fun c hc => by rw [map_add]; exact add_mem (h.2 c hc) (h'.2 c hc)⟩
   smul_mem' a s h := by
@@ -49,7 +49,7 @@ structure SubmoduleDegreeLeFrameTrivData (E : Submodule F K) (k n D : ℕ) : Pro
 variable {S} {E E' E'' : Submodule F K} {l : HeightOneSpectrum (𝓞 F)} {v : InfinitePlace F} {B k j : ℕ} {s t : K}
 
 theorem tailGtIffFrame : s ∈ S.tailGt E k l ↔
-    s ∈ E ∧ ∀ c ∈ S.heightOneSpectrum_8 l, (S.frame c).triv k s ∈ (S.frame c).abc_and_logarithmicRadicalBound l := Iff.rfl
+    s ∈ E ∧ ∀ c ∈ S.heightOneSpectrum_8 l, (S.frame c).triv k s ∈ (S.frame c).integralClosureAtPlace l := Iff.rfl
 
 theorem tailGtIff : s ∈ S.iffLinearIndependentSubmodule E k ↔ ∀ l, s ∈ S.tailGt E k l := Submodule.mem_iInf _
 

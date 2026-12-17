@@ -60,7 +60,7 @@ theorem comp (l : 3 ∣ L) (l' : 3 ∣ L') (hb : b ∈ e.𝒜 L') {η g η' g'} 
   refine ⟨E, E₂, h, mulIdentity_6 β α y ▸ u', ?_⟩
   rw [Nat.cast_one, one_smul, castEqMatrix, ← Matrix.mul_assoc, v', Matrix.mul_assoc, v, ← Matrix.mul_assoc]
   exact congrArg (· * E) (Matrix.map_mul (f := e.w.V.subtype.comp x) (L := g'.1.map η)).symm
-theorem isUnitGtElim {a : MvPolynomialTotalDegreeCondition e (3 * M)} {ξ} (countableMvPolynomial : M.Coprime p) (ha : a ∈ e.𝒜 _) (o : a.subringInProof_3 ξ y E) (h : SubmoduleSystem D p θ) (f : algebraicIndependentEqZero θ y = y) :
+theorem isUnitGtElim {a : MvPolynomialTotalDegreeCondition e (3 * M)} {ξ} (countableMvPolynomial : M.Coprime p) (ha : a ∈ e.𝒜 _) (o : a.subringInProof_3 ξ y E) (h : PIntegralAutomorphism D p θ) (f : algebraicIndependentEqZero θ y = y) :
     ∃ M', M'.Coprime p ∧ ∃ c ∈ e.𝒜 (3 * M'), ∃ η g η' g' ζ E', Over c a η g 1 ∧ Over c a η' g' θ ∧ RingHom.comp ζ η = ξ ∧
       RingHom.comp ζ η' = ξ ∧ c.subringInProof_3 ζ y E' := by
   obtain ⟨d, cd, h⟩ := h

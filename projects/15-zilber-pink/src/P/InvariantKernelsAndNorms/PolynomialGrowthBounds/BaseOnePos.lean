@@ -19,7 +19,7 @@ theorem baseOnePos_2 (base : PureShimuraBounds.SizeBounds.SubringBaseCondition) 
   obtain ⟨M₀, m0, H⟩ := base g 1 one_pos
   refine ⟨M₀, m0, fun M hM hd => ?_⟩
   obtain ⟨-, 𝒯, b⟩ := H M hM hd
-  have pm := PureShimuraBounds.SizeBounds.RelativeInequalityAt.differentiableOnGtEval (PureShimuraBounds.SizeBounds.AckAckLtAckMaxAddTwoAckTwoTheory.cardLeFactorial g M)
+  have pm := PureShimuraBounds.SizeBounds.IteratedSizeBoundAt.differentiableOnGtEval (PureShimuraBounds.SizeBounds.AckAckLtAckMaxAddTwoAckTwoTheory.cardLeFactorial g M)
   refine ⟨⟨8 * M ^ 2 * Fintype.card (Equiv.Perm (toLexInProof g M)), by have := Fintype.card_pos (α := Equiv.Perm (toLexInProof g M)); positivity,
     fun δ s τ hτ _ h => ?_⟩, fun δ h => Subgroup.subset_closure fun τ hτ => ?_⟩
   · obtain ⟨π, ζ, z1Impl, -, z2Impl⟩ := b.mono δ

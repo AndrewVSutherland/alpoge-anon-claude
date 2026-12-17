@@ -9,15 +9,15 @@ open GaloisIsCommMonObjOfIsProperOfTheory NumberField IntermediateField Matrix
 variable {K : snocLast} [NumberField K] {n : ℕ}
 
 theorem vMemSubmodule_7 {p : ℕ} [Fact p.Prime] {ι : AlgebraicNumbers →+* PadicAlgCl p} {v : Fin n → AlgebraicNumbers}
-    (h : ∀ γ : DualCondition K, SubalgebraMatrixCondition ι 1 γ.1 → ∀ i, γ.1 (v i) = v i) {M : Submodule (abc_and_logarithmicRadicalBound ι) (Fin n → AlgebraicNumbers)}
-    (hM : ∀ γ : DualCondition K, γ.1 ∘ v ∈ M) : v ∈ Submodule.span (abc_and_logarithmicRadicalBound ι) {u ∈ M | ∀ i, u i ∈ K} := by
+    (h : ∀ γ : DualCondition K, SubalgebraMatrixCondition ι 1 γ.1 → ∀ i, γ.1 (v i) = v i) {M : Submodule (padicEmbeddingValuationSubring ι) (Fin n → AlgebraicNumbers)}
+    (hM : ∀ γ : DualCondition K, γ.1 ∘ v ∈ M) : v ∈ Submodule.span (padicEmbeddingValuationSubring ι) {u ∈ M | ∀ i, u i ∈ K} := by
   classical
   have := AllData.C2Impl.detIdentityLeM K
   let L := adjoin K (Set.range v)
   have : FiniteDimensional K L := finiteDimensional_adjoin fun x _ => Algebra.IsIntegral.isIntegral x
   have : NumberField L := .of_module_finite K L
   let x (i) : L := ⟨v i, subset_adjoin _ _ ⟨i, rfl⟩⟩
-  have int (τ : L →ₐ[K] AlgebraicNumbers) (y : 𝓞 L) : τ y ∈ abc_and_logarithmicRadicalBound ι := AlgebraicNumberSetting.PadicAlgClNormedFieldTheory.natAbsIsNonarchimedean (ι.comp τ.toRingHom) y
+  have int (τ : L →ₐ[K] AlgebraicNumbers) (y : 𝓞 L) : τ y ∈ padicEmbeddingValuationSubring ι := AlgebraicNumberSetting.PadicAlgClNormedFieldTheory.natAbsIsNonarchimedean (ι.comp τ.toRingHom) y
   have sep (τ : L →ₐ[K] AlgebraicNumbers) : ∃ y : 𝓞 L, τ ≠ L.val → 1 ≤ ‖ι (L.val y - τ y)‖ := by
     by_contra! c
     refine (c 0).1 (AlgHom.ext fun z => ι.injective (RingHom.congr_fun (existsMaxRingOfIntegersEq (ι := ι.comp L.val.toRingHom)
@@ -28,7 +28,7 @@ theorem vMemSubmodule_7 {p : ℕ} [Fact p.Prime] {ι : AlgebraicNumbers →+* Pa
     exact ⟨algebraMap K L w, e, congrArg ι (τ.commutes w)⟩
   choose y hy using sep
   have key (S : Finset (L →ₐ[K] AlgebraicNumbers)) : ∀ a : 𝓞 L, ∑ τ : L →ₐ[K] AlgebraicNumbers, ((∏ s ∈ S, (τ (y s) - s (y s))) * τ a) • τ ∘ x ∈
-      Submodule.span (abc_and_logarithmicRadicalBound ι) {u ∈ M | ∀ i, u i ∈ K} := by
+      Submodule.span (padicEmbeddingValuationSubring ι) {u ∈ M | ∀ i, u i ∈ K} := by
     induction S using Finset.induction_on with
     | empty =>
       refine fun a => Submodule.subset_span ⟨sum_mem fun τ _ => ?_, fun i => ?_⟩
@@ -61,13 +61,13 @@ theorem vMemSubmodule_7 {p : ℕ} [Fact p.Prime] {ι : AlgebraicNumbers →+* Pa
   exact (inv_smul_smul₀ (fun o : u = 0 => by rw [o, map_zero, norm_zero] at one; exact one.not_gt one_pos) v).symm
 
 theorem abcAndLogarithmicRadicalBound {w : MatrixSubmoduleArithmeticAction K} (E : RankMatrixCondition w) (e : AlgebraicNumbers →+* ℂ) {T : Type} {v : T → Fin n → AlgebraicNumbers}
-    (int : ∀ t i, v t i ∈ abc_and_logarithmicRadicalBound E.e) (intermediateFieldAlgebraicNumbers : ∀ (γ : DualCondition K) t, ∃ t', γ.1 ∘ v t = v t')
+    (int : ∀ t i, v t i ∈ padicEmbeddingValuationSubring E.e) (intermediateFieldAlgebraicNumbers : ∀ (γ : DualCondition K) t, ∃ t', γ.1 ∘ v t = v t')
     (fixed : ∀ γ : DualCondition K, SubalgebraMatrixCondition E.e 1 γ.1 → ∀ t i, γ.1 (v t i) = v t i) :
     ∃ (m : ℕ) (A : Matrix (Fin m) (Fin n) AlgebraicNumbers) (B : Matrix (Fin n) (Fin m) AlgebraicNumbers), (∀ l i, A l i ∈ K) ∧
-      (∀ t, B *ᵥ A *ᵥ v t = v t ∧ ∀ l, (A *ᵥ v t) l ∈ abc_and_logarithmicRadicalBound E.e) ∧ ∀ c : Fin m → ℂ,
-        (∀ t, c ⬝ᵥ e ∘ (A *ᵥ v t) ∈ (abc_and_logarithmicRadicalBound E.e).toSubring.map e) → ∀ l, c l ∈ (abc_and_logarithmicRadicalBound E.e).toSubring.map e := by
-  have val {a : K} : a ∈ localRingImpl w ↔ (a : AlgebraicNumbers) ∈ abc_and_logarithmicRadicalBound E.e := AllData.FullCondition.valuationLeMul_2 ⟨E.p, E.e, E.above⟩
-  let N := Submodule.span (abc_and_logarithmicRadicalBound E.e) (Set.range v)
+      (∀ t, B *ᵥ A *ᵥ v t = v t ∧ ∀ l, (A *ᵥ v t) l ∈ padicEmbeddingValuationSubring E.e) ∧ ∀ c : Fin m → ℂ,
+        (∀ t, c ⬝ᵥ e ∘ (A *ᵥ v t) ∈ (padicEmbeddingValuationSubring E.e).toSubring.map e) → ∀ l, c l ∈ (padicEmbeddingValuationSubring E.e).toSubring.map e := by
+  have val {a : K} : a ∈ localRingImpl w ↔ (a : AlgebraicNumbers) ∈ padicEmbeddingValuationSubring E.e := AllData.FullCondition.valuationLeMul_2 ⟨E.p, E.e, E.above⟩
+  let N := Submodule.span (padicEmbeddingValuationSubring E.e) (Set.range v)
   let M : Submodule (localRingImpl w) (Fin n → localRingImpl w) :=
     { carrier := {u | (fun i => ((u i : K) : AlgebraicNumbers)) ∈ N}
       add_mem' := N.add_mem
@@ -89,7 +89,7 @@ theorem abcAndLogarithmicRadicalBound {w : MatrixSubmoduleArithmeticAction K} (E
     generalize v t = u at this
     induction this using Submodule.span_induction with
     | mem u q =>
-      have all : N ≤ Submodule.pi Set.univ fun _ => LinearMap.range (Algebra.linearMap (abc_and_logarithmicRadicalBound E.e) AlgebraicNumbers) :=
+      have all : N ≤ Submodule.pi Set.univ fun _ => LinearMap.range (Algebra.linearMap (padicEmbeddingValuationSubring E.e) AlgebraicNumbers) :=
         Submodule.span_le.2 (Set.range_subset_iff.2 fun t i _ => ⟨⟨_, int t i⟩, rfl⟩)
       let u' : M := ⟨fun i => ⟨⟨u i, q.2 i⟩, val.2 ((all q.1 i trivial).elim fun z (r : z.1 = u i) => r ▸ z.2 :)⟩, q.1⟩
       rw [show u = B *ᵥ fun l => ((b.repr u' l : K) : AlgebraicNumbers) from funext fun i => by
@@ -105,7 +105,7 @@ theorem abcAndLogarithmicRadicalBound {w : MatrixSubmoduleArithmeticAction K} (E
     | smul a _ _ p => exact ⟨by rw [mulVec_smul, mulVec_smul, p.1], fun l => by
         rw [mulVec_smul]
         exact mul_mem a.2 (p.2 l)⟩
-  have all (u) (q : u ∈ N) : c ⬝ᵥ e ∘ (A *ᵥ u) ∈ (abc_and_logarithmicRadicalBound E.e).toSubring.map e := by
+  have all (u) (q : u ∈ N) : c ⬝ᵥ e ∘ (A *ᵥ u) ∈ (padicEmbeddingValuationSubring E.e).toSubring.map e := by
     induction q using Submodule.span_induction with
     | mem _ q => exact q.elim fun t r => r ▸ h t
     | zero => simp [dotProduct]

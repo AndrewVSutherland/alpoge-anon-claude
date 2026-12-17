@@ -38,7 +38,7 @@ theorem coeffEqConstantCoeff (H : LstSubgroupCondition) (sizeInProof : LieIntegr
   have submoduleInProof_8 := hb g r M c 𝒯 G
   obtain ⟨-, B, t, dBImpl, -, hB⟩ := fr n g r 𝔲 D ρ T₀ μ₀ P h₀
   obtain ⟨t1, t2, -⟩ := tr n g r 𝔲 D ρ T₀ μ₀ P h₀
-  have law : ∀ T μ p (a : FlipCondition n ℂ) T', RelativeInequalityAt ρ T μ → AdImpl ρ ℂ p a → RelativeInequalityAt ρ T' (a *ᵥ μ) → ∃ (d : Pt (g + r)) (z : ℂ),
+  have law : ∀ T μ p (a : FlipCondition n ℂ) T', ComplexStructureMatchesParam ρ T μ → AdImpl ρ ℂ p a → ComplexStructureMatchesParam ρ T' (a *ᵥ μ) → ∃ (d : Pt (g + r)) (z : ℂ),
       p * matrixInProof_37 T = matrixInProof_37 T' * d ∧ (d = 1 → z = 1) ∧ z ^ 2 = d.det ^ (2 * (g + r + 1)) ∧
         ∀ χ ∈ s, f χ (aᵀ * Matrix.of (B T')) = z ^ k * f χ (B T) := fun T μ p a T' h A h' => by
     obtain ⟨d, y, d1, d2, d3, mulLePow, valuationIdentity_8⟩ := (hB T μ h).2.2 p a T' A h'

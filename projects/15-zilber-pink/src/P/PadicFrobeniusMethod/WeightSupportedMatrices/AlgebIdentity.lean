@@ -28,7 +28,7 @@ theorem valuationEqOne_2 {n l p N : ℕ} {H : SubgroupZModCondition.SingleSubmod
     rw [mul_assoc, ← mul_assoc (ex H (-Z)), E'.unfoldExpNegEq z, one_mul, ← Matrix.map_mul, adjugate_mul, sumIdentity_106, Matrix.map_one _ (map_zero ι) (map_one ι)]
   have k : AddSubgroupMonoEqZeroOfNegEqZeroOf H μ (M.adjugate.map ι * ex H (-Z)) := aIdentityAddMem F (by rw [det_mul]; exact (analyticAtGtDet (E'.submoduleIsUnitIffIsUnitDet z)).isRegular.mul (isRegularDet r u))
     fun i j h => by rw [kf, Matrix.smul_apply, one_apply_ne fun q => h.ne (by rw [q]), smul_zero]
-  obtain ⟨a, b⟩ := detEqUpdate ι (h := E.h) (matrixIdentity_640 H μ ι) SubmoduleSystem (E'.coeffMembershipIdentity_5 z') (by rw [E.injDiagonalMapEq ι E']; exact E'.addIdentity_65 z') (matrixEqZ z)
+  obtain ⟨a, b⟩ := detEqUpdate ι (h := E.h) (matrixIdentity_640 H μ ι) weightProjectionIdempotent (E'.coeffMembershipIdentity_5 z') (by rw [E.injDiagonalMapEq ι E']; exact E'.addIdentity_65 z') (matrixEqZ z)
     (by rw [E.injDiagonalMapEq ι E']; exact E'.matrixEqZero_42) (E'.matrixIff_14.1 k).1 kf
   obtain ⟨M', e⟩ := u.2.1
   rw [ι.map_det M] at a

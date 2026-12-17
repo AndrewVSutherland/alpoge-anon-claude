@@ -14,7 +14,7 @@ variable {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {s : DepTauCardDepData} {K : 
 
 abbrev subringMvPolynomial_3 (δ₁ : W.CardSubMembershipCondition v M Q) (δ' : W.CardSubMembershipCondition v M R') (η' : R' →+* Q) : Prop :=
   W.S δ'.j ≤ δ₁.S ∧ ∀ (a : W.S δ'.j) (b : δ₁.S), a.1 = b.1 → η' (δ'.φ a) = δ₁.lam b
-theorem totalDegreeIffEval (c : subringMvPolynomial_3 δ₁ δ' η') {x} (t : δ₁.RelativeInequalityAt x y) : W.Pt y ((comapIffValuation_3 v (x.comp η')).comp δ'.φ) := fun a =>
+theorem totalDegreeIffEval (c : subringMvPolynomial_3 δ₁ δ' η') {x} (t : δ₁.PointOfChartSpecialization x y) : W.Pt y ((comapIffValuation_3 v (x.comp η')).comp δ'.φ) := fun a =>
   (congrArg (comapIffValuation_3 v x) (c.2 a ⟨a, c.1 a.2⟩ rfl)).symm ▸ t ⟨a, c.1 a.2⟩
 variable (A : W.FinFiniteDimensionalAlgebraicData H N)
 def pairIdentity (j : Fin W.n) (l : Fin (C.r 3)) : W.S j := ⟨_, A.setoidBoundLeRflMem_2 l⟩
@@ -60,9 +60,9 @@ include P
 theorem co (sat : IsAlgClosedIntermediateField) (h : SrcCompatAevalIffTgtData a δ ι) {f} (c : OverSpecOpensData a i f) (l) : ι (δ.φ (pairIdentity A _ l)) = ι (δ.φ (pairIdentity A _ i)) * f l :=
   ((((sat _ _ _ _ W _ H N A p v P M R δ a ι h).2.2.1 _ fun _ => rfl).2 i f c l).symm.trans (mul_comm _ _))
 theorem sMemEval (tendstoGtCompletion : AddSubmonoidProjCondition) (coeffIffRange : IsOfFinAddOrderLinearIndependent) (fb : IdealMvPolynomialCondition_3) (mk : EtaleCoordinatesToRingHomCondition) (pMemIdeal : EtaleCoordinatesOverCondition) (h : SrcCompatAevalIffTgtData a δ ι) (h' : SrcCompatAevalIffTgtData b δ' ι') (m : δ₁.EncPrimrecCondition δ 1 η) (c : subringMvPolynomial_3 δ₁ δ' η')
-    {γ} (g : γ ∈ D.subMembership 3) {x} (t : δ₁.RelativeInequalityAt x y) (t' : δ'.RelativeInequalityAt (x.comp η') (arithmeticAction γ y)) {ι₁ : Q →+* Q'} (cp : affineHeightIdeal p ι₁) (cbImpl : subgroupEquiv_3 p B)
+    {γ} (g : γ ∈ D.subMembership 3) {x} (t : δ₁.PointOfChartSpecialization x y) (t' : δ'.PointOfChartSpecialization (x.comp η') (arithmeticAction γ y)) {ι₁ : Q →+* Q'} (cp : affineHeightIdeal p ι₁) (cbImpl : subgroupEquiv_3 p B)
     {ζ : Q' →+* B} {ξ finiteIndexInProof} (z : (ζ.comp ι₁).comp η = RingHom.comp ξ ι) (z' : (ζ.comp ι₁).comp η' = RingHom.comp finiteIndexInProof ι') :
-    ∃ (c : EtaleCoordinates v C s M) (e : Q' ≃+* c.R) (δ₂ : W.CardSubMembershipCondition v M Q), SrcCompatAevalIffTgtData c δ₂ (e.toRingHom.comp ι₁) ∧ δ₂.RelativeInequalityAt x y ∧ ∃ θ θ' k k', Over c a θ k 1 ∧
+    ∃ (c : EtaleCoordinates v C s M) (e : Q' ≃+* c.R) (δ₂ : W.CardSubMembershipCondition v M Q), SrcCompatAevalIffTgtData c δ₂ (e.toRingHom.comp ι₁) ∧ δ₂.PointOfChartSpecialization x y ∧ ∃ θ θ' k k', Over c a θ k 1 ∧
       Over c b θ' k' (isAlgebraicIff γ.1) ∧ (ζ.comp e.symm.toRingHom).comp θ = ξ ∧ (ζ.comp e.symm.toRingHom).comp θ' = finiteIndexInProof := by
   have le := sup_le δ₁.mulMemToSubmodule.le c.1
   obtain ⟨δ₂, m', t₂, k⟩ := (fb _ _ _ _ W _ H N A p v P M Q δ₁ M R' δ').2 1 _ η' x y (subMembershipAddIff g) (by simp)
@@ -76,7 +76,7 @@ theorem sMemEval (tendstoGtCompletion : AddSubmonoidProjCondition) (coeffIffRang
   exact ⟨d, e, δ₂, h₂, t₂, θ, θ', u, u', o, o', (up tendstoGtCompletion h _ cbImpl).unique (by rw [RingHom.comp_assoc, q, ← RingHom.comp_assoc, eeImpl, z]) rfl,
     (up tendstoGtCompletion h' _ cbImpl).unique (by rw [RingHom.comp_assoc, q', ← RingHom.comp_assoc, eeImpl, z']) rfl⟩
 theorem cardBound_65 (tendstoGtCompletion : AddSubmonoidProjCondition) (coeffIffRange : IsOfFinAddOrderLinearIndependent) (fb : IdealMvPolynomialCondition_3) (mk : EtaleCoordinatesToRingHomCondition) (pMemIdeal : EtaleCoordinatesOverCondition) (h : SrcCompatAevalIffTgtData a δ ι) (h' : SrcCompatAevalIffTgtData b δ' ι') (m : δ₁.EncPrimrecCondition δ 1 η) (c : subringMvPolynomial_3 δ₁ δ' η')
-    {x} (t : δ₁.RelativeInequalityAt x y) (t' : δ'.RelativeInequalityAt (x.comp η') y) (cbImpl : subgroupEquiv_3 p B) {ζ : Q →+* B} {ξ finiteIndexInProof} (z : ζ.comp η = RingHom.comp ξ ι)
+    {x} (t : δ₁.PointOfChartSpecialization x y) (t' : δ'.PointOfChartSpecialization (x.comp η') y) (cbImpl : subgroupEquiv_3 p B) {ζ : Q →+* B} {ξ finiteIndexInProof} (z : ζ.comp η = RingHom.comp ξ ι)
     (z' : ζ.comp η' = RingHom.comp finiteIndexInProof ι') : ∃ c ∈ W.etaleCoordinates_2 v M, ∃ θ θ' k k' ζ', Over c a θ k 1 ∧ Over c b θ' k' 1 ∧
       RingHom.comp ζ' θ = ξ ∧ RingHom.comp ζ' θ' = finiteIndexInProof := by
   obtain ⟨⟨Q', _, ι₁, cp⟩, k⟩ := tendstoGtCompletion p _ Q _ Fact.out δ₁.grImpl
@@ -113,7 +113,7 @@ theorem idealEqP (aevalEqPolynomial : SubmoduleAnalyticOnNhdCondition) (tendstoG
   obtain ⟨ζ, rfl, -⟩ := up tendstoGtCompletion h₁ ζ cbImpl
   obtain ⟨x, hx⟩ := (op Q δ₁ c₁ ι₁ h₁).1 ζ
   have key : ∀ (R : Type) [CommRing R] (δ : W.CardSubMembershipCondition v (3 * M) R) (a : EtaleCoordinates v C s (3 * M)) ι, SrcCompatAevalIffTgtData a δ ι → ∀ (η : R →+* Q) ξ,
-      (ζ.comp ι₁).comp η = RingHom.comp ξ ι → SubringEtaleCoordinatesCondition a j ξ → ∃ y, δ.RelativeInequalityAt ((x.comp ι₁).comp η) y := fun R _ δ a ι h η ξ z ⟨x₀, y₀, _, o, q⟩ => by
+      (ζ.comp ι₁).comp η = RingHom.comp ξ ι → SubringEtaleCoordinatesCondition a j ξ → ∃ y, δ.PointOfChartSpecialization ((x.comp ι₁).comp η) y := fun R _ δ a ι h η ξ z ⟨x₀, y₀, _, o, q⟩ => by
     obtain ⟨θ, t, -⟩ := up tendstoGtCompletion h (ι₁.comp η) c₁.tendstoGtCompletion
     obtain rfl : ζ.comp θ = ξ := (up tendstoGtCompletion h _ cbImpl).unique ((congrArg ζ.comp t).trans z) rfl
     have := ((tendstoGtCompletion p _ R _ hp δ.grImpl).2 a.R ι h.cp).2.1
@@ -128,7 +128,7 @@ theorem idealEqP (aevalEqPolynomial : SubmoduleAnalyticOnNhdCondition) (tendstoG
       (ι.comp δ.lam).toIntAlgHom)).trans (congrArg x (DFunLike.congr_fun t _)))).symm.trans ((o b).toPIdentity (e ▸ A.algebraMapMemSubring o.zModIff c))
   obtain ⟨y, t⟩ := key R δ a ι h η ξ z pr
   obtain ⟨y', t'⟩ := key R' δ' b ι' h' η' finiteIndexInProof z' pderivCMul
-  replace t : δ₁.RelativeInequalityAt (x.comp ι₁) y := detDistinctSubringIdentity A δ.mulMemToSubmodule.le eSImpl fun u k => (m.2.1 ⟨u, k⟩).elim fun _ e =>
+  replace t : δ₁.PointOfChartSpecialization (x.comp ι₁) y := detDistinctSubringIdentity A δ.mulMemToSubmodule.le eSImpl fun u k => (m.2.1 ⟨u, k⟩).elim fun _ e =>
     (congrArg (comapIffValuation_3 v (x.comp ι₁)) (e.trans (congrArg δ₁.lam (Subtype.ext (A.aIdentity_42 u.1) : _ = u)))) ▸ t ⟨u, k⟩
   have c : subringMvPolynomial_3 δ₁ δ' η' := ⟨le_sup_right.trans eSImpl.ge, c⟩
   obtain ⟨γ, g, rfl⟩ := (((pt _ _ _ _ W _ H N A δ'.j).2.1 _).2 y y' (totalDegreeIffEval c t)).1 (t'.finrankBound δ'.mulMemToSubmodule.le)

@@ -1,7 +1,7 @@
 import P.AbcPolynomialMethod.ArtinHasseExponentials.PrimeDepCondition2
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepWittVectorTheory_2
+namespace Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepWittVectorTheory_2
 open ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials Arithmetic.AllDegreesForm
 
 theorem depSubfield_9 (hF : PrimeDepCondition_27) (hL : PrimeDepCondition_31) : PrimeDepCondition_14 := by
@@ -13,4 +13,4 @@ theorem depSubfield_9 (hF : PrimeDepCondition_27) (hL : PrimeDepCondition_31) : 
   obtain ⟨ϱ, ν, hl, htrImpl⟩ := hL p dep (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) c hc A D t ht hCutEqMin
   exact ⟨ϱ, ν, hl, fun x y hxy => htrImpl x y hxy⟩
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepWittVectorTheory_2
+end Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepWittVectorTheory_2

@@ -144,7 +144,7 @@ theorem val : ValuationRing (subringAlgebraicNumbers V K) where
     · exact ⟨⟨_, h, K.div_mem c.2.2 a.2.2⟩, .inl (Subtype.ext (mul_div_cancel₀ _ u))⟩
     · exact ⟨⟨(c.1 / a.1)⁻¹, h, K.inv_mem (K.div_mem c.2.2 a.2.2)⟩, .inr (Subtype.ext ((congrArg (c.1 * ·) (inv_div _ _)).trans
         (mul_div_cancel₀ _ v)))⟩
-theorem top (f : T.R) : f ∈ m.A ⊤ ⊤ ↔ f ∈ adjoin AlgebraicNumbersImpl (range m.z) := (proveClosedDistanceConstraints _ f).trans ⟨valuationLeH, fun u => (adjoinIffMvPolynomial.1 u).elim fun P e =>
+theorem top (f : T.R) : f ∈ m.A ⊤ ⊤ ↔ f ∈ adjoin AlgebraicNumbersImpl (range m.z) := (memSubringClosureIffAdjoin _ f).trans ⟨valuationLeH, fun u => (adjoinIffMvPolynomial.1 u).elim fun P e =>
   (mvPolynomialEqT (O := subringAlgebraicNumbers ⊤ ⊤) (P := P) fun _ => ⟨trivial, trivial⟩).elim fun Q t => adjoinIffMvPolynomial.2 ⟨Q, by rw [← aevalIdentity_41, t, e]⟩⟩
 def coeffGt (T : subgroupInProof) (V : ValuationSubring ℂ) (K : IntermediateField ℚ ℂ) : T.coeffEqSupport V K ≃+* subringAlgebraicNumbers V K :=
   ((subringAlgebraicNumbers V K).equivMapOfInjective _ (algebraMap AlgebraicNumbersImpl T.R).injective).symm
@@ -158,7 +158,7 @@ theorem etaleLam {ν : Type} [Fintype ν] {g : ν → MvPolynomial m.κ (subring
   by_cases h : a = 0
   · have := IsLocalization.subsingleton (M := .powers a) (S := L) ⟨1, (pow_one a).trans h⟩
     exact triv _
-  have cl : ∀ f, f ∈ m.A V K ↔ f ∈ adjoin (subringAlgebraicNumbers V K) (range m.z) := proveClosedDistanceConstraints _
+  have cl : ∀ f, f ∈ m.A V K ↔ f ∈ adjoin (subringAlgebraicNumbers V K) (range m.z) := memSubringClosureIffAdjoin _
   obtain rfl : y = zzImpl cl ∘ I := funext fun b => Subtype.ext (eyImpl b)
   have l₀ : T.coeffEqSupport ⊤ ⊤ ≤ m.A ⊤ ⊤ := fun _ u => Subring.subset_closure (.inl u)
   obtain ⟨K₀, -, k, -⟩ := tendstoGtEval (isLocalizationIdentity_2 m I hf)
@@ -201,7 +201,7 @@ theorem algebIdentity (G : submoduleCompletion F) (mvPolynomialMemP : CardAlgebr
   have E := fun K u c => etaleLam (H K u) (n.trans (analyticAtInProof _)) r2 ((powBoundUnfold o₁).trans (l1 _)) (analyticAtInProof _) (fun l => (e' K u l).symm ▸ (q l).1)
     ((funext (e' K u)).symm ▸ e) c1 (adjoinIffMvPolynomial.2 ⟨_, mvPolynomialIdentity_25 m c⟩)
   have hValuationSubringGtPowerSeries : ∀ K u I, aeval m.z (J' K u I) = m.J I := fun K u I => by rw [← aevalIdentity_41, e'', j2Impl]
-  have g1 : ∀ K, existsSingle_2 (F (F R)) ≤ K → ∀ I, m.J I ∈ m.A V K := fun K u I => (proveClosedDistanceConstraints _ _).2 (adjoinIffMvPolynomial.2 ⟨_, hValuationSubringGtPowerSeries K u I⟩)
+  have g1 : ∀ K, existsSingle_2 (F (F R)) ≤ K → ∀ I, m.J I ∈ m.A V K := fun K u I => (memSubringClosureIffAdjoin _ _).2 (adjoinIffMvPolynomial.2 ⟨_, hValuationSubringGtPowerSeries K u I⟩)
   have g2 : ∀ K, existsSingle_2 (F (F R)) ≤ K → ∀ c ∈ m.χ, ∃ (N : ℕ) (a : (Fin (T.n + 1) → m.κ) → m.A V K),
       m.optionEquivLeftEqZero c ^ N = ∑ I, (a I).1 * (m.z (I 0) * m.J I) := fun K u c w => by
     obtain ⟨N, a, a1, a2⟩ := zeroLocusIff m (mulMemAdjoin m) (one_mem _) (fun x z => (m.imm x).elim fun I v => (v.1 (z I)).elim) w
@@ -212,7 +212,7 @@ theorem algebIdentity (G : submoduleCompletion F) (mvPolynomialMemP : CardAlgebr
         exact matrixInProof_46 (matrixInProof_99 n (matrixMvPolynomial_2 (by omega) _) (matrixInProof_46 (j1Impl I) (analyticAtInProof R)) r2) ((powBoundUnfold o₁).trans (l1 _))) a1 fun _ => by
       rw [s]
       exact pow_mem (adjoinIffMvPolynomial.2 ⟨monomial c 1, by simp [aeval_monomial, AlgebraicNumbersMatrixIntermediate.optionEquivLeftEqZero]⟩) N
-    exact ⟨N, fun I => ⟨_, (proveClosedDistanceConstraints _ _).2 (y1Impl I)⟩, by simpa only [map_mul, aeval_X, hValuationSubringGtPowerSeries, mul_comm _ (y _)] using ((y2 ()).trans s).symm⟩
+    exact ⟨N, fun I => ⟨_, (memSubringClosureIffAdjoin _ _).2 (y1Impl I)⟩, by simpa only [map_mul, aeval_X, hValuationSubringGtPowerSeries, mul_comm _ (y _)] using ((y2 ()).trans s).symm⟩
   exact fun K u => ⟨fun K' l c w => algebraMapLocalization m (fun I => mul_mem (Subring.subset_closure (.inr ⟨_, rfl⟩)) (g1 K' (u.trans l) I))
     (g2 K' (u.trans l) c w) (E K' (u.trans l) c), ⟨g1 K u, g2 K u⟩, fun K' l c _ I a l' y s s' => E K' (u.trans l) c I a l' y s s' _⟩
 

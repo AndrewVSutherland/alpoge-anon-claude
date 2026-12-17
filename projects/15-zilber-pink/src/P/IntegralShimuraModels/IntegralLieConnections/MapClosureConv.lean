@@ -118,7 +118,7 @@ theorem primrecGtEncode (pt : FamIsAlgClosedCondition) (s : modelInProof_2 m b) 
   rintro w _ w' ξ h ⟨y, rfl⟩
   obtain ⟨-, ex, al⟩ := (pt T m n).1 a
   obtain ⟨P, p, injectiveIdentity⟩ := injectiveIdentity
-  have v : ∀ x ε, a.RelativeInequalityAt x ε → inlEqPow m x (a.I 0) ≠ 0 ∧ (∀ i, ε (ρ (.inl i)) = q i) ∧ (∀ i, ε (ρ (.inr (some i))) * inlEqPow m x (a.I 0) = inlEqPow m x i) ∧
+  have v : ∀ x ε, a.IsEvaluationHomAt x ε → inlEqPow m x (a.I 0) ≠ 0 ∧ (∀ i, ε (ρ (.inl i)) = q i) ∧ (∀ i, ε (ρ (.inr (some i))) * inlEqPow m x (a.I 0) = inlEqPow m x i) ∧
       ε (ρ (.inr none)) * T.ev x a.u = inlEqPow m x (a.I 0) ^ a.e := fun x ε t =>
     have z := (mulNeZeroIffMapMulNe (IntegralLieConnections.P.subalgebraInProof_110 a t.1)).1
     ⟨z, fun i => by simpa using algebraMapInProof_2 (u := 1) (t.2 _) ((congrArg _ T.ι.map_one).trans ((mul_one _).trans (r1 i))), fun i => algebraMapInProof_2 (t.2 _)

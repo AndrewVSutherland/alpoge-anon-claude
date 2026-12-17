@@ -77,14 +77,14 @@ theorem CanonicalHeights.P.snd (canonicalHeights_5 : CanonicalHeights.AddSubgrou
     obtain ⟨l, rfl⟩ := on l
     rw [mulVec_add, mulVec_add, add_sub_cancel_left, ← x2Impl, ← y2]
     exact (hΛ _).2 (grpOverEqSpan _ (cardBound_4 l ((hΛ l).1 o))))⟩
-  have k1Impl := centerInvariant (σ := σ) (proveClosedDistanceConstraints idealInProof_2) idealInProof_2.diff idealInProof_2.ne idealInProof_2.inj hD g1 g1 (by
+  have k1Impl := centerInvariant (σ := σ) (jointProjectiveImageZariskiClosed idealInProof_2) idealInProof_2.diff idealInProof_2.ne idealInProof_2.inj hD g1 g1 (by
     rintro _ ⟨b, rfl⟩
     obtain ⟨n, n0, o⟩ := PadicAlgClRingAutTheory.finitePlaceEqAlgebraMap b
     obtain ⟨U, hU⟩ := tor n n0
     refine ⟨_, (hU b o).1, ?_⟩
     show mvPowerSeries_3 σ (Θ (N *ᵥ mapsToIdentity s.W (existsEncArr b))) (Θ (N *ᵥ mapsToIdentity s.W (existsEncArr (U b))))
     rw [← x2Impl, ← x2Impl, hΘ σ k, jx, jx, specCommRingCatEq (avImpl A) k (CanonicalHeights.overSpec s.le γ) hγ, (hU b o).2])
-  have k2Impl := centerInvariant (σ := σ) (proveClosedDistanceConstraints idealInProof_2) idealInProof_2.diff idealInProof_2.ne idealInProof_2.inj hD g2 g2 (by
+  have k2Impl := centerInvariant (σ := σ) (jointProjectiveImageZariskiClosed idealInProof_2) idealInProof_2.diff idealInProof_2.ne idealInProof_2.inj hD g2 g2 (by
     rintro _ ⟨b, rfl⟩
     obtain ⟨n, n0, o⟩ := PadicAlgClRingAutTheory.finitePlaceEqAlgebraMap b
     obtain ⟨U, hU⟩ := tor n n0
@@ -101,7 +101,7 @@ theorem CanonicalHeights.P.snd (canonicalHeights_5 : CanonicalHeights.AddSubgrou
     exact (k1Impl _).2 _ ((v2 _ _).1 o)
   refine ⟨c1, fun b b' d d' o o' => ?_, fun b b' o => ⟨RingHom.ext fun z => k z z.2, c3Impl b b' o⟩, fun p p' ⟨_, o⟩ => ?_⟩
   · rw [v2, constantCoeffEqAdd, constantCoeffEqAdd]
-    refine DifferentiableCompSymmTheory.intermediateFieldGt (proveClosedDistanceConstraints idealInProof_2) idealInProof_2.diff idealInProof_2.ne idealInProof_2.inj hD ?_ ((v2 _ _).1 o) ((v2 _ _).1 o')
+    refine DifferentiableCompSymmTheory.intermediateFieldGt (jointProjectiveImageZariskiClosed idealInProof_2) idealInProof_2.diff idealInProof_2.ne idealInProof_2.inj hD ?_ ((v2 _ _).1 o) ((v2 _ _).1 o')
     rintro _ ⟨b, rfl⟩ _ ⟨d, rfl⟩
     obtain ⟨n, n0, o⟩ := PadicAlgClRingAutTheory.finitePlaceEqAlgebraMap b
     obtain ⟨n', hValueNeZero_40, o'⟩ := PadicAlgClRingAutTheory.finitePlaceEqAlgebraMap d

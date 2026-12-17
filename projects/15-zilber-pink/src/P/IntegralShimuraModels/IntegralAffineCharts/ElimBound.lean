@@ -53,7 +53,7 @@ theorem elimBound_3 (de : SubmoduleAnalyticOnNhdCondition) (ez : IsNoetherianRin
     refine ⟨((g'.1.mul (u.map (ι.comp δ.lam).mapMatrix)).mul (isUnit_nonsing_inv_iff.2 g.1)).unit,
       fun i => oneBound _ _ _ (h.t i).2 (c' _) ((k₁ d₁ u₁).2 _ _ _ (toLinearMapToAddMonoidHom (ι.comp δ.lam) (a.d i))), oneMemPow, powBoundInProof, fun x y E n => ?_⟩
     obtain ⟨t, rfl⟩ := (h.on x y E).1 n
-    have t' : δ'.RelativeInequalityAt ((x.comp η).comp ι') (algebraicIndependentEqZero α y) := fun z => (A.pull d α k y t.zModIff _ _).1
+    have t' : δ'.PointOfChartSpecialization ((x.comp η).comp ι') (algebraicIndependentEqZero α y) := fun z => (A.pull d α k y t.zModIff _ _).1
       ((congrArg (fun r => W.subringInProof_10 y (W.π α z) (x r)) ((e' _).trans (congrArg ι (m1 z)))).mpr (t ⟨_, m0 z⟩))
     obtain ⟨c₀, s1, s2⟩ := r2 y t.zModIff (δ.mulMemToSubmodule.le.trans t.le) (δ'.mulMemToSubmodule.le.trans t'.le)
     refine ⟨_, _, n, (h'.on _ _ _).2 ⟨t', rfl⟩, ?_⟩

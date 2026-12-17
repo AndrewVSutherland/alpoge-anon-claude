@@ -2,7 +2,7 @@ import P.AbcPolynomialMethod.WittExtensionAxioms.ArithmeticAllDegreesFormConditi
 
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFactTheory_2
+namespace Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepFactTheory_2
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits ArithmeticProofFramework.PrimePowerModules ArithmeticProofFramework.PrimePowerModules.WittCellGeometry Arithmetic.AllDegreesForm RadialMetricAction
 
 namespace PrimeNeZeroCondition_79
@@ -77,4 +77,4 @@ theorem coneShift : PrimeNeZeroCondition_79 := by
     rw [insertIdentity_4 d hβ, coneShift_3 β T hβ, Finset.card_insert_of_notMem hβ, Nat.cast_succ, add_one_mul]
     exact ((commuteEqOrNeGt d u ξ β (shift β)).box ih).mono (add_comm _ _).le
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFactTheory_2
+end Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepFactTheory_2

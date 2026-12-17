@@ -259,7 +259,7 @@ theorem submonoidInrInl (castNeZeroSumUnivFour : ExpSymInrInlCondition) (expSymE
     (((a1 c j).mul (b1Impl i)).mono (by omega))).intermediateFieldGt ((a1 c none).mul b2Impl))).congr fun p hp => by
       rw [eq_inv_mul_iff_mul_eq₀ (denNeZero mvPolynomialSubring hM _ hp), den]; ring
 
-theorem proveClosedDistanceConstraints (castNeZeroSumUnivFour : ExpSymInrInlCondition) (subDepRep : SubmoduleValuationSubringCondition_3) (expSymExp : SubmoduleExpSymCondition) (ξ : submoduleInProof_9 g × expSym g) (hb : 100 * (6 * g + 3) ≤ b)
+theorem fderivGeneratorsPolynomialBound (castNeZeroSumUnivFour : ExpSymInrInlCondition) (subDepRep : SubmoduleValuationSubringCondition_3) (expSymExp : SubmoduleExpSymCondition) (ξ : submoduleInProof_9 g × expSym g) (hb : 100 * (6 * g + 3) ≤ b)
     (h3 : ξ.1 = 0 ∨ ∀ c i k l, Q (JdImpl g M) (submonoidInProof g M) b fun p => dNotMemAdjoin M (inrInl M c) (fun u => NumberFieldLamCondition i none u * u k * u l) p) :
     ∀ f ∈ submonoidInProof g M, AnalyticOnNhd ℂ f (JdImpl g M) ∧ Q (JdImpl g M) (submonoidInProof g M) (g + 4 + b) fun p => fderiv ℂ f p ξ := by
   have u4 : ∀ c i j k l F, (∀ u, F u = aevalEqZero i u * aevalEqZero j u * aevalEqZero k u * aevalEqZero l u) →
@@ -291,8 +291,8 @@ theorem proveClosedDistanceConstraints (castNeZeroSumUnivFour : ExpSymInrInlCond
 
 theorem analyticOnNhdGtFderiv_3 (castNeZeroSumUnivFour : ExpSymInrInlCondition) (subDepRep : SubmoduleValuationSubringCondition_3) (expSymExp : SubmoduleExpSymCondition) (ξ : submoduleInProof_9 g × expSym g) : ∀ f ∈ submonoidInProof g M, AnalyticOnNhd ℂ f (JdImpl g M) ∧
     Q (JdImpl g M) (submonoidInProof g M) (g + 4 + (8 + (g + 4 + 100 * (6 * g + 3)))) fun p => fderiv ℂ f p ξ := by
-  refine proveClosedDistanceConstraints schemeSetting elimEqMonomial mvPolynomialSubring hM castNeZeroSumUnivFour subDepRep expSymExp ξ (by omega) (.inr fun c i k l => (Q.aevalEqPolynomial (isOpenInProof_24 schemeSetting hM expSymExp) subset_rfl _
-    (proveClosedDistanceConstraints schemeSetting elimEqMonomial mvPolynomialSubring hM castNeZeroSumUnivFour subDepRep expSymExp (0, (1 : ℂ) • Pi.single l 1) le_rfl (.inl rfl))
+  refine fderivGeneratorsPolynomialBound schemeSetting elimEqMonomial mvPolynomialSubring hM castNeZeroSumUnivFour subDepRep expSymExp ξ (by omega) (.inr fun c i k l => (Q.aevalEqPolynomial (isOpenInProof_24 schemeSetting hM expSymExp) subset_rfl _
+    (fderivGeneratorsPolynomialBound schemeSetting elimEqMonomial mvPolynomialSubring hM castNeZeroSumUnivFour subDepRep expSymExp (0, (1 : ℂ) • Pi.single l 1) le_rfl (.inl rfl))
       (submonoidInrInl schemeSetting elimEqMonomial mvPolynomialSubring hM castNeZeroSumUnivFour expSymExp c i k)).2.congr fun p hp => ?_)
   have d := (analyticAtEqFderiv schemeSetting mvPolynomialSubring hM expSymExp (inrInl_48 schemeSetting expSymExp c) (spanIff schemeSetting i k) (.id ℂ _) (fun _ => rfl) hp).2 (0, (1 : ℂ) • Pi.single l 1)
   simp only [ContinuousLinearMap.id_apply] at d

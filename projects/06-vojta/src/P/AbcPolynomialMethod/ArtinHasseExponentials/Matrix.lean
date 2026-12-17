@@ -1,7 +1,7 @@
 import P.AbcPolynomialMethod.ArtinHasseExponentials.PrimeNeZeroCondition
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl
+namespace Arithmetic.AllDegreesForm.MixedDepthWittComparison
 open ArithmeticProofFramework Arithmetic.AllDegreesForm
 
 namespace PrimeNeZeroCondition_67
@@ -29,4 +29,4 @@ theorem matrixInProof_226 : PrimeNeZeroCondition_67 := by
   have := invertibleOfRightInverse N _ hinv
   exact Matrix.linearIndependent_rows_of_invertible N
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl
+end Arithmetic.AllDegreesForm.MixedDepthWittComparison

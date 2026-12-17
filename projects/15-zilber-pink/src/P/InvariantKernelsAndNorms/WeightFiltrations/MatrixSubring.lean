@@ -73,7 +73,7 @@ theorem matrixSubring_17 (nu : MvPolynomialTopCondition_10) (n ν c : ℕ) : Pur
         T ≤ T ^ a * ℓ ^ 2 / G * j ^ 2 ∧ MvPolynomialCardCondition_2 (Z.map (Int.castRingHom ℝ)) ((T ^ a * ℓ ^ 2 / G * j ^ 2) ^ (e + 1)) := by
   obtain ⟨c₀, c0, nu⟩ := nu n
   obtain ⟨b, hb⟩ : ∃ b : ℕ → ℕ, b = fun i => ν + (ν + c + i * n) := ⟨_, rfl⟩
-  have hRelativeInequalityAtIdentity : ∀ i, PureShimuraBounds.SizeBounds.RelativeInequalityAt (PureShimuraBounds.SizeBounds.subringInProof_5 (ν + (ν + c + i * n))) (PureShimuraBounds.SizeBounds.subringInProof_5 (b i)) 0 := fun i => PureShimuraBounds.SizeBounds.RelativeInequalityAt.eq (congrFun hb i)
+  have hRelativeInequalityAtIdentity : ∀ i, PureShimuraBounds.SizeBounds.IteratedSizeBoundAt (PureShimuraBounds.SizeBounds.subringInProof_5 (ν + (ν + c + i * n))) (PureShimuraBounds.SizeBounds.subringInProof_5 (b i)) 0 := fun i => PureShimuraBounds.SizeBounds.IteratedSizeBoundAt.eq (congrFun hb i)
   refine ⟨ν + b (eeImpl n) + b (eeImpl n) + ν.factorial + 1, b ((c₀ + 1 + 1) * c₀ + eeImpl n),
     fun D T x P N d W l l1 l2Impl expLeNorm d0 s w Z F p k L R ℓ σ j G y m hF hL analyticAtInProof EvalEvalCondition hValueNonneg_29 residueEqZero rk algebraMapIdentity_6 hR existsEqNegOfNatSmul e1 e2 e3Impl => ?_⟩
   have t := s.2.1
@@ -96,7 +96,7 @@ theorem matrixSubring_17 (nu : MvPolynomialTopCondition_10) (n ν c : ℕ) : Pur
   rw [pow_succ T]
   generalize T ^ (ν + b (eeImpl n) + b (eeImpl n) + ν.factorial) = A, InvariantKernel.matrixZMod D (p *ᵥ y) x = ρ, derivLogDeriv D x (p *ᵥ y) = δ at *
   obtain ⟨u, hu⟩ : ∃ u, u = A * T * ℓ ^ 2 / G * j ^ 2 := ⟨_, rfl⟩
-  try have hRelativeInequalityAtIdentity := PureShimuraBounds.SizeBounds.RelativeInequalityAt.eq hu
+  try have hRelativeInequalityAtIdentity := PureShimuraBounds.SizeBounds.IteratedSizeBoundAt.eq hu
   have k3 : u * ρ = T * ((σ * ℓ) ^ 2 * A) := by rw [hu, mul_assoc, e3Impl]; field_simp
   have k4 : u * ρ ≤ u := mul_le_of_le_one_right (by rw [hu]; positivity) ((le_mul_of_one_le_right tendstoGtAtTop.le
     (le_add_of_nonneg_right (by positivity))).trans r1)

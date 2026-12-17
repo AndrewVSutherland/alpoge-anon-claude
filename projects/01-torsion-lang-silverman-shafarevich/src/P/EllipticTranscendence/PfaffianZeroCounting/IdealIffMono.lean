@@ -122,7 +122,7 @@ theorem flatMapPull : SubmoduleSubmoduleExtCondition_2 := by
         (((MaxSynthPendingDepthDifferentiableTheory.A.subsetAppendLeftSubsetAppendRight.1 I L b 0).2.2.2.2.2.2.1 hL).2.2.2 κ _)).2.2.1 _ ih
   have l : (isRelPrimeBind e L).length ≤ S * S := by simpa [isRelPrimeBind] using Nat.mul_le_mul h3 (hl.trans h1)
   have s : S * S + S ≤ S ^ 4 := by nlinarith [show S ^ 4 = S * S * (S * S) by ring, show 16 * 16 ≤ S * S by nlinarith]
-  exact (MaxSynthPendingDepthDifferentiableTheory.ArithmeticCondition_6.szpiroCount.1 κ (2 ^ S) (isRelPrimeBind e L) H P ⟨by omega, by omega, ((MaxSynthPendingDepthDifferentiableTheory.A.subsetAppendLeftSubsetAppendRight.1 κ _ b 0).2.2.2.2.2.2.1 (c _)).2.1 _
+  exact (MaxSynthPendingDepthDifferentiableTheory.ArithmeticCondition_6.pfaffianZeroCountBounds.1 κ (2 ^ S) (isRelPrimeBind e L) H P ⟨by omega, by omega, ((MaxSynthPendingDepthDifferentiableTheory.A.subsetAppendLeftSubsetAppendRight.1 κ _ b 0).2.2.2.2.2.2.1 (c _)).2.1 _
     (by omega)⟩ (fun i => monotoneInProof_12 _ (by omega) (hH i)) hP).trans_eq (addIdentity_15 3 1 S)
 
 theorem cardEquiv : SubringNumberFieldCondition := by

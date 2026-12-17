@@ -3,7 +3,7 @@ import P.MilnorWoodMethod.HurwitzSystems.UnivConditionClosedCondition
 namespace Arithmetic.MilnorWood.MarkedCurves.TranspositionSystemsProof
 open Order TranspositionSystems
 
-structure CMFieldPropertiesImpl : Prop where
+structure OrderNormalFormInputs : Prop where
   normalForm : MvPolynomialHouseExpHouseData
   branch : AnalyticOnNhdSubfieldCondition
   normalFormInProof_3 : EpsilonUnivCondition
@@ -19,25 +19,25 @@ structure CMFieldPropertiesImpl : Prop where
   arithmeticCondition_20 : ColMulAutCondition
   arithmeticCondition_22 : ForAllDataSubgroupCondition
 
-def CMFieldPropertiesCondition_3 : Prop := CMFieldPropertiesImpl → OrderDualNumberCondition
+def CMFieldPropertiesCondition_3 : Prop := OrderNormalFormInputs → OrderDualNumberCondition
 
-def CMFieldPropertiesCondition_7 : Prop := CMFieldPropertiesImpl → ForAllDataIsDiagCondition
+def CMFieldPropertiesCondition_7 : Prop := OrderNormalFormInputs → ForAllDataIsDiagCondition
 
-def CMFieldPropertiesCondition_2 : Prop := CMFieldPropertiesImpl → OrderDualNumberCondition → ForAllDataIsDiagCondition → ClosedRangeCondition
+def CMFieldPropertiesCondition_2 : Prop := OrderNormalFormInputs → OrderDualNumberCondition → ForAllDataIsDiagCondition → ClosedRangeCondition
 
-def CMFieldPropertiesCondition_8 : Prop := CMFieldPropertiesImpl → ForAllDataClosedCondition_2
+def CMFieldPropertiesCondition_8 : Prop := OrderNormalFormInputs → ForAllDataClosedCondition_2
 
-def CMFieldPropertiesCondition_10 : Prop := CMFieldPropertiesImpl → OrderDualNumberCondition → ColUnivConditionCondition
+def CMFieldPropertiesCondition_10 : Prop := OrderNormalFormInputs → OrderDualNumberCondition → ColUnivConditionCondition
 
-def CMFieldPropertiesCondition_5 : Prop := CMFieldPropertiesImpl → ForAllDataClosedCondition
+def CMFieldPropertiesCondition_5 : Prop := OrderNormalFormInputs → ForAllDataClosedCondition
 
-def CMFieldPropertiesCondition_9 : Prop := CMFieldPropertiesImpl → ForAllDataClosedCondition → ColMulAutCondition_2
+def CMFieldPropertiesCondition_9 : Prop := OrderNormalFormInputs → ForAllDataClosedCondition → ColMulAutCondition_2
 
-def CMFieldPropertiesCondition : Prop := CMFieldPropertiesImpl → ForAllDataGenCondition_2
+def CMFieldPropertiesCondition : Prop := OrderNormalFormInputs → ForAllDataGenCondition_2
 
-def CMFieldPropertiesCondition_6 : Prop := CMFieldPropertiesImpl → UnivConditionUnivCondition
+def CMFieldPropertiesCondition_6 : Prop := OrderNormalFormInputs → UnivConditionUnivCondition
 
-def CMFieldPropertiesCondition_4 : Prop := CMFieldPropertiesImpl → ForAllDataClosedCondition → UnivConditionUnivCondition → UnivConditionClosedCondition
+def CMFieldPropertiesCondition_4 : Prop := OrderNormalFormInputs → ForAllDataClosedCondition → UnivConditionUnivCondition → UnivConditionClosedCondition
 
 structure BirationalData : Prop where
   erase : CMFieldPropertiesCondition_3
@@ -60,7 +60,7 @@ structure EraseEraseData : Prop where
   eraseInProof_3 : ForAllDataGenCondition_2
   eraseInProof_9 : UnivConditionClosedCondition
 
-theorem BirationalData.top (h : BirationalData) (uniformMordellCountSharpEqRoot : CMFieldPropertiesImpl) : EraseEraseData := by
+theorem BirationalData.top (h : BirationalData) (uniformMordellCountSharpEqRoot : OrderNormalFormInputs) : EraseEraseData := by
   have erase : OrderDualNumberCondition := h.erase uniformMordellCountSharpEqRoot
   have eraseInProof_5 : ForAllDataIsDiagCondition := h.eraseInProof_5 uniformMordellCountSharpEqRoot
   have eraseInProof_7 : ClosedRangeCondition := h.eraseInProof_7 uniformMordellCountSharpEqRoot erase eraseInProof_5

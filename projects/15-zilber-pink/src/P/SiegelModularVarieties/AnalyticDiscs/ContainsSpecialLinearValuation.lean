@@ -20,7 +20,7 @@ def SubNumberFieldCondition_4 (j b : ℕ) (g r M : ℕ) (P : Pt (g + r) → Pt (
       (T' ∉ fixedFieldMemIcc (subgroupInProof_5 g r M) (OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔲) T) ∨ DimFinrankCondition M 𝔲 T' O)) (ht y / A + A ^ c) ∨ SubValuationSubringCondition 𝔲 B T')
 def ContainsSpecialLinearCharZero_6 (g r M b : ℕ) : Prop := ∀ m n, ∀ R₀ : ℕ, ContainsSpecialLinearImpl R₀ → b ≤ R₀ → m ≤ R₀ → n ≤ R₀ → ∃ C c : ℕ, C ≤ E 10 R₀ ∧ c ≤ E 10 R₀ ∧
   ∀ (𝕃 : Type) [Field 𝕃] [CharZero 𝕃] [IsAlgClosed 𝕃] (I : submoduleSubmoduleZMod g r M m) c₀ t T₁ T₂ S X Z (T : Fin (n + 1) → 𝕃) ξ ev N,
-  Dt I C t S X Z T ξ ev N → RelativeInequalityAt I c₀ T₁ T₂ S → X ^ c ≤ Z → ∃ J 𝒮 Γ ρ, CastCharZeroIntegerData I c₀ T ξ c (X ^ c) J 𝒮 Γ ρ ∧
+  Dt I C t S X Z T ξ ev N → PairThetaRatioTuple I c₀ T₁ T₂ S → X ^ c ≤ Z → ∃ J 𝒮 Γ ρ, CastCharZeroIntegerData I c₀ T ξ c (X ^ c) J 𝒮 Γ ρ ∧
     ∃ p ∈ 𝒮, p.1 = padicIntDistinct (fun i => val ev (T i)) ∧ tj false p.2.1 = T₁ ∧ tj true p.2.1 = T₂ ∧ p.2.2 = S
 def ContainsSpecialLinearSubCondition : Prop := ∀ g r M (Y : ℕ), ∀ R₀ : ℕ, ContainsSpecialLinearImpl R₀ → g ≤ R₀ → r ≤ R₀ → M ≤ R₀ → Y ≤ R₀ → ∃ B : ℕ, B ≤ E 20 R₀ ∧
   ∀ (G : Type) [Group G] (ρ : Bool → G →* submoduleAddSubmonoid (g + r)) π 𝒯 (𝔲 : Sub r) b
@@ -72,7 +72,7 @@ def ContainsSpecialLinearCharZero_9 : Prop := ∀ g r M m n, Lw g M → ∀ R₀
 def ContainsSpecialLinearCharZero_12 : Prop := ∀ g r M m n, Lw g M → ∀ R₀ : ℕ, ContainsSpecialLinearImpl R₀ → g ≤ R₀ → r ≤ R₀ → M ≤ R₀ → m ≤ R₀ → n ≤ R₀ → ContainsSpecialLinearCharZero_6 g r M R₀ →
   ∃ C c : ℕ, C ≤ E 10 R₀ ∧ c ≤ E 54 R₀ ∧ ∀ X : ℕ, ∃ B : ℕ, B ≤ E 22 (E 54 R₀ + X) ∧
   ∀ (𝕃 : Type) [Field 𝕃] [CharZero 𝕃] [IsAlgClosed 𝕃] (I : submoduleSubmoduleZMod g r M m) c₀ t T₁ T₂ S Z
-  (T : Fin (n + 1) → 𝕃) ξ ev N 𝔲 (K : ℕ), Dt I C t S X Z T ξ ev N → RelativeInequalityAt I c₀ T₁ T₂ S → X ^ c ≤ Z → IsSymmSubCondition 𝔲 →
+  (T : Fin (n + 1) → 𝕃) ξ ev N 𝔲 (K : ℕ), Dt I C t S X Z T ξ ev N → PairThetaRatioTuple I c₀ T₁ T₂ S → X ^ c ≤ Z → IsSymmSubCondition 𝔲 →
   Module.finrank ℚ (closedBallMembership 𝔲 T₁) = Module.finrank ℚ (closedBallMembership 𝔲 T₂) → PostCarrier 𝔲 (X ^ c) B T₁ T₂ t ∨
   ∃ (J : MvPolynomial (Fin (n + 1)) ℤ) (mulIdentity : ℕ), ¬ MvPolynomial.X 0 ∣ J ∧ J.totalDegree ≤ X ^ c ∧ 0 < mulIdentity ∧
     mulIdentity ≤ 2 ^ (X + K) ^ c ∧ ∀ l : ℕ, l.Prime → ¬ l ∣ mulIdentity → X ^ c < l → ∃ (n₀ e : ℕ) (G : subgroupInProof_3 g r 𝕃) (evalEqZero_5 : subringInProof_12 T →+* ℂ)
@@ -82,11 +82,11 @@ def ContainsSpecialLinearCharZero_12 : Prop := ∀ g r M m n, Lw g M → ∀ R�
       SubmoduleLiftCondition T (G.K l T ξ) (T 0 * MvPolynomial.aeval T J) ∧ IntegralClosureBounds.Over (mvPolynomialInProof_8 T) (MvPolynomial.X 0) O ∧
       𝓑.card * K ≤ X ^ c * Module.finrank (submoduleMatrix_5 T) (G.K l T ξ) ∧ IsSaturatedImpl O 𝓑 ∧ ∀ σ : 𝕃 ≃ₐ[submoduleMatrix_5 T] 𝕃, O.valuation (σ (ξ I.z)) < 1 →
         (t.isLeft → SubmonoidSubmoduleCondition (l ^ n₀) (ξ I.ζ) (G.U (l ^ n₀)) (G.U' (l ^ n₀)) (SiegelModularVarieties.GaloisOrbitLemmas.natDegreeNeEval_2 O σ) M) ∧
-        (SubmoduleSystem (l ^ n₀) (submoduleInProof_44 (l ^ n₀) 𝔲 T₁ T₂ t) (ξ I.ζ) (ξ I.z) (G.U (l ^ n₀)) (G.U' (l ^ n₀)) (SiegelModularVarieties.GaloisOrbitLemmas.natDegreeNeEval_2 O σ) t → finrankBound (G.K l T ξ) σ ∈ 𝓑)
+        (ThetaSymplecticWitness (l ^ n₀) (submoduleInProof_44 (l ^ n₀) 𝔲 T₁ T₂ t) (ξ I.ζ) (ξ I.z) (G.U (l ^ n₀)) (G.U' (l ^ n₀)) (SiegelModularVarieties.GaloisOrbitLemmas.natDegreeNeEval_2 O σ) t → finrankBound (G.K l T ξ) σ ∈ 𝓑)
 def ContainsSpecialLinearSubCondition_4 : Prop := ∀ g r M m, Lw g M → ∀ R₀ : ℕ, ContainsSpecialLinearImpl R₀ → g ≤ R₀ → r ≤ R₀ → M ≤ R₀ → m ≤ R₀ → ContainsSpecialLinearCharZero_6 g r M R₀ →
   ∃ C c : ℕ, C ≤ E 11 R₀ ∧ c ≤ E 66 R₀ ∧ ∀ P : ℕ, 2 ≤ P → ∃ B : ℕ, B ≤ E 25 (E 66 R₀ + P) ∧
   ∀ (I : submoduleSubmoduleZMod g r M m) (c₀ : toLexInProof g M) t
-  (T T' : Pt (g + r)) (𝔲 : Sub r) (k : snocLast) [NumberField k] (y : Fin m → k), RelativeInequalityAt I c₀ T T' (fun i => y i) → Is I C P y t →
+  (T T' : Pt (g + r)) (𝔲 : Sub r) (k : snocLast) [NumberField k] (y : Fin m → k), PairThetaRatioTuple I c₀ T T' (fun i => y i) → Is I C P y t →
   y I.z ≠ 0 → IsSymmSubCondition 𝔲 → Module.finrank ℚ (closedBallMembership 𝔲 T) = Module.finrank ℚ (closedBallMembership 𝔲 T') → PostCarrier 𝔲 (P ^ c) B T T' t ∨
     submoduleInProof_3 k (fun O => (∀ i, (y i : ℂ) ∈ O) ∧ O.valuation (y I.z : ℂ) < 1 ∧ ∀ O' : ValuationSubring ℂ,
       O'.comap (algebraMap k ℂ) = O.comap (algebraMap k ℂ) → ∀ l n : ℕ, l.Prime → P + M + 2 * (g + r) < l → 0 < n →

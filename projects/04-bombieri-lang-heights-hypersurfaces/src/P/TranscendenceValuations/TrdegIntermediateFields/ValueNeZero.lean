@@ -36,10 +36,10 @@ theorem valueNeZero_48 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (v
     | zero => exact zero_mem O
     | add f f' _ _ a b => exact add_mem a b
     | smul s f _ e => rw [Algebra.smul_def]; exact mul_mem (a.1.2 s) e⟩
-  have natDegreeBound : ∀ P (u : σ → K) i, IsTranscendenceBasisValuation k P u i → IooCarrierCondition P (u i) → ∀ a π, IooCarrierCondition P π → RelativeInequalityAt D P a (p.coeff a * π ^ (a - a ⌈/⌉ μ P)) 1 := fun P u i d n a π r => by
+  have natDegreeBound : ∀ P (u : σ → K) i, IsTranscendenceBasisValuation k P u i → IooCarrierCondition P (u i) → ∀ a π, IooCarrierCondition P π → BoundedByJacobianPower D P a (p.coeff a * π ^ (a - a ⌈/⌉ μ P)) 1 := fun P u i d n a π r => by
     obtain ⟨W, w1Impl, w2Impl, submoduleExpSym⟩ := coneImpl g subringInProof_8 submoduleZMod vEqZero uniformBounds d n (μ P)
     have comapInProof := (uniformBounds k K subringInProof_8.fg σ P u i d).1
-    have t : ∀ s a π, IooCarrierCondition P π → (RelativeInequalityAt D P a (s * π ^ (a - a ⌈/⌉ μ P)) 1 ↔ W (algebraMap K M s * y ^ a) ≤ 1) := fun s a π r => by
+    have t : ∀ s a π, IooCarrierCondition P π → (BoundedByJacobianPower D P a (s * π ^ (a - a ⌈/⌉ μ P)) 1 ↔ W (algebraMap K M s * y ^ a) ≤ 1) := fun s a π r => by
       rw [(uniformBounds_2 k K subringInProof_8.fg σ z D subringInProof_8 P comapInProof).2.1 u i _ _ _ d n, one_mul, ← map_pow, submoduleExpSym s a π r]
     exact (t _ a π r).2 ((w2Impl p a).trans (h _ ⟨w1Impl, fun c => sp W 1 c w1Impl.1.2 fun a _ s m => (t s a _ n).1 ((rr a s).1 m P comapInProof _ n)⟩))
   rw [aevalEqSupport]

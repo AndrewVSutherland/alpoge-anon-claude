@@ -15,8 +15,8 @@ variable {D : Dt} {K : HasDerivAtCondition D} (H : filterInProof_5) {k w r M : �
 include H
 variable (B : BsImpl 3 k θ)
 include B
-theorem rowIdentity (subIdentity_4 : SubmoduleSpanCondition_4 D e) (S : ProConditionSubmoduleCondition_2 d.σ θ) (hx : x ∈ D.X) (h : ∀ v, SubmoduleSystem K k θ x (D.pm x *ᵥ v) d.σ) (j : K.idealInProof_4 d k θ θ') (l : IsOpenIsConnectedCondition K k θ θ' ψ J d.y') :
-    ∃ a, RelativeInequalityAt K k θ θ d.σ (ψ d.y') a ∧ ∀ w f f', AnalyticAtCondition_2 D f' (ψ d.y') → K.J d w f (inrGtEqMatrix w ψ J f') → K.J a w f f' := by
+theorem rowIdentity (subIdentity_4 : SubmoduleSpanCondition_4 D e) (S : ProConditionSubmoduleCondition_2 d.σ θ) (hx : x ∈ D.X) (h : ∀ v, GaloisConjugateDerivative K k θ x (D.pm x *ᵥ v) d.σ) (j : K.idealInProof_4 d k θ θ') (l : IsOpenIsConnectedCondition K k θ θ' ψ J d.y') :
+    ∃ a, GaloisTwistMatchesAt K k θ θ d.σ (ψ d.y') a ∧ ∀ w f f', AnalyticAtCondition_2 D f' (ψ d.y') → K.J d w f (inrGtEqMatrix w ψ J f') → K.J a w f f' := by
   obtain ⟨c, c1, c2, c3Impl, ofNatCond⟩ := existsRefl H d subIdentity_4 B l ((starEqMul H three_pos dvd_rfl B d.ok.1).cjImpl H j) (all H B S subIdentity_4 hx hx h j l)
   obtain ⟨a, a1, -, a3, -, -, -, a4Impl⟩ := (H.matrixIdentityEqToP D K d).2.2.2.2.2.2.2.1 c c2
   have := fun w f f' o j => a4Impl w f _ f' j (ofNatCond w f' o)
@@ -117,7 +117,7 @@ theorem valuationLtPow : ExpArithmeticActionCondition := fun D K k r θ B σ e �
       rw [← comapIffValuation_2, ← comapIffValuation_2, ← mul_nonsing_inv_cancel_right g (matrixInProof_4 α) coeffIffRange.1.1, s, mul_assoc g, nonsing_inv_mul_cancel_left _ _ coeffIffRange.1.1])
     (hValuationEqMax _ _ _ _ (isDedekindDomainHeightOneSpectrum _ _ _ _ (sizeInProof k _ (idealSubMembership H B (q.2 _ hc) i)) (j i)) ((valuePos_6 _ _ _).1 (addLePow k _ ((congrArg _ b1Impl).mpr (fIff H (j i)).2.1))))
   have s0 := div_ne_zero w.ok.2.2.2.1 d.ok.2.2.2.1
-  have P : ∀ v, SubmoduleSystem K k θ _ (D.pm _ *ᵥ v) σ := fun v => (matrixEqZero_109 H B (t := t' * t⁻¹ / ((w.s / d.s) ^ k) ^ a) a0 q coeffIffRange b b1Impl s l1 l2Impl d l
+  have P : ∀ v, GaloisConjugateDerivative K k θ _ (D.pm _ *ᵥ v) σ := fun v => (matrixEqZero_109 H B (t := t' * t⁻¹ / ((w.s / d.s) ^ k) ^ a) a0 q coeffIffRange b b1Impl s l1 l2Impl d l
     ((starEqMul H three_pos dvd_rfl B hc).cjImpl H j) e1 ((eventually_all.2 fun I => ((fIff H (idealAevalIdentity j2Impl I)).2.2 _).1 (u' I)).mono fun y h I => by
       have := h I
       simp only [aevalIdentity_18, idealMatrix, inrGtEqMatrix, Finset.prod_mul_distrib, Fin.prod_const] at this ⊢

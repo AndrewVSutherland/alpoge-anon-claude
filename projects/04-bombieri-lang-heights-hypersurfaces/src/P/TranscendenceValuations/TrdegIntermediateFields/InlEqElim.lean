@@ -39,7 +39,7 @@ theorem inlEqElim (varAtlas : UniformPoints.W.SubmoduleCondition_20) (ht2Impl : 
       exact mul_le_mul' le_rfl (pow_le_pow_left' (q.2.2 _ l) _)
   have isOpenInProof_34 : Over k O := fun c => (cs c).1
   refine ⟨fun U n o => ?_, int O isOpenInProof_34 IdealMvPolynomialCondition_12, fun P o π q => ?_⟩
-  · have pl : (∀ a ∈ A, a ∈ U) → RelativeInequalityAt D U 1 (u i)⁻¹ 1 := fun CharZeroDetCondition => (valuationEqOne_2 vEqZero uniformBounds valuationIff aevalEqPolynomial f o fun j => CharZeroDetCondition _ (powMemMem j)).resolve_right fun x => n (only U CharZeroDetCondition x)
+  · have pl : (∀ a ∈ A, a ∈ U) → BoundedByJacobianPower D U 1 (u i)⁻¹ 1 := fun CharZeroDetCondition => (valuationEqOne_2 vEqZero uniformBounds valuationIff aevalEqPolynomial f o fun j => CharZeroDetCondition _ (powMemMem j)).resolve_right fun x => n (only U CharZeroDetCondition x)
     refine ⟨fun π q => ?_, pl⟩
     rw [instMulIdentityMatrix]
     by_cases CharZeroDetCondition : ∀ a ∈ A, a ∈ U

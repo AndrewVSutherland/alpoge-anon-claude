@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 namespace UniformPoints.C
 open IntermediateField Set GT Module Submodule Filter
-open UniformBounds (CharZeroCondition_5 DerivationSubringCondition FrameElimCondition_2 UniformBoundsCondition_2 AlgebrConditionCondition_2 UniformBoundsGeneralPosition_2 BGtPrimePrimeSetoidData subringInProof_4 IntermediateFieldCharZeroCondition RelativeInequalityAt subalgebraInProof_8 SubalgebraDerivationCondition KillKillData IsTranscendenceBasisValuation IooCarrierCondition Box OrderLinearOrderCondition EvalSubmoduleCondition AdjoinDerivationCondition NumberFieldHeightOneSpectrum LeadInlCarrier ht finrankLeMinpoly aevalIdentity_2 finrankBound)
+open UniformBounds (CharZeroCondition_5 DerivationSubringCondition FrameElimCondition_2 UniformBoundsCondition_2 AlgebrConditionCondition_2 UniformBoundsGeneralPosition_2 BGtPrimePrimeSetoidData subringInProof_4 IntermediateFieldCharZeroCondition BoundedByJacobianPower subalgebraInProof_8 SubalgebraDerivationCondition KillKillData IsTranscendenceBasisValuation IooCarrierCondition Box OrderLinearOrderCondition EvalSubmoduleCondition AdjoinDerivationCondition NumberFieldHeightOneSpectrum LeadInlCarrier ht finrankLeMinpoly aevalIdentity_2 finrankBound)
 open UniformPoints.P (matrixInProof_19 submoduleInProof_106)
 open ValuationHeightToolkit (Over)
 open UniformBoundedness.ReductionModP.J (evalInProof)
@@ -18,9 +18,9 @@ def submoduleInProof_30 (m : ℕ) : Submodule k K := span k {g | subalgebraInPro
 def Lw (m : ℕ) : Prop := 0 < m ∧ ∃ (y : σ → K) (g : K), IsTranscendenceBasis k y ∧ g ≠ 0 ∧ ∀ a ∈ insert 1 (range y), g * a ∈ submoduleInProof_30 D μ m
 def submoduleInProof_8 (w : ℕ) (b : ι → K) (O : ValuationSubring K) : ℕ := max 1 (sInf {r | 0 < r ∧ ∀ i, matrixInProof_19 D (fun _ => r) O w (b i) 1})
 def submoduleInProof_184 [Algebra K M] [Algebra k M] (y : M) (c : ℕ) : Submodule k M := span k {f | ∃ a ≤ c, ∃ g ∈ submoduleInProof_30 D μ a, f = algebraMap K M g * y ^ a}
-def RelativeInequalityAtValuation_2 (Θ : K) (O : ValuationSubring K) : Prop := KillKillData k O ∧ ∀ g, RelativeInequalityAt D O 1 g 1 → O.valuation g ≤ O.valuation Θ
+def RelativeInequalityAtValuation_2 (Θ : K) (O : ValuationSubring K) : Prop := KillKillData k O ∧ ∀ g, BoundedByJacobianPower D O 1 g 1 → O.valuation g ≤ O.valuation Θ
 def ValuationMatrixCondition (F : Type) [Field F] [Algebra F K] (Θ : K) (b : ι → K) (m : ℕ) (f : κ → K) : Prop := ∀ O, KillKillData F O → ∀ j, 1 ≤ O.valuation (f j) →
-  matrixInProof_19 D 0 O m (f j * Θ ^ m) 1 ∧ ((∀ i, b i ∈ O) → RelativeInequalityAt D O m (f j * Θ ^ m) 1)
+  matrixInProof_19 D 0 O m (f j * Θ ^ m) 1 ∧ ((∀ i, b i ∈ O) → BoundedByJacobianPower D O m (f j * Θ ^ m) 1)
 def valuationEqMatrix (h : σ → K) : K := evalInProof D h / ∏ i, h i
 def Cc (Θ : K) (b : ι → K) (m : ℕ) (f : κ → K) (A : Set K) : Prop := range f ⊆ A ∨ ∃ (ε l : K) (h : σ → K) (B : ℕ), evalInProof D h ≠ 0 ∧ l ≠ 0 ∧ l ∈ A ∧ (ε = l ∨ ε = 1 ∧ l⁻¹ ∈ range b) ∧
   (∀ i, l ^ B * h i ∈ A ∧ l ^ B / h i ∈ A) ∧ ∀ a ∈ insert 1 (range f), a / (ε * valuationEqMatrix D h / Θ) ^ m ∈ A
@@ -49,7 +49,7 @@ def SubmoduleSubalgebraCondition_2 : Prop := FrameElimCondition_2 fun k K _ _ _ 
     (0 < m → submoduleInProof_30 D μ m ≠ ⊥ → Algebra.IsAlgebraic (adjoin k {a | ∃ g ∈ submoduleInProof_30 D μ m, ∃ g' ∈ submoduleInProof_30 D μ m, a = g / g'}) K → Lw D μ m)) ∧
   (∀ (ι : Type) [Finite ι] (b : ι → K), ∀ w > 0, AddSubgroupEncardCondition k (submoduleInProof_8 D w b) ∧ ((∀ i, SubalgebraDerivationCondition D w (b i)) → ∀ i, b i ∈ submoduleInProof_30 D (submoduleInProof_8 D w b) w)) ∧
   ∀ (F τ : Type) [Field F] [Algebra k F] [Algebra F K] [IsScalarTower k F K] [Fintype τ] [DecidableEq τ] (y : τ → K) D', subringInProof_4 (k := F) y D' →
-    ∃ c ≠ (0 : K), ∀ O, KillKillData F O → ∀ m g γ, RelativeInequalityAt D' O m (g * c ^ m) γ ↔ RelativeInequalityAt D O m g γ
+    ∃ c ≠ (0 : K), ∀ O, KillKillData F O → ∀ m g γ, BoundedByJacobianPower D' O m (g * c ^ m) γ ↔ BoundedByJacobianPower D O m g γ
 def CardConditionSubringCondition : Prop := ∀ n B, CardCondition True n B → CardCondition False n B
 def LogFinrankCondition : Prop := UniformBoundsCondition_2 fun k F _ K _ _ _ _ _ _ _ _ j => NumberFieldHeightOneSpectrum k K → LeadInlCarrier F j → ∀ (σ : Type) [Fintype σ] [DecidableEq σ] (z : σ → K) D D', subringInProof_4 (k := k) z D → subringInProof_4 (k := F) (j ∘ z) D' →
   (∀ μ m, AddSubgroupEncardCondition k μ → submoduleInProof_30 D' (pull μ j.toRingHom) m = span F (j '' submoduleInProof_30 D μ m)) ∧ ∀ (ι : Type) [Finite ι] (b : ι → K) μ', ∀ w > 0, (∀ O, 0 < μ' O) → (∀ i, j (b i) ∈ submoduleInProof_30 D' μ' w) →
@@ -85,7 +85,7 @@ def ValuationSubringTranscendental : Prop := FrameElimCondition_2 fun k K σ _ _
   Lw D μ l → (∃ i, Transcendental k (b i)) → (∀ O, ∀ t ∈ T O, t ∈ O) → ∃ (O : ValuationSubring K) (u : σ → K) (i : σ) (A : Finset K) (m : ℕ) (t : K), 0 < m ∧ μ O = 0 ∧ mulIdentity k A u i O ∧ T O ⊆ A ∧
     (∀ U, KillKillData k U → (∀ a ∈ A, a ∈ U) → U.valuation (u i) = 1 → μ U = 1) ∧ subalgebraInProof_8 D μ m (fun U => (ht (Subtype.val : A → K) U)⁻¹ ^ e) t ∧ O.valuation (t * u i ^ m) = O.valuation (evalInProof D u) ^ m
 def CharZeroMulIdentityCondition : Prop := ∀ (k : Type) [Field k] [CharZero k], CharPPerfectFieldCondition k fun L _ _ _ _ _ _ _ _ _ _ _ O φ u i E Δ => ∀ (A : Finset L) μ g, ∀ m > 0, mulIdentity k A u i O → AddSubgroupEncardCondition k μ → (∀ U, KillKillData k U → (∀ a ∈ A, a ∈ U) → U.valuation (u i) = 1 → μ U = 1) →
-  subalgebraInProof_8 E μ m (fun U => (ht (Subtype.val : A → L) U)⁻¹) g → (∀ U ≠ O, KillKillData k U → matrixInProof_19 E (fun _ => m) U m g 1 ∧ ((∀ a ∈ A, a ∈ U) → RelativeInequalityAt E U 1 (u i)⁻¹ 1)) ∧ ∃ h, SubalgebraDerivationCondition Δ m (φ ⟨u i ^ m * g, h⟩)
+  subalgebraInProof_8 E μ m (fun U => (ht (Subtype.val : A → L) U)⁻¹) g → (∀ U ≠ O, KillKillData k U → matrixInProof_19 E (fun _ => m) U m g 1 ∧ ((∀ a ∈ A, a ∈ U) → BoundedByJacobianPower E U 1 (u i)⁻¹ 1)) ∧ ∃ h, SubalgebraDerivationCondition Δ m (φ ⟨u i ^ m * g, h⟩)
 def submoduleInProof_2 {k L S σ : Type} [Field k] [Field L] [Field S] [Algebra k L] [Fintype σ] [DecidableEq σ] {O : ValuationSubring L} (φ : O →+* S) (π : L) (E : σ → Derivation k L L)
     (μ : ValuationSubring L → ℕ) (m : ℕ) : Set S := finrankBound φ ((π ^ m * ·) '' submoduleInProof_30 E μ m)
 def ValuationSubringSurjectiveCondition_2 : Prop := ∀ (L S : Type) [Field L] [Field S] (O : ValuationSubring L) (φ : O →+* S), Function.Surjective φ → IsLocalHom φ → ∃ (O' : ValuationSubring (RatFunc L)) (φ' : O' →+* RatFunc S),

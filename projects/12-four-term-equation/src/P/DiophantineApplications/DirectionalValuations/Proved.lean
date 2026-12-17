@@ -902,7 +902,7 @@ lemma polynomialLtOne_3 (b : K) (hb : subalgebraInProof c b) (Q : Polynomial K) 
 
 end
 
-lemma theoremProved : SubmoduleConditionDetCondition := by
+lemma dyadicSquareDecomposition : SubmoduleConditionDetCondition := by
   intro p _ F _ _ D _ z c η Φ H he hf padicAlgCl_22 a ha
   have hz : ∀ r : PadicAlgCl p, z - algebraMap (PadicAlgCl p) F r ≠ 0 := by
     intro r h; apply he.free; rw [sub_eq_zero] at h; rw [h]; exact isAlgebraic_algebraMap r
@@ -974,6 +974,6 @@ lemma theoremProved : SubmoduleConditionDetCondition := by
 end gIdentityValue
 
 theorem gIdentityValue : SubmoduleConditionDetCondition := by
-  exact gIdentityValue.theoremProved
+  exact gIdentityValue.dyadicSquareDecomposition
 
 end Arithmetic.LevelSeven

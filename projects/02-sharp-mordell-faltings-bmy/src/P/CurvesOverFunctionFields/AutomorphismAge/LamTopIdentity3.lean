@@ -37,7 +37,7 @@ theorem lamTopIdentity_2 : ArithmeticCondition_41 := by
         rw [h4, ← k3 β hβ, h4, (hf β hβ).1, h4]
         exact ⟨rfl, rfl⟩
     have one : ∀ γ ∈ S.topIdentity, (G.π ^ 2) γ = γ → (G.submoduleMatrix_2 γ.1 ∨ S.d γ.1 < 5000) →
-        ∃ φ n, G.RelativeInequalityAt 2 γ.1 φ ∧ 0 < n ∧ n ≤ 80000 ∧ aevalIdentity_12 φ γ.2 ^ n = 1 := fun γ hγ h5 h6Impl => by
+        ∃ φ n, G.PowFixesComponentVia 2 γ.1 φ ∧ 0 < n ∧ n ≤ 80000 ∧ aevalIdentity_12 φ γ.2 ^ n = 1 := fun γ hγ h5 h6Impl => by
       obtain ⟨φ, hφ⟩ := k4 2 γ.1 (by rw [← (k1Impl 2 γ).1, h5])
       have hp := (k5 2 _ φ hφ).2.2 (mem_filter.1 hγ).2
       have hfin : IsOfFinOrder φ := isOfFinOrder_iff_pow_eq_one.2 ⟨e, D.pos, hp.pow⟩

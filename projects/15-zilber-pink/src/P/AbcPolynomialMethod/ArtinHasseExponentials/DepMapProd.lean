@@ -3,7 +3,7 @@ import P.AbcPolynomialMethod.ArtinHasseExponentials.Shift
 import P.AbcPolynomialMethod.ArtinHasseExponentials.MvPolynomialElimInr
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepWittVectorTheory_2
+namespace Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepWittVectorTheory_2
 open ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials.ProdEqOneDepTheory MvPolynomial
 
 namespace PrimeDepCondition_17
@@ -41,4 +41,4 @@ theorem depMapProd_2 (h : PrimeDepCondition_13) : PrimeDepCondition_17 := by
     show D + k + (β.1.2 - k) = D + β.1.2 by omega]
   exact (hxy β).symm
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepWittVectorTheory_2
+end Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepWittVectorTheory_2

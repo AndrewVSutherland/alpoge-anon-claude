@@ -15,7 +15,7 @@ def coordImpl (c : MatrixLinearIndependentCondition A.X (Fin m)) : OverSpecOpens
 theorem ringHomGt_4 (c : MatrixLinearIndependentCondition A.X (Fin m)) {R : Type} [CommRing R] (ψ : K →+* R)
     {P : Pt A (RingHom.id K)} {y : Fin m → K} (h : c.AevalIdentityCondition P.xIdentity_2 y) :
     c.AevalIdentityCondition (Pt.map A ψ (RingHom.comp_id ψ) P).xIdentity_2 fun i => ψ (y i) :=
-  OverSpecOpensData.RelativeInequalityAt.map (coordImpl c) ψ h
+  OverSpecOpensData.IsHomogeneousCoordsOf.map (coordImpl c) ψ h
 
 theorem yNeZero_5 (c : MatrixLinearIndependentCondition A.X (Fin m)) {R : Type} [CommRing R] [Nontrivial R]
     {P : Spec (.of R) ⟶ A.X.left} {y : Fin m → R} (h : c.AevalIdentityCondition P y) : y ≠ 0 := fun z => by
@@ -28,9 +28,9 @@ theorem injectiveRingHom (c : MatrixLinearIndependentCondition A.X (Fin m)) {R :
   obtain ⟨x, hx⟩ := c'.existsRelativeInequalityAt P.xIdentity_2
   obtain ⟨y, hy⟩ := c'.existsRelativeInequalityAt Q.xIdentity_2
   have e : specMapImpl ψ ≫ P.xIdentity_2 = specMapImpl ψ ≫ Q.xIdentity_2 := congrArg Pt.xIdentity_2 h
-  have hy' := OverSpecOpensData.RelativeInequalityAt.map c' ψ hy
+  have hy' := OverSpecOpensData.IsHomogeneousCoordsOf.map c' ψ hy
   rw [← e] at hy'
-  obtain ⟨a, ha⟩ := (OverSpecOpensData.RelativeInequalityAt.smul c' (OverSpecOpensData.RelativeInequalityAt.map c' ψ hx)).1 hy'
+  obtain ⟨a, ha⟩ := (OverSpecOpensData.IsHomogeneousCoordsOf.smul c' (OverSpecOpensData.IsHomogeneousCoordsOf.map c' ψ hx)).1 hy'
   obtain ⟨j, -, xj, -⟩ := id hx
   have hψ : ψ (x j) ≠ 0 := (xj.map ψ).ne_zero
   have hj : ψ (y j) = a * ψ (x j) := by simpa [Units.smul_def] using congrFun ha j
@@ -39,9 +39,9 @@ theorem injectiveRingHom (c : MatrixLinearIndependentCondition A.X (Fin m)) {R :
     rw [map_mul, map_div₀, hi, hj, mul_div_cancel_right₀ _ hψ])
   have hb₀ : y j / x j ≠ 0 := fun z => yNeZero_5 c hy (funext fun i => by
     rw [hb i, z, zero_mul, Pi.zero_apply])
-  have hP : c'.RelativeInequalityAt P.xIdentity_2 y := (OverSpecOpensData.RelativeInequalityAt.smul c' hx).2 ⟨Units.mk0 _ hb₀, funext fun i => by
+  have hP : c'.IsHomogeneousCoordsOf P.xIdentity_2 y := (OverSpecOpensData.IsHomogeneousCoordsOf.smul c' hx).2 ⟨Units.mk0 _ hb₀, funext fun i => by
     simp only [Pi.smul_apply, Units.smul_def, Units.val_mk0, smul_eq_mul, ← hb i]⟩
-  exact Pt.ext (congrArg (fun f => f.left) (OverSpecOpensData.RelativeInequalityAt.ext c' (P := P.hom) (Q := Q.hom) hP hy))
+  exact Pt.ext (congrArg (fun f => f.left) (OverSpecOpensData.IsHomogeneousCoordsOf.ext c' (P := P.hom) (Q := Q.hom) hP hy))
 
 end IsAlgClosedValuationCondition
 
@@ -75,8 +75,8 @@ theorem pointFractionRing : RealCondition_4 → IsAlgClosedValuationCondition :=
     have k₂ := Z.valueIdentity (-(j • a))
     rw [hj] at k₁
     rw [hn] at k₂
-    obtain ⟨v, hvImpl⟩ := (OverSpecOpensData.RelativeInequalityAt.smul (coordImpl c) (ringHomGt_4 c ι hy)).1 k₁
-    obtain ⟨v', hv'⟩ := (OverSpecOpensData.RelativeInequalityAt.smul (coordImpl c) (ringHomGt_4 c ι hy')).1 k₂
+    obtain ⟨v, hvImpl⟩ := (OverSpecOpensData.IsHomogeneousCoordsOf.smul (coordImpl c) (ringHomGt_4 c ι hy)).1 k₁
+    obtain ⟨v', hv'⟩ := (OverSpecOpensData.IsHomogeneousCoordsOf.smul (coordImpl c) (ringHomGt_4 c ι hy')).1 k₂
     have h₁ : ∀ l, Z.form l (j • a) = v * ι (y l) := fun l => by simpa [Units.smul_def] using congrFun hvImpl l
     have h₂ : ∀ l, Z.form l (-(j • a)) = v' * ι (y' l) := fun l => by simpa [Units.smul_def] using congrFun hv' l
     refine ⟨fun i => y (i 0) * y' (i 1) * (y (i 2) * y' (i 3)),

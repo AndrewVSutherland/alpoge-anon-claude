@@ -64,7 +64,7 @@ variable {σ γ' : Type} [Fintype σ] [DecidableEq σ] {s r r' g : ℕ} (𝓛 : 
   (ν : Matrix (Fin r') (σ ⊕ Fin r) ℚ)
 
 theorem quotOfSizeCard_3 (hB : MvPolynomialBoundedDegreeCondition) (hT : MatrixRelativeInequalityAtCondition) (hS : 𝓛.CardNatAbsCondition g)
-    (isIntegralInProof_181 : 𝓛.RelativeInequalityAt x V A)
+    (isIntegralInProof_181 : 𝓛.EtalePointTangentFrames x V A)
     (hν : ∀ b l, QuotOfSize g (Sum.elim c' x) (ν b l)) (k : ArithmeticHyperbolicCarrier (σ ⊕ Fin r) s 𝓛.s r') :
     QuotOfSize (arithmeticVariants_2 (card σ + r) g + g + 1) (Sum.elim (Sum.elim 𝓛.c c') x)
       (evalEqUniv (arithmeticRelativeForm ε x V A ν) k) := by
@@ -107,7 +107,7 @@ theorem cardBound_49 (hr' : r' ≤ card σ) :
 
 theorem quotOfSizeCard_5 (hB : MvPolynomialBoundedDegreeCondition) (hT : MatrixRelativeInequalityAtCondition) (hQ : MvPolynomialQuotOfSizeCondition)
     (hS : 𝓛.CardNatAbsCondition g)
-    (isIntegralInProof_181 : 𝓛.RelativeInequalityAt x V A) (hν : ∀ b l, QuotOfSize g (Sum.elim c' x) (ν b l)) (hr' : r' ≤ card σ)
+    (isIntegralInProof_181 : 𝓛.EtalePointTangentFrames x V A) (hν : ∀ b l, QuotOfSize g (Sum.elim c' x) (ν b l)) (hr' : r' ≤ card σ)
     (W D l' b : ℕ)
     {y : ℚ} (P Q : MvPolynomial (ArithmeticHyperbolicCarrier (σ ⊕ Fin r) s 𝓛.s r') ℤ) (hP : Bounded b P)
     (hQb : Bounded b Q)
@@ -144,7 +144,7 @@ theorem quotOfSizeCard_5 (hB : MvPolynomialBoundedDegreeCondition) (hT : MatrixR
 
 theorem quotOfSizeCard_4 (hB : MvPolynomialBoundedDegreeCondition) (hT : MatrixRelativeInequalityAtCondition) (hQ : MvPolynomialQuotOfSizeCondition)
     (hN : EtaleCoordinatesEvalIdentity)
-    (hC : EtaleCoordinatesCardCondition_2) (hS : 𝓛.CardNatAbsCondition g) (isIntegralInProof_181 : 𝓛.RelativeInequalityAt x V A)
+    (hC : EtaleCoordinatesCardCondition_2) (hS : 𝓛.CardNatAbsCondition g) (isIntegralInProof_181 : 𝓛.EtalePointTangentFrames x V A)
     (hν : ∀ b l, QuotOfSize g (Sum.elim c' x) (ν b l))
     (hr' : r' ≤ card σ) (D W l' : ℕ) (κ : EtaleCoordinates σ s 𝓛.s r)
     (hκ : κ.RegularImpl (arithmeticRelativeForm ε x V A ν) W) {y : ℚ}

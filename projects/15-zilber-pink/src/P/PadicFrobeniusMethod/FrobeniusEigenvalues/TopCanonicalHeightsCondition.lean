@@ -24,24 +24,24 @@ def AddSubgroupMatrixCondition : Prop := SubgroupTopCondition_2 fun {D C p _} e 
   ∀ (q : {q : Nat.Primes // q.1 ≠ p}) (h : MatrixMvPolynomialCondition D.n ℚ_[q.1.1]), MulFinTwoEtaFinTwoTheory.Zd D q.1.1 h → ∃ τ ∈ e.subfieldOneMem,
     (∀ q', q' ≠ q → τ.map (· q') = 1) ∧ ∀ (x : MatrixMvPolynomialCondition D.n ℚ_[q.1.1]) (i : ℤ), ad D.L _ h *ᵥ x = (i : ℚ_[q.1.1]) • x →
       τ.map (· q) *ᵥ x = (q.1.1 : ℚ_[q.1.1]) ^ (c * i) • x
-def SubmoduleIsHomogeneousCondition : Prop := SubgroupTopCondition_2 fun {D _ p _} e _ => (∀ P : Pt e, P.SubringLamCondition → KillingFormToSubmoduleCondition P P ∧ (∃ E c x, RelativeInequalityAt (⟨P.y, P.a, E⟩ : Pt e) c x 1) ∧
+def SubmoduleIsHomogeneousCondition : Prop := SubgroupTopCondition_2 fun {D _ p _} e _ => (∀ P : Pt e, P.SubringLamCondition → KillingFormToSubmoduleCondition P P ∧ (∃ E c x, PresentedInChartBy (⟨P.y, P.a, E⟩ : Pt e) c x 1) ∧
     (∃ Q b, KillingFormToSubmoduleCondition P Q ∧ intermediateFieldMatrix Q 1 b) ∧ ∀ k ∈ existsSingle D p 3, KillingFormToSubmoduleCondition P (P.existsDetNatAbs k) → k = 1) ∧
   (∀ P Q : Pt e, (Eq P Q → Eq Q P) ∧ (KillingFormToSubmoduleCondition P Q → KillingFormToSubmoduleCondition Q P ∧ (∀ T, KillingFormToSubmoduleCondition Q T ∨ Eq Q T → KillingFormToSubmoduleCondition P T) ∧
     ∀ η ∈ subgroupZMod D p, KillingFormToSubmoduleCondition (P.existsDetNatAbs η) (Q.existsDetNatAbs η))) ∧
-  ∀ (P : Pt e) c x h, RelativeInequalityAt P c x h → (∀ η ∈ e.subfieldOneMem, ∃ c' x' h', RelativeInequalityAt (P.existsDetNatAbs η) c' x' h') ∧ (∀ Q c' x' h', KillingFormToSubmoduleCondition P Q → RelativeInequalityAt Q c' x' h' →
-      ∃ x'' h'', RelativeInequalityAt Q c x'' h'' ∧ ∀ f, e.v.ν (x'' f - x f).1 < 1) ∧ (∀ x', (∀ f, e.v.ν (x' f - x f).1 < 1) → ∀ h',
-      ∃ Q, KillingFormToSubmoduleCondition P Q ∧ RelativeInequalityAt Q c x' h') ∧ (∀ Q, KillingFormToSubmoduleCondition P Q → RelativeInequalityAt Q c x h → Eq P Q) ∧
-    ∀ η ∈ e.subfieldOneMem, ∀ c' x' h', RelativeInequalityAt (P.existsDetNatAbs η) c' x' h' → ∃ k ∈ ChevalleyGroups.G e.H ⊤ e.w.V.toSubring, AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ k ∧ h = h' * k
+  ∀ (P : Pt e) c x h, PresentedInChartBy P c x h → (∀ η ∈ e.subfieldOneMem, ∃ c' x' h', PresentedInChartBy (P.existsDetNatAbs η) c' x' h') ∧ (∀ Q c' x' h', KillingFormToSubmoduleCondition P Q → PresentedInChartBy Q c' x' h' →
+      ∃ x'' h'', PresentedInChartBy Q c x'' h'' ∧ ∀ f, e.v.ν (x'' f - x f).1 < 1) ∧ (∀ x', (∀ f, e.v.ν (x' f - x f).1 < 1) → ∀ h',
+      ∃ Q, KillingFormToSubmoduleCondition P Q ∧ PresentedInChartBy Q c x' h') ∧ (∀ Q, KillingFormToSubmoduleCondition P Q → PresentedInChartBy Q c x h → Eq P Q) ∧
+    ∀ η ∈ e.subfieldOneMem, ∀ c' x' h', PresentedInChartBy (P.existsDetNatAbs η) c' x' h' → ∃ k ∈ ChevalleyGroups.G e.H ⊤ e.w.V.toSubring, AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ k ∧ h = h' * k
 def SubringFinrankIdentityCondition : Prop := SubgroupTopCondition_2 fun {_ _ p _} e _ => (∀ P Q : Pt e, subringInProof_13 P Q → subringInProof_13 Q P ∧ (∀ T, subringInProof_13 Q T ∨ Eq Q T → subringInProof_13 P T) ∧
     (∀ η ∈ e.subfieldOneMem, subringInProof_13 (P.existsDetNatAbs η) (Q.existsDetNatAbs η)) ∧ (∀ g, subringInProof_13 (P.finrankIdentity g) (Q.finrankIdentity g)) ∧
-    ∀ c x h c' x' h', RelativeInequalityAt P c x h → RelativeInequalityAt Q c' x' h' → IsUnit h → AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ (h⁻¹ * h') → Eq P Q) ∧
+    ∀ c x h c' x' h', PresentedInChartBy P c x h → PresentedInChartBy Q c' x' h' → IsUnit h → AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ (h⁻¹ * h') → Eq P Q) ∧
   ∀ (P : Pt e) h b, intermediateFieldMatrix P h b → subringInProof_13 P P ∧ (∃ k ∈ ChevalleyGroups.G e.H ⊤ e.W.toSubring, h⁻¹ * b * h.map e.σ = k * e.H.finrankEqSubmodule e.μ e.ϖ) ∧
     (∀ η ∈ e.subfieldOneMem, ∃ h', intermediateFieldMatrix (P.existsDetNatAbs η) h' b ∧ e.SubalgebraToSubringCondition h h') ∧
     (∀ g ∈ ChevalleyGroups.G e.H ⊤ ⊤, intermediateFieldMatrix (P.finrankIdentity g) (g * h) (g * b * (g.map e.σ)⁻¹)) ∧
     (∀ Q h' b', intermediateFieldMatrix Q h' b' → (subringInProof_13 P Q → b = b' ∧ e.SubalgebraToSubringCondition h h') ∧ (KillingFormToSubmoduleCondition P Q → ∃! g, g ∈ ChevalleyGroups.G e.H ⊤ ⊤ ∧ subringInProof_13 P (Q.finrankIdentity g))) ∧
     ∀ Z, SubmoduleCondition e.H e.μ ⊤ Z → (∀ i, e.v.ν (Z i) ^ (p - 1) < (p : ℝ)⁻¹) →
-      ∃ Q c x h', subringInProof_13 P Q ∧ RelativeInequalityAt Q c x h' ∧ AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ (h'⁻¹ * (e.C h * ex e.H Z))
-def RelativeInequalityAtSubringCondition : Prop := SubgroupTopCondition_2 fun e _ => ∀ (f : ℕ) (P : Pt e), (∀ c x h, RelativeInequalityAt P c x h → ∃ P', numberFieldHeight (e.v.σ ^ f) P P') ∧
+      ∃ Q c x h', subringInProof_13 P Q ∧ PresentedInChartBy Q c x h' ∧ AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ (h'⁻¹ * (e.C h * ex e.H Z))
+def RelativeInequalityAtSubringCondition : Prop := SubgroupTopCondition_2 fun e _ => ∀ (f : ℕ) (P : Pt e), (∀ c x h, PresentedInChartBy P c x h → ∃ P', numberFieldHeight (e.v.σ ^ f) P P') ∧
   ∀ P', numberFieldHeight (e.v.σ ^ f) P P' → (∀ Q Q', numberFieldHeight (e.v.σ ^ f) Q Q' → (Eq P Q → Eq P' Q') ∧ (KillingFormToSubmoduleCondition P Q → KillingFormToSubmoduleCondition P' Q') ∧ (subringInProof_13 P Q → subringInProof_13 P' Q')) ∧
     (∀ η ∈ e.subfieldOneMem, numberFieldHeight (e.v.σ ^ f) (P.existsDetNatAbs η) (P'.existsDetNatAbs η)) ∧
     (∀ g, numberFieldHeight (e.v.σ ^ f) (P.finrankIdentity g) (P'.finrankIdentity (g.map (e.σ ^ f : e.K ≃+* e.K)))) ∧

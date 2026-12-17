@@ -41,7 +41,7 @@ theorem mvPolynomialEqAdjoin (o : Over K V) (M : Submodule V (Fin n → R)) : Co
   have i : a⁻¹ ∈ V := (V.valuation_le_one_iff _).1 (by rw [map_inv₀, e, inv_one])
   ⟨i, (funext fun k => (D k).leibniz_inv a : natDegreeBound D a⁻¹ = (-(⟨a⁻¹, i⟩ : V) ^ 2) • natDegreeBound D a) ▸ M.smul_mem _ p.2⟩⟩
 
-theorem idealMemAdjoin {m : ℕ} {g : R} (h : ∀ O : ValuationSubring R, Over K O → UniformBounds.RelativeInequalityAt D O m g 1) : GT.Regular D m g := fun O _ o => by
+theorem idealMemAdjoin {m : ℕ} {g : R} (h : ∀ O : ValuationSubring R, Over K O → UniformBounds.BoundedByJacobianPower D O m g 1) : GT.Regular D m g := fun O _ o => by
   obtain ⟨u, a, b⟩ := h O o
   rw [one_mul, ← map_pow] at b
   obtain ⟨c, e⟩ := (O.valuation_le_iff _ _).1 b

@@ -122,7 +122,7 @@ theorem evalEqTangent (φ : A →+* B) (ψ : B →+* k) (I : Ideal (AddSubmonoid
     | smul a b m q =>
       simp only [smul_eq_mul, Derivation.leibniz, eval₂_add, eval₂_mul, h b m, zero_mul, add_zero, mul_assoc, ← Finset.mul_sum, q, mul_zero]
   · simpa only [pderiv_map, eval₂_map] using t _ (Ideal.mem_map_of_mem _ m)
-theorem proveClosedDistanceConstraints [IsAlgClosed k] (O : ValuationSubring k) : IsAlgClosed (IsLocalRing.ResidueField O) := IsAlgClosed.of_exists_root _ fun p finsuppAntidiagIffDegree ir => by
+theorem valuationResidueFieldIsAlgClosed [IsAlgClosed k] (O : ValuationSubring k) : IsAlgClosed (IsLocalRing.ResidueField O) := IsAlgClosed.of_exists_root _ fun p finsuppAntidiagIffDegree ir => by
   obtain ⟨q, rfl, d, m⟩ := Polynomial.lifts_and_degree_eq_and_monic (Polynomial.map_surjective _ IsLocalRing.residue_surjective p) finsuppAntidiagIffDegree
   obtain ⟨x, hx⟩ := IsAlgClosed.exists_aeval_eq_zero k q (d.trans_ne (Polynomial.degree_pos_of_irreducible ir).ne')
   obtain ⟨y, rfl⟩ := IsIntegrallyClosed.isIntegral_iff.1 (show IsIntegral O x from ⟨q, m, hx⟩)
@@ -173,7 +173,7 @@ theorem genConditionFixedDegree : BGtProperSummandNaturalData → GenCondition_2
   have : IsLocalHom φ := ⟨fun a u => by_contra fun z => u.ne_zero ((eq_maximalIdeal ((RingHom.ker_isPrime φ).isMaximal i)).ge z)⟩
   obtain ⟨O', h', lo⟩ := exists_factor_valuationRing ((algebraMap K (AlgebraicClosure K)).comp O.subtype)
   obtain ⟨f, lo, hf⟩ : ∃ f : O →+* O', IsLocalHom f ∧ ∀ x, (f x : AlgebraicClosure K) = algebraMap K _ x := ⟨_, lo, fun _ => rfl⟩
-  have := proveClosedDistanceConstraints O'
+  have := valuationResidueFieldIsAlgClosed O'
   rw [← ResidueField.lift_comp_residue φ, ← ofRealIdentity_4, (fb _ _).2]
   refine pu N _ _ k (ResidueField.map f) _ _ ?_
   rw [← (fb _ _).2, ofRealIdentity_4, ResidueField.map_comp_residue]

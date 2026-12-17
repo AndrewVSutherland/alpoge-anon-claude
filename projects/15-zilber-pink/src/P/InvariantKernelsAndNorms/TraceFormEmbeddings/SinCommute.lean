@@ -5,7 +5,7 @@ import P.InvariantKernelsAndNorms.TraceFormEmbeddings.VecMulVecTraceSum
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.FixedLocusForms.SubmoduleSystem
+namespace PureShimura.FixedLocusForms.TraceFormEmbeddings
 open Matrix Finset NormedSpace Filter Topology
 open W (aevalIff_2 matrixInProof_6 TrdegOverCondition_2 IsStarProjectionCondition subgroupInProof_4 Pair DenMatrixCondition SecNilIsNilpotentSecData PrimeMatrixCondition matrixInProof_7)
 open InvariantKernel (instValuationSubringMax isAlgebraicIff submonoidInProof_4 CardSubMembershipCondition AevalIffSubgroupCondition)
@@ -142,4 +142,4 @@ theorem aMemAdjoin (u : A * matrixInProof_6 a = matrixInProof_6 a * A) (v : ∀ 
       (Algebra.self_mem_adjoin_singleton ℝ _)) (s c (h _ ⟨_, .inl rfl, rfl⟩) fun i => h _ ⟨_, .inr ⟨i, rfl⟩, rfl⟩))
     (Set.forall_mem_image.2 (Set.forall_mem_insert.2 ⟨u, Set.forall_mem_range.2 fun i => by simpa only [elimCardEqMatrix, matrixIdentity_81] using v (Pi.single i 1)⟩))
 
-end PureShimura.FixedLocusForms.SubmoduleSystem
+end PureShimura.FixedLocusForms.TraceFormEmbeddings

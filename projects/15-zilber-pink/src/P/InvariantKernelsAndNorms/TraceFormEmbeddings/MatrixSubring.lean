@@ -9,7 +9,7 @@ set_option linter.all false
 variable [PureShimuraBounds.SizeBounds.Sc]
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.FixedLocusForms.SubmoduleSystem
+namespace PureShimura.FixedLocusForms.TraceFormEmbeddings
 open Matrix Finset NormedSpace Filter Topology
 open W (aevalIff_2 matrixInProof_6 TrdegOverCondition_2 IsStarProjectionCondition subgroupInProof_4 Pair DenMatrixCondition SecNilIsNilpotentSecData PrimeMatrixCondition matrixInProof_7)
 open InvariantKernel (instValuationSubringMax isAlgebraicIff submonoidInProof_4 CardSubMembershipCondition AevalIffSubgroupCondition)
@@ -98,4 +98,4 @@ theorem matrixSubring_29 (fromBlocksEqZero : MvPolynomialTopCondition_8) (addBou
   exact ⟨x, d, P, P', N, w, w', Δ, i, eQImpl, int, ⟨W.le.1.trans (Nat.le_mul_of_pos_left _ (by omega)), W.le.2.1, pow_mul (X + 2 : ℝ) _ _ ▸
     W.le.2.2⟩, fun j => ⟨le (W.mem j).1, le (W.mem j).2.1, fun p q => pow_mul (X + 2 : ℝ) _ _ ▸ (W.mem j).2.2.1 p q,
       fun p q => pow_mul (X + 2 : ℝ) _ _ ▸ (W.mem j).2.2.2.1 p q, (W.mem j).2.2.2.2⟩, ad ▸ W.eq⟩
-end PureShimura.FixedLocusForms.SubmoduleSystem
+end PureShimura.FixedLocusForms.TraceFormEmbeddings

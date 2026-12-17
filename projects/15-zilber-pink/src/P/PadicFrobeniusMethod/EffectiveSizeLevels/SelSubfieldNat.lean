@@ -88,7 +88,7 @@ theorem selSubfieldNat (elimBound : SubringCountableCondition) (subfieldNat : Mv
     refine (isUnit_diagonal.2 (Pi.isUnit_iff.2 fun i => Ne.isUnit ?_)).mul (a.1.1.map e.W.subtype.mapMatrix)
     rw [map_pow, map_natCast]
     exact pow_ne_zero _ (Nat.cast_ne_zero.2 hp.out.ne_zero)
-  have polynomialInProof : ∀ k ∈ existsSingle D p 3, ∀ h, h = 1 → RelativeInequalityAt (⟨y, k, E⟩ : Pt e) a (e.ι.comp ξ) h := fun k hk h e1 =>
+  have polynomialInProof : ∀ k ∈ existsSingle D p 3, ∀ h, h = 1 → PresentedInChartBy (⟨y, k, E⟩ : Pt e) a (e.ι.comp ξ) h := fun k hk h e1 =>
     ⟨ha, ⟨⟨i, ch⟩, hk.1⟩, _, Eq.rfl' _, hk, E, on, by rw [e1, Matrix.one_mul]⟩
   have mk : intermediateFieldMatrix (⟨y, 1, E⟩ : Pt e) 1 ((p : e.K) • (G.map e.W.subtype)⁻¹) := ⟨one_mem _, a, ξ,
     polynomialInProof 1 K.oneMemExistsSingle _ (Matrix.map_one _ (map_zero _) (map_one _)), φ, G, hφ, subgroupInProof_16, by

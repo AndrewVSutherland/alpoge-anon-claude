@@ -180,8 +180,8 @@ theorem finrankLeMinpoly (y : κ → L) (i : κ) {n B : ℕ} (μ : Fin n → L) 
   refine (Submodule.finrank_mono (span_le.2 ?_)).trans ((finrank_range_le_card (R := Ω⟮y i⟯) v).trans (by simp))
   rintro _ ⟨α, rfl⟩
   simpa [d] using l (h α)
-theorem relativeInequalityAt_15 [Fintype ι] [Nonempty ι] {D : κ → Derivation Ω L L} {O : ValuationSubring L} {m : ℕ} {γ : O.ValueGroup} {g : ι → L} (h : ∀ α, RelativeInequalityAt D O m (g α) γ) {f : L}
-    (l : O.valuation f ≤ valueGroupInProof O g) : RelativeInequalityAt D O m f γ := by
+theorem relativeInequalityAt_15 [Fintype ι] [Nonempty ι] {D : κ → Derivation Ω L L} {O : ValuationSubring L} {m : ℕ} {γ : O.ValueGroup} {g : ι → L} (h : ∀ α, BoundedByJacobianPower D O m (g α) γ) {f : L}
+    (l : O.valuation f ≤ valueGroupInProof O g) : BoundedByJacobianPower D O m f γ := by
   obtain ⟨α, -, e⟩ := Finset.exists_mem_eq_sup Finset.univ Finset.univ_nonempty fun α => O.valuation (g α)
   exact (h α).imp fun _ p => ⟨p.1, (l.trans_eq e).trans p.2⟩
 theorem algebraMapMemEval (subMembership : SubringSubCondition) (factorialBound : NumberFieldFinrankCondition_2) (evalIff_7 : NumberFieldSubringCondition_3) (fin : MvPolynomialEvalCondition_4) [CharZero Ω] [Fintype ι] {y : κ → L} {D : κ → Derivation Ω L L} (f : subringInProof_4 y D) (x : ι → L) (a C : ℕ)

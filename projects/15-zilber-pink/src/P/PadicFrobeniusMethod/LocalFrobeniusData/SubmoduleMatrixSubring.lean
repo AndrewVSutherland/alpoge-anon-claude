@@ -32,7 +32,7 @@ theorem submoduleMatrixSubring (elimBound : SubringCountableCondition) (ty : MvP
   obtain ⟨ofNatCond, -, K⟩ := mvPolynomialToLoc (mvPolynomialInstMax (submoduleInProof_18.matrixSubring ty nat idealIdentity)) D 𝒞 g s
   refine ⟨c1 + c2 + c3Impl + ofNatCond, by omega, fun p _ e u l N α valuationLtOne => ?_⟩
   have c := Nat.coprime_one_left p
-  have one : SubmoduleSystem D p 1 := ⟨1, c, botLtIdentity⟩
+  have one : PIntegralAutomorphism D p 1 := ⟨1, c, botLtIdentity⟩
   replace K : submoduleInProof_18.submoduleSubmonoidEnd p e.H e.μ ⊤ := K p e u (by omega)
   obtain ⟨E₀, ⟨F, -, -, etaleLam, -⟩, rtImpl⟩ := rtImpl p e u (by omega)
   replace matrixEtaleLam := matrixEtaleLam p e u (by omega) 1 c

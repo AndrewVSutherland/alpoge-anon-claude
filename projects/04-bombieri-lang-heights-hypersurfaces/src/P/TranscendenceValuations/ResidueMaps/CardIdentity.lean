@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 namespace UniformPoints.RangeSubsetIffTowerTopOfSubalgebraTheory.C
 open IntermediateField Set
-open UniformBounds (subringInProof_4 IntermediateFieldCharZeroCondition RelativeInequalityAt subalgebraInProof_8 KillKillData IsTranscendenceBasisValuation IooCarrierCondition ht finrankBound)
+open UniformBounds (subringInProof_4 IntermediateFieldCharZeroCondition BoundedByJacobianPower subalgebraInProof_8 KillKillData IsTranscendenceBasisValuation IooCarrierCondition ht finrankBound)
 open UniformBoundedness.ReductionModP.J (evalInProof)
 open Fintype (card)
 open scoped Classical
@@ -14,10 +14,10 @@ variable {k K S σ : Type} [Field k] [Field K] [Field S] [Algebra k K] [Algebra 
 theorem valuationPos (h : a ≠ 0) : 0 < O.valuation a := zero_lt_iff.2 ((map_ne_zero _).2 h)
 theorem valuationLeOne_11 (f : subringInProof_4 u E) : evalInProof E u = 1 := by
   rw [evalInProof, show (Matrix.of fun a b => E a (u b)) = 1 from Matrix.ext fun a b => f.dual a b, Matrix.det_one]
-theorem relativeInequalityAt_9 (un : IooCarrierCondition O π) {r' : ℕ} (h : RelativeInequalityAt D O m (g * π ^ r) γ) (l : r ≤ r') : RelativeInequalityAt D O m (g * π ^ r') γ := h.imp fun _ q => ⟨q.1, le_trans (by
+theorem relativeInequalityAt_9 (un : IooCarrierCondition O π) {r' : ℕ} (h : BoundedByJacobianPower D O m (g * π ^ r) γ) (l : r ≤ r') : BoundedByJacobianPower D O m (g * π ^ r') γ := h.imp fun _ q => ⟨q.1, le_trans (by
   rw [map_mul, map_mul, map_pow, map_pow]
   exact mul_le_mul' le_rfl (pow_le_pow_right_of_le_one' un.2.1.le l)) q.2⟩
-theorem idealMemAdjoin (un : IooCarrierCondition O π) (l : r < m) (h : RelativeInequalityAt D O m (a * Θ ^ m * π ^ r) 1) (ha : 1 ≤ O.valuation a) : RelativeInequalityAt D O 1 Θ 1 := h.imp fun v q => ⟨q.1, not_lt.1 fun lt => by
+theorem idealMemAdjoin (un : IooCarrierCondition O π) (l : r < m) (h : BoundedByJacobianPower D O m (a * Θ ^ m * π ^ r) 1) (ha : 1 ≤ O.valuation a) : BoundedByJacobianPower D O 1 Θ 1 := h.imp fun v q => ⟨q.1, not_lt.1 fun lt => by
   rw [one_mul, pow_one] at lt
   have p := zero_le.trans_lt lt
   have b := un.2.2 (evalInProof D v / Θ) (by rw [map_div₀]; exact (div_lt_one₀ p).2 lt)
@@ -70,18 +70,18 @@ theorem isTranscendenceBasisInProof_21 (tb : IsTranscendenceBasis k z) {φ : O �
       | some j => exact (adjoin k (range f)).div_mem (m j) (m i)))⟩
   exact Algebra.IsAlgebraic.isTranscendenceBasis_of_le_trdeg_of_finite k f tb.cardinalMk_eq_trdeg.le
 variable [CharZero k]
-theorem differentiableAtEqToP (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (f : subringInProof_4 z D) (f' : subringInProof_4 u E) : evalInProof D u ≠ 0 ∧ ∀ (O : ValuationSubring K) m g γ, RelativeInequalityAt D O m g γ ↔ RelativeInequalityAt E O m (g / evalInProof D u ^ m) γ := by
+theorem differentiableAtEqToP (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (f : subringInProof_4 z D) (f' : subringInProof_4 u E) : evalInProof D u ≠ 0 ∧ ∀ (O : ValuationSubring K) m g γ, BoundedByJacobianPower D O m g γ ↔ BoundedByJacobianPower E O m (g / evalInProof D u ^ m) γ := by
   obtain ⟨n, h⟩ := (vEqZero k K f.fg σ u f'.tb).2 z D f
   refine ⟨n, fun O m g γ => exists_congr fun v => and_congr_right fun _ => ?_⟩
   rw [h E f' v, map_div₀, div_le_iff₀ (valuationPos (pow_ne_zero m n)), map_mul, map_pow, mul_pow, mul_assoc, mul_comm (O.valuation (evalInProof D u) ^ m)]
 theorem logBound_184 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (valuationIff : UniformBounds.RelativeInequalityAtValuation) (uniformBounds : UniformBounds.UpdateSubringCondition) (f : subringInProof_4 u E) (d : KillKillData k O) (un : IooCarrierCondition O π) (i : σ) {h : O.ValueGroup} (h1 : 1 ≤ h) (l : ∀ j, O.valuation (u j) ≤ h) :
-    RelativeInequalityAt E O 1 ((u i)⁻¹ * π) (h ^ card σ) := by
+    BoundedByJacobianPower E O 1 ((u i)⁻¹ * π) (h ^ card σ) := by
   rcases valuationIff k K f.fg σ u E f O d with q | ⟨v, j, natDegreeBound, matrixInProof_113⟩
   · exact (q _).mono (one_le_pow₀ h1)
   obtain ⟨-, elimInr_5, -, -, q, -⟩ := uniformBounds k K f.fg σ O v j natDegreeBound
   obtain ⟨D', f', -⟩ := (vEqZero k K f.fg σ v natDegreeBound.1).1
   have e := ((vEqZero k K f.fg σ v natDegreeBound.1).2 u E f).2 D' f' u
-  refine UniformBounds.RelativeInequalityAt.smul (γ := ∏ j, O.valuation (u j)) ⟨v, elimInr_5, (matrixInProof_113.2.2 π un.2.1).trans ?_⟩ ?_
+  refine UniformBounds.BoundedByJacobianPower.smul (γ := ∏ j, O.valuation (u j)) ⟨v, elimInr_5, (matrixInProof_113.2.2 π un.2.1).trans ?_⟩ ?_
   · rw [pow_one, ← one_mul (v j), ← valuationLeOne_11 f, e, mul_assoc, map_mul, mul_comm]
     exact mul_le_mul' (q D' f' u).1 le_rfl
   · rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ i), map_inv₀, inv_mul_cancel_left₀ (valuationPos (f.tb.1.ne_zero i)).ne']
@@ -100,7 +100,7 @@ theorem surjectiveEqTop (uniformBounds : UniformBounds.UpdateSubringCondition) (
   refine ⟨t.image fun a => s a, fun _ m => (Finset.mem_image.1 m).elim fun a e => e.2 ▸ (s a).2, fun _ _ _ => ⟨_, _, _, IsLocalRing.residue O, IsLocalRing.residue_surjective, inferInstance,
     fun c => ⟨comapInProof.2 c, rfl⟩, top_le_iff.1 (ht.ge.trans (adjoin.mono _ _ _ fun a m => ⟨s a, Finset.mem_coe.2 (Finset.mem_image_of_mem _ m), hs a⟩))⟩⟩
 theorem rangeEqD (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (valuationIff : UniformBounds.RelativeInequalityAtValuation) (uniformBounds : UniformBounds.UpdateSubringCondition) (f : subringInProof_4 u E) {A : Finset K} (powMemMem : ∀ j, u j ∈ A) (i : σ) (d : KillKillData k O) (un : IooCarrierCondition O π) (n : ¬ ∀ a ∈ A, a ∈ O)
-    (h : RelativeInequalityAt E O m (g * π ^ r) ((ht (Subtype.val : A → K) O)⁻¹ ^ (card σ + 1))) : RelativeInequalityAt E O (m + 1) (g * (u i)⁻¹ * π ^ r) 1 := by
+    (h : BoundedByJacobianPower E O m (g * π ^ r) ((ht (Subtype.val : A → K) O)⁻¹ ^ (card σ + 1))) : BoundedByJacobianPower E O (m + 1) (g * (u i)⁻¹ * π ^ r) 1 := by
   have a := (h.mul (logBound_184 vEqZero valuationIff uniformBounds f d un i (UniformBounds.oneBound_2 (Subtype.val : A → K) O) fun j => UniformBounds.heightBound (Subtype.val : A → K) O ⟨_, powMemMem j⟩)).smul (g' := π⁻¹) (γ' := 1) (by
     simp only [not_forall] at n
     obtain ⟨a, m, n⟩ := n

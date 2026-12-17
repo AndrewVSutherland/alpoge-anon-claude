@@ -163,7 +163,7 @@ theorem rangeIdentity_21 {a : O} (hΔ : IsUnit (comapIffValuation a).Δ) {y : Fi
   obtain ⟨Q, hQ⟩ := pt j j₀ (fieldRangeInProof_6 a)
   have nz : ∀ {z : Fin 3 → B} {t} {p : Ideal B}, z t ∉ p → z ≠ 0 := fun h k => h (k ▸ zero_mem _)
   have monoImp := ne_of_mem_of_not_mem (zero_mem η) isHomogeneousDvdCastRingHom
-  obtain ⟨w, hw, t, wt⟩ := RelativeInequalityAt.intermediateFieldGt hφ hΔ (r := ⊥) ⟨_, hQ z par (nz isHomogeneousDvdCastRingHom), l, (map_ne_zero_iff j j₀).2 monoImp.symm⟩
+  obtain ⟨w, hw, t, wt⟩ := HasPrimitiveRepModIdeal.intermediateFieldGt hφ hΔ (r := ⊥) ⟨_, hQ z par (nz isHomogeneousDvdCastRingHom), l, (map_ne_zero_iff j j₀).2 monoImp.symm⟩
     ⟨_, hP z par (nz isHomogeneousDvdCastRingHom), l, (map_ne_zero_iff i i₀).2 monoImp.symm⟩
   let J : Ideal T := ⨅ u, Submodule.comap (LinearMap.toSpanSingleton T T (w u)) (Ideal.span {w 1})
   have hJImpl : ∀ x, x ∈ J ↔ ∀ u, w 1 ∣ x * w u := fun x => by simp [J, Ideal.mem_span_singleton]
@@ -191,7 +191,7 @@ theorem rangeIdentity_21 {a : O} (hΔ : IsUnit (comapIffValuation a).Δ) {y : Fi
     ((hJImpl u).1 u₁ t) ((hJImpl v).1 v₁ t) (map_pow i _ N ▸ lamSubmodule) v₂
   obtain ⟨r, r₀, r₁, r₂⟩ := (q.map i).exists_le_prime_disjoint (η.primeCompl.map j)
     (Set.disjoint_left.2 fun _ m ⟨s, p, e⟩ => p (signIdentity η le s (e ▸ m)))
-  obtain ⟨v, hvImpl, t, wittVector_6⟩ := RelativeInequalityAt.intermediateFieldGt hφ hΔ (r := r) ⟨_, hQ z par (nz isHomogeneousDvdCastRingHom), l, fun m => Set.disjoint_left.1 r₂
+  obtain ⟨v, hvImpl, t, wittVector_6⟩ := HasPrimitiveRepModIdeal.intermediateFieldGt hφ hΔ (r := r) ⟨_, hQ z par (nz isHomogeneousDvdCastRingHom), l, fun m => Set.disjoint_left.1 r₂
       m ⟨_, isHomogeneousDvdCastRingHom, rfl⟩⟩
     ⟨x, hw.trans ((congrArg _ (funext fun t => (congrArg φ (hx t)).trans (map_mul φ _ _))).trans
       (WeierstrassCurve.Projective.smul_eq _ ((map_ne_zero_iff φ hφ).2 w₁).isUnit)), 1,

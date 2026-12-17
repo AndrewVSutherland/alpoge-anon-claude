@@ -6,7 +6,7 @@ open MvPolynomial
 
 namespace ProjectiveVarieties
 
-theorem qualitativeNaturalAbc_8 : QualitativeNaturalAbc → CharZeroIntermediateFieldCondition_19 := by
+theorem qualitativeNaturalAbc_8 : ExplicitBoundsAndL2Inputs → CharZeroIntermediateFieldCondition_19 := by
   intro z N r E L _ _ _ _ x fg hx
   obtain ⟨M, w, finsuppStrictBound, wn, matrixInProof_104, h⟩ := ExistsEquivFinIsTranscendenceBasisTheory.intermediateFieldIdentity x fg hx
   obtain ⟨n, τ, tb⟩ := ExistsEquivFinIsTranscendenceBasisTheory.valuationEqOne_4 fg

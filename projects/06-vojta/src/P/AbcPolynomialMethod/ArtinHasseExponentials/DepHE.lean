@@ -1,7 +1,7 @@
 import P.AbcPolynomialMethod.ArtinHasseExponentials.PrimeNeZeroCondition
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl
+namespace Arithmetic.AllDegreesForm.MixedDepthWittComparison
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits ArithmeticProofFramework.PrimePowerModules ArithmeticProofFramework.PrimePowerModules.WittCellGeometry ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials Arithmetic.E.ConstantFamily Arithmetic.AllDegreesForm
 
 private theorem evalIdentity_480 {L L' α : Type} [Lattice L] [Lattice L'] (T : L → L')
@@ -31,4 +31,4 @@ theorem depHE (h : PrimeNeZeroCondition_67) : PrimeNeZeroCondition_73 := by
   rw [word]
   exact (W.rank_act g Unit _).symm
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl
+end Arithmetic.AllDegreesForm.MixedDepthWittComparison

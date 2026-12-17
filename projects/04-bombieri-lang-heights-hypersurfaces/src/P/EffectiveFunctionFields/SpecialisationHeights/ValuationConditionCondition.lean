@@ -97,9 +97,9 @@ def SystemSubmoduleCondition_4 : Prop := ∀ s : ℕ, ∃ s₁, s ≤ s₁ ∧ s
   (p : Fin Q.N), Q.ModelCondition → Q.IntermediateFieldValMaskMaskData X s x → Q.WittVectorMvPolynomialCondition X x s₁ m j L f → s₁ + j + L ≤ s₂ → f ≠ 0 → AlgOfSize s₂ X.τ f →
   X.FilterCondition z (G s₂) → Q.formsImpl (z.val ∘ x) = (fun w => (w.1, z.val ∘ w.2)) '' Q.formsImpl x → Q.pow x p ≠ 0 →
     (∀ v : InfinitePlace E, ∃ a, AlgOfSize s X.τ a ∧ Q.HermiteCondition (z.val ∘ x) v.1 (z.val a) ∧
-      X.RelativeInequalityAt X.ValuationSubringAlgebraMapCondition_2 z.val (.inl v) (G s₂) m (Q.pow x p ^ L * a ^ j * f)) ∧ ∀ v : FinitePlace E,
+      X.HasPlaceIntegralWitness X.ValuationSubringAlgebraMapCondition_2 z.val (.inl v) (G s₂) m (Q.pow x p ^ L * a ^ j * f)) ∧ ∀ v : FinitePlace E,
     (∃ a, AlgOfSize s X.τ a ∧ Q.HermiteCondition (z.val ∘ x) v.1 (z.val a) ∧
-      X.RelativeInequalityAt X.ValuationSubringAlgebraMapCondition_2 z.val (.inr v) (G s₂) m (Q.pow x p ^ L * a ^ j * f)) ∧ (Q.MvPolynomialSubtypeCondition F (z.val ∘ x) v →
+      X.HasPlaceIntegralWitness X.ValuationSubringAlgebraMapCondition_2 z.val (.inr v) (G s₂) m (Q.pow x p ^ L * a ^ j * f)) ∧ (Q.MvPolynomialSubtypeCondition F (z.val ∘ x) v →
     ∃ a, AlgOfSize s X.τ a ∧ Q.HermiteCondition (z.val ∘ x) v.1 (z.val a) ∧ X.ElimIntDegreeCondition z F v (G s₂) m (Q.pow x p ^ L * a ^ j * f))
 
 def SystemSubmoduleCondition_6 : Prop := ∀ (s n : ℕ) (Q : System) (X : submoduleInProof_4 n) (F E : Type) [Field F] [NumberField F] [Field E]

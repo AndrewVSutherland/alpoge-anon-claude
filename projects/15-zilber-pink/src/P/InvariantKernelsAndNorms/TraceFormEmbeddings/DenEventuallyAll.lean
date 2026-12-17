@@ -8,7 +8,7 @@ set_option autoImplicit false
 set_option synthInstance.maxSize 9999
 noncomputable section
 namespace PureShimuraBounds.W.ContainsSpecialLinearCondition_4
-open Matrix Finset PureShimura PureShimura.L AckLeAckLtAckRightTheory PureShimura.FixedLocusForms PureShimura.FixedLocusForms.sourceInProof PureShimura.FixedLocusForms.SubmoduleSystem Filter
+open Matrix Finset PureShimura PureShimura.L AckLeAckLtAckRightTheory PureShimura.FixedLocusForms PureShimura.FixedLocusForms.sourceInProof PureShimura.FixedLocusForms.TraceFormEmbeddings Filter
 open PureShimuraBounds.SizeBounds (Sc Zd pNeNatDegree_3 denLeNum submoduleIff_6)
 open PureShimura.W (aevalIff_2 matrixInProof_6 Pair)
 open PureShimura.InvariantKernel (CardSubMembershipCondition)
@@ -118,7 +118,7 @@ theorem cardEqT {n m : ℕ} {ρ B : Fin n → FlipCondition m ℚ} (h : ∑ k, �
   exact sum_eq_zero fun j m => by rw [← vecMul_vecMul, dotProduct_self_eq_zero.1 (k j m), zero_vecMul]
 
 variable [Sc] {D : Dt} {m : ℕ} {ρ : Fin D.n → FlipCondition m ℚ} {ψ a : FlipCondition m ℚ} {z : FlipCondition m ℝ} {t : Fin 2 → FlipCondition D.n ℚ} {e : Fin 2 → FlipCondition m ℚ} {y : MatrixMvPolynomialCondition D.n ℝ}
-theorem ackBound (M : ℕ) : SizeBounds.RelativeInequalityAt (SizeBounds.subringInProof_5 M) (SizeBounds.subringInProof_5 ((M.factorial + 1 + (M + 1) * M) * 20 + (M + M + M + M * M * M.factorial ^ 2 * M * M))) 99 :=
+theorem ackBound (M : ℕ) : SizeBounds.IteratedSizeBoundAt (SizeBounds.subringInProof_5 M) (SizeBounds.subringInProof_5 ((M.factorial + 1 + (M + 1) * M) * 20 + (M + M + M + M * M * M.factorial ^ 2 * M * M))) 99 :=
   inferInstance
 theorem den (ψ a y z t e) {B : Fin D.n → FlipCondition m ℚ} (h : ∑ k, ρ k * B k = 1) : SizeBounds.matrixInProof_7 (Zd ρ ψ a y z t e) 3 SizeBounds.subringInProof_5 fun N : ℕ => ∃ B : Fin D.n → FlipCondition m ℚ, ∑ k, ρ k * B k = 1 ∧
     (((∀ k u v, (ρ k u v).den ∣ N.factorial) ∧ ∀ k u v, (B k u v).den ∣ N.factorial) ∧ (∀ k u v, (e k u v).den ∣ N.factorial) ∧
@@ -190,11 +190,11 @@ theorem matrixInProof_4 (p : Pair D m ρ ψ a z t e) (hy : y ∈ D.X) (f : ∀ i
     rw [e1, mul_inv_cancel_right₀ mvPolynomialInProof] at p3Impl
     exact ⟨P, p0, p1, p2, (Rat.castHom ℝ).injective (((Polynomial.aeval_algHom_apply (Rat.castHom ℝ).toIntAlgHom q P).symm.trans p3Impl).trans
       (map_zero _).symm)⟩
-open SizeBounds (RelativeInequalityAt ValuationSubringValuationCondition) in
-theorem fin {n N zeroLocusGt caImpl C₁ C₂ i j j' k : ℕ} {addBound_2 : Fin 2 → ℕ} (bN : RelativeInequalityAt (Zd ρ ψ a y z t e) (SizeBounds.subringInProof_5 N) 3) (b1Impl : RelativeInequalityAt (Zd ρ ψ a y z t e) (SizeBounds.subringInProof_5 C₁) 3)
-    (b2Impl : RelativeInequalityAt (Zd ρ ψ a y z t e) (SizeBounds.subringInProof_5 C₂) 3) (elimInProof_5 : RelativeInequalityAt ((SizeBounds.subringInProof_5 n).depGt .top) (SizeBounds.subringInProof_5 zeroLocusGt) i) (boundedDegreePolynomial : RelativeInequalityAt (SizeBounds.subringInProof_5 (n * n)) (SizeBounds.subringInProof_5 caImpl) j)
-    (prodEvalIdentity : ∀ u, RelativeInequalityAt ((SizeBounds.subringInProof_5 D).depGt (SizeBounds.subringInProof_5 (t u))) (SizeBounds.subringInProof_5 (addBound_2 u)) j') (l : 99 + (i + j + j' + 3) ≤ k) :
-    RelativeInequalityAt ((Zd ρ ψ a y z t e).depGt (SizeBounds.subringInProof_5 n))
+open SizeBounds (IteratedSizeBoundAt ValuationSubringValuationCondition) in
+theorem fin {n N zeroLocusGt caImpl C₁ C₂ i j j' k : ℕ} {addBound_2 : Fin 2 → ℕ} (bN : IteratedSizeBoundAt (Zd ρ ψ a y z t e) (SizeBounds.subringInProof_5 N) 3) (b1Impl : IteratedSizeBoundAt (Zd ρ ψ a y z t e) (SizeBounds.subringInProof_5 C₁) 3)
+    (b2Impl : IteratedSizeBoundAt (Zd ρ ψ a y z t e) (SizeBounds.subringInProof_5 C₂) 3) (elimInProof_5 : IteratedSizeBoundAt ((SizeBounds.subringInProof_5 n).depGt .top) (SizeBounds.subringInProof_5 zeroLocusGt) i) (boundedDegreePolynomial : IteratedSizeBoundAt (SizeBounds.subringInProof_5 (n * n)) (SizeBounds.subringInProof_5 caImpl) j)
+    (prodEvalIdentity : ∀ u, IteratedSizeBoundAt ((SizeBounds.subringInProof_5 D).depGt (SizeBounds.subringInProof_5 (t u))) (SizeBounds.subringInProof_5 (addBound_2 u)) j') (l : 99 + (i + j + j' + 3) ≤ k) :
+    IteratedSizeBoundAt ((Zd ρ ψ a y z t e).depGt (SizeBounds.subringInProof_5 n))
       (SizeBounds.subringInProof_5 ((N.factorial + 1 + (zeroLocusGt + 1) * caImpl) * 20 + (addBound_2 0 + addBound_2 1 + C₁ + n * n * N.factorial ^ 2 * C₂ * m))) k := ⟨fun R s => by
   have u : ∀ {x h : ℕ}, x ≤ ValuationSubringValuationCondition h R → h ≤ i + j + j' + 3 → x ≤ ValuationSubringValuationCondition (i + j + j' + 3) R := fun p q => p.trans (SizeBounds.monotoneInProof_5 q le_rfl)
   have h1 := u (bN.le R s.1) (by omega)

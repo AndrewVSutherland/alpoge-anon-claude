@@ -12,7 +12,7 @@ open UniformBoundedness.RelativeReductionModP.inlInr_2 (grpOverEqSpan_2 algebraM
 open DynamicalSetting (AlgebraicClosureCarrier)
 open UniformBounds.StopLinTheory (regMemBot vMembership_9 existsMvPolynomialAeval_2)
 theorem relativeInequalityAtIff_6 {k K σ : Type} [Field k] [Field K] [Algebra k K] [Fintype σ] [DecidableEq σ] {D : σ → Derivation k K K} {O : ValuationSubring K} {m q : ℕ} {g π : K} (n : π ≠ 0) :
-    RelativeInequalityAt D O m (g * π ^ q) 1 ↔ RelativeInequalityAt D O m g (O.valuation (π⁻¹ ^ q)) := exists_congr fun _ => and_congr_right fun _ => powIff_24 _ n g q _
+    BoundedByJacobianPower D O m (g * π ^ q) 1 ↔ BoundedByJacobianPower D O m g (O.valuation (π⁻¹ ^ q)) := exists_congr fun _ => and_congr_right fun _ => powIff_24 _ n g q _
 theorem dNeCoeff (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (pderivGt : UniformBounds.MvPolynomialCardCondition) (lim : UniformBounds.SubringCharZeroCondition_2) : UniformBounds.SubmoduleSubalgebraCondition_4 := by
   intro Ω R τ κ _ _ _ _ _ _ _ _ _ _ t y D μ permInProof_13 tb xEqZero _ _ W hW m m1 N ρ V K fVImpl hV hK
   have evalEqPow : UniformBoundedness.RelativeReductionModP.ProConditionCharPCondition AlgebraicClosureCarrier := UniformBoundedness.RelativeReductionModP.evalEqPow

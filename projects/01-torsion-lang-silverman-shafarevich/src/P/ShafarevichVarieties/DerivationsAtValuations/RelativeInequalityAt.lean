@@ -6,7 +6,7 @@ namespace ProjectiveVarieties.IhaIhbTheory
 open Classical
 variable {k L : Type} [Field k] [Field L] [Algebra k L]
 
-def RelativeInequalityAt (c : Finset k) (h G : Set L) (Q : ∀ (B : Subalgebra k L), (B → ℝ) → Prop → ℝ → Prop) : Prop :=
+def ForallBoundedSpecializations (c : Finset k) (h G : Set L) (Q : ∀ (B : Subalgebra k L), (B → ℝ) → Prop → ℝ → Prop) : Prop :=
   ∀ (B : Subalgebra k L) (K : Type) [Field K] (φ : B →+* K) (v : AbsoluteValue K ℝ) (R : ℝ), h ⊆ B → 1 ≤ R →
     (∀ x ∈ c, v (φ (algebraMap k B x)) ≤ R) → (∀ x : B, (x : L) ∈ G → v (φ x) ≤ R) → Q B (fun x => v (φ x)) (IsNonarchimedean v) R
 
@@ -14,7 +14,7 @@ theorem up {e e' : ℕ} {R : ℝ} (h : e ≤ e') (hR : 1 ≤ R) : e * R ^ e ≤ 
   mul_le_mul (by exact_mod_cast h) (pow_le_pow_right₀ hR h) (by positivity) (by positivity)
 
 theorem valuationLePow (G : Set L) {a : L} (ha : a ∈ Algebra.adjoin k G) : ∃ (c : Finset k) (e : ℕ),
-    RelativeInequalityAt c G G fun B w n R => ∀ x : B, (x : L) = a → w x ≤ e * R ^ e ∧ (n → w x ≤ R ^ e) := by
+    ForallBoundedSpecializations c G G fun B w n R => ∀ x : B, (x : L) = a → w x ≤ e * R ^ e ∧ (n → w x ≤ R ^ e) := by
   induction ha using Algebra.adjoin_induction with
   | mem a ha => exact ⟨∅, 1, fun B K _ φ v R _ _ _ h x e =>
       ⟨by simpa using h x (e ▸ ha), fun _ => by simpa using h x (e ▸ ha)⟩⟩
@@ -76,7 +76,7 @@ theorem mvPolynomialIdentity (S : Set L) (t : ι → L) (t0 : ∀ i, t i ≠ 0)
 
 theorem ackMembership (S h : Set L) (t : ι → L) (hS : S ⊆ h) (ht : ∀ i, (t i)⁻¹ ∈ h)
     (H : ∀ O : ValuationSubring L, (∀ c, algebraMap k L c ∈ O) → S ⊆ O → ∃ i, t i ∈ O) : ∃ (c : Finset k) (e : ℕ),
-    RelativeInequalityAt c h S fun B w n R => ∀ x : ι → B, (∀ i, (x i : L) = t i) → (∃ i, w (x i) ≤ e * R ^ e) ∧ (n → ∃ i, w (x i) ≤ R ^ e) := by
+    ForallBoundedSpecializations c h S fun B w n R => ∀ x : ι → B, (∀ i, (x i : L) = t i) → (∃ i, w (x i) ≤ e * R ^ e) ∧ (n → ∃ i, w (x i) ≤ R ^ e) := by
   by_cases t0 : ∀ i, t i ≠ 0
   swap
   · obtain ⟨i, hi⟩ := not_forall.1 t0
@@ -147,7 +147,7 @@ theorem ackMembership (S h : Set L) (t : ι → L) (hS : S ⊆ h) (ht : ∀ i, (
 
 theorem rangeEqIdeal (S : Finset L) (T : ι → Finset L)
     (H : ∀ O : ValuationSubring L, (∀ c, algebraMap k L c ∈ O) → (S : Set L) ⊆ O → ∃ i, (T i : Set L) ⊆ O) :
-    ∃ (c : Finset k) (e : ℕ) (h : Finset L), RelativeInequalityAt c (h : Set L) (S : Set L) fun B w n R => (∃ i, ∀ x : B, (x : L) ∈ T i → w x ≤ e * R ^ e) ∧
+    ∃ (c : Finset k) (e : ℕ) (h : Finset L), ForallBoundedSpecializations c (h : Set L) (S : Set L) fun B w n R => (∃ i, ∀ x : B, (x : L) ∈ T i → w x ≤ e * R ^ e) ∧
       (n → ∃ i, ∀ x : B, (x : L) ∈ T i → w x ≤ R ^ e) := by
   obtain ⟨h, h1, h2⟩ : ∃ h : Finset L, S ⊆ h ∧ ∀ i, ∀ x ∈ T i, x⁻¹ ∈ h :=
     ⟨S ∪ (Finset.univ.biUnion T).image (·⁻¹), Finset.subset_union_left, fun i x m =>

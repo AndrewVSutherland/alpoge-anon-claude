@@ -168,7 +168,7 @@ theorem oneLeHahnSeries (g : PowerSeries k) (hg : g ≠ 0) (h0 : PowerSeries.coe
 theorem orderEqZero_2 (x : k⸨X⸩) (hx : x ≠ 0) : x.order + x⁻¹.order = 0 := by
   rw [← HahnSeries.order_mul hx (inv_ne_zero hx), mul_inv_cancel₀ hx, HahnSeries.order_one]
 
-def abc_and_logarithmicRadicalBound (k : Type) [Field k] : ValuationSubring k⸨X⸩ where
+def powerSeriesValuationSubring (k : Type) [Field k] : ValuationSubring k⸨X⸩ where
   carrier := {x | 0 ≤ x.order}
   mul_mem' {a b} ha hb := by
     simp only [Set.mem_ofPred_eq] at *
@@ -193,7 +193,7 @@ def abc_and_logarithmicRadicalBound (k : Type) [Field k] : ValuationSubring k⸨
     have := orderEqZero_2 x h
     omega
 
-theorem abcAndLogarithmicRadicalBoundIffIs (x : k⸨X⸩) : x ∈ abc_and_logarithmicRadicalBound k ↔ 0 ≤ x.order := Iff.rfl
+theorem abcAndLogarithmicRadicalBoundIffIs (x : k⸨X⸩) : x ∈ powerSeriesValuationSubring k ↔ 0 ≤ x.order := Iff.rfl
 
 end FiniteDimensionalSubalgebraCondition
 
@@ -223,17 +223,17 @@ variable {k K : Type} [Field k] [Field K] [Algebra k K]
 
 theorem orderIff_11 (j : K →ₐ[k] k⸨X⸩) :
     ∃ P ∈ maximalIdealEqLog k K, ∀ f, 0 ≤ (j f).order ↔ f ∈ P := by
-  refine ⟨(abc_and_logarithmicRadicalBound k).comap j.toRingHom, ⟨fun c => ?_, fun y hy => ?_⟩, fun f => Iff.rfl⟩
+  refine ⟨(powerSeriesValuationSubring k).comap j.toRingHom, ⟨fun c => ?_, fun y hy => ?_⟩, fun f => Iff.rfl⟩
   · exact toRingHomNonneg j c
   · set c := (j y).coeff 0
     set z := y - algebraMap k K c
-    have hz : z ∈ (abc_and_logarithmicRadicalBound k).comap j.toRingHom := sub_mem hy (by
+    have hz : z ∈ (powerSeriesValuationSubring k).comap j.toRingHom := sub_mem hy (by
       exact toRingHomNonneg j c)
     refine ⟨c, ?_⟩
-    change ((abc_and_logarithmicRadicalBound k).comap j.toRingHom).valuation z < 1
+    change ((powerSeriesValuationSubring k).comap j.toRingHom).valuation z < 1
     by_cases hz0Impl : z = 0
     · rw [hz0Impl, map_zero]; exact zero_lt_one
-    have h := ((abc_and_logarithmicRadicalBound k).comap j.toRingHom).valuation_lt_one_iff ⟨z, hz⟩
+    have h := ((powerSeriesValuationSubring k).comap j.toRingHom).valuation_lt_one_iff ⟨z, hz⟩
     simp only at h
     refine h.1 ?_
     rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]

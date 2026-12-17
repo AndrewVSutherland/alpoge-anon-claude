@@ -29,7 +29,7 @@ def SubmoduleLabCondition {l} (𝓜 : IntermediateFieldBaseSubmoduleSum l) (P : 
     card R ≤ 2 ^ (a * I) * n ∧ card submoduleInProof_49 ≤ 2 ^ (a * I) * n ∧ 2 ^ I * card X ≤ a * n ∧
     card Λ ≤ 2 ^ (a * I) ∧ card C ≤ 2 ^ (a * I) ∧
     (∀ v i, DecCardCondition (a * I) (2 ^ (a * I)) (st v i)) ∧ (∀ v c, DecCardCondition (a * I) (2 ^ (a * I)) (op v c)) ∧
-    (∀ v c κ, op v c κ = 1 ∨ 𝓜.RelativeInequalityAt Λ (op v c κ)) ∧
+    (∀ v c κ, op v c κ = 1 ∨ 𝓜.IsShiftedBaseInstance Λ (op v c κ)) ∧
     (∀ κ, ValuationCondition σ₁ lab κ →
       #{p : X × Λ | st p.1 p.2 κ ≠ none} + #{p : X × C | op p.1 p.2 κ ≠ 1} ≤ a * I * n ∧
       2 ^ I * #{p : X × Λ | ∃ t, st p.1 p.2 κ = some (some (.inr t))} ≤ a * n) ∧
@@ -109,7 +109,7 @@ private lemma valDual {l D₀ finsuppAntidiagIffDegree z k k' km σ₁ valInProo
   · rintro v (j | i) κ
     exacts [(RelativeInequalityAtCondition_3.supportEqAlgebraMap (show RelativeInequalityAtCondition_3 𝓜 D₀ finsuppAntidiagIffDegree _ _ _ from isIntegralInProof_181 v j κ)
       fun i => some (Sum.inl i : Λ ⊕ D × Bool × Fin z)).1, by
-      show LatticeIndexCardCarrierCoordinate.submoduleInProof_278 cl (submoduleInProof_6 l) i _ = 1 ∨ 𝓜.RelativeInequalityAt _ (LatticeIndexCardCarrierCoordinate.submoduleInProof_278 cl (submoduleInProof_6 l) i _)
+      show LatticeIndexCardCarrierCoordinate.submoduleInProof_278 cl (submoduleInProof_6 l) i _ = 1 ∨ 𝓜.IsShiftedBaseInstance _ (LatticeIndexCardCarrierCoordinate.submoduleInProof_278 cl (submoduleInProof_6 l) i _)
       unfold LatticeIndexCardCarrierCoordinate.submoduleInProof_278; split_ifs
       exacts [(RelativeInequalityAtCondition_3.eq (D := 0) (finsuppAntidiagIffDegree := 0) (i := 0) h _ _).1, .inl rfl]]
   · intro κ hκ

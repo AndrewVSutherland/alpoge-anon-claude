@@ -33,7 +33,7 @@ variable (I) in
 theorem valuationSubringIffValuation_2 (O : ValuationSubring L) (σ : L ≃ₐ[submoduleMatrix_5 T] L) (v v' : FlipCondition D.n (ZMod l)) :
     ((valuationSubringInProof G T ξ O (finrankBound _ σ)).valuation (mvPolynomialInProof_10 G T ξ I.z) < 1 ↔ O.valuation (σ (ξ I.z)) < 1) ∧
     (∀ g, ValuationSubmonoidCondition Λ (adjugateEqDet G T ξ) (valuationSubringInProof G T ξ O (finrankBound _ σ)) g ↔ ValuationSubmonoidCondition Λ G.U (natDegreeNeEval_2 O σ) g) ∧
-    (SubmoduleSystem Λ v v' (mvPolynomialInProof_10 G T ξ) (adjugateEqDet G T ξ) (valuationSubringInProof G T ξ O (finrankBound _ σ)) I.t ↔ SubmoduleSystem Λ v v' ξ G.U (natDegreeNeEval_2 O σ) I.t) :=
+    (ConjugateOrCentralizeCase Λ v v' (mvPolynomialInProof_10 G T ξ) (adjugateEqDet G T ξ) (valuationSubringInProof G T ξ O (finrankBound _ σ)) I.t ↔ ConjugateOrCentralizeCase Λ v v' ξ G.U (natDegreeNeEval_2 O σ) I.t) :=
   ⟨(mvPolynomialIffValuation (Λ := Λ) (m := m) (finrankBound (G.K T ξ) σ : G.K T ξ →+* L) O).1 _,
     ((mvPolynomialIffValuation (algebraMap (G.K T ξ) L) (natDegreeNeEval_2 O σ)).2 (adjugateEqDet G T ξ)).imp_right fun h => h v v' (mvPolynomialInProof_10 G T ξ) I.t⟩
 
@@ -41,8 +41,8 @@ theorem valuationSubringIffValuation_3 (O : ValuationSubring ℂ) {σ : L ≃ₐ
     (v v' : FlipCondition D.n (ZMod l)) :
     ((valuationSubringInProof G T ξ (O.comap G.j) (finrankBound _ σ)).valuation (mvPolynomialInProof_10 G T ξ I.z) < 1 ↔ O.valuation (p.2.2 I.z) < 1) ∧
     (∀ g, ValuationSubmonoidCondition Λ (adjugateEqDet G T ξ) (valuationSubringInProof G T ξ (O.comap G.j) (finrankBound _ σ)) g ↔ ValuationSubmonoidCondition Λ (fun j => Λ.U I.c₀ (R.pt j p.2.1)) O g) ∧
-    (SubmoduleSystem Λ v v' (mvPolynomialInProof_10 G T ξ) (adjugateEqDet G T ξ) (valuationSubringInProof G T ξ (O.comap G.j) (finrankBound _ σ)) I.t ↔
-      SubmoduleSystem Λ v v' p.2.2 (fun j => Λ.U I.c₀ (R.pt j p.2.1)) O I.t) := by
+    (ConjugateOrCentralizeCase Λ v v' (mvPolynomialInProof_10 G T ξ) (adjugateEqDet G T ξ) (valuationSubringInProof G T ξ (O.comap G.j) (finrankBound _ σ)) I.t ↔
+      ConjugateOrCentralizeCase Λ v v' p.2.2 (fun j => Λ.U I.c₀ (R.pt j p.2.1)) O I.t) := by
   rw [show (fun j => Λ.U I.c₀ (R.pt j p.2.1)) = _ from (funext₂ h.2.2).symm, show p.2.2 = _ from funext h.2.1]
   exact (mvPolynomialIffValuation (G.j.comp (finrankBound (G.K T ξ) σ : G.K T ξ →+* L)) O).imp (· _) fun k =>
     (k (adjugateEqDet G T ξ)).imp_right fun k => k v v' (mvPolynomialInProof_10 G T ξ) I.t
@@ -181,7 +181,7 @@ theorem intCard : CanonicalHeightsCondition := by
     exact ((colIdentityReplace i γ 1 (b.1.1 (a.1.2 h))).1 tendstoGtCoeff).imp fun g c => (a.2.1 g).1 ((b.2.1 g).2 c)
   · obtain ⟨B, hB⟩ := subIdentity_9 fun ι : G.K T ξ →ₐ[submoduleMatrix_5 T] L =>
       (valuationSubringInProof G T ξ (SubgroupConditionCondition.comap G.j) ι).valuation (mvPolynomialInProof_10 G T ξ I.z) < 1 ∧
-        SubmoduleSystem Λ (fractionRingAlgebraMap l v) v' (mvPolynomialInProof_10 G T ξ) (adjugateEqDet G T ξ) (valuationSubringInProof G T ξ (SubgroupConditionCondition.comap G.j) ι) I.t
+        ConjugateOrCentralizeCase Λ (fractionRingAlgebraMap l v) v' (mvPolynomialInProof_10 G T ξ) (adjugateEqDet G T ξ) (valuationSubringInProof G T ξ (SubgroupConditionCondition.comap G.j) ι) I.t
     have sat : IsSaturatedImpl (SubgroupConditionCondition.comap G.j) B := fun ι h ι' h2 => by
       have e : valuationSubringInProof G T ξ (SubgroupConditionCondition.comap G.j) ι = valuationSubringInProof G T ξ (SubgroupConditionCondition.comap G.j) ι' := ValuationSubring.ext _ _ h2
       rw [hB] at h ⊢

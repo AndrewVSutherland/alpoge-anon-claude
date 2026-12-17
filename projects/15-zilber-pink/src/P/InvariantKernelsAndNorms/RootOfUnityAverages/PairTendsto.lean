@@ -7,7 +7,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.MatrixMulApplyCondition
 set_option autoImplicit false
 noncomputable section
 namespace PureShimuraBounds.submoduleInProof_47.CommuteDiagonalDiagonalMapTheory
-open PureShimura Matrix NormedSpace Filter Topology PureShimura.L PureShimura.FixedLocusForms PureShimura.FixedLocusForms.SubmoduleSystem PureShimura.FixedLocusForms.CentralizerPairTheory PureShimura.InvariantKernel.A PureShimuraBounds.K
+open PureShimura Matrix NormedSpace Filter Topology PureShimura.L PureShimura.FixedLocusForms PureShimura.FixedLocusForms.TraceFormEmbeddings PureShimura.FixedLocusForms.CentralizerPairTheory PureShimura.InvariantKernel.A PureShimuraBounds.K
 open W (matrixInProof_6 subgroupInProof_4)
 open InvariantKernel (instValuationSubringMax CardSubMembershipCondition)
 variable {D : Dt} {m n : ℕ} {Q g g' u : FlipCondition D.n ℝ} {y : MatrixMvPolynomialCondition D.n ℝ}

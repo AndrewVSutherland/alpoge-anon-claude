@@ -166,7 +166,7 @@ def matrixZModEqEval (b : Fin B.DsImpl.n → SiegelModularVarieties.matrixSymple
 theorem subgroupZModEqFromBlocks (b : Fin B.DsImpl.n → SiegelModularVarieties.matrixSymplecticGroup g ℤ) (F : Type) [CommRing F] (x x') :
     matrixZModEqEval b F (AdelicGaloisAction.degreeOfEqMinpoly B.e x x') = fromBlocks (fromBlocks (AdelicGaloisAction.arithmeticActionSubring.rangeInclusion F b x) 0 0 (ad B.D.L F x')) 0 0 0 := by
   rw [matrixZModEqEval, Fintype.linearCombination_apply, ← B.e.sum_comp, AdelicGaloisAction.arithmeticActionSubring.rangeInclusionCast, ad]
-  ext ((i | i) | i) ((k | k) | k) <;> simp [Matrix.sum_apply, AdelicGaloisAction.SubmoduleSystem.inlIdentity_8, AdelicGaloisAction.SubmoduleSystem.inrIdentity_3]
+  ext ((i | i) | i) ((k | k) | k) <;> simp [Matrix.sum_apply, AdelicGaloisAction.ShimuraDatumOperations.inlIdentity_8, AdelicGaloisAction.ShimuraDatumOperations.inrIdentity_3]
 
 theorem fromBlocksMembership (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeightsAddBoundGraphData) (j : Jb) {L M : ℕ} (G : AddSubmonoidAevalCondition B r L M) {d e : Type} [Fintype d] [Fintype e] {h : MvPolynomial d ℂ}
     {S : Set (inrIdentitySubmodule G.aMemIntermediateField d e)} {Γ} {𝔥 : Submodule ℂ (MonodromyFramework.matrixSymplecticGroup G.aMemIntermediateField ℂ)} (evalEqFderiv : MvPolynomialSubgroupMemZeroLocusData h S Γ) (cn : IsConnected S) (lie : SubmoduleSubmonoidMatrixCondition_5 𝔥)
@@ -180,13 +180,13 @@ theorem fromBlocksMembership (a : SubmoduleFrameSubalgebraEmbGraphData) (x : Lie
     rw [r2, SubmoduleFinAttributeCandData.filterInProof_4, subgroupZModEqFromBlocks, minpolyIdentity.ofRealIdentity (OptimalSubvarieties.rankLeMinpoly (G.mvPolynomialEqAeval p.2.1).1) (nonnegativeStarIdentity p hp).1.2]
     simp only [fromBlocks_smul, smul_zero, inv_smul_smul₀ (two_ne_zero' ℝ)]
   obtain ⟨U, u1, primrecGtUnpair⟩ := sMemEval B.E Γ R.ρ (matrixZModEqEval b ℚ) (matrixZModEqEval b ℝ) (B := (fun p => B.filterInProof_4 (G.mvPolynomialEqAeval p.2.1)) '' S) (fun y y' e => by
-      obtain ⟨y₁, y₂, rfl⟩ := AdelicGaloisAction.SubmoduleSystem.uIdentity_2 B.e y
-      obtain ⟨famZMod_33, y₂', rfl⟩ := AdelicGaloisAction.SubmoduleSystem.uIdentity_2 B.e y'
+      obtain ⟨y₁, y₂, rfl⟩ := AdelicGaloisAction.ShimuraDatumOperations.uIdentity_2 B.e y
+      obtain ⟨famZMod_33, y₂', rfl⟩ := AdelicGaloisAction.ShimuraDatumOperations.uIdentity_2 B.e y'
       simp only [subgroupZModEqFromBlocks, fromBlocks_inj] at e
       rw [minpolyIdentity.injectiveRangeInclusion e.1.1, injectiveLieAlgebra B.D.mem e.1.2.2.2]) (fun y y' => by
-      obtain ⟨y₁, y₂, rfl⟩ := AdelicGaloisAction.SubmoduleSystem.uIdentity_2 B.e y
-      obtain ⟨famZMod_33, y₂', rfl⟩ := AdelicGaloisAction.SubmoduleSystem.uIdentity_2 B.e y'
-      simp only [B.prodIdentity_2.1, AdelicGaloisAction.SubmoduleSystem.surjectiveMulVecEq, subgroupZModEqFromBlocks, fromBlocksIdentity_2, minpolyIdentity.colIdentity, mulIdentity_3, sub_eq_add_neg, fromBlocks_neg, fromBlocks_add, neg_zero,
+      obtain ⟨y₁, y₂, rfl⟩ := AdelicGaloisAction.ShimuraDatumOperations.uIdentity_2 B.e y
+      obtain ⟨famZMod_33, y₂', rfl⟩ := AdelicGaloisAction.ShimuraDatumOperations.uIdentity_2 B.e y'
+      simp only [B.prodIdentity_2.1, AdelicGaloisAction.ShimuraDatumOperations.surjectiveMulVecEq, subgroupZModEqFromBlocks, fromBlocksIdentity_2, minpolyIdentity.colIdentity, mulIdentity_3, sub_eq_add_neg, fromBlocks_neg, fromBlocks_add, neg_zero,
         add_zero, mul_zero])
     (fun f y => by
       have : ∀ (t : ℝ) (n : ℤ), f (t * n) = f t * n := fun t n => by rw [mul_comm, ← zsmul_eq_mul, map_zsmul, zsmul_eq_mul, mul_comm]

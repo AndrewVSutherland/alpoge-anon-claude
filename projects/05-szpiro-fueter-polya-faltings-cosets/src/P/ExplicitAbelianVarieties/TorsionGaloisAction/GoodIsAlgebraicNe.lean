@@ -18,9 +18,9 @@ variable {K : intermediateFieldInProof_5} [NumberField K] {n : ℕ}
 
 theorem vMemSubmodule_7 {p : ℕ} [Fact p.Prime] {ι : AlgebraicClosureCarrier →+* PadicAlgCl p} {v : Fin n → AlgebraicClosureCarrier}
     (h : ∀ γ : explicitBoundsDimCondition K, ExplicitBoundsDimConditionCondition ι 1 γ.1 → ∀ i,
-      γ.1 (v i) = v i) {M : Submodule (abc_and_logarithmicRadicalBound ι) (Fin n → AlgebraicClosureCarrier)}
+      γ.1 (v i) = v i) {M : Submodule (padicEmbeddingValuationSubring ι) (Fin n → AlgebraicClosureCarrier)}
     (hM : ∀ γ : explicitBoundsDimCondition K, γ.1 ∘ v ∈ M) :
-      v ∈ Submodule.span (abc_and_logarithmicRadicalBound ι) {u ∈ M | ∀ i, u i ∈ K} := by
+      v ∈ Submodule.span (padicEmbeddingValuationSubring ι) {u ∈ M | ∀ i, u i ∈ K} := by
   classical
   have := isGaloisAlgebraicClosure K
   let L := adjoin K (Set.range v)
@@ -28,7 +28,7 @@ theorem vMemSubmodule_7 {p : ℕ} [Fact p.Prime] {ι : AlgebraicClosureCarrier �
     finiteDimensional_adjoin fun x _ => Algebra.IsIntegral.isIntegral x
   have : NumberField L := .of_module_finite K L
   let x (i) : L := ⟨v i, subset_adjoin _ _ ⟨i, rfl⟩⟩
-  have int (τ : L →ₐ[K] AlgebraicClosureCarrier) (y : 𝓞 L) : τ y ∈ abc_and_logarithmicRadicalBound ι :=
+  have int (τ : L →ₐ[K] AlgebraicClosureCarrier) (y : 𝓞 L) : τ y ∈ padicEmbeddingValuationSubring ι :=
     PlaceImpl.normLeOneInProof (ι.comp τ.toRingHom) y
   have sep (τ : L →ₐ[K] AlgebraicClosureCarrier) : ∃ y : 𝓞 L, τ ≠ L.val → 1 ≤ ‖ι (L.val y - τ y)‖ := by
     by_contra! c
@@ -44,7 +44,7 @@ theorem vMemSubmodule_7 {p : ℕ} [Fact p.Prime] {ι : AlgebraicClosureCarrier �
   choose y hy using sep
   have key (S : Finset (L →ₐ[K] AlgebraicClosureCarrier)) :
     ∀ a : 𝓞 L, ∑ τ : L →ₐ[K] AlgebraicClosureCarrier, ((∏ s ∈ S, (τ (y s) - s (y s))) * τ a) • τ ∘ x ∈
-      Submodule.span (abc_and_logarithmicRadicalBound ι) {u ∈ M | ∀ i, u i ∈ K} := by
+      Submodule.span (padicEmbeddingValuationSubring ι) {u ∈ M | ∀ i, u i ∈ K} := by
     induction S using Finset.induction_on with
     | empty =>
       refine fun a => Submodule.subset_span ⟨sum_mem fun τ _ => ?_, fun i => ?_⟩
@@ -83,17 +83,17 @@ theorem vMemSubmodule_7 {p : ℕ} [Fact p.Prime] {ι : AlgebraicClosureCarrier �
 
 theorem abcAndLogarithmicRadicalBound {w : heightOneSpectrum_2 K} (E : CharZeroIsAlgClosedCondition_7 w) (e : AlgebraicClosureCarrier →+* ℂ) {T : Type}
     {v : T → Fin n → AlgebraicClosureCarrier}
-    (int : ∀ t i, v t i ∈ abc_and_logarithmicRadicalBound E.e) (intermediateFieldAlgebraicNumbers : ∀ (γ : explicitBoundsDimCondition K) t, ∃ t',
+    (int : ∀ t i, v t i ∈ padicEmbeddingValuationSubring E.e) (intermediateFieldAlgebraicNumbers : ∀ (γ : explicitBoundsDimCondition K) t, ∃ t',
       γ.1 ∘ v t = v t')
     (fixed : ∀ γ : explicitBoundsDimCondition K, ExplicitBoundsDimConditionCondition E.e 1 γ.1 → ∀ t i, γ.1 (v t i) = v t i) :
     ∃ (m : ℕ) (A : Matrix (Fin m) (Fin n) AlgebraicClosureCarrier) (B : Matrix (Fin n) (Fin m) AlgebraicClosureCarrier),
       (∀ l i, A l i ∈ K) ∧
-      (∀ t, B *ᵥ A *ᵥ v t = v t ∧ ∀ l, (A *ᵥ v t) l ∈ abc_and_logarithmicRadicalBound E.e) ∧ ∀ c : Fin m → ℂ,
-        (∀ t, c ⬝ᵥ e ∘ (A *ᵥ v t) ∈ (abc_and_logarithmicRadicalBound E.e).toSubring.map e) → ∀ l,
-          c l ∈ (abc_and_logarithmicRadicalBound E.e).toSubring.map e := by
-  have val {a : K} : a ∈ localRingImpl w ↔ (a : AlgebraicClosureCarrier) ∈ abc_and_logarithmicRadicalBound E.e :=
+      (∀ t, B *ᵥ A *ᵥ v t = v t ∧ ∀ l, (A *ᵥ v t) l ∈ padicEmbeddingValuationSubring E.e) ∧ ∀ c : Fin m → ℂ,
+        (∀ t, c ⬝ᵥ e ∘ (A *ᵥ v t) ∈ (padicEmbeddingValuationSubring E.e).toSubring.map e) → ∀ l,
+          c l ∈ (padicEmbeddingValuationSubring E.e).toSubring.map e := by
+  have val {a : K} : a ∈ localRingImpl w ↔ (a : AlgebraicClosureCarrier) ∈ padicEmbeddingValuationSubring E.e :=
     valuationIffNorm_3 ⟨E.p, E.e, E.above⟩
-  let N := Submodule.span (abc_and_logarithmicRadicalBound E.e) (Set.range v)
+  let N := Submodule.span (padicEmbeddingValuationSubring E.e) (Set.range v)
   let M : Submodule (localRingImpl w) (Fin n → localRingImpl w) :=
     { carrier := {u | (fun i => ((u i : K) : AlgebraicClosureCarrier)) ∈ N}
       add_mem' := N.add_mem
@@ -119,7 +119,7 @@ theorem abcAndLogarithmicRadicalBound {w : heightOneSpectrum_2 K} (E : CharZeroI
     induction this using Submodule.span_induction with
     | mem u q =>
       have all : N ≤ Submodule.pi Set.univ fun _ =>
-        LinearMap.range (Algebra.linearMap (abc_and_logarithmicRadicalBound E.e) AlgebraicClosureCarrier) :=
+        LinearMap.range (Algebra.linearMap (padicEmbeddingValuationSubring E.e) AlgebraicClosureCarrier) :=
         Submodule.span_le.2 (Set.range_subset_iff.2 fun t i _ => ⟨⟨_, int t i⟩, rfl⟩)
       let u' : M :=
         ⟨fun i => ⟨⟨u i, q.2 i⟩, val.2 ((all q.1 i trivial).elim fun z (r : z.1 = u i) =>
@@ -137,7 +137,7 @@ theorem abcAndLogarithmicRadicalBound {w : heightOneSpectrum_2 K} (E : CharZeroI
     | smul a _ _ p => exact ⟨by rw [mulVec_smul, mulVec_smul, p.1], fun l => by
         rw [mulVec_smul]
         exact mul_mem a.2 (p.2 l)⟩
-  have all (u) (q : u ∈ N) : c ⬝ᵥ e ∘ (A *ᵥ u) ∈ (abc_and_logarithmicRadicalBound E.e).toSubring.map e := by
+  have all (u) (q : u ∈ N) : c ⬝ᵥ e ∘ (A *ᵥ u) ∈ (padicEmbeddingValuationSubring E.e).toSubring.map e := by
     induction q using Submodule.span_induction with
     | mem _ q => exact q.elim fun t r => r ▸ h t
     | zero => simp [dotProduct]
@@ -309,7 +309,7 @@ theorem localRingIffMvPolynomial [NumberField K] {w : heightOneSpectrum_2 K} (E 
 theorem evalLtOne {p : ℕ} [Fact p.Prime] {ε : AlgebraicClosureCarrier →+* PadicAlgCl p} {O : Subring K}
     (mem : ∀ z : K, z ∈ O ↔ ‖ε (algebraMap K AlgebraicClosureCarrier z)‖ ≤ 1) {π : O} (hπ : Irreducible π) {y : ι →
       AlgebraicClosureCarrier}
-    (int : ∀ i, y i ∈ abc_and_logarithmicRadicalBound ε) {Φ Ψ : MvPolynomial ι O} {l : ℕ}
+    (int : ∀ i, y i ∈ padicEmbeddingValuationSubring ε) {Φ Ψ : MvPolynomial ι O} {l : ℕ}
     (zero : aeval y (map O.subtype (Φ ^ l - C π * Ψ)) = 0) :
     ‖ε (eval₂ ((algebraMap K AlgebraicClosureCarrier).comp O.subtype) y Φ)‖ < 1 := by
   have small : ‖ε (algebraMap K AlgebraicClosureCarrier π)‖ < 1 :=
@@ -420,7 +420,7 @@ theorem goodIsAlgebraicNe {r : ℕ} (hr : r.Prime) (scheme : NumberFieldIrreduci
   obtain ⟨μ, rfl⟩ := (co a).iffInvSmulSmulToPIdentity.1 hx
   let f := (e.comp (algebraMap K AlgebraicClosureCarrier)).comp (localRingImpl w).toSubring.subtype
   have form := latticeGtEval_2 b.form f hΦ
-  have low : X.IntegralAtImpl r ((abc_and_logarithmicRadicalBound E.e).toSubring.map e) ((f π)⁻¹ • fun a =>
+  have low : X.IntegralAtImpl r ((padicEmbeddingValuationSubring E.e).toSubring.map e) ((f π)⁻¹ • fun a =>
     eval₂ f (ψ · a) Φ) := by
     intro j t ht
     choose y int hy using fun i => b.integral i j t ht

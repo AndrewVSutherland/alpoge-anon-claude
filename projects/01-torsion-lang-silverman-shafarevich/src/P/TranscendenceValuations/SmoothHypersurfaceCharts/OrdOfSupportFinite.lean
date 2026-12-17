@@ -217,7 +217,7 @@ theorem valuationLePow_3 (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds
       (∀ p, (O p).valuation (SmoothHypersurfaces.ackMembership x (t p)) = ht x (O p)) ∧ (∀ f ≠ 0, ∃ γ ∈ Γ, ∀ p, γ p = ord p f) ∧
       (∀ p, H p = -ord p (SmoothHypersurfaces.ackMembership x (t p))) ∧ (∀ p, K p = -ord p (evalInProof D (u p)) + (1 - 1 / ν p)) ∧ 0 ≤ H ∧
       (∀ p, ∃ γ ∈ Γ, ∃ c : ℕ, Finsupp.single p 1 ≤ γ + c • H) ∧ ∀ N : ℕ, ∀ γ ∈ Γ, H ≤ γ + N • K → ∃ g ≠ 0, ∀ j p π, IooCarrierCondition (O p) π →
-        RelativeInequalityAt D (O p) N (g * SmoothHypersurfaces.ackMembership x j * π ^ (N - N ⌈/⌉ ν p)) 1 := by
+        BoundedByJacobianPower D (O p) N (g * SmoothHypersurfaces.ackMembership x j * π ^ (N - N ⌈/⌉ ν p)) 1 := by
   classical
   have natDegreeBound := fun p => uniformBounds k E a.fg _ (O p) (u p) (i p) (hd p).1
   choose ord ho using fun p => existsOrd (natDegreeBound p).1.1 (hd p).2

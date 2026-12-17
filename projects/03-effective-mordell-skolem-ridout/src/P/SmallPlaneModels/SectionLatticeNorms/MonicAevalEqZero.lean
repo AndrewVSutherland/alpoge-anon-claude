@@ -41,7 +41,7 @@ private theorem ContinuousOnPtsCondition.coeffInProof_32 (h : η.ContinuousOnPts
   · simpa [coeff_X_pow, hj] using hc
 
 theorem ContinuousOnPtsCondition.uMemAbcAndLogarithmicRadicalBound (h : η.ContinuousOnPtsCondition l W y G) {u : K} (hu : η.RelIndexCondition u)
-    (ht : ∀ j, j < η.transcendentalEqFinrank → ValuationCoeffCondition l (η.aevalIdentityTrace (u * y ^ j))) : u ∈ η.abc_and_logarithmicRadicalBound l := by
+    (ht : ∀ j, j < η.transcendentalEqFinrank → ValuationCoeffCondition l (η.aevalIdentityTrace (u * y ^ j))) : u ∈ η.integralClosureAtPlace l := by
   have hP := h.finsuppEqAdd
   have hy : η.RelIndexCondition y := subringInclusion h.yMemAbcAndLogarithmicRadicalBound
   refine h.abcAndLogarithmicRadicalBoundIffIs hu ?_

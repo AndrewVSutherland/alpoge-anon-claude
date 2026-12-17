@@ -9,7 +9,7 @@ set_option maxSynthPendingDepth 3
 noncomputable section
 namespace PureShimura.MBImpl
 open PureShimura.AdelicGaloisAction hiding k
-open Matrix PureShimura.L PureShimura.AdelicGaloisAction.SubmoduleSystem PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof
+open Matrix PureShimura.L PureShimura.AdelicGaloisAction.ShimuraDatumOperations PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof
 open PureShimura.matrixInProof_3 (DenEqvCondition algebraicIndependentEqZero ActValidCondition)
 open PureShimura.AdelicGaloisAction.CountGeneralPositionCondition (mulDivMulLeftMulNeZeroIffLeftEq)
 variable {D D' E : Dt} {α : PrimrecConstCondition D'.n D.n ℚ} {β : PrimrecConstCondition D.n D'.n ℚ} {d M N Q p : ℕ} {y y' : MatrixMvPolynomialCondition D.n ℝ} {γ : memPts D.n}

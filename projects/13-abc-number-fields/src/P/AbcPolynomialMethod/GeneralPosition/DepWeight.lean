@@ -3,7 +3,7 @@ import P.AbcPolynomialMethod.GeneralPosition.DepDepIdentity
 
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFrobeniusTheory
+namespace Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepFrobeniusTheory
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits ArithmeticProofFramework.PrimePowerModules ArithmeticProofFramework.PrimePowerModules.WittCellGeometry ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials Arithmetic.AllDegreesForm
 open ArithmeticProofFramework.ResidueGeometry (PrimeFieldClosure ResidueGaussianGeometry)
 
@@ -60,4 +60,4 @@ theorem depWeight : DepPrimeCondition_3 := by
     depInProof_115 hC.matrixNeZero d.valuationIdentity_2 σ hB s, G.depDepIdentity.depInProof_25 d hB hA, G.depDepIdentity.depInProof_24 d hB hA hN hΔ]
   simp only [subInProof_105, subInProof_29, G.UltrafilterTendstoAtTopRepData.isOpenMemTarget, weight, scale]
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFrobeniusTheory
+end Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepFrobeniusTheory

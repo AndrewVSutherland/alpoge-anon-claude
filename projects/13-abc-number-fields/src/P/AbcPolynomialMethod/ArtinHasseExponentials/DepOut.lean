@@ -1,7 +1,7 @@
 import P.AbcPolynomialMethod.ArtinHasseExponentials.PrimeDepCondition
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepWittVectorTheory_2
+namespace Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepWittVectorTheory_2
 open ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials.RestrictSupportMonomialMemRestrictTheory MvPolynomial
 
 theorem depOut_3 (h : PrimeDepCondition_30) : PrimeDepCondition_25 := by
@@ -40,4 +40,4 @@ theorem depOut_3 (h : PrimeDepCondition_30) : PrimeDepCondition_25 := by
   simp only [LinearMap.comp_apply, AlgHom.toLinearMap_apply, LinearMap.mulLeft_apply]
   rw [mul_comm, map_mul, map_mul, he, endDepEqDualMap]
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepWittVectorTheory_2
+end Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepWittVectorTheory_2

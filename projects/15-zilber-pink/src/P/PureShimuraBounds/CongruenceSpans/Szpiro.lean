@@ -6,7 +6,7 @@ set_option maxSynthPendingDepth 3
 noncomputable section
 namespace PureShimura.MBImpl
 open PureShimura.AdelicGaloisAction hiding k
-open Matrix PureShimura.L PureShimura.AdelicGaloisAction.SubmoduleSystem PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof PureShimura.GradedRingModels.subgroupInProof.AlgebraicNumbersMatrixIntermediate PureShimura.distLeAdd.T PureShimura.IntegralExpansions
+open Matrix PureShimura.L PureShimura.AdelicGaloisAction.ShimuraDatumOperations PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof PureShimura.GradedRingModels.subgroupInProof.AlgebraicNumbersMatrixIntermediate PureShimura.distLeAdd.T PureShimura.IntegralExpansions
 open PureShimura.matrixInProof_3 (DenEqvCondition algebraicIndependentEqZero ActValidCondition valuationSubringInProof MvPolynomialIsHomogeneousCondition_4 HasDerivAtCondition submoduleAddSubmonoid lamInProof IntermediateFieldIsAlgebraic)
 variable {T : subgroupInProof} {D D' E : Dt} {o : SubgroupMatRangeMatData T D} {m m' : T.AlgebraicNumbersMatrixIntermediate} {x x' : T.X} {g : T.G} {V : ValuationSubring ℂ} {A A' : Subgroup T.G} {d M p : ℕ}
 

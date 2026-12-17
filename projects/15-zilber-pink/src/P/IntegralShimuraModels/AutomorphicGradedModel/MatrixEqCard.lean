@@ -3,7 +3,7 @@ import P.PureShimuraVarieties.GeneralPosition.UnivPiFinset
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.AdelicGaloisAction.SubmoduleSystem
+namespace PureShimura.AdelicGaloisAction.ShimuraDatumOperations
 open Matrix Module PureShimura.L PureShimura.Dt
 open SiegelModularVarieties.F (isHomogeneousIdentity AlgebraicNumbersImpl)
 open PureShimura.AdelicGaloisAction.CountGeneralPositionCondition (cenIff_2 mulDivMulLeftMulNeZeroIffLeftEq)
@@ -63,4 +63,4 @@ theorem matrixEqCard (auImpl : SiegelModularVarieties.F.SubfieldCountableConditi
       (fun w m => (s2.subset ⟨m.1.1, pairIdentity w m⟩).2 q hq) (((ho E).2.1 q (s1 hq).1).1.mono fun _ => And.left) continuousOn_const
       (fun _ => And.left) (submoduleSubmoduleSubsetClosure dimInProof_3 dimInProof_5 lieClosure t.1 ((iffForallAndAndAndAndComm h).2 ⟨c, c'⟩)) b⟩, rfl⟩).2
 
-end PureShimura.AdelicGaloisAction.SubmoduleSystem
+end PureShimura.AdelicGaloisAction.ShimuraDatumOperations

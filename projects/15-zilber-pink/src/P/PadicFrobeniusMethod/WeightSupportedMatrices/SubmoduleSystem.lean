@@ -122,7 +122,7 @@ variable (H μ) in
 def matrixInProof_40 (A : Type) [CommRing A] : FlipCondition n A := diagonal fun i => if H.wt i ⬝ᵥ μ = -1 then 1 else 0
 variable (H μ) in
 def renameEqCoeff (g : FlipCondition n A) : FlipCondition n A := matrixInProof_40 H μ A * g * matrixInProof_40 H μ A + (1 - matrixInProof_40 H μ A)
-theorem SubmoduleSystem : matrixInProof_40 H μ A * matrixInProof_40 H μ A = matrixInProof_40 H μ A := by
+theorem weightProjectionIdempotent : matrixInProof_40 H μ A * matrixInProof_40 H μ A = matrixInProof_40 H μ A := by
   rw [matrixInProof_40, diagonal_mul_diagonal]; congr; ext i; split_ifs <;> simp
 theorem matrixMembership (a b c : Fin n → A) (h : ∀ q i j, H.wt i ⬝ᵥ μ = H.wt q ⬝ᵥ μ + H.wt j ⬝ᵥ μ → a i = b q * c j) (x : MatrixMvPolynomialCondition n A) :
     diagonal a * ad H.L A x = ad H.L A (diagonal b *ᵥ x) * diagonal c := Matrix.ext fun i j => by

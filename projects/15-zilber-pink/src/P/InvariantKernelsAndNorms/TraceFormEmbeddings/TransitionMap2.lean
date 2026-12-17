@@ -3,7 +3,7 @@ import P.InvariantKernelsAndNorms.TraceFormEmbeddings.TransitionMap
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.FixedLocusForms.sourceInProof
-open Matrix Finset SubmoduleSystem PureShimura.L PureShimura.Top.U Polynomial
+open Matrix Finset TraceFormEmbeddings PureShimura.L PureShimura.Top.U Polynomial
 open NormedSpace (exp)
 open W (aevalIff_2 matrixInProof_6 TrdegOverCondition_2 IsStarProjectionCondition PrimeMatrixCondition Pair)
 open InvariantKernel (instValuationSubringMax CardSubMembershipCondition)

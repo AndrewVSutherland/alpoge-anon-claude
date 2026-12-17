@@ -90,9 +90,9 @@ theorem idealEqLog (m0 : modelInProof_2) {y} (h : ∀ g ∈ subfieldOneMem l C k
   obtain ⟨β, b, -, c'⟩ := (m0 D (linExpSym C) σ y y u r).2.1 γ w.1 x' v r'
   have e := expSym_2 (expSym_5 (isSymmInProof c) expSym_3) (c' N p)
   obtain ⟨g, k, rfl⟩ := gIdentity_16 (adjugateMatrix_3 ⟨u, q, t⟩)
-  have gp : g ∈ SubmoduleSystem m D.L 𝔥 := ⟨k, matrixInProof_472 (h _ ⟨u, q, t⟩)⟩
+  have gp : g ∈ StabilizerModPrimePow m D.L 𝔥 := ⟨k, matrixInProof_472 (h _ ⟨u, q, t⟩)⟩
   have s := (normLeHouse (by positivity)).2 (normBoundInProof_40 r t p d' expSym_3)
-  have o : (memPts_2 l β * g)⁻¹ * (g * memPts_2 l γ) ∈ SubmoduleSystem m D.L 𝔥 := mulMemSubmoduleSystem (mul_mem (memPtsMemIntermediateField b) k) (mul_mem k (memPtsMemIntermediateField w.1)) (by
+  have o : (memPts_2 l β * g)⁻¹ * (g * memPts_2 l γ) ∈ StabilizerModPrimePow m D.L 𝔥 := mulMemSubmoduleSystem (mul_mem (memPtsMemIntermediateField b) k) (mul_mem k (memPtsMemIntermediateField w.1)) (by
     rw [Units.val_mul, Units.val_mul, memPtsIdentity, memPtsIdentity]
     refine triImpl (triImpl ?_ ((normLeHouse (by positivity)).2 (expSymIffNorm.1 (expSym_4 d' e)))) ?_
     · rw [mulIdentity_413, ← sub_mul]; exact (finrankEqProd (nz γ.1) _).trans s
@@ -122,16 +122,16 @@ theorem mulIdentity_765 (ul : PrimeCoprimeCondition) (x : submoduleZModEqCol ι)
   rw [show ι.map _ *ᵥ _ = aevalIff_2 ι D₀.y₀ from rfl, ← aevalIffIdentity, r, aevalIffIdentity, aevalIffEqArithmeticAction_4]
   exact a.2 _ (arithmeticActionMembership w y0Impl)
 theorem submoduleSystemMembership_8 {c : ε ∈ prodGt D.L ℚ_[l]} {i : ε * ε = ε} (z : 0 < m) {u : subgroupInProof_24 l D.L} (d : ‖ε * (u.1.1 - 1)‖ ≤ ‖(l : ℚ_[l])‖ ^ m) :
-    IsAlgebraicSubringCondition_2 c i u ∈ SubmoduleSystem m D.L 𝔥 := by
+    IsAlgebraicSubringCondition_2 c i u ∈ StabilizerModPrimePow m D.L 𝔥 := by
   rw [show ε * (u.1.1 - 1) = (IsAlgebraicSubringCondition_2 c i u).1 - 1 from show _ = epImpl ε _ - 1 by rw [epImpl]; noncomm_ring] at d
   obtain ⟨g', j, a, b⟩ := unfoldInl (d.trans_lt (pow_lt_one₀ tendstoGtAtTop.le residueIffSub z.ne'))
-  exact ⟨⟨mulAssocAddMulVec c i u.2.1, a, Units.inv_eq_of_mul_eq_one_right j ▸ b⟩, matrixInProof_619 (SubmoduleSystem m D.L 𝔥).one_mem.2 d⟩
+  exact ⟨⟨mulAssocAddMulVec c i u.2.1, a, Units.inv_eq_of_mul_eq_one_right j ▸ b⟩, matrixInProof_619 (StabilizerModPrimePow m D.L 𝔥).one_mem.2 d⟩
 set_option maxHeartbeats 800000 in
 theorem sumCongrDotProductSmulEq (c : ε ∈ prodGt D.L ℚ_[l]) (i : ε * ε = ε) (e1 : ‖ε‖ ≤ 1) (h : ∀ a ∈ 𝔥, ε *ᵥ a = a) {b t : AdicIndexBounds.subalgebraInProof_2 D.n} {γ : memPts D.n}
     {ν g W v : IsHomogeneousAevalCondition D.n l} {κ G : FlipCondition D.n ℚ_[l]} {j d s : ℕ} (rNeEval : b ∈ AdicIndexBounds.Q D) (cardLeIntermediateField : t ∈ AdicIndexBounds.Q D) (hQDistinct : AdicIndexBounds.existsIsUnitFactorial γ ∈ AdicIndexBounds.Q D) (t1 : t ≠ 1)
     (dbImpl : MvPolynomialIsHomogeneousCondition_2 (l ^ j) b.1) (nb : ‖idealEqFinrank ℚ_[l] b.1‖ ≤ l ^ j ∧ ‖idealEqFinrank ℚ_[l] b.1⁻¹‖ ≤ l ^ j) (dt : MvPolynomialIsHomogeneousCondition_2 d t.1) (z : 0 < m) (measurableGtMvPolynomial : m ≤ j)
     (k1Impl : ‖κ - 1‖ < ‖(l : ℚ_[l])‖ ^ m) (k2Impl : idealEqFinrank _ b.1 = κ * G) (k3 : idealEqFinrank _ b.1 * ε = κ * ε) (e : memPts_2 l γ = ν * g * W * v)
-    (hν : ν ∈ subgroupInProof_24 l D.L) (n : ‖ν.1 - 1‖ ≤ ‖(l : ℚ_[l])‖ ^ (3 * j)) (hg : g ∈ subgroupInProof_24 l D.L) (subringInProof_22 : g ∈ SubmoduleSystem m D.L 𝔥) (comapIffValuation : Commute v (AdicIndexBounds.existsCastSubmatrix l t))
+    (hν : ν ∈ subgroupInProof_24 l D.L) (n : ‖ν.1 - 1‖ ≤ ‖(l : ℚ_[l])‖ ^ (3 * j)) (hg : g ∈ subgroupInProof_24 l D.L) (subringInProof_22 : g ∈ StabilizerModPrimePow m D.L 𝔥) (comapIffValuation : Commute v (AdicIndexBounds.existsCastSubmatrix l t))
     (valuationLePow : ∀ T ∈ ({W * AdicIndexBounds.existsCastSubmatrix l t * W⁻¹, (W * AdicIndexBounds.existsCastSubmatrix l t * W⁻¹)⁻¹} : Set _), ‖G * g.1 * T.1 * (G * g.1)⁻¹‖ ≤ l ^ s) :
     b * AdicIndexBounds.existsIsUnitFactorial γ * t * (b * AdicIndexBounds.existsIsUnitFactorial γ)⁻¹ ∈ DDImpl m 𝔥 (W * AdicIndexBounds.existsCastSubmatrix l t * W⁻¹).1 c i (d * l ^ s) := by
   obtain ⟨κ', i1Impl, -⟩ := unfoldInl (k1Impl.trans_le normLeOneInProof_10)

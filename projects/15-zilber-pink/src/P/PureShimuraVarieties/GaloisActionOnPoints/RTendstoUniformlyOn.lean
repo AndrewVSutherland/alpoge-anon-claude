@@ -63,7 +63,7 @@ structure TotalDegreeValuationSubringCondition (p : MatrixMvPolynomialCondition 
     (∀ w f, k ∣ w → CardMonoCondition D w f → ∀ᶠ σ in finrankEqProd, K.J (d q σ) w f (S σ w f)) ∧
     ∃ O ∈ 𝓝[D.X] q, ∀ᶠ σ in finrankEqProd, ∀ x ∈ O, ∀ x' ∈ O, IdealIndRenameBindData (fun i => S σ k (θ · i) x) (fun i => S σ k (θ · i) x') → x = x'
   all : ∀ (ι : Type) [Fintype ι] (j : ι → ℕ) (f : ι → DerivationMatrixCondition D), (∀ i, CardMonoCondition D (k * j i) (f i)) → ∀ᶠ σ in finrankEqProd, ∀ x ∈ U,
-    ∃ c, RelativeInequalityAt K k θ (fun y i => S σ k (θ · i) y) σ x c ∧ ∀ i, K.J c (k * j i) (f i) (S σ (k * j i) (f i))
+    ∃ c, GaloisTwistMatchesAt K k θ (fun y i => S σ k (θ · i) y) σ x c ∧ ∀ i, K.J c (k * j i) (f i) (S σ (k * j i) (f i))
 def Eqv (d : numberFieldHeight D) (θ' : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ) {ι : Type} (j : ι → ℕ) (f f' : ι → DerivationMatrixCondition D) (g : FlipCondition D.n ℚ) : Prop :=
   K.idealInProof_4 d k (idealMatrix D g k θ) (idealMatrix D g k θ') ∧ ∀ i, K.J d (k * j i) (idealInProof D (matrixInProof_4 g) (k * j i) (f i)) (idealInProof D (matrixInProof_4 g) (k * j i) (f' i))
 end
@@ -73,16 +73,16 @@ def SubmoduleContractibleSpaceCondition : Prop := ∀ D : Dt, ∀ c ∈ D.X, ∀
   ∃ C : ℝ, ∀ y ∈ D.X, y ∈ fromBlocksIdentity D c (C * (1 + ‖y‖) ^ 2) ∧ ∀ t, y ∈ fromBlocksIdentity D c t → ‖y‖ ≤ C * t
 def ProConditionMatrixCondition : Prop := ProCondition fun {D} K k {_} θ => ∀ p, D.FiniteDimensionalStarCondition p → ∃ U ∈ 𝓝[D.X] p, ∀ (ι : Type) [Fintype ι] (j : ι → ℕ) (f : ι → DerivationMatrixCondition D)
   (𝒢 : Set (FlipCondition D.n ℚ)), (∀ i, CardMonoCondition D (k * j i) (f i)) → 𝒢.Finite → (∀ g ∈ 𝒢, SubsemiringDepSubringCondition D g ∧ matrixInProof_4 g *ᵥ p ∈ U) → ∀ Q ⊆ U, Q.Finite →
-  (∀ q ∈ Q, D.FiniteDimensionalStarCondition q) → ∀ᶠ σ in finrankEqProd, ∃ θ' f', ∀ x ∈ U, ∃ d, RelativeInequalityAt K k θ θ' σ x d ∧ (x ∈ Q → d.y = x) ∧
+  (∀ q ∈ Q, D.FiniteDimensionalStarCondition q) → ∀ᶠ σ in finrankEqProd, ∃ θ' f', ∀ x ∈ U, ∃ d, GaloisTwistMatchesAt K k θ θ' σ x d ∧ (x ∈ Q → d.y = x) ∧
     (∀ i, K.J d (k * j i) (f i) (f' i)) ∧ (x = p → ∀ g ∈ 𝒢, Eqv K k θ d θ' j f f' g)
 def ProConditionIdealCondition_2 : Prop := ProCondition fun {D} K k {_} θ => ∀ (c : numberFieldHeight D) θ' (r₀ l : ℝ) (𝒜 : Set (FlipCondition D.n ℚ)), D.n < r₀ → 1 < l → 𝒜.Finite → 1 ∈ 𝒜 →
   K.idealInProof_4 c k θ θ' → (∀ a ∈ 𝒜, SubsemiringDepSubringCondition D a ∧ matrixInProof_4 a *ᵥ c.y' ∈ fromBlocksIdentity D c.y' r₀ ∧ K.idealInProof_4 c k (idealMatrix D a k θ) (idealMatrix D a k θ')) →
-  (∀ r ≥ r₀, fromBlocksIdentity D c.y' (l * r) ⊆ ⋃ a ∈ 𝒜, (matrixInProof_4 a).mulVec '' fromBlocksIdentity D c.y' r) → (∀ x ∈ fromBlocksIdentity D c.y' r₀, ∃ d, RelativeInequalityAt K k θ θ' c.σ x d) →
-  ∃ dInProof, Set.EqOn dInProof θ' (fromBlocksIdentity D c.y' r₀) ∧ (∀ i, (dInProof · i) ∈ D.castGtDet) ∧ ∀ x ∈ D.X, ∃ d, RelativeInequalityAt K k θ dInProof c.σ x d
+  (∀ r ≥ r₀, fromBlocksIdentity D c.y' (l * r) ⊆ ⋃ a ∈ 𝒜, (matrixInProof_4 a).mulVec '' fromBlocksIdentity D c.y' r) → (∀ x ∈ fromBlocksIdentity D c.y' r₀, ∃ d, GaloisTwistMatchesAt K k θ θ' c.σ x d) →
+  ∃ dInProof, Set.EqOn dInProof θ' (fromBlocksIdentity D c.y' r₀) ∧ (∀ i, (dInProof · i) ∈ D.castGtDet) ∧ ∀ x ∈ D.X, ∃ d, GaloisTwistMatchesAt K k θ dInProof c.σ x d
 def ProConditionCondition : Prop := ProCondition fun {D} K k {_} θ => ∀ (ι : Type) [Fintype ι] (j : ι → ℕ) (f : ι → DerivationMatrixCondition D) (𝒢 : Set (FlipCondition D.n ℚ))
   (Q : Set (MatrixMvPolynomialCondition D.n ℝ)), (∀ i, CardMonoCondition D (k * j i) (f i)) → 𝒢.Finite → (∀ g ∈ 𝒢, SubsemiringDepSubringCondition D g) → Q.Finite → (∀ q ∈ Q, D.FiniteDimensionalStarCondition q) →
-  ∀ᶠ σ in finrankEqProd, ∃ θ' f', (∀ i, (θ' · i) ∈ D.castGtDet) ∧ (∀ i, f' i ∈ D.castGtDet) ∧ ∀ x ∈ D.X, (∃ d, RelativeInequalityAt K k θ θ' σ x d ∧ (x ∈ Q → d.y = x) ∧
-    ∀ i, K.J d (k * j i) (f i) (f' i)) ∧ ∃ d, RelativeInequalityAt K k θ θ' σ x d ∧ (∀ i, K.J d (k * j i) (f i) (f' i)) ∧ ∀ g ∈ 𝒢, Eqv K k θ d θ' j f f' g
+  ∀ᶠ σ in finrankEqProd, ∃ θ' f', (∀ i, (θ' · i) ∈ D.castGtDet) ∧ (∀ i, f' i ∈ D.castGtDet) ∧ ∀ x ∈ D.X, (∃ d, GaloisTwistMatchesAt K k θ θ' σ x d ∧ (x ∈ Q → d.y = x) ∧
+    ∀ i, K.J d (k * j i) (f i) (f' i)) ∧ ∃ d, GaloisTwistMatchesAt K k θ θ' σ x d ∧ (∀ i, K.J d (k * j i) (f i) (f' i)) ∧ ∀ g ∈ 𝒢, Eqv K k θ d θ' j f f' g
 
 def MatrixMvPolynomialCondition_25 {D : Dt} {r : ℕ} (η : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ) : Prop := ∃ Q : Set (MatrixMvPolynomialCondition D.n ℝ), Q.Finite ∧ (∀ q ∈ Q, D.FiniteDimensionalStarCondition q) ∧
   ∀ (σ : ℂ ≃+* ℂ) (A : Matrix (Fin r) (Fin r) ℂ), (∀ x ∈ D.X, ∃ y ∈ D.X, IdealIndRenameBindData (A *ᵥ η x) (σ ∘ η y) ∧ (x ∈ Q → y = x)) →

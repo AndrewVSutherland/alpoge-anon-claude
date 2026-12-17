@@ -13,7 +13,7 @@ namespace SumElimCompSumCommTheory
 
 theorem differentiableAtGtTop (o : SmoothHypersurfacesProjectiveData) {k L σ : Type} [Field k] [CharZero k] [Field L] [Algebra k L] [Fintype σ] [DecidableEq σ]
     (B : Subalgebra k L) [IsFractionRing B L] (fg : B.FG) (D : σ → Derivation k L L) (m : ℕ) (g : L)
-    (hD : ∀ i, ∀ x ∈ B, D i x ∈ B) (hg : ∀ O, KillKillData k O → (∀ x ∈ B, x ∈ O) → RelativeInequalityAt D O m g 1) : IsIntegral B g := by
+    (hD : ∀ i, ∀ x ∈ B, D i x ∈ B) (hg : ∀ O, KillKillData k O → (∀ x ∈ B, x ∈ O) → BoundedByJacobianPower D O m g 1) : IsIntegral B g := by
   refine ProjectiveVarieties.IsFractionalOfFgMapCoeffsCTheory.differentiableAtGtTop B fg (o.projectiveVarieties_4 k L B fg) g fun _ _ _ => o.qMemAlgebraMap (integralClosure B L) L g fun O natDegreeBound h => ?_
   obtain ⟨u, h1, h2⟩ := hg O ⟨natDegreeBound, (ProjectiveVarieties.IsFractionalOfFgMapCoeffsCTheory.detLog B 0 (fun _ _ => isIntegral_zero) O h).1⟩ fun x hx =>
     (h x).2 ⟨⟨x, isIntegral_algebraMap (R := B) (x := ⟨x, hx⟩)⟩, 1, by simp, by simp⟩

@@ -127,7 +127,7 @@ theorem intermediateFieldAdjoin_28 : SubgroupZModModelCondition_5 := by
     obtain ⟨r, maxInProof_116⟩ : ∃ r : ℚ, r = (α *ᵥ zeroLocusGt a') i - zeroLocusGt a' i := ⟨_, rfl⟩
     rw [← maxInProof_116] at hs0
     obtain ⟨M, hMdefImpl⟩ : ∃ M : ℕ, M = q * r.num.natAbs + 1 := ⟨_, rfl⟩
-    have := PureShimuraBounds.Y.RelativeInequalityAt.differentiableOnGtEval hMdefImpl.le
+    have := PureShimuraBounds.Y.IteratedSizeBoundAt.differentiableOnGtEval hMdefImpl.le
     have hM0Impl : 0 < M := by rw [hMdefImpl]; exact Nat.succ_pos _
     have hMq : M.Coprime q := Nat.Coprime.symm ((Nat.Prime.coprime_iff_not_dvd hqp).2 fun h =>
       hqp.one_lt.ne' (Nat.dvd_one.1 ((Nat.dvd_add_right (dvd_mul_right q _)).1 (hMdefImpl ▸ h))))

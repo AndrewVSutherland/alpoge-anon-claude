@@ -35,6 +35,6 @@ theorem subDepSInfLe (auImpl : SiegelModularVarieties.F.SubfieldCountableConditi
   have := m.z1Impl l (Units.mk0 _ n)⁻¹ (o.sec c)
   simp only [pow_one, Units.val_inv_eq_inv_val, Units.val_mk0] at this
   rw [this, inv_mul_eq_div, h l, h i, mul_div_mul_left _ _ (left_ne_zero_of_mul (h i ▸ n)), ← Finset.prod_div_distrib]
-  exact prod_mem fun j _ => PureShimura.AdelicGaloisAction.SubmoduleSystem.existsSubfieldClosure auImpl lieClosure mkHu _ three_pos dvd_rfl cm _ _
+  exact prod_mem fun j _ => PureShimura.AdelicGaloisAction.ShimuraDatumOperations.existsSubfieldClosure auImpl lieClosure mkHu _ three_pos dvd_rfl cm _ _
 
 end PureShimura.HeckeFrobenius.ValuationAlgebraMapCondition

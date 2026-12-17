@@ -101,15 +101,15 @@ theorem generalPositionEqOne (sat : IsAlgClosedIntermediateField) (K : Intermedi
     exact by_contra fun c => (q ⟨(G, e), a, c⟩).2 b
   exact ⟨_, idealEqLog subgroupInProof_5 (q o).1 g.evalIffFilter, g.smul (inv_ne_zero g.evalIffFilter), inv_mul_cancel₀ g.evalIffFilter⟩
 theorem differentialEqAevalAeval (sat : IsAlgClosedIntermediateField) {W : Set σ.Q} (h : W.Countable) : ∃ (K : ℕ → IntermediateField D.E σ.Q) (z : ℕ → Fin (D.M + 1) → σ.Q),
-    Monotone K ∧ W ⊆ K 0 ∧ ∀ n, RelativeInequalityAt D.I K 0 n (z n) ∧ z n ∈ D.P := by
+    Monotone K ∧ W ⊆ K 0 ∧ ∀ n, NormalizedGenericZeroAt D.I K 0 n (z n) ∧ z n ∈ D.P := by
   have : Countable D.E := logLeFinrank (Set.countable_range _)
   choose g g1 g2 continuousLinearMapInProof using fun s : {s : Set σ.Q // s.Countable} => @generalPositionEqOne σ subgroupInProof_5 D sat (IntermediateField.adjoin D.E s.1) (logLeFinrank s.2)
   let V : ℕ → {s : Set σ.Q // s.Countable} := Nat.rec ⟨W, h⟩ fun _ s => ⟨s.1 ∪ Set.range (g s), s.2.union (Set.countable_range _)⟩
   exact ⟨fun n => IntermediateField.adjoin D.E (V n).1, fun n => g (V n), monotone_nat_of_le_succ fun n =>
     IntermediateField.adjoin.mono _ _ _ Set.subset_union_left, IntermediateField.subset_adjoin _ _, fun n =>
       ⟨⟨g2 _, (g1 _).2.1, continuousLinearMapInProof _, fun j => IntermediateField.subset_adjoin _ _ (.inr ⟨j, rfl⟩)⟩, g1 _⟩⟩
-theorem rangeConditionImage {K : ℕ → IntermediateField D.E σ.Q} {n : ℕ} (h : RelativeInequalityAt D.I K 0 n x) (m : x ∈ D.P) :
-    ∃ c : σ.Q, c ≠ 0 ∧ RelativeInequalityAt D.I K 0 n (c • eNNRealIdentity D.F x) ∧ c • eNNRealIdentity D.F x ∈ D.P := by
+theorem rangeConditionImage {K : ℕ → IntermediateField D.E σ.Q} {n : ℕ} (h : NormalizedGenericZeroAt D.I K 0 n x) (m : x ∈ D.P) :
+    ∃ c : σ.Q, c ≠ 0 ∧ NormalizedGenericZeroAt D.I K 0 n (c • eNNRealIdentity D.F x) ∧ c • eNNRealIdentity D.F x ∈ D.P := by
   have := D.prime
   obtain ⟨-, a, b⟩ := subgroupInProof_5 σ D.tosubmoduleInProof_22
   obtain ⟨t, G, b⟩ := b D.E D.differentiableOnGtEval

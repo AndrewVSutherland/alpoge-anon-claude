@@ -49,20 +49,20 @@ theorem frameInProof_63 (natIdealIdentity : SubalgebraSubtypeCondition (rfl : Su
   have wf := succMulMemMap b wf.2.2 N
   exact ⟨_, hSubtypeIdentity_4, kerRange B₀ _, mul_mem wf.1 (dualNumberModel hSubtypeIdentity_4), a', _, ⟨ha', ⟨W'.elim fun _ h => evalEqZero_7 h.1, m'.1⟩, Q, eq_refl, m', W'⟩, φ, G₁, natDegreeEqQ, fb,
     subtypeIdentity_4 wf.2.2 (constantCoeffIdentity_8 r _ N ▸ cm)⟩
-theorem relativeInequalityAt_18 (h : 𝔞.RelativeInequalityAt M P Q) {k} (m : k ∈ existsSingle D p (3 * M ^ 2)) : 𝔞.RelativeInequalityAt M P (Q.existsDetNatAbs k) :=
+theorem relativeInequalityAt_18 (h : 𝔞.FrobeniusLinkedAtLevel M P Q) {k} (m : k ∈ existsSingle D p (3 * M ^ 2)) : 𝔞.FrobeniusLinkedAtLevel M P (Q.existsDetNatAbs k) :=
   let ⟨_, _, a, a', x, x', s, t, w⟩ := h; ⟨_, _, a, a', x, x', s, mulAssocFinrankIdentity t k, κ.haDvdMulRight_2 w m⟩
 variable (exs : SubalgebraSubtypeCondition (rfl : SubalgebraEndCondition_3 = subringInProof_10 _) e) (f : frameInProof P 𝔞.h 𝔞.b) (m : P.a ∈ existsSingle D p 3) (c : M.Coprime p)
 include exs f m c
-theorem existsRelativeInequalityAt_3 : ∃ Q : Pt e, Q.a ∈ existsSingle D p 3 ∧ 𝔞.RelativeInequalityAt M P Q := by
+theorem existsRelativeInequalityAt_3 : ∃ Q : Pt e, Q.a ∈ existsSingle D p 3 ∧ 𝔞.FrobeniusLinkedAtLevel M P Q := by
   obtain ⟨a, ha, x, E, o⟩ := e.matrixInProof_50.cover _ _ (c.pow_left 2) (isLocalRingSubalgebra f).1
   obtain ⟨x, -, rfl, -⟩ := κ.xIdentity_25 f (κ.mulEqSum r N 𝔞).2.1 m c ha o
   obtain ⟨a', x', Q, s⟩ := exs r κ.psImpl N 𝔞 P f m M c a ha x _ o
   exact ⟨Q, s.2.2.2.1, P, Q, a, a', x, x', eq_refl, eq_refl, s⟩
 variable (m' : Q.a ∈ existsSingle D p 3)
 include m'
-theorem transitionMapImpl (c' : d.Coprime p) (h : 𝔞.RelativeInequalityAt (M * d) P Q) {α α' θ} (k : DenEqvCondition D D d α) (k' : DenEqvCondition D D d α') (n : P'.a ∈ existsSingle D p 3)
+theorem transitionMapImpl (c' : d.Coprime p) (h : 𝔞.FrobeniusLinkedAtLevel (M * d) P Q) {α α' θ} (k : DenEqvCondition D D d α) (k' : DenEqvCondition D D d α') (n : P'.a ∈ existsSingle D p 3)
     (n' : Q'.a ∈ existsSingle D p 3) (u : P'.y = algebraicIndependentEqZero α P.y ∧ P'.a = matrixInProof_10 p α * P.a * θ ∧ P'.E * idealEqFinrank α = P.E)
-    (v : Q'.y = algebraicIndependentEqZero α' Q.y ∧ Q'.a = matrixInProof_10 p α' * Q.a * θ ∧ Q'.E * idealEqFinrank α' = Q.E) : 𝔞.RelativeInequalityAt M P' Q' := by
+    (v : Q'.y = algebraicIndependentEqZero α' Q.y ∧ Q'.a = matrixInProof_10 p α' * Q.a * θ ∧ Q'.E * idealEqFinrank α' = Q.E) : 𝔞.FrobeniusLinkedAtLevel M P' Q' := by
   have cp := c.pow_left 2
   obtain ⟨b, hb, z, E, o⟩ := e.matrixInProof_50.cover _ _ cp (e.valuationLePow _ _ _ k (isLocalRingSubalgebra f).1)
   obtain ⟨b', hb', z', E', o'⟩ := e.matrixInProof_50.cover _ _ cp (e.valuationLePow _ _ _ k' (subringElim h).1)
@@ -70,16 +70,16 @@ theorem transitionMapImpl (c' : d.Coprime p) (h : 𝔞.RelativeInequalityAt (M *
   obtain ⟨a', ha', x', η', g', _, w', -, s'⟩ := subringEqOver (L := 3 * (M * d) ^ 2) hb' (by ring) cp c' k' ((subringElim h).1.elim fun _ h => h.1) o'
   obtain ⟨x, x', -, -, t⟩ := κ.xIdentity_22 exs (c.mul_left c') f h m m' ha ha' w w'
   exact ⟨_, _, b, b', _, _, eq_refl, eq_refl, κ.haDvdMulRight t hb hb' c' (mul_pow M d 2).symm.dvd k k' s s' n n' u v⟩
-theorem relativeInequalityAt_26 {M₀} (l : M₀ ∣ M) (h : 𝔞.RelativeInequalityAt M P Q) : 𝔞.RelativeInequalityAt M₀ P Q := by
+theorem relativeInequalityAt_26 {M₀} (l : M₀ ∣ M) (h : 𝔞.FrobeniusLinkedAtLevel M P Q) : 𝔞.FrobeniusLinkedAtLevel M₀ P Q := by
   obtain ⟨d, rfl⟩ := l
   have k : DenEqvCondition D D d 1 := mulOneMatrix (powIdentity_29 c.coprime_mul_left)
   exact κ.transitionMapImpl (θ := 1) exs f m c.coprime_mul_right m' c.coprime_mul_left h k k m m' matrixIdentity_378 matrixIdentity_378
-theorem existsCoverPowLeft (h : 𝔞.RelativeInequalityAt M P Q) : ∃ a a' x x', 𝔞.MatrixTranslateIsSymmPhaseCases (L := 3 * M ^ 2) a a' x x' P Q := by
+theorem existsCoverPowLeft (h : 𝔞.FrobeniusLinkedAtLevel M P Q) : ∃ a a' x x', 𝔞.MatrixTranslateIsSymmPhaseCases (L := 3 * M ^ 2) a a' x x' P Q := by
   obtain ⟨a, ha, x, E, o⟩ := e.matrixInProof_50.cover _ _ (c.pow_left 2) (isLocalRingSubalgebra f).1
   obtain ⟨a', ha', x', E', o'⟩ := e.matrixInProof_50.cover _ _ (c.pow_left 2) (subringElim h).1
   obtain ⟨x, x', -, -, t⟩ := κ.xIdentity_22 exs c f h m m' ha ha' o o'
   exact ⟨a, a', x, x', t⟩
-theorem matrixInProof_612 (h : 𝔞.RelativeInequalityAt M P Q) (n : Q'.a ∈ existsSingle D p 3) (h' : 𝔞.RelativeInequalityAt M P Q') {γ} (u : γ ∈ D.subMembership 3) (y : Q'.y = algebraicIndependentEqZero (algebraMapIffMul γ) Q.y) :
+theorem matrixInProof_612 (h : 𝔞.FrobeniusLinkedAtLevel M P Q) (n : Q'.a ∈ existsSingle D p 3) (h' : 𝔞.FrobeniusLinkedAtLevel M P Q') {γ} (u : γ ∈ D.subMembership 3) (y : Q'.y = algebraicIndependentEqZero (algebraMapIffMul γ) Q.y) :
     SubfieldCoprimeCondition M (matrixInProof_10 p (algebraMapIffMul γ) * Q.a) Q'.a := by
   obtain ⟨a, a', x, x', s⟩ := κ.existsCoverPowLeft exs f m c m' h
   obtain ⟨_, o⟩ := (subringInProof_134 s).1
@@ -93,7 +93,7 @@ theorem matrixInProof_612 (h : 𝔞.RelativeInequalityAt M P Q) (n : Q'.a ∈ ex
   rw [existsSingleIff κ.submoduleSubgroup (mulMemExistsSingle (matrixMemExistsSingle_2 u) m') n, right_inv_eq_right_inv (mulEqOne_2 (subMembershipAddIff u)) this, ← w, Pt.existsDetNatAbs, ← mul_assoc, mulEqOne_5 κ.submoduleSubgroup n.1, one_mul]
   exact kMemExistsSingle_2 mk ((dvd_pow_self M two_ne_zero).mul_left 3)
 omit c
-theorem relativeInequalityAt_7 (h : 𝔞.RelativeInequalityAt 1 P Q) (n : Q'.a ∈ existsSingle D p 3) (h' : 𝔞.RelativeInequalityAt 1 P Q') : ∃ k ∈ existsSingle D p 3, Eq Q (Q'.existsDetNatAbs k) := by
+theorem relativeInequalityAt_7 (h : 𝔞.FrobeniusLinkedAtLevel 1 P Q) (n : Q'.a ∈ existsSingle D p 3) (h' : 𝔞.FrobeniusLinkedAtLevel 1 P Q') : ∃ k ∈ existsSingle D p 3, Eq Q (Q'.existsDetNatAbs k) := by
   have c := Nat.coprime_one_left p
   obtain ⟨a, a', x, x', s⟩ := κ.existsCoverPowLeft exs f m c m' h
   obtain ⟨_, o⟩ := (subringInProof_134 s).1
@@ -103,9 +103,9 @@ theorem relativeInequalityAt_7 (h : 𝔞.RelativeInequalityAt 1 P Q) (n : Q'.a �
   obtain ⟨k, mk, t⟩ := κ.existsExistsSingle (c.pow_left 2) s t
   exact ⟨k, kMemExistsSingle_2 mk (dvd_mul_right _ _), t⟩
 omit m'
-theorem existsExistsSingleCoprime : ∃ Q : Pt e, Q.a ∈ existsSingle D p 3 ∧ ∀ M : ℕ, M.Coprime p → 𝔞.RelativeInequalityAt M P Q := by
+theorem existsExistsSingleCoprime : ∃ Q : Pt e, Q.a ∈ existsSingle D p 3 ∧ ∀ M : ℕ, M.Coprime p → 𝔞.FrobeniusLinkedAtLevel M P Q := by
   obtain ⟨Q, m', h⟩ := κ.existsRelativeInequalityAt_3 exs f m (Nat.coprime_one_left p)
-  have : ∀ M : ℕ, M.Coprime p → ∃ u ∈ existsSingle D p 3, 𝔞.RelativeInequalityAt M P ⟨Q.y, u, Q.E⟩ := fun M c => by
+  have : ∀ M : ℕ, M.Coprime p → ∃ u ∈ existsSingle D p 3, 𝔞.FrobeniusLinkedAtLevel M P ⟨Q.y, u, Q.E⟩ := fun M c => by
     obtain ⟨Q', n, h'⟩ := κ.existsRelativeInequalityAt_3 exs f m c
     obtain ⟨k, mk, t⟩ := κ.relativeInequalityAt_7 exs f m n (κ.relativeInequalityAt_26 exs f m c n (one_dvd M) h') m' h
     exact ⟨_, mulMemExistsSingle m' mk, relativeInequalityAt_12 h' eq_refl t⟩

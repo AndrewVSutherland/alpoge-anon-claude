@@ -86,7 +86,7 @@ theorem boundedDegreeMvPolynomial_49 (g : ℕ) (i : σ) (a : σ ⊕ Fin r) :
 variable {𝓛} {c : 𝓛.γ → F} {x : σ ⊕ Fin r → F} {V : Matrix σ (σ ⊕ Fin r) F}
   {A : Matrix (Fin 𝓛.s) (σ ⊕ Fin r) F}
 
-theorem uEqZero_7 (isIntegralInProof_181 : RelativeInequalityAt 𝓛 c x V A) (u : σ ⊕ Fin r → F)
+theorem uEqZero_7 (isIntegralInProof_181 : EtalePointTangentFrames 𝓛 c x V A) (u : σ ⊕ Fin r → F)
     (hu : ((derivationInProof_2 c x).mapMatrix (matrixCard 𝓛)).mulVec u = 0) : u = 0 := by
   have hσ : ∀ j, u (.inl j) = 0 := fun j => by
     have h := congrFun hu (.inl j)
@@ -114,13 +114,13 @@ theorem uEqZero_7 (isIntegralInProof_181 : RelativeInequalityAt 𝓛 c x V A) (u
   · exact hσ j
   · exact congrFun h0 m
 
-theorem derivationNeZero (isIntegralInProof_181 : RelativeInequalityAt 𝓛 c x V A) : derivationInProof_2 c x (matrixCard 𝓛).det ≠ 0 := by
+theorem derivationNeZero (isIntegralInProof_181 : EtalePointTangentFrames 𝓛 c x V A) : derivationInProof_2 c x (matrixCard 𝓛).det ≠ 0 := by
   intro h0
   rw [RingHom.map_det] at h0
   obtain ⟨u, hu0, hu⟩ := Matrix.exists_mulVec_eq_zero_iff.2 h0
   exact hu0 (uEqZero_7 isIntegralInProof_181 u hu)
 
-theorem derivationIdentity_46 (isIntegralInProof_181 : RelativeInequalityAt 𝓛 c x V A) (i : σ) :
+theorem derivationIdentity_46 (isIntegralInProof_181 : EtalePointTangentFrames 𝓛 c x V A) (i : σ) :
     ((derivationInProof_2 c x).mapMatrix (matrixCard 𝓛)).mulVec (V i) = derivationInProof_2 c x ∘ mvPolynomialInProof_654 𝓛 i := by
   funext a
   rcases a with j | i'

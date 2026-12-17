@@ -25,7 +25,7 @@ open Module (finrank)
 variable {n : ℕ} {D : Dt} {x u E w h : MatrixMvPolynomialCondition D.n ℝ} {P : memPts D.n} {T : ℝ} {S : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ)}
 theorem tryRelativeInequalityAt : MvPolynomialTopCondition_58 := fun n => by
   obtain ⟨δ, hδ⟩ : ∃ δ, δ = 2 + (n + n + e3Impl n) + 1 + 1 := ⟨_, rfl⟩
-  try have hRelativeInequalityAtIdentity := PureShimuraBounds.SizeBounds.RelativeInequalityAt.eq hδ
+  try have hRelativeInequalityAtIdentity := PureShimuraBounds.SizeBounds.IteratedSizeBoundAt.eq hδ
   refine ⟨2 * δ + 3 * n + 14, by omega, fun D l T C y x h s τ κ C0 g isHomogeneousIdentity => ?_⟩
   obtain ⟨P, a, ψ, Z, B, rfl⟩ := elimEqInl g
   have M := (denProdPos D).existsFiniteDimensionalFinrank x B.1

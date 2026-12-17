@@ -36,20 +36,20 @@ theorem coverIdentity_7 (Z : MatrixLinearCoverActionData c u k) {a b : V (Fin g)
   have infinitePlaceInProof : κ ≠ 0 := by
     rintro rfl
     exact formNeZero Z a (funext fun i => by simpa using h i)
-  have hb : (coordImpl c).RelativeInequalityAt (Z.cover b).xIdentity_2 fun i => Z.form i a :=
-    (OverSpecOpensData.RelativeInequalityAt.smul (coordImpl c) (Z.valueIdentity b)).2 ⟨Units.mk0 κ infinitePlaceInProof, funext fun i => by
+  have hb : (coordImpl c).IsHomogeneousCoordsOf (Z.cover b).xIdentity_2 fun i => Z.form i a :=
+    (OverSpecOpensData.IsHomogeneousCoordsOf.smul (coordImpl c) (Z.valueIdentity b)).2 ⟨Units.mk0 κ infinitePlaceInProof, funext fun i => by
       simp [h i, Units.smul_def]⟩
-  exact Pt.ext (congrArg (·.left) (OverSpecOpensData.RelativeInequalityAt.ext (coordImpl c) (P := (Z.cover a).hom) (Q := (Z.cover b).hom)
+  exact Pt.ext (congrArg (·.left) (OverSpecOpensData.IsHomogeneousCoordsOf.ext (coordImpl c) (P := (Z.cover a).hom) (Q := (Z.cover b).hom)
     (Z.valueIdentity a) hb))
 
 theorem wNeForm (Z : MatrixLinearCoverActionData c u k) {σ : RingAut ℂ} {a a' : V (Fin g)}
     (h : Z.MatrixAlgCondition σ a a') : ∃ κ : ℂ, κ ≠ 0 ∧ ∀ i, σ (Z.form i a) = κ * Z.form i a' := by
-  have k₁ := OverSpecOpensData.RelativeInequalityAt.map (coordImpl c) (σ : ℂ →+* ℂ) (Z.valueIdentity a)
-  have k₂ : (coordImpl c).RelativeInequalityAt (Z.cover a').xIdentity_2 fun i => (σ : ℂ →+* ℂ) (Z.form i a) := by
+  have k₁ := OverSpecOpensData.IsHomogeneousCoordsOf.map (coordImpl c) (σ : ℂ →+* ℂ) (Z.valueIdentity a)
+  have k₂ : (coordImpl c).IsHomogeneousCoordsOf (Z.cover a').xIdentity_2 fun i => (σ : ℂ →+* ℂ) (Z.form i a) := by
     unfold MatrixLinearCoverActionData.MatrixAlgCondition at h
     rw [h]
     exact k₁
-  obtain ⟨κ, hκ⟩ := (OverSpecOpensData.RelativeInequalityAt.smul (coordImpl c) (Z.valueIdentity a')).1 k₂
+  obtain ⟨κ, hκ⟩ := (OverSpecOpensData.IsHomogeneousCoordsOf.smul (coordImpl c) (Z.valueIdentity a')).1 k₂
   exact ⟨κ, κ.ne_zero, fun i => by simpa [Units.smul_def] using congrFun hκ i⟩
 
 private theorem formEqSym (Z : MatrixLinearCoverActionData c u k) {l : V (Fin g)} {χ : ℂ} (hχ : ∀ i, algebraicIndependentEqZero 1 l (Z.form i) = χ • Z.form i)

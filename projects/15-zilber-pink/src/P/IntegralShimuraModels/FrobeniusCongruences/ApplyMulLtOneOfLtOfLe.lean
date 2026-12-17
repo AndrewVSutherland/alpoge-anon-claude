@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimura.HeckeFrobenius.subringInProof_17
 open Matrix PureShimura.L PureShimura.GradedRingModels PureShimura.IntegralExpansions PureShimura.HeckeFrobenius.Q PureShimura.IntegralExpansions.valuationSubringArithmeticAction
-open PureShimura.AdelicGaloisAction.SubmoduleSystem (mulIdentity_7 injectiveInProof_5)
+open PureShimura.AdelicGaloisAction.ShimuraDatumOperations (mulIdentity_7 injectiveInProof_5)
 open PureShimura.AdelicGaloisAction (isAlgebraicIff expSym_3 isSymmInProof expSym_2 expSym_5 expSymIffCastRingHom ExpSymMatrixCondition)
 open PureShimura.matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv idealEqFinrank algebraicIndependentEqZero ContainsSpecialLinearImpl)
 variable {D : Dt} {p d n i : ℕ} {v : valuationSubringInProof p} {V : ValuationSubring ℂ} {𝔱 : CoeffConstantZeroCondition D.n}

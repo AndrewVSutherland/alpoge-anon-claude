@@ -159,7 +159,7 @@ theorem existsExistsSingle (s₁ : 𝔞.MatrixTranslateIsSymmPhaseCases a a₁ x
     rwa [mul_assoc, mulEqOne_5 κ.submoduleSubgroup m₁.1, mul_one] at this)
   exact ⟨k, m, mulLeftMulIdentity t g⟩
 omit cp
-theorem xIdentity_22 (exs : redFrame (rfl : MvPolynomialTopCondition_34 = ExponentiationCondition (naturalInProof_36 := _) (Sₜ := _) _) e) (c : M.Coprime p) (f : frameInProof P 𝔞.h 𝔞.b) (h : 𝔞.RelativeInequalityAt M P Q) (m : P.a ∈ existsSingle D p 3)
+theorem xIdentity_22 (exs : redFrame (rfl : MvPolynomialTopCondition_34 = ExponentiationCondition (naturalInProof_36 := _) (Sₜ := _) _) e) (c : M.Coprime p) (f : frameInProof P 𝔞.h 𝔞.b) (h : 𝔞.FrobeniusLinkedAtLevel M P Q) (m : P.a ∈ existsSingle D p 3)
     (m' : Q.a ∈ existsSingle D p 3) {a a' : EtaleCoordinates e.w 𝒞 e.s (3 * M ^ 2)} (ha : a ∈ e.𝒜 _) (ha' : a' ∈ e.𝒜 _) {x E x' E'} (o : a.subringInProof_3 x P.y E)
     (o' : a'.subringInProof_3 x' Q.y E') : ∃ x₀ x₀', x = e.ι.comp x₀ ∧ x' = e.ι.comp x₀' ∧ 𝔞.MatrixTranslateIsSymmPhaseCases a a' x₀ x₀' P Q := by
   obtain ⟨P', Q', b, b', z, z', u, v, s⟩ := h

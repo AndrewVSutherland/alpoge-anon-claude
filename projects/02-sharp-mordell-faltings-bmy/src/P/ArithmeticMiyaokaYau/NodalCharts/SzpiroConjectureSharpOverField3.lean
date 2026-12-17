@@ -13,7 +13,7 @@ theorem finitePlaceLeInfinitePlace : NumberFieldAddSubmonoidCondition := placeSc
 
 theorem arithmeticInProof_280 : MatrixLinearIndependentCondition_2 := placeSchemeScheme.2
 
-theorem szpiroConjectureSharpOverField : SzpiroImpl := SlopeInequality.szpiroConjectureSharpOverField finitePlaceLeInfinitePlace lamLamGt
+theorem separatedNodeCountBound : SzpiroImpl := SlopeInequality.separatedNodeCountBound finitePlaceLeInfinitePlace lamLamGt
 
 theorem bothValuationIdentity : LogDiscrCondition_2 := SlopeInequality.bothValuationIdentity finitePlaceLeInfinitePlace genusEqLog rootIffScheme
 

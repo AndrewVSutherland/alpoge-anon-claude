@@ -128,7 +128,7 @@ theorem hrtImpl {κ : Type} {q : Polynomial (MvPolynomial κ ℤ)} (hq : q.Monic
 
 variable {D : Dt} (C : D.BaseBaseIsAlgebraicYData) (ζ : ℂ) (m₀ m c : ℕ)
 def submoduleResidueField (B : ℕ) (η : ℝ) (k : snocLast) (y : MatrixMvPolynomialCondition D.n ℝ) (s : valuationSubringInProof) : Prop :=
-  ∃ (I : CardZModCondition C m) (x : _) (k' : snocLast) (_ : NumberField k') (y' : Fin m → k'), k ≤ k' ∧ x false = y ∧ RelativeInequalityAt I ζ x (fun i => y' i) ∧
+  ∃ (I : CardZModCondition C m) (x : _) (k' : snocLast) (_ : NumberField k') (y' : Fin m → k'), k ≤ k' ∧ x false = y ∧ PairThetaRatioTuple I ζ x (fun i => y' i) ∧
     y' I.z ≠ 0 ∧ finrank ℚ k' ≤ B * finrank ℚ k ∧ ht y' ≤ B * (η + 1) ∧ ∀ P', B ≤ P' → Is I P' y' ∧ MixedShimura.R.PrimeValuationCondition I ζ m₀ c P' x y' s
 variable {C ζ m₀ m c}
 theorem submoduleResidueField.mono {B B' c' : ℕ} {η : ℝ} {k y s} (h : submoduleResidueField C ζ m₀ m c B η k y s) (hValuePos_3 : 0 ≤ η) (e : B ≤ B') (f : c ≤ c') :

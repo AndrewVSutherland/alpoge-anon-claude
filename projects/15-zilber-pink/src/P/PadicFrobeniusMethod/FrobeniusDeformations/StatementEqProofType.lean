@@ -204,7 +204,7 @@ theorem finrankIdentity_5 (h : Eq P Q) (g) : Eq (P.finrankIdentity g) (Q.finrank
   ⟨d, c, α, k, h1, h2, (Matrix.mul_assoc _ _ _).trans (congrArg _ h3)⟩
 theorem traceIdentityDualPair (h : Eq P Q) (o : P.SubringLamCondition) : Q.SubringLamCondition := let ⟨d, _, α, k, h1, h2, _⟩ := h
   ⟨h1 ▸ e.valuationLePow d α _ k o.1, h2 ▸ mulMemSubgroupZMod (matrixMemSubgroupZMod k) o.2⟩
-theorem relativeInequalityAtIff {c z h} (t : Eq P Q) (u : RelativeInequalityAt P c z h) : RelativeInequalityAt Q c z h :=
+theorem relativeInequalityAtIff {c z h} (t : Eq P Q) (u : PresentedInChartBy P c z h) : PresentedInChartBy Q c z h :=
   let ⟨u1, primrecGtUnpair, T, wittVector, u4⟩ := u; ⟨u1, traceIdentityDualPair t primrecGtUnpair, T, mulLeftMulIdentity (mulIdentityAdjoinIff t) wittVector, u4⟩
 theorem finsuppEqS {h b} (t : Eq P Q) (u : intermediateFieldMatrix P h b) : intermediateFieldMatrix Q h b := let ⟨u1, c, z, primrecGtUnpair, wittVector⟩ := u; ⟨u1, c, z, relativeInequalityAtIff t primrecGtUnpair, wittVector⟩
 variable (h3 : 3 < p)
@@ -229,7 +229,7 @@ theorem coprimeOneLeftCoprimeMatrix (h : Eq P Q) (u : P.a ∈ existsSingle D p 3
   obtain ⟨γ, w, rfl⟩ := ratLog k c three_pos (c3Impl h3) (by
     have := mulMemExistsSingle v (existsSingleMembership h3 u); rwa [t.2.1, mul_assoc, mulEqOne_4 h3 u.1, mul_one] at this)
   exact ⟨γ, w, t⟩
-theorem subringEqMul {c z h} (t : RelativeInequalityAt P c z h) (u : P.a ∈ existsSingle D p 3) : ∃ E, c.subringInProof_3 z P.y E ∧ P.E = h * E := by
+theorem subringEqMul {c z h} (t : PresentedInChartBy P c z h) (u : P.a ∈ existsSingle D p 3) : ∃ E, c.subringInProof_3 z P.y E ∧ P.E = h * E := by
   obtain ⟨-, -, Q, t, v, E, o, w⟩ := t
   obtain ⟨γ, m, h1, -, h2⟩ := coprimeOneLeftCoprimeMatrix h3 t u v
   exact ⟨_, subringInProof_195 m (h1 ▸ o), by rw [← h2, w, Matrix.mul_assoc]⟩

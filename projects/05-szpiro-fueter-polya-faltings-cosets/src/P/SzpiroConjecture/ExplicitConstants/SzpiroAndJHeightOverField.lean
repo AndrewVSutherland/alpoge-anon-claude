@@ -15,7 +15,7 @@ theorem maxConditionExplicitConstantsForm : MaxCondition_9 (maxSzpiroIndex_2 Exp
 theorem explicitConstantsFormInteger_3 : WeierstrassCurveIsGloballyMinimal_6 (maxSzpiroIndex ExplicitConstantsForm.integerConstant) :=
   corollariesInProof_226 _ ExplicitConstantsForm.naturalInequalityAtIntegerConstant
 
-theorem szpiroConjectureSharpOverField : WeierstrassCurveIsGloballyMinimal_16 (maxSzpiroIndex ExplicitConstantsForm.integerConstant) :=
+theorem szpiroSharpMinimalModels : WeierstrassCurveIsGloballyMinimal_16 (maxSzpiroIndex ExplicitConstantsForm.integerConstant) :=
   corollariesInProof_251 _ ExplicitConstantsForm.naturalInequalityAtIntegerConstant
 
 theorem explicitConstantsFormInteger_7 : WeierstrassCurveIsGloballyMinimal_18 (corollariesInProof_53 ExplicitConstantsForm.integerConstant) :=

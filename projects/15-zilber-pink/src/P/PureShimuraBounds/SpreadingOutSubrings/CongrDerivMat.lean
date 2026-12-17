@@ -19,7 +19,7 @@ theorem subsetAdjoinAlgebraicNumbersMem (a : continuousOnFinsetSum m n) : a.u �
   have l := s.trans ((Subring.closure_le (t := (Algebra.adjoin AlgebraicNumbersImpl (Set.range m.z)).toSubring)).2 (by
     rintro _ (⟨q, -, rfl⟩ | ⟨i, rfl⟩); exacts [Subalgebra.algebraMap_mem _ q, z i]))
   exact (m.full _).2 (e ▸ mul_mem (mul_mem (mul_mem (z _) (l (.inr rfl))) (prod_mem fun i _ => pow_mem (z i) _)) (l (.inl rfl)))
-theorem relativeInequalityAt_13 (prodEqZero : FrameCastCondition μ o m ψ) {a : continuousOnFinsetSum m n} {ε} (h : a.RelativeInequalityAt x ε) (f : a.A) : subringInProof_10 μ (o.pr x) (ψ f) (ε f) :=
+theorem relativeInequalityAt_13 (prodEqZero : FrameCastCondition μ o m ψ) {a : continuousOnFinsetSum m n} {ε} (h : a.IsEvaluationHomAt x ε) (f : a.A) : subringInProof_10 μ (o.pr x) (ψ f) (ε f) :=
   (prodEqZero.val _ _ _).1 (valInProof_2 (h.2 f))
 theorem continuousOnGtSec (K : HasDerivAtCondition D) (o : SubgroupMatRangeMatData T D) {j : ℕ} {u : T.R} (h : T.matrixInProof_16 j u) : ContinuousOn (fun y => T.ev (o.sec y) u) D.X := by
   obtain ⟨A, a, f⟩ := T.idealMembership_2 u
@@ -133,8 +133,8 @@ theorem finrankIdentityToSubmodule : SubgroupZModCondition_6 := fun c2 el oneLtV
     (rLePow (φ := ψ.comp L.subtype) up ⟨hMulLeMulOfNonnegRightIdentity_15.1, hMulLeMulOfNonnegRightIdentity_15.2⟩ :)⟩
   have evalIff_6 : EvalIdentityCastNeZeroCondition P.τ (ψ.comp a.A.subtype) 𝓔 𝒬 E₀ := fun Q q => by
     rw [← hAddEqMulLeMulOfNonnegRight Q q, show τ Q = _ from up.2.2.2.1 Q q, ← mvPolynomialIdentity_43 (ψ.comp L.subtype), MvPolynomial.map_map, mvPolynomialIdentity_43]; rfl
-  have f := fun x ε (h : a.RelativeInequalityAt x ε) => fr D s l H ν 𝒬 E₀ sh coeffEqSign K μ c a.A P _ 𝓔 _ ε ok dt.re (coeffIffRange x (subalgebraInProof_110 a h.1)) (relativeInequalityAt_13 prodEqZero h)
-  have iso : ∀ x ε, a.RelativeInequalityAt x ε → ∃ g, subsemiringDep P 𝒬 ε g := fun x ε h =>
+  have f := fun x ε (h : a.IsEvaluationHomAt x ε) => fr D s l H ν 𝒬 E₀ sh coeffEqSign K μ c a.A P _ 𝓔 _ ε ok dt.re (coeffIffRange x (subalgebraInProof_110 a h.1)) (relativeInequalityAt_13 prodEqZero h)
+  have iso : ∀ x ε, a.IsEvaluationHomAt x ε → ∃ g, subsemiringDep P 𝒬 ε g := fun x ε h =>
     let ⟨_, ⟨g, k, p, gi, e⟩, q⟩ := f x ε h; ⟨g, ((q g gi).2 evalIff_6).2 ⟨k, p, e⟩⟩
   have : CharZero μ.M := charZero_of_injective_algebraMap (algebraMap ℂ μ.M).injective
   have : CharZero a.A := (ψ.comp a.A.subtype).charZero

@@ -22,9 +22,9 @@ variable (η l) in
 def subringInProof_205 : Subring K := Subring.closure (algebraMap F K '' {c | l.valuation F c ≤ 1} ∪ {η.T})
 
 variable (η l) in
-def abc_and_logarithmicRadicalBound : Subring K := (integralClosure (η.subringInProof_205 l) K).toSubring
+def integralClosureAtPlace : Subring K := (integralClosure (η.subringInProof_205 l) K).toSubring
 
-theorem abcAndLogarithmicRadicalBoundIffIs {u : K} : u ∈ η.abc_and_logarithmicRadicalBound l ↔ IsIntegral (η.subringInProof_205 l) u := Iff.rfl
+theorem abcAndLogarithmicRadicalBoundIffIs {u : K} : u ∈ η.integralClosureAtPlace l ↔ IsIntegral (η.subringInProof_205 l) u := Iff.rfl
 
 private theorem liftsIff {Q : F[X]} :
     ValuationCoeffCondition l Q ↔ Q ∈ lifts (l.valuation F).integer.subtype := by
@@ -80,7 +80,7 @@ theorem subringIffAeval {u : K} : u ∈ η.subringInProof_205 l ↔ ∃ Q : F[X]
     obtain ⟨p, rfl⟩ := (mem_lifts _).1 (liftsIff.1 hQ)
     exact ⟨p, rfl⟩
 
-theorem abcAndLogarithmicRadicalBoundIff {u : K} : u ∈ η.abc_and_logarithmicRadicalBound l ↔
+theorem abcAndLogarithmicRadicalBoundIff {u : K} : u ∈ η.integralClosureAtPlace l ↔
     ∃ P : F[X][Y], P.Monic ∧ (∀ j, ValuationCoeffCondition l (P.coeff j)) ∧ aevalAeval η.T u P = 0 := by
   constructor
   · rintro ⟨p, hp, logHeightLeFinrank⟩
@@ -100,14 +100,14 @@ theorem abcAndLogarithmicRadicalBoundIff {u : K} : u ∈ η.abc_and_logarithmicR
     rw [eval₂_map, algebraMapEqValuationInteger, ← h0, aevalAevalEqEval, ← hqPImpl, eval₂_map]
     rfl
 
-private theorem subringLeAbcAndLogarithmicRadical : η.subringInProof_205 l ≤ η.abc_and_logarithmicRadicalBound l :=
+private theorem subringLeAbcAndLogarithmicRadical : η.subringInProof_205 l ≤ η.integralClosureAtPlace l :=
   fun u hu => isIntegral_algebraMap (x := (⟨u, hu⟩ : η.subringInProof_205 l))
 
-theorem aevalMemAbcAndLogarithmicRadical {Q : F[X]} (hQ : ValuationCoeffCondition l Q) : aeval η.T Q ∈ η.abc_and_logarithmicRadicalBound l :=
+theorem aevalMemAbcAndLogarithmicRadical {Q : F[X]} (hQ : ValuationCoeffCondition l Q) : aeval η.T Q ∈ η.integralClosureAtPlace l :=
   subringLeAbcAndLogarithmicRadical (subringIffAeval.2 ⟨Q, hQ, rfl⟩)
 
-theorem abcAndLogarithmicRadicalBound_2 {c : F} (hc : l.valuation F c ≤ 1) {u : K} (hu : u ∈ η.abc_and_logarithmicRadicalBound l) :
-    c • u ∈ η.abc_and_logarithmicRadicalBound l := by
+theorem abcAndLogarithmicRadicalBound_2 {c : F} (hc : l.valuation F c ≤ 1) {u : K} (hu : u ∈ η.integralClosureAtPlace l) :
+    c • u ∈ η.integralClosureAtPlace l := by
   rw [Algebra.smul_def]
   exact mul_mem (subringLeAbcAndLogarithmicRadical (Subring.subset_closure (Or.inl ⟨c, hc, rfl⟩))) hu
 
@@ -129,11 +129,11 @@ omit [NumberField F] in
 private theorem aevalIdentity_222 (Q : F[X]) : (aeval (AdjoinSimple.gen F η.T) Q : K) = aeval η.T Q :=
   (aeval_algHom_apply F⟮η.T⟯.val (AdjoinSimple.gen F η.T) Q).symm
 
-theorem subringInclusion {u : K} (hu : u ∈ η.abc_and_logarithmicRadicalBound l) : η.RelIndexCondition u := by
+theorem subringInclusion {u : K} (hu : u ∈ η.integralClosureAtPlace l) : η.RelIndexCondition u := by
   obtain ⟨p, hp, logHeightLeFinrank⟩ := hu
   exact ⟨p.map (Subring.inclusion subringLeAdjoin), hp.map _, by rw [eval₂_map]; exact logHeightLeFinrank⟩
 
-theorem aevalEval {Q : F[X]} (h : aeval η.T Q ∈ η.abc_and_logarithmicRadicalBound l) : ValuationCoeffCondition l Q := by
+theorem aevalEval {Q : F[X]} (h : aeval η.T Q ∈ η.integralClosureAtPlace l) : ValuationCoeffCondition l Q := by
   have logHeightLeFinrank (P : F[X][Y]) : aeval η.T (P.eval Q) = P.eval₂ (aeval η.T).toRingHom (aeval η.T Q) := by
     induction P using Polynomial.induction_on' with
     | add p q hp hq => rw [eval_add, map_add, eval₂_add, hp, hq]
@@ -149,13 +149,13 @@ theorem aevalEval {Q : F[X]} (h : aeval η.T Q ∈ η.abc_and_logarithmicRadical
     ⟨q, hq, by rw [← oneLeExpExp, ← hqPImpl, eval_map]; rfl⟩
   exact fun i => (Valuation.integer.integers _).mem_of_integral (hint.coeff i)
 
-theorem aevalEvalIsIntegral {u : K} (hu : u ∈ η.abc_and_logarithmicRadicalBound l) : ValuationCoeffCondition l (η.aevalIdentityTrace u) := by
+theorem aevalEvalIsIntegral {u : K} (hu : u ∈ η.integralClosureAtPlace l) : ValuationCoeffCondition l (η.aevalIdentityTrace u) := by
   refine aevalEval (η := η) ?_
   have h : IsIntegral (η.subringInProof_205 l) (Algebra.trace F⟮η.T⟯ K u : K) :=
     isIntegralTrace _ (fun _ ha => aMembership_60 ha) hu
   rwa [(subringInclusion hu).algebraMapEqAeval_2, aevalIdentity_222] at h
 
-theorem rangeMonomialCoeff {u : K} (hu : u ∈ η.abc_and_logarithmicRadicalBound l) (j : ℕ) :
+theorem rangeMonomialCoeff {u : K} (hu : u ∈ η.integralClosureAtPlace l) (j : ℕ) :
     ValuationCoeffCondition l ((η.rangeMonomial u).coeff j) := by
   refine aevalEval (η := η) ?_
   have h : IsIntegral (η.subringInProof_205 l) ((Algebra.lmul F⟮η.T⟯ K u).charpoly.coeff j : K) :=

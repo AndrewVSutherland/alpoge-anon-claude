@@ -41,13 +41,13 @@ structure ValuationSubringEquivPermToLexData (Y : ℕ → Pt e → FlipCondition
     (γ : FlipCondition D.n (expAevalIdentity p)) (ϱ : FlipCondition e.s.N ℂ) (N f : ℕ) (h₁ : FlipCondition e.s.N e.K) (Q Z : Pt e) (Δ : ValuationAlgebraMapNatTraceDualData Λ Q) : Prop where
   y : Y N P h₁ Q ∧ e.Xb Λ e.μ b h₁
   on : Z.a ∈ existsSingle D p 3 ∧ ∃ ev g, Δ.subringInProof_3 (p ^ (-1 / c : ℝ)) Z ev g
-  unit : ∃ c x h, RelativeInequalityAt Z c x h ∧ Lie.IsUnitCondition e.H.L h
+  unit : ∃ c x h, PresentedInChartBy Z c x h ∧ Lie.IsUnitCondition e.H.L h
   fix : ∀ η j, PpImpl P γ η j → e.DetTopCondition ϱ j → Eq (Z.existsDetNatAbs η) (Z.finrankIdentity j)
   frob : 0 < f ∧ f ≤ p ^ c ∧ f ∣ SubgroupZModCondition.natDegreeBound c p ∧ ∀ i, ∃ u u', C.SrcTgtCoreConditionToRData (e.v.σ ^ (f * i)) Z.y Z.y u ∧ subfieldInProof_3 u u' ∧
     u' * Z.a = Z.a * γ ^ (f * i)
 def PolynomialMonotoneCondition : Prop := SubgroupTopCondition_2 fun {_ _ p _} e c => ∀ c₀ Y, submoduleInProof_94 e c₀ Y → ∀ Λ P b γ ϱ (B : ℕ), BsImpl P b γ → e.Xb Λ e.μ b 1 → e.DimFinrankCondition Λ ϱ →
   e.DetTopCondition ϱ b → (∀ i j, e.v.ν (ϱ i j) ≤ p ^ B) → ∃ f h₁ Q Z Δ, ValuationSubringEquivPermToLexData Y c Λ P b γ ϱ (c * (B + 1)) f h₁ Q Z Δ
-def SubringCharZeroCondition_3 : Prop := SubgroupTopCondition_2 fun {D _ p _} e _ => ∀ (Z : Pt e) c x h η j q, RelativeInequalityAt Z c x h → Lie.IsUnitCondition e.H.L h → η ∈ e.subfieldOneMem →
+def SubringCharZeroCondition_3 : Prop := SubgroupTopCondition_2 fun {D _ p _} e _ => ∀ (Z : Pt e) c x h η j q, PresentedInChartBy Z c x h → Lie.IsUnitCondition e.H.L h → η ∈ e.subfieldOneMem →
   j ∈ ChevalleyGroups.G e.H ⊤ ⊤ → Eq (Z.existsDetNatAbs η) (Z.finrankIdentity j) →
   FlipConditionCondition_3 D q η → ∃ 𝔱 δ d, DetTopCondition_2 D 𝔱 Z.y ∧ DetTopCondition D 𝔱 δ ∧ Nat.Coprime d p ∧ matrixInProof_3.DenEqvCondition D D d δ ∧ matrixInProof_10 p δ * Z.a = Z.a * η ∧
     e.C j * Z.E = Z.E * matrixInProof_3.idealEqFinrank δ ∧ (∀ a, δ *ᵥ a = a → a ∈ 𝔱) ∧ D.n ≤ ((η - 1).map (· q)).rank + Module.finrank ℚ 𝔱 ∧

@@ -84,7 +84,7 @@ theorem monicEqAlgebraMap : ∃ (y : Fin (Fintype.card σ) → K) (θ : K), IsTr
   rw [(Equiv.surjective _).range_comp, ← union_singleton, ← IntermediateField.adjoin_adjoin_left, h, IntermediateField.restrictScalars_top]
 include fg
 theorem isPrimeIffEval (uniformBounds_2 : RelativeInequalityAtCardCondition) (vEqZero : MatrixIsHomogeneousCondition) (d2 : UpdateSubringCondition) {h w : σ → K} {D' : σ → Derivation k K K} (f' : subringInProof_4 h D') {O : ValuationSubring K} {i : σ} (d : IsTranscendenceBasisValuation k O w i)
-    (logLeNatAbs : ∀ a c, O.valuation (h a * D' a c) ≤ O.valuation c) : ∃ π, IooCarrierCondition O π ∧ ∀ m g, RelativeInequalityAt D O m g 1 → O.valuation (g / (evalInProof D h / ∏ a, h a) ^ m) ≤ O.valuation π ^ m := by
+    (logLeNatAbs : ∀ a c, O.valuation (h a * D' a c) ≤ O.valuation c) : ∃ π, IooCarrierCondition O π ∧ ∀ m g, BoundedByJacobianPower D O m g 1 → O.valuation (g / (evalInProof D h / ∏ a, h a) ^ m) ≤ O.valuation π ^ m := by
   obtain ⟨comapInProof, -, ⟨π, un⟩, up, -⟩ := d2 k K fg σ O w i d
   refine ⟨π, un, fun m g a => ?_⟩
   obtain ⟨j0Impl, ch⟩ := (vEqZero k K fg σ h f'.tb).2 z D isHomogeneousIdentity
@@ -97,7 +97,7 @@ theorem isPrimeIffEval (uniformBounds_2 : RelativeInequalityAtCardCondition) (vE
   exact pow_le_pow_left' r m
 
 theorem evalNeTop (chartImpl : ValuationSubringOverCondition_4) {O O₁ : ValuationSubring K} (o : Over k O) (le : O ≤ O₁) (evalEqSuccAbove : ∀ b ≠ 0, O₁.valuation b < 1 → Top O b) {m : ℕ} (m0 : 0 < m) {g : K} (g0Impl : g ≠ 0)
-    (reg : KillKillData k O₁ → RelativeInequalityAt D O₁ m g 1) {h : σ → K} (j0Impl : evalInProof D h ≠ 0) (l : O₁.valuation (g / (evalInProof D h / ∏ a, h a) ^ m) < 1) :
+    (reg : KillKillData k O₁ → BoundedByJacobianPower D O₁ m g 1) {h : σ → K} (j0Impl : evalInProof D h ≠ 0) (l : O₁.valuation (g / (evalInProof D h / ∏ a, h a) ^ m) < 1) :
     ∃ (ε : K) (h : σ → K), evalInProof D h ≠ 0 ∧ Top O ε ∧ g / (ε * (evalInProof D h / ∏ a, h a)) ^ m ∈ O := by
   have nz : ∀ {h : σ → K}, evalInProof D h ≠ 0 → evalInProof D h / ∏ a, h a ≠ 0 := fun j => div_ne_zero j (Finset.prod_ne_zero_iff.2 fun a _ => elimBound_2 j a)
   by_cases q : ∃ π, IooCarrierCondition O₁ π

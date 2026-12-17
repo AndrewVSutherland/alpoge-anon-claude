@@ -33,11 +33,11 @@ theorem formInProof (l) : WittVectorMvPolynomialCondition (2 * k) X.Ω (N ^ 2) (
 
 theorem valuationIdentityIffForm {R : Type} [Field R] (ψ : R →+* ℂ) {i : K →+* R} (hi : ψ.comp i = σ) {P : Pt A i} {y : Fin m → R}
     (h : X.valuationConditionIff.AevalIdentityCondition P.xIdentity_2 y) (x) : Pt.map A ψ hi P = X.valuationIdentity_6 x ↔ IdealSpanCondition ψ y (X.form · x) := by
-  have k : X.coordImpl.RelativeInequalityAt (Pt.map A ψ hi P).hom.left fun l => ψ (y l) := ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.map X.coordImpl ψ h
-  refine ⟨fun e => ?_, fun ⟨κ, infinitePlaceInProof, e⟩ => ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.ext X.coordImpl
-    ((ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.smul X.coordImpl k).2 ⟨Units.mk0 κ infinitePlaceInProof, e⟩) (X.valueIdentity x)⟩
+  have k : X.coordImpl.IsHomogeneousCoordsOf (Pt.map A ψ hi P).hom.left fun l => ψ (y l) := ChartsAndUniformization.OverSpecOpensData.IsHomogeneousCoordsOf.map X.coordImpl ψ h
+  refine ⟨fun e => ?_, fun ⟨κ, infinitePlaceInProof, e⟩ => ChartsAndUniformization.OverSpecOpensData.IsHomogeneousCoordsOf.ext X.coordImpl
+    ((ChartsAndUniformization.OverSpecOpensData.IsHomogeneousCoordsOf.smul X.coordImpl k).2 ⟨Units.mk0 κ infinitePlaceInProof, e⟩) (X.valueIdentity x)⟩
   rw [e] at k
-  obtain ⟨u, hu⟩ := (ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.smul X.coordImpl k).1 (X.valueIdentity x)
+  obtain ⟨u, hu⟩ := (ChartsAndUniformization.OverSpecOpensData.IsHomogeneousCoordsOf.smul X.coordImpl k).1 (X.valueIdentity x)
   exact ⟨u, u.ne_zero, hu⟩
 
 theorem factorialBound_3 {R : Type} [Field R] {i : K →+* R} (P : Pt A i) : ∃ y, X.valuationConditionIff.AevalIdentityCondition P.xIdentity_2 y :=
@@ -48,11 +48,11 @@ private theorem formNeZero (x) : (X.form · x) ≠ 0 := fun z => by
   exact u.ne_zero (congrFun z l)
 
 private theorem valuationIdentityIffForm_2 (x y) : X.valuationIdentity_6 x = X.valuationIdentity_6 y ↔ ∃ c : ℂ, (X.form · x) = c • (X.form · y) := by
-  have k : X.coordImpl.RelativeInequalityAt (X.valuationIdentity_6 y).hom.left (X.form · y) := X.valueIdentity y
-  refine ⟨fun e => ?_, fun ⟨c, e⟩ => ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.ext X.coordImpl (X.valueIdentity x) ((ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.smul X.coordImpl k).2
+  have k : X.coordImpl.IsHomogeneousCoordsOf (X.valuationIdentity_6 y).hom.left (X.form · y) := X.valueIdentity y
+  refine ⟨fun e => ?_, fun ⟨c, e⟩ => ChartsAndUniformization.OverSpecOpensData.IsHomogeneousCoordsOf.ext X.coordImpl (X.valueIdentity x) ((ChartsAndUniformization.OverSpecOpensData.IsHomogeneousCoordsOf.smul X.coordImpl k).2
     ⟨Units.mk0 c (left_ne_zero_of_smul (e ▸ X.formNeZero x)), e⟩)⟩
   rw [← e] at k
-  obtain ⟨u, hu⟩ := (ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.smul X.coordImpl k).1 (X.valueIdentity x)
+  obtain ⟨u, hu⟩ := (ChartsAndUniformization.OverSpecOpensData.IsHomogeneousCoordsOf.smul X.coordImpl k).1 (X.valueIdentity x)
   exact ⟨u, hu⟩
 
 theorem valuationIdentityNeForm (N₀ : N ≠ 0) (hN : Even N) : ∃ f Λ, AddSubgroupDifferentiableData f Λ ∧ (∀ x, mapsToIdentity X.Ω x ∈ Λ ↔ X.valuationIdentity_6 x = 0) ∧

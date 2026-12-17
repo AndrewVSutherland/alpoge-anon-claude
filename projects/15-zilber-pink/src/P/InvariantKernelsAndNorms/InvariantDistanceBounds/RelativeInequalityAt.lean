@@ -16,7 +16,7 @@ variable {R : Type} [CommRing R] (n : ℕ)
 end
 theorem relativeInequalityAt_23 : MatrixSubringCondition_24 := fun m => by
   obtain ⟨c, l, r, l', h⟩ := PureShimuraBounds.W.powEqNatDegree m
-  have := PureShimuraBounds.SizeBounds.RelativeInequalityAt.differentiableOnGtEval l
-  have := PureShimuraBounds.SizeBounds.RelativeInequalityAt.differentiableOnGtEval l'
+  have := PureShimuraBounds.SizeBounds.IteratedSizeBoundAt.differentiableOnGtEval l
+  have := PureShimuraBounds.SizeBounds.IteratedSizeBoundAt.differentiableOnGtEval l'
   exact ⟨c, r, h⟩
 end PureShimura.InvariantKernel.MapPolynomialAevalOfNonemptyTheory

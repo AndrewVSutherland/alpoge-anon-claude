@@ -192,7 +192,7 @@ lemma inlEqInlCond {σ : ℕ} (hJImpl : card J ≤ 2 ^ σ) (π : (J × ((Bool �
       aIdentity (fun z => normedFieldEqNorm (centerInvariant c z.1) * 2 ^ (σ + 2) + condCard z) y / 2 ∧
       aIdentity (fun z => normedFieldEqNorm (centerInvariant c z.1) * 2 ^ (σ + 2) + condCard z) x % 2 ≠
       aIdentity (fun z => normedFieldEqNorm (centerInvariant c z.1) * 2 ^ (σ + 2) + condCard z) y % 2 ↔ y = ν c x) :
-    SubmoduleSystem (fun x : J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kg) ⊕ J → F => IsAlgebraicInlIdentityCondition (fun j k => x (.inl (j, .inl k))) (π fun i => x (.inl i)))
+    SumProductDefinableOn (fun x : J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kg) ⊕ J → F => IsAlgebraicInlIdentityCondition (fun j k => x (.inl (j, .inl k))) (π fun i => x (.inl i)))
       (5 * 10 ^ 6 * card J * (card submoduleSubmonoidEnd + card Kg + σ + 1) ^ 3) fun x => (fun j => x (.inr j)) = fun j =>
       resultantIffRoots (inlCond_3 (fun j k => x (.inl (j, .inl k))) (π fun i => x (.inl i))) (ν fun i => x (.inl i)) (j, false) +
         x (.inl (j, .inl (.inl false))) := by
@@ -229,7 +229,7 @@ lemma inlEqInlCond {σ : ℕ} (hJImpl : card J ≤ 2 ^ σ) (π : (J × ((Bool �
     submoduleGt_2 (f := fun (z : ((J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kg) ⊕ J) ⊕ (J × Bool) × (Bool ⊕ Fin (σ + 2)) → F)) => z (.inl (.inr j))) (g := fun (z : ((J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kg) ⊕ J) ⊕ (J × Bool) × (Bool ⊕ Fin (σ + 2)) → F)) => z (.inr ((j, false), .inl true)))
       (k := fun (z : ((J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kg) ⊕ J) ⊕ (J × Bool) × (Bool ⊕ Fin (σ + 2)) → F)) => z (.inl (.inl (j, .inl (.inl false))))) ⟨_, id, fun _ => rfl⟩ ⟨_, id, fun _ => rfl⟩
       ⟨_, id, fun _ => rfl⟩ fun a b c => a = b + c
-  have hInlGt := SubmoduleSystem.subringLinearMap (P := fun (z : ((J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kg) ⊕ J) ⊕ (J × Bool) × (Bool ⊕ Fin (σ + 2)) → F)) => IsAlgebraicInlIdentityCondition (fun j k => z (.inl (.inl (j, .inl k)))) (π fun i => z (.inl (.inl i))))
+  have hInlGt := SumProductDefinableOn.subringLinearMap (P := fun (z : ((J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kg) ⊕ J) ⊕ (J × Bool) × (Bool ⊕ Fin (σ + 2)) → F)) => IsAlgebraicInlIdentityCondition (fun j k => z (.inl (.inl (j, .inl k)))) (π fun i => z (.inl (.inl i))))
     (submoduleGt_3 h1 h2) fun _ _ => Iff.rfl
   have BallEncardCondition := h3.mono le_rfl (P' := fun (z : ((J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kg) ⊕ J) ⊕ (J × Bool) × (Bool ⊕ Fin (σ + 2)) → F)) => IsAlgebraicInlIdentityCondition (fun j k => z (.inl (.inl (j, .inl k)))) (π fun i => z (.inl (.inl i))) ∧
       ((∀ y : J × Bool, z (.inr (y, .inl false)) = inlCond_2 (fun j k => z (.inl (.inl (j, .inl k)))) y) ∧
@@ -239,13 +239,13 @@ lemma inlEqInlCond {σ : ℕ} (hJImpl : card J ≤ 2 ^ σ) (π : (J × ((Bool �
       have e : (fun y => z (.inr (y, .inl false))) = inlCond_2 (fun j k => z (.inl (.inl (j, .inl k)))) := funext hz.2.1
       simp only [e]
       exact elimInrInlCond hr.2 hz.1) fun _ _ => Iff.rfl
-  have BallSigCondition := SubmoduleSystem.subringLinearMap (P := fun (z : ((J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kg) ⊕ J) ⊕ (J × Bool) × (Bool ⊕ Fin (σ + 2)) → F)) => (IsAlgebraicInlIdentityCondition (fun j k => z (.inl (.inl (j, .inl k)))) (π fun i => z (.inl (.inl i))) ∧
+  have BallSigCondition := SumProductDefinableOn.subringLinearMap (P := fun (z : ((J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kg) ⊕ J) ⊕ (J × Bool) × (Bool ⊕ Fin (σ + 2)) → F)) => (IsAlgebraicInlIdentityCondition (fun j k => z (.inl (.inl (j, .inl k)))) (π fun i => z (.inl (.inl i))) ∧
       ((∀ y : J × Bool, z (.inr (y, .inl false)) = inlCond_2 (fun j k => z (.inl (.inl (j, .inl k)))) y) ∧
       ∀ y, normedFieldEqNorm (fun t => z (.inr (y, .inr t))) = aIdentity (fun y => normedFieldEqNorm (centerInvariant (fun i => z (.inl (.inl i))) y.1) * 2 ^ (σ + 2) + condCard y) y)) ∧
       ∀ y, z (.inr (y, .inl true)) = resultantIffRoots (inlCond_3 (fun j k => z (.inl (.inl (j, .inl k)))) (π fun i => z (.inl (.inl i))))
         (ν fun i => z (.inl (.inl i))) y) h4 fun _ _ => Iff.rfl
-  have A := SubmoduleSystem.depGt hInlGt (SubmoduleSystem.depGt BallEncardCondition BallSigCondition)
-  have E := SubmoduleSystem.elim (P := fun x : J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kg) ⊕ J → F => IsAlgebraicInlIdentityCondition (fun j k => x (.inl (j, .inl k))) (π fun i => x (.inl i)))
+  have A := SumProductDefinableOn.depGt hInlGt (SumProductDefinableOn.depGt BallEncardCondition BallSigCondition)
+  have E := SumProductDefinableOn.elim (P := fun x : J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kg) ⊕ J → F => IsAlgebraicInlIdentityCondition (fun j k => x (.inl (j, .inl k))) (π fun i => x (.inl i)))
     (B := (J × Bool) × (Bool ⊕ Fin (σ + 2))) (q := fun x : J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kg) ⊕ J → F => (fun j => x (.inr j)) = fun j =>
       resultantIffRoots (inlCond_3 (fun j k => x (.inl (j, .inl k))) (π fun i => x (.inl i))) (ν fun i => x (.inl i)) (j, false) +
         x (.inl (j, .inl (.inl false)))) A
@@ -313,7 +313,7 @@ lemma inlBound {σ : ℕ} (hJImpl : card J ≤ 2 ^ σ) : ∃ t : (J × ((Bool �
     simp only [PrImpl]
     congr 1
     exact propext ⟨fun h => ⟨h, fun _ _ _ k => k.elim⟩, And.left⟩
-  have coeffInProof_52 := SubmoduleSystem.disjointUnionImpl (P := fun c : J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kg) → F => rangeRenaming fun j k => c (j, .inl k))
+  have coeffInProof_52 := SumProductDefinableOn.disjointUnionImpl (P := fun c : J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kg) → F => rangeRenaming fun j k => c (j, .inl k))
     (g := fun c j => resultantIffRoots (inlCond_3 (fun j k => c (j, .inl k)) (π c)) (ν c) (j, false) + c (j, .inl (.inl false)))
     hValuationPolynomial (hpp.mono le_rfl (fun z hz => hπ _ hz) fun _ _ => Iff.rfl)
   refine ⟨_, submoduleInProof_198 coeffInProof_52 ?_, fun c hvImpl => ?_⟩

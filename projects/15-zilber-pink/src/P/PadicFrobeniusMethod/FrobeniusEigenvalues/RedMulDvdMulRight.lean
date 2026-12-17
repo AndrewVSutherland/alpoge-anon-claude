@@ -12,13 +12,13 @@ variable {D : Dt} {p N : ℕ} {a b t t' κ γ : FlipCondition D.n (expAevalIdent
 structure submoduleSubmonoidEnd (e : padicAlgCl D C p) : Prop where
   h3 : 3 < p
   refl : ∀ {P : Pt e}, P.SubringLamCondition → KillingFormToSubmoduleCondition P P
-  pt : ∀ {P : Pt e}, P.SubringLamCondition → ∃ E c x, RelativeInequalityAt (⟨P.y, P.a, E⟩ : Pt e) c x 1
+  pt : ∀ {P : Pt e}, P.SubringLamCondition → ∃ E c x, PresentedInChartBy (⟨P.y, P.a, E⟩ : Pt e) c x 1
   free : ∀ {P : Pt e}, P.SubringLamCondition → ∀ k ∈ existsSingle D p 3, KillingFormToSubmoduleCondition P (P.existsDetNatAbs k) → k = 1
   symm : ∀ {P Q : Pt e}, KillingFormToSubmoduleCondition P Q → KillingFormToSubmoduleCondition Q P
   trans : ∀ {P Q T : Pt e}, KillingFormToSubmoduleCondition P Q → KillingFormToSubmoduleCondition Q T → KillingFormToSubmoduleCondition P T
   hk : ∀ {P Q : Pt e} {η}, η ∈ subgroupZMod D p → KillingFormToSubmoduleCondition P Q → KillingFormToSubmoduleCondition (P.existsDetNatAbs η) (Q.existsDetNatAbs η)
-  isOpenMemTarget : ∀ {P : Pt e} {c x h}, RelativeInequalityAt P c x h → ∀ x', (∀ f, e.v.ν (x' f - x f).1 < 1) → ∀ h', ∃ Q, KillingFormToSubmoduleCondition P Q ∧ RelativeInequalityAt Q c x' h'
-  cjImpl : ∀ {P : Pt e} {c x h}, RelativeInequalityAt P c x h → ∃ P', numberFieldHeight e.v.σ P P'
+  isOpenMemTarget : ∀ {P : Pt e} {c x h}, PresentedInChartBy P c x h → ∀ x', (∀ f, e.v.ν (x' f - x f).1 < 1) → ∀ h', ∃ Q, KillingFormToSubmoduleCondition P Q ∧ PresentedInChartBy Q c x' h'
+  cjImpl : ∀ {P : Pt e} {c x h}, PresentedInChartBy P c x h → ∃ P', numberFieldHeight e.v.σ P P'
   matrixInProof_387 : ∀ {P P' Q Q' : Pt e}, numberFieldHeight e.v.σ P P' → numberFieldHeight e.v.σ Q Q' → KillingFormToSubmoduleCondition P Q → KillingFormToSubmoduleCondition P' Q'
 variable {e : padicAlgCl D C p} {P Q P' Q' : Pt e}
 def IdealMvPolynomialCondition (P : Pt e) (γ : FlipCondition D.n (expAevalIdentity p)) : Prop := ∀ P', frameInProof P P' → KillingFormToSubmoduleCondition P' (P.existsDetNatAbs γ)

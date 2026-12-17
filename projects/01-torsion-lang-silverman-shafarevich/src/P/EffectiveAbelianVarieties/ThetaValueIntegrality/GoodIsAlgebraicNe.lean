@@ -10,12 +10,12 @@ variable {K : snocLast} {B : OverSpecGrpGaloisData K} {ι F : Type} [Field F] {c
 
 theorem MatrixLinearIndependentCondition.AevalIdentityCondition.iffInvSmulSmulToPIdentity {P : AlgebraicGeometry.Spec (.of F) ⟶ B.X.left} {x y : ι → F}
     (h : c.AevalIdentityCondition P x) : c.AevalIdentityCondition P y ↔ ∃ a : Fˣ, y = a • x :=
-  OverSpecOpensData.RelativeInequalityAt.smul ⟨c.1, c.2, c.3, c.4, c.5, c.6, c.7, c.8⟩ h
+  OverSpecOpensData.IsHomogeneousCoordsOf.smul ⟨c.1, c.2, c.3, c.4, c.5, c.6, c.7, c.8⟩ h
 
 theorem MatrixLinearIndependentCondition.AevalIdentityCondition.sizeBound {e : AlgebraicNumbers →+* ℂ} {P : Pt B (e.comp (algebraMap K AlgebraicNumbers))} {x : ι → ℂ} {y : ι → AlgebraicNumbers}
     (h : c.AevalIdentityCondition P.xIdentity_2 x) (hy : ∀ i, e (y i) = x i) : ∃ Q : MatrixMvPolynomialMatrixZeroLocus B, c.AevalIdentityCondition Q.xIdentity_2 y := by
   obtain rfl := funext hy
-  exact (OverSpecOpensData.RelativeInequalityAt.sizeBound ⟨c.1, c.2, c.3, c.4, c.5, c.6, c.7, c.8⟩ (algebraMap K AlgebraicNumbers) e (P := P.hom) h).imp
+  exact (OverSpecOpensData.IsHomogeneousCoordsOf.sizeBound ⟨c.1, c.2, c.3, c.4, c.5, c.6, c.7, c.8⟩ (algebraMap K AlgebraicNumbers) e (P := P.hom) h).imp
     fun _ => And.left
 
 theorem localRingIffMvPolynomial [NumberField K] {w : MatrixSubmoduleArithmeticAction K} (E : RankMatrixCondition w) (z : K) : z ∈ localRingImpl w ↔ ‖E.e z‖ ≤ 1 := by
@@ -24,7 +24,7 @@ theorem localRingIffMvPolynomial [NumberField K] {w : MatrixSubmoduleArithmeticA
 
 private theorem evalLtOne {p : ℕ} [Fact p.Prime] {ε : AlgebraicNumbers →+* PadicAlgCl p} {O : Subring K}
     (mem : ∀ z : K, z ∈ O ↔ ‖ε (algebraMap K AlgebraicNumbers z)‖ ≤ 1) {π : O} (hπ : Irreducible π) {y : ι → AlgebraicNumbers}
-    (int : ∀ i, y i ∈ abc_and_logarithmicRadicalBound ε) {Φ Ψ : MvPolynomial ι O} {l : ℕ}
+    (int : ∀ i, y i ∈ padicEmbeddingValuationSubring ε) {Φ Ψ : MvPolynomial ι O} {l : ℕ}
     (zero : aeval y (map O.subtype (Φ ^ l - C π * Ψ)) = 0) :
     ‖ε (eval₂ ((algebraMap K AlgebraicNumbers).comp O.subtype) y Φ)‖ < 1 := by
   have small : ‖ε (algebraMap K AlgebraicNumbers π)‖ < 1 := not_le.1 fun h => hπ.not_isUnit (.of_mul_eq_one ⟨(π : K)⁻¹, by
@@ -121,7 +121,7 @@ theorem goodIsAlgebraicNe {r : ℕ} (hr : r.Prime) (scheme : NumberFieldIrreduci
   obtain ⟨μ, rfl⟩ := (co a).iffInvSmulSmulToPIdentity.1 hx
   let f := (e.comp (algebraMap K AlgebraicNumbers)).comp (localRingImpl w).toSubring.subtype
   have form := latticeGtEval_2 b.form f hΦ
-  have low : X.IntegralAtImpl r ((abc_and_logarithmicRadicalBound E.e).toSubring.map e) ((f π)⁻¹ • fun a => eval₂ f (ψ · a) Φ) := by
+  have low : X.IntegralAtImpl r ((padicEmbeddingValuationSubring E.e).toSubring.map e) ((f π)⁻¹ • fun a => eval₂ f (ψ · a) Φ) := by
     intro j t ht
     choose y int hy using fun i => b.integral i j t ht
     obtain ⟨P, p⟩ := (co (existsEncArr t)).sizeBound hy

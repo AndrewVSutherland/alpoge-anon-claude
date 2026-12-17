@@ -3,7 +3,7 @@ import P.AbcPolynomialMethod.GeneralPosition.ArithmeticAllDegreesFormCondition
 open Filter
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFrobeniusTheory
+namespace Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepFrobeniusTheory
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits ArithmeticProofFramework.PrimePowerModules ArithmeticProofFramework.PrimePowerModules.WittCellGeometry ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials Arithmetic.AllDegreesForm
 open ArithmeticProofFramework.ResidueGeometry (PrimeFieldClosure ResidueGaussianGeometry)
 
@@ -17,4 +17,4 @@ theorem depHcont_2 : ArithmeticAllDegreesFormCondition_81 := by
   · obtain ⟨x, hx⟩ := logNonneg_4 dep p D y
     exact ⟨x, χ y, hENNRealEqBy y, htrImpl x y hx, fun d' a ha => hm y hy x hx T hT d' a ha⟩
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFrobeniusTheory
+end Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepFrobeniusTheory

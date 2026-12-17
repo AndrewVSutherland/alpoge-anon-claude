@@ -8,12 +8,12 @@ open IntermediateField GT ValuationHeightToolkit UniformBoundedness.ReductionMod
 
 theorem mvPolynomialMemIsHomogeneous (uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition) (factorialBound : UniformBounds.NumberFieldFinrankCondition_2) : UniformBounds.GeneralTypeCardCondition_2 := by
   intro Ω R _ _ _ _ fg κ _ _ y D isHomogeneousIdentity M x θ e N minpolyIdentity
-  have key : ∀ O, KillKillData Ω O → RelativeInequalityAt D O e θ (ht x O)⁻¹ ∧
-      ∀ a w, w * (Fintype.card κ + 1) ≤ a → ∀ g ∈ submoduleAddSubmonoid Ω (D ·) x θ a w, RelativeInequalityAt D O (e * a + w) g 1 := fun O o => by
+  have key : ∀ O, KillKillData Ω O → BoundedByJacobianPower D O e θ (ht x O)⁻¹ ∧
+      ∀ a w, w * (Fintype.card κ + 1) ≤ a → ∀ g ∈ submoduleAddSubmonoid Ω (D ·) x θ a w, BoundedByJacobianPower D O (e * a + w) g 1 := fun O o => by
     have r := (uniformBounds_2 Ω R fg κ y D isHomogeneousIdentity O o).2.2
-    have z : ∀ g γ, O.valuation g ≤ γ → RelativeInequalityAt D O 0 g γ := fun g γ h => ⟨0, fun _ => O.zero_mem, by rwa [pow_zero, mul_one]⟩
-    obtain ⟨A, hA⟩ : ∃ A : ℕ → O.ValueGroup → Submodule Ω R, ∀ m γ g, g ∈ A m γ ↔ RelativeInequalityAt D O m g γ :=
-      ⟨fun m γ => ⟨⟨⟨{g | RelativeInequalityAt D O m g γ}, fun p q => (r _ _ _ p).1 _ q⟩, 0, fun _ => O.zero_mem, (map_zero _).trans_le zero_le⟩,
+    have z : ∀ g γ, O.valuation g ≤ γ → BoundedByJacobianPower D O 0 g γ := fun g γ h => ⟨0, fun _ => O.zero_mem, by rwa [pow_zero, mul_one]⟩
+    obtain ⟨A, hA⟩ : ∃ A : ℕ → O.ValueGroup → Submodule Ω R, ∀ m γ g, g ∈ A m γ ↔ BoundedByJacobianPower D O m g γ :=
+      ⟨fun m γ => ⟨⟨⟨{g | BoundedByJacobianPower D O m g γ}, fun p q => (r _ _ _ p).1 _ q⟩, 0, fun _ => O.zero_mem, (map_zero _).trans_le zero_le⟩,
         fun c g p => by
           rw [Algebra.smul_def]
           exact (r _ _ _ p).2.2 _ _ (mul_le_of_le_one_left' ((O.valuation_le_one_iff _).2 (o.2 c)))⟩, fun _ _ _ => Iff.rfl⟩
@@ -40,7 +40,7 @@ theorem mvPolynomialMemIsHomogeneous (uniformBounds_2 : UniformBounds.RelativeIn
     have s : aevalIdentity_2 Ω x ≤ A 0 μ := span_le.2 (range_subset_iff.2 fun j => (hA _ _ _).2 (z _ _ (le j)))
     have W : submoduleInProof_53 Ω (D ·) x ≤ A 1 (μ ^ (Fintype.card κ + 1)) :=
       span_le.2 (range_subset_iff.2 fun J => (hA _ _ _).2 (valuationLeCard_3 D O (x ∘ J) fun b => le _))
-    have t : RelativeInequalityAt D O e θ μ⁻¹ := by
+    have t : BoundedByJacobianPower D O e θ μ⁻¹ := by
       have a := (r _ _ _ ((hA _ _ _).1 (mul (pow W e) (pow s N) (minpolyIdentity.cert (mul_mem_mul (mem_span_singleton_self θ)
         (pow_mem_pow (aevalIdentity_2 Ω x) (subset_span (mem_range_self i)) _)))))).2.2 (x i ^ (N + e * (Fintype.card κ + 1) + 1))⁻¹ μ⁻¹ (le_of_eq (by
           rw [map_inv₀, map_pow, condInr, ← pow_mul, ← pow_add, mul_comm _ e, add_comm _ N, _root_.pow_succ, mul_inv, mul_right_comm,

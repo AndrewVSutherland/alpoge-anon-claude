@@ -10,8 +10,8 @@ theorem ShafarevichVarietiesProofA.definitions_agree :
     @ShafarevichVarieties.SmoothHypersurfaces.EffectiveCase.Count = @_root_.SmoothHypersurfaces.EffectiveCase.Count :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-theorem ShafarevichVarietiesProofA.statement_eq_proof_type : ShafarevichVarieties.Hypersurfaces = ((type_of% @parameterInProof_3.countImpl) ∧ (type_of% @parameterInProof_3.szpiroConjectureSharpOverField)) :=
+theorem ShafarevichVarietiesProofA.statement_eq_proof_type : ShafarevichVarieties.Hypersurfaces = ((type_of% @parameterInProof_3.countImpl) ∧ (type_of% @parameterInProof_3.computableHypersurfaceHeightBound)) :=
   rfl
 
 theorem ShafarevichVarietiesProofA.theoremProved : ShafarevichVarieties.Hypersurfaces :=
-  ShafarevichVarietiesProofA.statement_eq_proof_type.mpr ⟨parameterInProof_3.countImpl, parameterInProof_3.szpiroConjectureSharpOverField⟩
+  ShafarevichVarietiesProofA.statement_eq_proof_type.mpr ⟨parameterInProof_3.countImpl, parameterInProof_3.computableHypersurfaceHeightBound⟩

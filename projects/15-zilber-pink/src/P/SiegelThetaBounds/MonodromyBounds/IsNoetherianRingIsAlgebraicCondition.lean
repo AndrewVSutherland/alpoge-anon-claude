@@ -12,7 +12,7 @@ open MixedShimura.R (valuationSubringInProof)
 open NumberField PureShimura.H.MonicScaleRootsIffCoeffScaleRootsTheory Height Module
 variable {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {ζ : ℂ} {m m₀ : ℕ}
 
-theorem subalgebraIdentity_2 (uniformPoints_3 : SubringSpanBoundCondition) (fr : RangeGenCondition) (z : IsIntegralSubgroupCondition C ζ) : ∃ c : ℕ, ∀ (I : CardZModCondition C m) x S X σ₁ u₁, RelativeInequalityAt I ζ x S → Is I X S →
+theorem subalgebraIdentity_2 (uniformPoints_3 : SubringSpanBoundCondition) (fr : RangeGenCondition) (z : IsIntegralSubgroupCondition C ζ) : ∃ c : ℕ, ∀ (I : CardZModCondition C m) x S X σ₁ u₁, PairThetaRatioTuple I ζ x S → Is I X S →
     I.t → (∀ i, IsAlgebraic ℚ (S i)) → C.SrcTgtCoreConditionToRData σ₁ (x false) (x true) u₁ → ∀ l Y (Λ : Ls C ζ m₀ l Y), 0 < l → 2 ≤ Y →
     ∃ M : ℕ, 0 < M ∧ M ≤ 2 ^ Y ^ c ∧ ∀ v, MixedShimura.TwoNegPosLieSubalgebraData C (x false) v → ∃ v', ∀ (O : ValuationSubring ℂ) σ,
       O.valuation (M : ℂ) = 1 → (∀ i, S i ∈ O) → IsAlgebraicValuationCondition O σ → σ ζ = ζ → (∀ c, σ (S (I.u false c)) = S (I.u true c)) →
@@ -63,7 +63,7 @@ theorem existsNumberFieldSubalgebra (uniformPoints_3 : SubringSpanBoundCondition
   have p2 : ∀ σ : ℂ ≃+* ℂ, (∀ c, σ (totalDegreeEqAeval (C.θ 3) c₀ y c) = totalDegreeEqAeval (C.θ 3) c₀ x' c) →
       ((∏ c ∈ T, u true c : k') : ℂ) = σ (∏ c ∈ T, totalDegreeEqAeval (C.θ 3) c₀ y c) := fun σ h => by simp [primrecGtUnpair, h]
   have p0 : ∏ c ∈ T, totalDegreeEqAeval (C.θ 3) c₀ y c ≠ 0 := fun e => by simp [e] at f4
-  have hat : RelativeInequalityAt (elimCond e c₀ true) ζ (cond · x' y) fun i => y' i := ⟨by simp only [hOrd_3], Bool.forall_bool.2
+  have hat : PairThetaRatioTuple (elimCond e c₀ true) ζ (cond · x' y) fun i => y' i := ⟨by simp only [hOrd_3], Bool.forall_bool.2
     ⟨⟨hinImpl.1, n0, fun c => by simp only [hLogBound_4, u1]; rfl⟩, hin'.1, (PowFstPowSndTheory.iffThreePosDvdRfl z f1 m1 c₀).1.1 n0, fun c => by simp only [hLogBound_4, primrecGtUnpair]; rfl⟩⟩
   have his : ∀ X, Is (elimCond e c₀ true) X y' := fun X => ⟨⟨T, hT, 0, Nat.zero_le _, fun _ => rfl, fun j => by
       simp only [hOrd_4, hLogBound_4, pow_zero]

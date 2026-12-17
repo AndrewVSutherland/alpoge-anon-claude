@@ -105,7 +105,7 @@ def NumberFieldMatrixCondition_4 : Prop := ∀ (σ : Type) [Fintype σ] [Decidab
   (x : σ ⊕ Fin r → ℚ) (V : Matrix σ (σ ⊕ Fin r) ℚ) (A : Matrix (Fin 𝓛.s) (σ ⊕ Fin r) ℚ)
   (ν : Matrix (Fin r') (σ ⊕ Fin r) ℚ)
   (J Λ : ℝ), 0 < r → s + r ≤ K → 0 < k → l' ≤ D → D ≤ W → 2 * k * (K * (D - l') + 4 * (K + 1) ^ 2) ≤
-      l' → 𝓛.RelativeInequalityAt x V A →
+      l' → 𝓛.EtalePointTangentFrames x V A →
   𝓛.SubMatrixLowRelEqCases x A ν Λ → (8 * (K + 1) * (W + 1) ^ 2 : ℕ) * (1 + Λ) ≤ J → ∑ l,
       Height.logHeight₁ (x l) ≤ K * J →
   FinitePlaceInfinitePlaceCondition x V (J / k) → let z := arithmeticRelativeForm ε x V A ν
@@ -171,7 +171,7 @@ def NumberFieldMatrixCondition_26 (a : ℕ) (G : ℕ → ℕ) : Prop :=
   (ν : Matrix (Fin r') (σ ⊕ Fin r) ℚ) (Λ : ℝ),
   0 < 𝓛.s → s + r ≤ a → r' ≤ s → l' ≤ D → D ≤ W → W ≤ a ^ 3 → 𝓛.CardNatAbsCondition g → card γ' ≤ g →
       (∀ k, AbcStatement.ht (c' k) ≤ Λ) →
-  (∀ i, (JacobianCriterionHeights.TopologicalSpaceENNRealCondition.subst 𝓛.c (𝓛.ρ i)).totalDegree ≤ 2 ^ δ) → 𝓛.RelativeInequalityAt x V A → 𝓛.SubMatrixLowRelEqCases x A
+  (∀ i, (JacobianCriterionHeights.TopologicalSpaceENNRealCondition.subst 𝓛.c (𝓛.ρ i)).totalDegree ≤ 2 ^ δ) → 𝓛.EtalePointTangentFrames x V A → 𝓛.SubMatrixLowRelEqCases x A
       ν Λ →
   (∀ b l, QuotOfSize g (Sum.elim c' x) (ν b l)) →
   (MvPolynomialTotalDegreeCondition_4 (G g) (G g * (𝓛.heightImpl + Λ)) fun i => x (.inl (𝓛.e i))) ∨

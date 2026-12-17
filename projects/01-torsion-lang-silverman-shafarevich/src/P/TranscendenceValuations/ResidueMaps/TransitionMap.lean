@@ -54,26 +54,26 @@ theorem subringInProof_4.totalDegreeEqAeval_2 [CharZero k] (h : subringInProof_4
   have := h.tb.isAlgebraic_field
   have := zeroLocusGt k (adjoin k (range z))
   inferInstance
-theorem RelativeInequalityAt.starIdentity (a : RelativeInequalityAt D O m g γ) (b : RelativeInequalityAt D O m' g' γ') : ∃ u : σ → K, (∀ i, u i ∈ O) ∧ O.valuation g ≤ γ * O.valuation (evalInProof D u) ^ m ∧
+theorem BoundedByJacobianPower.starIdentity (a : BoundedByJacobianPower D O m g γ) (b : BoundedByJacobianPower D O m' g' γ') : ∃ u : σ → K, (∀ i, u i ∈ O) ∧ O.valuation g ≤ γ * O.valuation (evalInProof D u) ^ m ∧
     O.valuation g' ≤ γ' * O.valuation (evalInProof D u) ^ m' := by
   obtain ⟨u, p, q⟩ := a
   obtain ⟨u', p', q'⟩ := b
   rcases le_total (O.valuation (evalInProof D u)) (O.valuation (evalInProof D u')) with l | l
   exacts [⟨u', p', q.trans (mul_le_mul' le_rfl (pow_le_pow_left' l _)), q'⟩, ⟨u, p, q, q'.trans (mul_le_mul' le_rfl (pow_le_pow_left' l _))⟩]
-theorem RelativeInequalityAt.add (a : RelativeInequalityAt D O m g γ) (b : RelativeInequalityAt D O m g' γ) : RelativeInequalityAt D O m (g + g') γ :=
+theorem BoundedByJacobianPower.add (a : BoundedByJacobianPower D O m g γ) (b : BoundedByJacobianPower D O m g' γ) : BoundedByJacobianPower D O m (g + g') γ :=
   (a.starIdentity b).imp fun _ h => ⟨h.1, O.valuation.map_add_le h.2.1 h.2.2⟩
-theorem RelativeInequalityAt.mul (a : RelativeInequalityAt D O m g γ) (b : RelativeInequalityAt D O m' g' γ') : RelativeInequalityAt D O (m + m') (g * g') (γ * γ') :=
+theorem BoundedByJacobianPower.mul (a : BoundedByJacobianPower D O m g γ) (b : BoundedByJacobianPower D O m' g' γ') : BoundedByJacobianPower D O (m + m') (g * g') (γ * γ') :=
   (a.starIdentity b).imp fun _ h => ⟨h.1, by rw [map_mul, pow_add, mul_mul_mul_comm]; exact mul_le_mul' h.2.1 h.2.2⟩
-theorem RelativeInequalityAt.mono (a : RelativeInequalityAt D O m g γ) (l : γ ≤ γ') : RelativeInequalityAt D O m g γ' := a.imp fun _ h => ⟨h.1, h.2.trans (mul_le_mul' l le_rfl)⟩
-theorem mvPolynomialEqZero_2 : RelativeInequalityAt D O 0 g γ ↔ O.valuation g ≤ γ := ⟨fun ⟨_, _, h⟩ => by simpa using h, fun h => ⟨0, fun _ => O.zero_mem, by simpa using h⟩⟩
-theorem RelativeInequalityAt.smul (a : RelativeInequalityAt D O m g γ) (l : O.valuation g' * γ ≤ γ') : RelativeInequalityAt D O m (g' * g) γ' := by
+theorem BoundedByJacobianPower.mono (a : BoundedByJacobianPower D O m g γ) (l : γ ≤ γ') : BoundedByJacobianPower D O m g γ' := a.imp fun _ h => ⟨h.1, h.2.trans (mul_le_mul' l le_rfl)⟩
+theorem mvPolynomialEqZero_2 : BoundedByJacobianPower D O 0 g γ ↔ O.valuation g ≤ γ := ⟨fun ⟨_, _, h⟩ => by simpa using h, fun h => ⟨0, fun _ => O.zero_mem, by simpa using h⟩⟩
+theorem BoundedByJacobianPower.smul (a : BoundedByJacobianPower D O m g γ) (l : O.valuation g' * γ ≤ γ') : BoundedByJacobianPower D O m (g' * g) γ' := by
   simpa using ((mvPolynomialEqZero_2.2 le_rfl).mul a).mono l
-theorem RelativeInequalityAt.pow (a : RelativeInequalityAt D O m g γ) (n : ℕ) : RelativeInequalityAt D O (n * m) (g ^ n) (γ ^ n) := by
+theorem BoundedByJacobianPower.pow (a : BoundedByJacobianPower D O m g γ) (n : ℕ) : BoundedByJacobianPower D O (n * m) (g ^ n) (γ ^ n) := by
   induction n with
   | zero => simpa using mvPolynomialEqZero_2.2 (map_one _).le
   | succ n h => simpa only [pow_succ, Nat.succ_mul] using h.mul a
-theorem relativeInequalityAtMemProd (s : Finset ι) {m : ι → ℕ} {g : ι → K} {γ : ι → O.ValueGroup} (h : ∀ i ∈ s, RelativeInequalityAt D O (m i) (g i) (γ i)) :
-    RelativeInequalityAt D O (∑ i ∈ s, m i) (∏ i ∈ s, g i) (∏ i ∈ s, γ i) := by
+theorem relativeInequalityAtMemProd (s : Finset ι) {m : ι → ℕ} {g : ι → K} {γ : ι → O.ValueGroup} (h : ∀ i ∈ s, BoundedByJacobianPower D O (m i) (g i) (γ i)) :
+    BoundedByJacobianPower D O (∑ i ∈ s, m i) (∏ i ∈ s, g i) (∏ i ∈ s, γ i) := by
   induction s using Finset.cons_induction with
   | empty => simpa using mvPolynomialEqZero_2.2 (map_one _).le
   | cons i s hi ih =>
@@ -81,13 +81,13 @@ theorem relativeInequalityAtMemProd (s : Finset ι) {m : ι → ℕ} {g : ι →
     exact (h i (Finset.mem_cons_self _ _)).mul (ih fun j l => h j (Finset.mem_cons_of_mem l))
 variable (D m γ) in
 def submoduleInProof_104 (F : Type) [Field F] [Algebra F K] (o : Over F O) : Submodule F K where
-  carrier := {g | RelativeInequalityAt D O m g γ}
-  add_mem' := RelativeInequalityAt.add
+  carrier := {g | BoundedByJacobianPower D O m g γ}
+  add_mem' := BoundedByJacobianPower.add
   zero_mem' := ⟨0, fun _ => O.zero_mem, by simp⟩
-  smul_mem' c g h := (Algebra.smul_def c g).symm ▸ RelativeInequalityAt.smul h (mul_le_of_le_one_left' ((O.valuation_le_one_iff _).2 (o c)))
+  smul_mem' c g h := (Algebra.smul_def c g).symm ▸ BoundedByJacobianPower.smul h (mul_le_of_le_one_left' ((O.valuation_le_one_iff _).2 (o c)))
 section
 variable {F : Type} [Field F] [Algebra F K] {o : Over F O} {U U' : Submodule F K}
-theorem mulLeSubmodule_2 (a : U ≤ submoduleInProof_104 D m γ F o) (b : U' ≤ submoduleInProof_104 D m' γ' F o) : U * U' ≤ submoduleInProof_104 D (m + m') (γ * γ') F o := mul_le.2 fun _ p _ q => RelativeInequalityAt.mul (a p) (b q)
+theorem mulLeSubmodule_2 (a : U ≤ submoduleInProof_104 D m γ F o) (b : U' ≤ submoduleInProof_104 D m' γ' F o) : U * U' ≤ submoduleInProof_104 D (m + m') (γ * γ') F o := mul_le.2 fun _ p _ q => BoundedByJacobianPower.mul (a p) (b q)
 theorem powLeSubmodule (a : U ≤ submoduleInProof_104 D m γ F o) (n : ℕ) : U ^ n ≤ submoduleInProof_104 D (n * m) (γ ^ n) F o := by
   induction n with
   | zero => simpa using show (1 : K) ∈ submoduleInProof_104 D 0 1 F o from mvPolynomialEqZero_2.2 (map_one _).le

@@ -69,7 +69,7 @@ theorem existsIntermediateFieldSubmodule (cjImpl : CharZeroIsAlgClosedCondition_
     [fd : FiniteDimensional (submoduleMatrix_5 T) (G.K T ξ)] (nIdentity_3 : w.valuation (N : ℂ) = 1)
     (rel : ∀ f : MvPolynomial (Fin m) ℤ, submoduleInProof_10 f P (2 ^ P) → aeval S f = 0 → aeval ξ f = 0) (t : Bool) (hM : subalgebraInProof_6 I Λ v v' P x S w t) :
     ∃ E : IntermediateField (submoduleMatrix_5 T) L, FiniteDimensional (submoduleMatrix_5 T) E ∧ G.K T ξ ≤ E ∧ ∀ O : ValuationSubring L, (∀ i, T i ∈ O) →
-      SubringValuationCondition T E ev w O → (t → ∃ g, ValuationSubmonoidCondition Λ G.U O g) → SubmoduleSystem Λ v v' ξ G.U O t := by
+      SubringValuationCondition T E ev w O → (t → ∃ g, ValuationSubmonoidCondition Λ G.U O g) → ConjugateOrCentralizeCase Λ v v' ξ G.U O t := by
   have le := subringBound_11 (SiegelModularVarieties.GaloisOrbitLemmas.I.mulMemAMembershipMem finsuppAntidiagIffDegree)
   have hN := fun i => (finsuppAntidiagIffDegree.hs i).1
   have finrankBound_3 : ∀ E O (k : ℕ), SubringValuationCondition T E ev w O → ∀ a ∈ subringInProof_15 ξ, a ∈ E → N ^ k * a ∈ subringInProof_15 T → O.valuation (N ^ k * a) < 1 →

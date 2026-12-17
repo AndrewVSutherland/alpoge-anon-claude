@@ -7,7 +7,7 @@ import P.PureShimuraVarieties.ShimuraDatumOperations.Coord
 set_option autoImplicit false
 noncomputable section
 namespace MixedShimuraBounds.EqFalseIffHqTheory
-open PureShimura PureShimura.AdelicGaloisAction PureShimura.AdelicGaloisAction.SubmoduleSystem Matrix
+open PureShimura PureShimura.AdelicGaloisAction PureShimura.AdelicGaloisAction.ShimuraDatumOperations Matrix
 open PureShimuraBounds (submoduleInProof_31 ContainsSpecialLinearImpl submoduleCompletion ElimCardValuationSubringCondition)
 variable {D D' E E' : Dt} {e : Fin D.n ⊕ Fin D'.n ≃ Fin E.n}
 theorem addIdentity_917 (h : SubgroupZModCondition_2 e) (x y : MatrixMvPolynomialCondition D.n ℚ) (x' y' : MatrixMvPolynomialCondition D'.n ℚ) :
@@ -18,7 +18,7 @@ theorem wittVector_3 {e' : Fin D.n ⊕ Fin E.n ≃ Fin E'.n} (h : SubgroupZModCo
     ∃ U : CoeffConstantZeroCondition E'.n, E'.Sub U ∧ E'.MatrixSubmoduleCondition U 2 ∧ ∀ a b c, degreeOfEqMinpoly e' a (degreeOfEqMinpoly e b c) ∈ submoduleInProof_2 U ↔ a = b := by
   obtain ⟨U, m⟩ : ∃ U : CoeffConstantZeroCondition E'.n, ∀ a b c, degreeOfEqMinpoly e' a (degreeOfEqMinpoly e b c) ∈ U ↔ a = b :=
     ⟨LinearMap.eqLocus (LinearMap.funLeft ℚ ℚ fun i => e' (.inl i)) (LinearMap.funLeft ℚ ℚ fun i => e' (.inr (e (.inl i)))), fun a b c => by
-      simp only [LinearMap.mem_eqLocus, funext_iff, LinearMap.funLeft_apply, SubmoduleSystem.inlIdentity_8, SubmoduleSystem.inrIdentity_3]⟩
+      simp only [LinearMap.mem_eqLocus, funext_iff, LinearMap.funLeft_apply, ShimuraDatumOperations.inlIdentity_8, ShimuraDatumOperations.inrIdentity_3]⟩
   have o : ∀ {α : Type} (z : MatrixMvPolynomialCondition E'.n α), ∃ a b c, z = degreeOfEqMinpoly e' a (degreeOfEqMinpoly e b c) := fun z => by
     obtain ⟨a, y, rfl⟩ := uIdentity_2 (e := e') z
     obtain ⟨b, c, rfl⟩ := uIdentity_2 (e := e) y
@@ -34,8 +34,8 @@ theorem wittVector_3 {e' : Fin D.n ⊕ Fin E.n ≃ Fin E'.n} (h : SubgroupZModCo
     obtain ⟨a', b', c', rfl⟩ := o x
     rw [show _ - _ = degreeOfEqMinpoly e' (zeroLocusGt a - zeroLocusGt b) (degreeOfEqMinpoly e (zeroLocusGt b - zeroLocusGt a) 0) from funext fun i => by
       obtain ⟨j | j, rfl⟩ := e'.surjective i
-      · simp [zeroLocusGt, SubmoduleSystem.inlIdentity_8]; ring
-      · obtain ⟨j | j, rfl⟩ := e.surjective j <;> simp [zeroLocusGt, SubmoduleSystem.inlIdentity_8, SubmoduleSystem.inrIdentity_3] <;> ring, addIdentity_917 h', addIdentity_917 h, (m _ _ _).1 p]
+      · simp [zeroLocusGt, ShimuraDatumOperations.inlIdentity_8]; ring
+      · obtain ⟨j | j, rfl⟩ := e.surjective j <;> simp [zeroLocusGt, ShimuraDatumOperations.inlIdentity_8, ShimuraDatumOperations.inrIdentity_3] <;> ring, addIdentity_917 h', addIdentity_917 h, (m _ _ _).1 p]
     simp only [sub_dotProduct, zero_dotProduct]
     ring
   · simp only [L.toRMemSubmodule, letIToAlgebraGt, m]
@@ -54,9 +54,9 @@ theorem normLeDeriv (y : MatrixMvPolynomialCondition D.n ℝ) : matrixInProof_4 
 theorem subalgebraIdentity_16 (h : SubgroupZModCondition_2 e) : ∃ α : Matrix (Fin D'.n) (Fin E.n) ℚ, submoduleInProof_31 E D' α 0 ∧ (∀ R, ContainsSpecialLinearImpl R → PureShimuraBounds.subalgebraInProof_3 R α) ∧
     ∀ x x', matrixInProof_4 α *ᵥ degreeOfEqMinpoly e x x' + 0 = x' := by
   obtain ⟨α, a⟩ : ∃ α : Matrix (Fin D'.n) (Fin E.n) ℚ, ∀ i j, α i j = if e (.inr i) = j then 1 else 0 := ⟨of _, fun _ _ => rfl⟩
-  have k : ∀ x x', α *ᵥ degreeOfEqMinpoly e x x' = x' := fun x x' => funext fun i => by simp [a, mulVec, dotProduct, SubmoduleSystem.inrIdentity_3]
+  have k : ∀ x x', α *ᵥ degreeOfEqMinpoly e x x' = x' := fun x x' => funext fun i => by simp [a, mulVec, dotProduct, ShimuraDatumOperations.inrIdentity_3]
   have k' : ∀ x x', matrixInProof_4 α *ᵥ degreeOfEqMinpoly e x x' + 0 = x' := fun x x' => funext fun i => by
-    simp [a, matrixInProof_4, mulVec, dotProduct, apply_ite (Rat.cast : ℚ → ℝ), SubmoduleSystem.inrIdentity_3]
+    simp [a, matrixInProof_4, mulVec, dotProduct, apply_ite (Rat.cast : ℚ → ℝ), ShimuraDatumOperations.inrIdentity_3]
   refine ⟨α, algebraicIndependentIff_2 (fun x => ext_iff_mulVec.2 fun z => ?_) fun y u => ?_, fun R b i j => a i j ▸ leTransExacts b _, k'⟩
   · obtain ⟨x, x', rfl⟩ := uIdentity_2 (e := e) x
     obtain ⟨z, z', rfl⟩ := uIdentity_2 (e := e) z

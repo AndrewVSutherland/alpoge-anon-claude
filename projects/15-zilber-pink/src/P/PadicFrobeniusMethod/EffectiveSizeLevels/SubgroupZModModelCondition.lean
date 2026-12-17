@@ -30,9 +30,9 @@ def MvPolynomialTopCondition_66 : Prop := SubgroupTopCondition (naturalInProof_3
   ∀ (P : Pt e) h, KInProof P h → (∀ M k y E, subsemiringMvPolynomial M k P y E → matrixInProof_9 e.tosubmoduleInProof_7 (h⁻¹ * E) 0 y) ∧ ∀ Z, subringInProof_5 e 1 Z →
     (∃ Q, ElimInrCondition_2 P h Z Q) ∧ ∀ Q, ElimInrCondition_2 P h Z Q → KInProof Q (h * ex e.H Z) ∧ ∀ Q', ElimInrCondition_2 P h Z Q' → PadicFrobenius.Eq Q Q'
 def MvPolynomialTopCondition_135 : Prop := SubgroupTopCondition (naturalInProof_36 := (PureShimuraBounds.Y.mvPolynomialInProof_3 15)) (Sₜ := PureShimuraBounds.Y.EncArrTopEncData.top) fun {_ C p _} e _ => ∀ M k (P : Pt e) c h (σ : Type) [Finite σ] (F : c.R →+* MvPowerSeries σ e.w.V), subringInProof p M →
-  RelativeInequalityAt P c (MvPowerSeries.constantCoeff.comp F) h → ∀ i f₀, matrixInProof_3.OverSpecOpensData c i f₀ → ∀ κ f, SubfieldWittVectorCondition C e.v M κ f →
+  PresentedInChartBy P c (MvPowerSeries.constantCoeff.comp F) h → ∀ i f₀, matrixInProof_3.OverSpecOpensData c i f₀ → ∀ κ f, SubfieldWittVectorCondition C e.v M κ f →
     ∃ G : MvPowerSeries σ e.w.V, ∀ (ev : MvPowerSeries σ e.w.V →ₐ[e.w.V] e.w.V) Q h' y E, KillingFormToSubmoduleCondition P Q →
-      RelativeInequalityAt Q c (ev.toRingHom.comp F) h' → subsemiringMvPolynomial M k Q y E → matrixInProof_3.HasDerivAtCondition e.w C i y ∧ f y / C.θ 3 y i ^ κ = (ev G).1
+      PresentedInChartBy Q c (ev.toRingHom.comp F) h' → subsemiringMvPolynomial M k Q y E → matrixInProof_3.HasDerivAtCondition e.w C i y ∧ f y / C.θ 3 y i ^ κ = (ev G).1
 def MvPolynomialTopCondition_142 : Prop := SubgroupTopCondition (naturalInProof_36 := (PureShimuraBounds.Y.mvPolynomialInProof_3 16)) (Sₜ := PureShimuraBounds.Y.EncArrTopEncData.top) fun {_ C p _} e _ => ∀ M k (P : Pt e) h y E Z w, subringInProof p M → KInProof P h → subsemiringMvPolynomial M k P y E → subringInProof_5 e 1 Z →
   addSubgroupInProof e.tosubmoduleInProof_7 (h⁻¹ * E) Z w → ∃ i, matrixInProof_3.HasDerivAtCondition e.w C i y ∧ ∀ κ f, SubfieldWittVectorCondition C e.v M κ f → ∃ S : PowerSeries e.w.V,
     SubringDerivationMvPowerSeriesData (fun z => f (w z) / C.θ 3 (w z) i ^ κ) (S.map e.w.V.subtype) ∧ ∀ (ev : PowerSeries e.w.V →ₐ[e.w.V] e.w.V) Q y' E',

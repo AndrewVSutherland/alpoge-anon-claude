@@ -13,8 +13,8 @@ def valuationSubringInProof (O : ValuationSubring L) (ι : G.K T ξ →ₐ[submo
 theorem valuationSubringIffValuation_2 (hP : ValuationSubringComapCondition) (I : CardZModCondition g M m) (O : ValuationSubring L) (σ : L ≃ₐ[submoduleMatrix_5 T] L) (l : ℕ) (v v' : DerivationConstLinOrdCases g ℤ)
     (t : PrimrecPrimrecRelCondition g M) : ((valuationSubringInProof G T ξ O (finrankBound _ σ)).valuation (G.x T ξ I.z) < 1 ↔ O.valuation (σ (ξ I.z)) < 1) ∧
     (SubmonoidSubmoduleCondition (G.x T ξ I.ζ) (G.a T ξ) (G.b T ξ) (valuationSubringInProof G T ξ O (finrankBound _ σ)) ↔ SubmonoidSubmoduleCondition (ξ I.ζ) G.U G.U' (natDegreeNeEval_2 O σ)) ∧
-    (SubmoduleSystem l v v' (G.x T ξ I.ζ) (G.x T ξ I.z) (G.a T ξ) (G.b T ξ) (valuationSubringInProof G T ξ O (finrankBound _ σ)) t ↔
-      SubmoduleSystem l v v' (ξ I.ζ) (ξ I.z) G.U G.U' (natDegreeNeEval_2 O σ) t) :=
+    (ThetaSymplecticWitness l v v' (G.x T ξ I.ζ) (G.x T ξ I.z) (G.a T ξ) (G.b T ξ) (valuationSubringInProof G T ξ O (finrankBound _ σ)) t ↔
+      ThetaSymplecticWitness l v v' (ξ I.ζ) (ξ I.z) G.U G.U' (natDegreeNeEval_2 O σ) t) :=
   ⟨(hP g M _ _ (finrankBound (G.K T ξ) σ : G.K T ξ →+* L) O l v v' (G.x T ξ I.ζ) (G.x T ξ I.z) (G.a T ξ) (G.b T ξ) t).1,
     (hP g M _ _ (algebraMap (G.K T ξ) L) (natDegreeNeEval_2 O σ) l v v' (G.x T ξ I.ζ) (G.x T ξ I.z) (G.a T ξ) (G.b T ξ) t).2⟩
 
@@ -23,8 +23,8 @@ theorem valuationSubringIffValuation_3 (hP : ValuationSubringComapCondition) (I 
     ((valuationSubringInProof G T ξ (O.comap G.j) (finrankBound _ σ)).valuation (G.x T ξ I.z) < 1 ↔ O.valuation (p.2.2 I.z) < 1) ∧
     (SubmonoidSubmoduleCondition (G.x T ξ I.ζ) (G.a T ξ) (G.b T ξ) (valuationSubringInProof G T ξ (O.comap G.j) (finrankBound _ σ)) ↔
       SubmonoidSubmoduleCondition (p.2.2 I.ζ) (detNeAlgebraMap l c₀ (linearIndependentIff p.2)) (detNeAlgebraMap l c₀ (spanIff p.2)) O) ∧
-    (SubmoduleSystem l v v' (G.x T ξ I.ζ) (G.x T ξ I.z) (G.a T ξ) (G.b T ξ) (valuationSubringInProof G T ξ (O.comap G.j) (finrankBound _ σ)) t ↔
-      SubmoduleSystem l v v' (p.2.2 I.ζ) (p.2.2 I.z) (detNeAlgebraMap l c₀ (linearIndependentIff p.2)) (detNeAlgebraMap l c₀ (spanIff p.2)) O t) := by
+    (ThetaSymplecticWitness l v v' (G.x T ξ I.ζ) (G.x T ξ I.z) (G.a T ξ) (G.b T ξ) (valuationSubringInProof G T ξ (O.comap G.j) (finrankBound _ σ)) t ↔
+      ThetaSymplecticWitness l v v' (p.2.2 I.ζ) (p.2.2 I.z) (detNeAlgebraMap l c₀ (linearIndependentIff p.2)) (detNeAlgebraMap l c₀ (spanIff p.2)) O t) := by
   have e1 : detNeAlgebraMap l c₀ (linearIndependentIff p.2) = fun a => G.j (σ (G.U a)) := funext fun a => (h.2.2.2 a).1.symm
   have e2 : detNeAlgebraMap l c₀ (spanIff p.2) = fun a => G.j (σ (G.U' a)) := funext fun a => (h.2.2.2 a).2.symm
   rw [e1, e2, h.2.1 I.z, h.2.1 I.ζ]
@@ -192,7 +192,7 @@ theorem intCard : CanonicalHeightsCondition := by
     exact a.2.1.1 (b.2.1.2 ((colIdentityReplace i γ v (b.1.1 (a.1.2 h))).1 tendstoGtCoeff))
   · obtain ⟨B, hB⟩ := subIdentity_9 fun ι : G.K T ξ →ₐ[submoduleMatrix_5 T] L =>
       (valuationSubringInProof G T ξ (SubgroupConditionCondition.comap G.j) ι).valuation (G.x T ξ I.z) < 1 ∧
-        SubmoduleSystem l v v' (G.x T ξ I.ζ) (G.x T ξ I.z) (G.a T ξ) (G.b T ξ) (valuationSubringInProof G T ξ (SubgroupConditionCondition.comap G.j) ι) t
+        ThetaSymplecticWitness l v v' (G.x T ξ I.ζ) (G.x T ξ I.z) (G.a T ξ) (G.b T ξ) (valuationSubringInProof G T ξ (SubgroupConditionCondition.comap G.j) ι) t
     have sat : IsSaturatedImpl (SubgroupConditionCondition.comap G.j) B := fun ι h ι' h2 => by
       have e : valuationSubringInProof G T ξ (SubgroupConditionCondition.comap G.j) ι = valuationSubringInProof G T ξ (SubgroupConditionCondition.comap G.j) ι' := ValuationSubring.ext _ _ h2
       rw [hB] at h ⊢

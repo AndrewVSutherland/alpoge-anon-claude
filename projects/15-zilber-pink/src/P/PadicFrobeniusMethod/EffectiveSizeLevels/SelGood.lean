@@ -30,7 +30,7 @@ theorem selGood (good : MvPolynomialTopCondition_114) (grp : MvPolynomialTopCond
   obtain ⟨dvdRflAlg, -, natIdealIdentity_2⟩ := natIdealIdentity_2 D C g selImpl
   obtain ⟨dvdRflMk, -, isHomogeneousEqSum⟩ := isHomogeneousEqSum D C g selImpl
   obtain ⟨mvPolynomialInProof, hk0Impl⟩ : ∃ mvPolynomialInProof, mvPolynomialInProof = c1 + c2 + c3Impl + ofNatCond + ofNatCond_2 + dvdRflAlg + dvdRflMk + cG + 3 := ⟨_, rfl⟩
-  have := PureShimuraBounds.Y.RelativeInequalityAt.differentiableOnGtEval hk0Impl.le
+  have := PureShimuraBounds.Y.IteratedSizeBoundAt.differentiableOnGtEval hk0Impl.le
   have hk : 0 < cG * mvPolynomialInProof := Nat.mul_pos hG (by omega)
   have le : mvPolynomialInProof ≤ cG * (cG * mvPolynomialInProof) := (Nat.le_mul_of_pos_left _ hG).trans (Nat.le_mul_of_pos_left _ hG)
   refine ⟨cG * (cG * mvPolynomialInProof), Nat.mul_pos hG hk,
@@ -79,7 +79,7 @@ theorem selGood (good : MvPolynomialTopCondition_114) (grp : MvPolynomialTopCond
   have subfieldInProof_4 : GenDirectSumSubmodulesMatrixSubCases e.H e.μ (ϱ * w) (g' * Δ.k.map fun f => (ev f).1) :=
     ((GenDirectSumSubmodulesMatrixSubCases.subringLinearMap (hIsUnitIdentity_9.mul (isUnitInProof_13 σ hw.1)) hIsUnitIdentity_4 (by rw [← Matrix.mul_assoc]; exact subringInProof_8)).trans (GenDirectSumSubmodulesMatrixSubCases.subringLinearMap inlInrSubmodule hIsUnitIdentity_4 fg).symm).trans
       ⟨inlInrSubmodule, _, Δ.iso.1.1.map (e.w.V.subtype.comp ev).mapMatrix, Δ.iso.2.1.map (e.w.V.subtype.comp ev), rfl⟩
-  have hcoordEach : ∀ η ∈ e.subfieldOneMem, ∀ c x h, RelativeInequalityAt (Z.existsDetNatAbs η) c x h → GenDirectSumSubmodulesMatrixSubCases e.H e.μ h (ϱ * w) := fun η m c x h a =>
+  have hcoordEach : ∀ η ∈ e.subfieldOneMem, ∀ c x h, PresentedInChartBy (Z.existsDetNatAbs η) c x h → GenDirectSumSubmodulesMatrixSubCases e.H e.μ h (ϱ * w) := fun η m c x h a =>
     let ⟨k, a, b, d⟩ := (addBound _ _ _ _ az).2.2.2.2 η m c x h a
     GenDirectSumSubmodulesMatrixSubCases.trans ⟨isUnit_of_mul_isUnit_left (d ▸ subfieldInProof_4.u), k, isUnitInProof_13 σ a, b, d⟩ subfieldInProof_4.symm
   have hExistsSingleIdentity : ∀ n : ℕ, γ ^ n ∈ e.subfieldOneMem ∧ γ ^ n ∈ existsSingle D p 3 := fun n => by

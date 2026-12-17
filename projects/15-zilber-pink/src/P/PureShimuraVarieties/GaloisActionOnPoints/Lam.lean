@@ -11,11 +11,11 @@ variable {D : Dt} (K : HasDerivAtCondition D) {x y : MatrixMvPolynomialCondition
 theorem lam (it : DifferentiableAnalyticOnNhdCondition) (j2Impl : LamBijectiveCondition) (epImpl : IsAlgebraicSubringCondition_2) (subIsSymm : MatrixSubmoduleCondition_2) (pf : submoduleSubmodule_2) (differentiableOnGtEval : IntermediateFieldCountableCondition) (sp : FullCondition_2) (un : MatrixIsNilpotentCondition) : ProConditionRelativeInequalityAt := by
   intro D K k r θ bs σ θ' h
   obtain ⟨e, he, -⟩ := epImpl D
-  have u : ∀ x d d', RelativeInequalityAt K k θ θ' σ x d → RelativeInequalityAt K k θ θ' σ x d' → K.lam d ^ k = K.lam d' ^ k := fun x d d' a b =>
+  have u : ∀ x d d', GaloisTwistMatchesAt K k θ θ' σ x d → GaloisTwistMatchesAt K k θ θ' σ x d' → K.lam d ^ k = K.lam d' ^ k := fun x d d' a b =>
     (un D K k r θ bs e d' d θ' he b.2.2 (a.1.trans b.1.symm) (a.2.1.trans b.2.1.symm) a.2.2).1
   have J := fun c => (j2Impl D K c).2.2.2.1
-  refine fun x d x' d' a b => isPreconnected_connectedComponentIn.induction₂ (fun x x' => ∀ d d', RelativeInequalityAt K k θ θ' σ x d →
-    RelativeInequalityAt K k θ θ' σ x' d' → K.lam d ^ k = K.lam d' ^ k) (fun x hx => ?_) (fun _ y _ _ v _ p q d d' a b =>
+  refine fun x d x' d' a b => isPreconnected_connectedComponentIn.induction₂ (fun x x' => ∀ d d', GaloisTwistMatchesAt K k θ θ' σ x d →
+    GaloisTwistMatchesAt K k θ θ' σ x' d' → K.lam d ^ k = K.lam d' ^ k) (fun x hx => ?_) (fun _ y _ _ v _ p q d d' a b =>
       let ⟨c, w⟩ := h y v; (p d c a w).trans (q c d' w b)) (fun _ _ _ _ p d d' a b => (p d' d b a).symm)
     (a.2.1 ▸ d.ok.2.1) (b.2.1 ▸ d'.ok.2.1) d d' a b
   obtain ⟨c, rfl, rfl, j1Impl⟩ := h x hx

@@ -31,7 +31,7 @@ theorem withLpEqStar (f : OrthonormalCondition h b) {x : Module.End ℂ S} (c : 
   rw [congrArg x (oneLtLog hu), map_add, e, inner_add_right, mvPolynomialIffAeval f, add_zero, f.2, map_sum, inner_sum]
   exact Finset.sum_congr rfl fun k _ => by rw [map_smul, inner_smul_right, mul_comm]; rfl
 
-theorem proveClosedDistanceConstraints {x : Module.End ℂ S} (c : Commute h.D x) {u : S} (hu : h.D u = 0) : h.D (x u) = 0 := by
+theorem commuteMapsKerToKer {x : Module.End ℂ S} (c : Commute h.D x) {u : S} (hu : h.D u = 0) : h.D (x u) = 0 := by
   have e : h.D (x u) = x (h.D u) := LinearMap.congr_fun c u
   rw [e, hu, map_zero]
 
@@ -41,7 +41,7 @@ theorem hom (f : OrthonormalCondition h b) {A : Type} [CommRing A] [Algebra ℂ 
   refine ⟨⟨⟨⟨fun ξ => algebraMapLeMul b (m ξ), Matrix.ext fun i j => ?_⟩, fun ξ η => Matrix.ext fun i j => ?_⟩, Matrix.ext fun i j => ?_, fun ξ η => Matrix.ext fun i j => ?_⟩, fun _ => rfl⟩
   · rw [ap, map_one, Module.End.one_apply, orthonormal_iff_ite.1 f.1, Matrix.one_apply]
   · simp only [Matrix.mul_apply, map_mul, ap (m η), ap (m ξ * m η), Module.End.mul_apply]
-    exact withLpEqStar f (c ξ) (proveClosedDistanceConstraints (c η) (idealInclusion f j)) i
+    exact withLpEqStar f (c ξ) (commuteMapsKerToKer (c η) (idealInclusion f j)) i
   · simp only [ap, map_zero, LinearMap.zero_apply, inner_zero_right, Matrix.zero_apply]
   · simp only [ap, map_add, LinearMap.add_apply, inner_add_right, Matrix.add_apply]
 
@@ -53,7 +53,7 @@ theorem existsIsAlgebraic (f : OrthonormalCondition h b) {x : Module.End ℂ S} 
   have a : h.H (x u) = 0 := by
     rw [f.2]
     exact Finset.sum_eq_zero fun i _ => by simp only [withLpEqStar f c hu i, h0, Matrix.zero_apply, zero_mul, Finset.sum_const_zero, zero_smul]
-  have := oneLtLog (proveClosedDistanceConstraints c hu)
+  have := oneLtLog (commuteMapsKerToKer c hu)
   rw [a, zero_add] at this
   exact ⟨_, this⟩
 end LieCastCondition

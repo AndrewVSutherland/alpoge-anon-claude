@@ -31,7 +31,7 @@ variable {σ : Type} [Fintype σ] [DecidableEq σ] {r : ℕ} (𝓛 : IsAlgClosed
 
 def DerivationPderivCondition (x v : σ ⊕ Fin r → F) : Prop := ∀ i, ∑ l, derivationInProof_2 c x (pderiv (.inr l) (𝓛.ρ i)) * v l = 0
 
-structure RelativeInequalityAt (x : σ ⊕ Fin r → F) (V : Matrix σ (σ ⊕ Fin r) F) (A : Matrix (Fin 𝓛.s) (σ ⊕ Fin r) F) : Prop where
+structure EtalePointTangentFrames (x : σ ⊕ Fin r → F) (V : Matrix σ (σ ⊕ Fin r) F) (A : Matrix (Fin 𝓛.s) (σ ⊕ Fin r) F) : Prop where
   ne_zero : ∀ l, x l ≠ 0
   zero : ∀ i, derivationInProof_2 c x (𝓛.ρ i) = 0
   hAevalNeZero : aeval x (matrixDependent fun i => subst c (𝓛.ρ i)) ≠ 0
@@ -67,7 +67,7 @@ end Defs
 def NumberFieldMatrixCondition_4 : Prop := ∀ (F : Type) [Field F] [NumberField F] (σ : Type) [Fintype σ] [DecidableEq σ]
   (r r' s K k D W l' : ℕ) (𝓛 : IsAlgClosedCharZeroCondition_2 σ r) (c : 𝓛.γ → F) (ε : Fin s ≃ σ) (x : σ ⊕ Fin r → F) (V : Matrix σ (σ ⊕ Fin r) F)
   (A : Matrix (Fin 𝓛.s) (σ ⊕ Fin r) F) (ν : Matrix (Fin r') (σ ⊕ Fin r) F) (J Λ : ℝ), 0 < r → s + r ≤ K → 0 < k → l' ≤ D →
-  D ≤ W → 2 * k * (K * (D - l') + 4 * (K + 1) ^ 2) ≤ l' → RelativeInequalityAt 𝓛 c x V A → SubMatrixLowRelEqCases 𝓛 c x A ν Λ →
+  D ≤ W → 2 * k * (K * (D - l') + 4 * (K + 1) ^ 2) ≤ l' → EtalePointTangentFrames 𝓛 c x V A → SubMatrixLowRelEqCases 𝓛 c x A ν Λ →
   (100 * (K + 1) * (W + 1) ^ 2 : ℕ) * (cfInProof_2 F + Λ) ≤ J → ∑ l, ht (x l) ≤ K * J → FinitePlaceInfinitePlaceCondition x V (J / k) →
   let z := arithmeticRelativeForm ε x V A ν
   ∃ (u : Bool × Bool → Fˣ) (infinitePlaceInProof : InfinitePlace F → EtaleCoordinates σ s 𝓛.s r) (κ₁ : FinitePlace F → EtaleCoordinates σ s 𝓛.s r),
@@ -81,7 +81,7 @@ variable (a : ℕ) (G : ℕ → ℕ)
 def NumberFieldMatrixCondition_26 : Prop := ∀ (F : Type) [Field F] [NumberField F] (σ γ' : Type) [Fintype σ] [DecidableEq σ] [Fintype γ']
   (s r r' δ g D W l' : ℕ) (𝓛 : IsAlgClosedCharZeroCondition_2 σ r) (c₀ : 𝓛.γ → F) (ε : Fin s ≃ σ) (c' : γ' → F) (x : σ ⊕ Fin r → F) V A
   (ν : Matrix (Fin r') (σ ⊕ Fin r) F) (Λ : ℝ), 0 < 𝓛.s → s + r ≤ a → r' ≤ s → l' ≤ D → D ≤ W → W ≤ a ^ 3 → 𝓛.CardNatAbsCondition g →
-  card γ' ≤ g → (∀ k, ht (c' k) ≤ Λ) → (∀ i, (subst c₀ (𝓛.ρ i)).totalDegree ≤ 2 ^ δ) → RelativeInequalityAt 𝓛 c₀ x V A →
+  card γ' ≤ g → (∀ k, ht (c' k) ≤ Λ) → (∀ i, (subst c₀ (𝓛.ρ i)).totalDegree ≤ 2 ^ δ) → EtalePointTangentFrames 𝓛 c₀ x V A →
   SubMatrixLowRelEqCases 𝓛 c₀ x A ν Λ → (∀ b l, QuotOfSize g (Sum.elim c' x) (ν b l)) →
   (MvPolynomialAevalCondition_2 (G g) (G g * (heightImpl c₀ + Λ)) fun i => x (.inl (𝓛.e i))) ∨
   ∃ (γ Φ ψ : Type) (_ : Fintype γ) (_ : Fintype Φ) (_ : Fintype ψ) (𝓜 : ModelInProof γ 𝓛.s Φ Unit) (I : Ideal (MvPolynomial γ ℤ))
@@ -96,13 +96,13 @@ def NumberFieldMatrixCondition_26 : Prop := ∀ (F : Type) [Field F] [NumberFiel
 def NumberFieldCardCondition : Prop := ∀ (F : Type) [Field F] [NumberField F] (σ : Type) [Fintype σ] [DecidableEq σ] (r : ℕ) (𝓛 : IsAlgClosedCharZeroCondition_2 σ r)
   (c : 𝓛.γ → F) (K k δ l y g Q : ℕ) (x : σ ⊕ Fin r → F) V A (J Λ : ℝ), 0 < r → 0 < 𝓛.s → 0 < k → card σ + r ≤ K →
   (∀ i, (subst c (𝓛.ρ i)).totalDegree ≤ 2 ^ δ) → (K + 1) * (2 * l + δ + 10 * K + 20) ≤ 2 ^ y →
-  100 * k * (K + 1) ^ 2 * (y + K + 1) ≤ l → 2 ^ (l + 1) ≤ a → 𝓛.CardNatAbsCondition g → RelativeInequalityAt 𝓛 c x V A → MatrixCardCondition_2 𝓛 c x A g Λ →
+  100 * k * (K + 1) ^ 2 * (y + K + 1) ≤ l → 2 ^ (l + 1) ≤ a → 𝓛.CardNatAbsCondition g → EtalePointTangentFrames 𝓛 c x V A → MatrixCardCondition_2 𝓛 c x A g Λ →
   (Q + 2) ^ G g * (heightImpl c + Λ + logFinrank (G g) F) ≤ J → ∑ l, ht (x l) ≤ K * J → FinitePlaceInfinitePlaceCondition x V (J / k) →
     MvPolynomialAevalCondition_2 (G g) (J / (Q + 1)) fun i => x (.inl (𝓛.e i))
 
 def NumberFieldRelativeInequalityAt : Prop := ∀ (F : Type) [Field F] [NumberField F] (K k L Q s r : ℕ) (𝓛 : IsAlgClosedCharZeroCondition_2 (Fin s) r) (c : 𝓛.γ → F)
   (x : Fin s ⊕ Fin r → F) V A (J : ℝ), 0 < k → k ≤ 2 ^ L → 0 < s → 0 < r → s + r ≤ K → 𝓛.s = s → 𝓛.CardNatAbsCondition (2 ^ 2 ^ L) →
-  RelativeInequalityAt 𝓛 c x V A → ((Q + 2) ^ 2 ^ 2 ^ arithmeticOne_2 K k L : ℕ) * (heightImpl c + logFinrank (2 ^ 2 ^ arithmeticOne_2 K k L) F) ≤ J →
+  EtalePointTangentFrames 𝓛 c x V A → ((Q + 2) ^ 2 ^ 2 ^ arithmeticOne_2 K k L : ℕ) * (heightImpl c + logFinrank (2 ^ 2 ^ arithmeticOne_2 K k L) F) ≤ J →
   ∑ l, ht (x l) ≤ K * J → FinitePlaceInfinitePlaceCondition x V (J / k) → MvPolynomialAevalCondition_2 (2 ^ 2 ^ arithmeticOne_2 K k L) (J / (Q + 1)) (x ∘ .inl)
 
 def ArithmeticRelativeFormCondition_5 : Prop := NumberFieldFinitePlaceCondition_2 → NumberFieldInfinitePlaceCondition_13 → NumberFieldMatrixCondition_4

@@ -119,7 +119,7 @@ theorem isHomogeneousEqMatrix (o : Prop) (c : d.Coprime p) (N : ℕ) : ∀ x β 
   | succ N ih =>
     intro x β E h u
     obtain ⟨γ, g, β₁, h₁, r, F, F', v, v', w⟩ : ∃ γ ∈ D.subMembership 3, ∃ β', (o → DenEqvCondition D D d β') ∧ e.δ * algebraMapIffMul γ * β = β' * e.δ ∧
-        matrixInProof_3.RelativeInequalityAt a a p φ (e.Φ a φ) (e.δ * algebraMapIffMul γ) x (algebraicIndependentEqZero β D.y₀) := by
+        matrixInProof_3.ChartFrameTransition a a p φ (e.Φ a φ) (e.δ * algebraMapIffMul γ) x (algebraicIndependentEqZero β D.y₀) := by
       by_cases n : o
       · obtain ⟨γ, g, β', k⟩ := e.matrixInProof_50.mvPolynomialDistinct_4 a m φ d β x E l f c (h n) u
         exact ⟨γ, g, β', fun _ => k.1, k.2⟩
@@ -230,7 +230,7 @@ theorem matrixMembership (elimBound : SubringCountableCondition) (ty : PointsUni
   obtain ⟨ofNatCond, -, K⟩ := toE (toP (submoduleInProof_18.subfieldInProof_5 ty nat idealIdentity)) D 𝒞 g s
   refine ⟨c1 + c2 + c3Impl + ofNatCond, by omega, fun p _ e u l N α valuationLtOne => ?_⟩
   have c := Nat.coprime_one_left p
-  have one : SubmoduleSystem D p 1 := ⟨1, c, botLtIdentity⟩
+  have one : PIntegralAutomorphism D p 1 := ⟨1, c, botLtIdentity⟩
   replace K : submoduleInProof_18.submoduleSubmonoidEnd p e.H e.μ ⊤ := K p e u (by omega)
   obtain ⟨E₀, ⟨F, -, -, etaleLam, -⟩, rtImpl⟩ := rtImpl p e u (by omega)
   replace matrixEtaleLam := matrixEtaleLam p e u (by omega) 1 c

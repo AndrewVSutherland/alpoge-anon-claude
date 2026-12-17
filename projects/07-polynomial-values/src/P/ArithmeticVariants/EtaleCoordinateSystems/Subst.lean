@@ -27,7 +27,7 @@ def CharZeroMvPolynomialCondition_8 : Prop := ∀ (ι R F : Type) [Fintype ι] [
       AevalPderivCondition (T.erase j) (Function.update ρ j (rename Subtype.val (ℓ.foldr (fun i P => pderiv i P) μ))) x
 
 def HermiteCondition (X : EtaleCoordinates) {τ : Type} [Fintype τ] (ω : τ → ℚ) (S : MvPolynomialSmallAevalIsLeftData (Fin X.s ⊕ τ)) (c : S.γ → ℚ) : Prop :=
-  S.RelativeInequalityAt c (Sum.elim (X.z.val ∘ X.T) ω) ∧ (∀ i, .inl i ∈ S.T) ∧
+  S.EtaleParamsAndPoint c (Sum.elim (X.z.val ∘ X.T) ω) ∧ (∀ i, .inl i ∈ S.T) ∧
     ∃ a : Fin X.m ↪ S.γ, ∀ k, a k ∈ S.U ∧ c (a k) = X.z.val (X.c (X.j k))
 
 def EtaleCoordinatesCardCondition_3 : Prop := ∀ (X : EtaleCoordinates) (g : ℕ) (τ : Type) [Fintype τ] (ω : τ → ℚ) (S : MvPolynomialSmallAevalIsLeftData (Fin X.s ⊕ τ))

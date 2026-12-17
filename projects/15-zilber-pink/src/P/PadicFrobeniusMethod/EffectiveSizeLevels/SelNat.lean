@@ -32,11 +32,11 @@ theorem selNat_2 (ty : MvPolynomialTopCondition_4) (nat : MvPolynomialTopConditi
     E.pderivEqTotalDegree (t (.id _)).1 (t _)
   rw [matrixEqOne_4, matrixEqOne_4, inv_one, Matrix.one_mul, Matrix.mul_one] at t'
   have T := E.t t'
-  have u : RelativeInequalityAt P c _ (e.C (h * k.map e.W.subtype)) := relativeInequalityAt m (by rw [← w]; exact coprimeOneLeftAdjoinIff) primeWittVector_2 (totalDegreeIffEval o)
+  have u : PresentedInChartBy P c _ (e.C (h * k.map e.W.subtype)) := relativeInequalityAt m (by rw [← w]; exact coprimeOneLeftAdjoinIff) primeWittVector_2 (totalDegreeIffEval o)
   obtain ⟨U, r, v⟩ := existsRelativeInequalityAt_2 h3 u (subIff_9.1 T.valuationStrictBound_2) (matrixInProof_23 e (h' * padicIntDistinct e k'))
   have n' : subringInProof_13 P U := resInProof_10 r (by
     rw [show comapIffValuation e (Y.map e.ι) = matrixInProof_23 e (padicIntDistinct e Y) from rfl, ← map_mul (matrixInProof_23 e), Matrix.mul_assoc, ← map_mul (padicIntDistinct e)]
-    exact (congrArg (fun z => RelativeInequalityAt P c _ (e.C z)) z).mpr u) v T
+    exact (congrArg (fun z => PresentedInChartBy P c _ (e.C z)) z).mpr u) v T
   have i1Impl := isUnitDet_2 (adjoinEqTop_4 k1Impl)
   have i2Impl : IsUnit h'.det := isUnit_of_mul_isUnit_left (det_mul h' k₁ ▸ isUnitDet_2 i)
   have e1 := (finrankEqProd _ _ (E.trans (finrankEqProd _ _ n).1 n')).2.2.2.2 _ _ _ _ _ _ u₁ v (((isUnit_iff_isUnit_det _).2 (isUnitDet_2 i)).map (matrixInProof_23 e)) (by

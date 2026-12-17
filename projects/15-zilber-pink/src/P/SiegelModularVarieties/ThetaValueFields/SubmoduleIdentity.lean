@@ -33,7 +33,7 @@ theorem arithmeticActionIdentity_129 (γ : D.subMembership 3) (h : x ∈ D.X) (h
 theorem mvPolynomialIffValuation {E F : Type} [Field E] [Field F] (ι : E →+* F) (O : ValuationSubring F) :
     (∀ z, (O.comap ι).valuation z < 1 ↔ O.valuation (ι z) < 1) ∧ ∀ U : Bool → Λ.A → E,
       (∀ g, ValuationSubmonoidCondition Λ U (O.comap ι) g ↔ ValuationSubmonoidCondition Λ (fun j => ι ∘ U j) O g) ∧
-      ∀ v v' (ξ : Fin m → E) t, SubmoduleSystem Λ v v' ξ U (O.comap ι) t ↔ SubmoduleSystem Λ v v' (ι ∘ ξ) (fun j => ι ∘ U j) O t := by
+      ∀ v v' (ξ : Fin m → E) t, ConjugateOrCentralizeCase Λ v v' ξ U (O.comap ι) t ↔ ConjugateOrCentralizeCase Λ v v' (ι ∘ ξ) (fun j => ι ∘ U j) O t := by
   have k1Impl : ∀ z, (O.comap ι).valuation z < 1 ↔ O.valuation (ι z) < 1 := fun z => (Valuation.isEquiv_of_val_le_one
     (v' := O.valuation.comap ι) fun x => ((O.comap ι).valuation_le_one_iff x).trans
       (O.valuation_le_one_iff (ι x)).symm).lt_one_iff_lt_one

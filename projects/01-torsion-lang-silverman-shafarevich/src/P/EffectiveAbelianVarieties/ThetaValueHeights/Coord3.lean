@@ -36,8 +36,8 @@ theorem cDistinct_13 {X : A.Charts m} {P : A.AlgOfSizeQuotOfSizeCondition} {y y'
     (hy : X.DomainValueCondition P y) (hy' : X.DomainValueCondition P y') : ∃ c : K, c ≠ 0 ∧ y = c • y' := by
   obtain ⟨j, h₁, h₂, h₃⟩ := hy'
   obtain ⟨i, g₁, g₂, g₃⟩ := hy
-  have leftInvSourceEq : (coordImpl X).RelativeInequalityAt P.left y := ⟨i, g₁, g₂.isUnit, g₃⟩
-  obtain ⟨u, e⟩ := OverSpecOpensData.RelativeInequalityAt.chartImpl (coordImpl X) leftInvSourceEq j
+  have leftInvSourceEq : (coordImpl X).IsHomogeneousCoordsOf P.left y := ⟨i, g₁, g₂.isUnit, g₃⟩
+  obtain ⟨u, e⟩ := OverSpecOpensData.IsHomogeneousCoordsOf.chartImpl (coordImpl X) leftInvSourceEq j
   have unit := u.1 h₁
   refine ⟨y j / y' j, div_ne_zero unit.ne_zero h₂, funext fun l => ?_⟩
   rw [e unit l, Pi.smul_apply, smul_eq_mul, h₃ l, div_mul_eq_mul_div, mul_div_assoc, mul_div_cancel_left₀ _ h₂]

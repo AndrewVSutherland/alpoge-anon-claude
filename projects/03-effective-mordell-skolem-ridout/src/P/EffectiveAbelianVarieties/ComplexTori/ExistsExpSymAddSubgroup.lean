@@ -20,7 +20,7 @@ theorem existsRelativeInequalityAtXIdentity {F k G J : Type} [Field F] [Field k]
     (hi : ∀ z : k, IsAlgebraic i.fieldRange z) [Finite J] [AddCommGroup G] {x : G → J → k}
     (h : submoduleInProof_10 x) (ρ : AlgebraicNumberSetting.submoduleMatrix_2 (Set.range i) → G →+ G)
     (hρ : ∀ g a, ∃ c : k, (fun j => g.1 (x a j)) = c • x (ρ g a)) (law : Sub (RingHom.id k) x) :
-    ∃ (A : OverSpecGrpGaloisData F) (c : OverSpecOpensData A.X J) (Θ : AllData.Pt A i ≃+ G), ∀ P, c.RelativeInequalityAt P.xIdentity_2 (x (Θ P)) := by
+    ∃ (A : OverSpecGrpGaloisData F) (c : OverSpecOpensData A.X J) (Θ : AllData.Pt A i ≃+ G), ∀ P, c.IsHomogeneousCoordsOf P.xIdentity_2 (x (Θ P)) := by
   let _ := i.toAlgebra
   have : CharZero F := i.charZero
   have : Algebra.IsAlgebraic F k := ⟨fun z => (hi z).ringHom_of_comp_eq
@@ -72,7 +72,7 @@ theorem existsRelativeInequalityAtXIdentity {F k G J : Type} [Field F] [Field k]
         exact (congrArg₂ (· / ·) (congrFun hu l) (congrFun hu j)).trans (mul_div_mul_left _ _ u0))
     have a := h₁ (θ.symm 0)
     rw [Equiv.apply_symm_apply] at a
-    obtain ⟨Q, -, hQ⟩ := OverSpecOpensData.RelativeInequalityAt.sizeBound c (RingHom.id F) (algebraMap F k) (P := θ.symm 0)
+    obtain ⟨Q, -, hQ⟩ := OverSpecOpensData.IsHomogeneousCoordsOf.sizeBound c (RingHom.id F) (algebraMap F k) (P := θ.symm 0)
       (x := y) (a.smul.2 ⟨(Units.mk0 _ hj)⁻¹, funext fun i => by
         simp [hy, div_eq_inv_mul, Units.smul_def]⟩)
     have w : Q.left ≫ X.hom = 𝟙 _ := (Over.w Q).trans (Spec.map_id _)
@@ -88,7 +88,7 @@ open MvPolynomial in
 theorem surjectiveEqRelativeInequalityAt {E J : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
     [Fintype J] {Λ : AddSubgroup E} {X : E → J → ℂ} (h : NormedAddCommGroupNormedSpaceAddData (RingHom.id ℂ) Λ X) :
     ∃ (A : OverSpecGrpGaloisData ℂ) (c : OverSpecOpensData A.X J) (u : E →+ AllData.Pt A (RingHom.id ℂ)), Function.Surjective u ∧
-      u.ker = Λ ∧ ∀ z, c.RelativeInequalityAt (u z).xIdentity_2 (X z) := by
+      u.ker = Λ ∧ ∀ z, c.IsHomogeneousCoordsOf (u z).xIdentity_2 (X z) := by
   have o : ∀ z : E, ∃ c : ℂ, c ≠ 0 ∧ X z = c • X (z : E ⧸ Λ).out := fun z =>
     ((h.inj _ _).2 (QuotientAddGroup.eq_iff_sub_mem.1 (QuotientAddGroup.out_eq' _).symm)).imp
       fun c e => ⟨fun k => h.ne z (by simp [e, k]), e⟩

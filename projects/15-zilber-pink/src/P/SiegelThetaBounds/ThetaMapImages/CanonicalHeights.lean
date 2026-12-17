@@ -68,7 +68,7 @@ def Is {F : Type} [CommRing F] (X : ℕ) (ξ : Fin m → F) : Prop :=
   (∃ T ∈ C.𝒯 3, ∃ A ≤ X, (I.t → A = 0) ∧ ∀ j, ξ (I.χ j) * ∏ c ∈ T, ξ (I.u j c) = ξ I.z ^ A) ∧
   (I.t → (∃ c, ξ I.z = ξ (I.u false c) - ξ (I.u true c)) ∧ ∀ c, ξ (I.u false c) - ξ (I.u true c) = ξ I.z * ξ (I.ρ c)) ∧
   (¬ I.t → ∀ T ∈ C.𝒯 3, ∏ c ∈ T, ξ (I.u false c) = ξ I.z * ξ (I.μ T))
-def RelativeInequalityAt (ζ : ℂ) (x : Bool → MatrixMvPolynomialCondition D.n ℝ) (ξ : Fin m → ℂ) : Prop := ξ I.ζ = ζ ∧
+def PairThetaRatioTuple (ζ : ℂ) (x : Bool → MatrixMvPolynomialCondition D.n ℝ) (ξ : Fin m → ℂ) : Prop := ξ I.ζ = ζ ∧
   ∀ j, x j ∈ D.X ∧ C.θ 3 (x j) I.c₀ ≠ 0 ∧ ∀ c, ξ (I.u j c) = totalDegreeEqAeval (C.θ 3) I.c₀ (x j) c
 section
 variable {ζ : ℂ} {m₀ l Y : ℕ} (Λ : Ls C ζ m₀ l Y) (v v' : FlipCondition D.n (ZMod l)) {F : Type} [Field F]
@@ -78,7 +78,7 @@ def subgroupEquiv_3 (g : Λ.G) : Prop := ∃ E, ¬ l ∣ E ∧ Commute (Λ.red g
 def MvPolynomialAevalCondition_48 {A : Type} (ξ : Fin m → F) (U U' : A → F) (O : ValuationSubring F) : Prop := ∀ P Q : MvPolynomial (Fin m ⊕ A) ℤ,
   (aeval (Sum.elim ξ U) P = 0 ↔ aeval (Sum.elim ξ U') P = 0) ∧ (aeval (Sum.elim ξ U) P / aeval (Sum.elim ξ U) Q ∈ O →
     O.valuation (aeval (Sum.elim ξ U') P / aeval (Sum.elim ξ U') Q - aeval (Sum.elim ξ U) P / aeval (Sum.elim ξ U) Q) < 1)
-def SubmoduleSystem (ξ : Fin m → F) (U : Bool → Λ.A → F) (O : ValuationSubring F) : Bool → Prop
+def ConjugateOrCentralizeCase (ξ : Fin m → F) (U : Bool → Λ.A → F) (O : ValuationSubring F) : Bool → Prop
   | true => ∃ g, ValuationSubmonoidCondition Λ U O g ∧ Λ.red g * v = v' * Λ.red g
   | false => ∀ g, MvPolynomialAevalCondition_48 ξ (U false) (Λ.mapDomainEqDegree g (U false)) O → subgroupEquiv_3 Λ v g
 structure subgroupInProof_3 (L : Type) [Field L] where
@@ -87,7 +87,7 @@ structure subgroupInProof_3 (L : Type) [Field L] where
   x : Bool → MatrixMvPolynomialCondition D.n ℝ
 variable {Λ} {L : Type} [Field L] [CharZero L]
 def subgroupInProof_3.MatrixGeneralPositionCondition (G : subgroupInProof_3 Λ L) (φ : L → ℂ) (x : Bool → MatrixMvPolynomialCondition D.n ℝ) : Prop := ∀ j a, φ (G.U j a) = Λ.U I.c₀ (x j) a
-def subgroupInProof_3.SubringLamCondition (G : subgroupInProof_3 Λ L) (ξ : Fin m → L) : Prop := RelativeInequalityAt I ζ G.x (fun i => G.j (ξ i)) ∧ G.MatrixGeneralPositionCondition I G.j G.x
+def subgroupInProof_3.SubringLamCondition (G : subgroupInProof_3 Λ L) (ξ : Fin m → L) : Prop := PairThetaRatioTuple I ζ G.x (fun i => G.j (ξ i)) ∧ G.MatrixGeneralPositionCondition I G.j G.x
 def subgroupInProof_3.K (G : subgroupInProof_3 Λ L) (T : Fin (n + 1) → L) (ξ : Fin m → L) : IntermediateField (submoduleMatrix_5 T) L :=
   IntermediateField.adjoin (submoduleMatrix_5 T) (Set.range ξ ∪ Set.range (G.U false) ∪ Set.range (G.U true))
 variable (Λ)
@@ -103,7 +103,7 @@ structure CardSubMembershipCondition (ζ : ℂ) (x : Bool → MatrixMvPolynomial
   two : 2 ≤ X
   mod : ModelInProof S X Z T ξ ev N
   div : ∃ Q : MvPolynomial (Fin m) ℤ, submoduleInProof_10 Q X (2 ^ X) ∧ T 0 = ξ I.z * aeval ξ Q
-  loc : RelativeInequalityAt I ζ x S
+  loc : PairThetaRatioTuple I ζ x S
   ty : Is I X ξ
 end
 def SubalgebraSubIffCondition (C : D.BaseBaseIsAlgebraicYData) : Prop := ∃ c : ℕ, ∀ y k η, C.subalgebraInProof k y → C.DerivationMvPolynomialCondition k y η →
@@ -117,14 +117,14 @@ def CanonicalHeightsImpl : Prop := SubmonoidEndCondition fun D C ζ => ∀ m n, 
       SubmoduleLiftCondition T (G.K T ξ) (T 0 * aeval T J) ∧ SiegelModularVarieties.IntegralClosureBounds.Over (mvPolynomialInProof_8 T) (MvPolynomial.X 0) O ∧
       (I.t → ∀ σ : L ≃ₐ[submoduleMatrix_5 T] L, O.valuation (σ (ξ I.z)) < 1 → ∃ g, ValuationSubmonoidCondition Λ G.U (SiegelModularVarieties.GaloisOrbitLemmas.natDegreeNeEval_2 O σ) g) ∧
       ∀ v', ∃ B : Finset (G.K T ξ →ₐ[submoduleMatrix_5 T] L), B.card * K ≤ c * Module.finrank (submoduleMatrix_5 T) (G.K T ξ) ∧ IsSaturatedImpl O B ∧
-        ∀ σ : L ≃ₐ[submoduleMatrix_5 T] L, O.valuation (σ (ξ I.z)) < 1 → SubmoduleSystem Λ (fractionRingAlgebraMap l v) v' ξ G.U (SiegelModularVarieties.GaloisOrbitLemmas.natDegreeNeEval_2 O σ) I.t → finrankBound (G.K T ξ) σ ∈ B
+        ∀ σ : L ≃ₐ[submoduleMatrix_5 T] L, O.valuation (σ (ξ I.z)) < 1 → ConjugateOrCentralizeCase Λ (fractionRingAlgebraMap l v) v' ξ G.U (SiegelModularVarieties.GaloisOrbitLemmas.natDegreeNeEval_2 O σ) I.t → finrankBound (G.K T ξ) σ ∈ B
 def PrimeValuationCondition (ζ : ℂ) (m₀ c₁ P : ℕ) (x : Bool → MatrixMvPolynomialCondition D.n ℝ) {k : snocLast} (y : Fin m → k) (v : FlipCondition D.n ℤ) (𝒬 : Finset ℕ)
     (w : ℕ → ValuationSubring k) : Prop :=
   (∀ p ∈ 𝒬, p.Prime ∧ (w p).valuation (p : k) < 1 ∧ (∀ i, y i ∈ w p) ∧ (w p).valuation (y I.z) < 1) ∧
   ∀ l Y (Λ : Ls C ζ m₀ l Y), l.Prime → P < l → 2 ≤ Y → ∃ (N₁ : ℕ) (v' : _), 0 < N₁ ∧ N₁ ≤ 2 ^ (P + Y) ^ c₁ ∧ ∀ p ∈ 𝒬, ¬ p ∣ N₁ →
     ∀ O : ValuationSubring ℂ, O.comap (algebraMap k ℂ) = w p → subalgebraInProof_6 I Λ (fractionRingAlgebraMap l v) v' P x (fun i => y i) O I.t
 def SubringNumberFieldCondition : Prop := SubmonoidEndCondition fun D C ζ => ∀ m₀ m c₁, SubalgebraSubIffCondition C → CanonicalHeightsCondition_2 C ζ m₀ → ∃ c : ℕ, ∀ (I : CardZModCondition C m) x (k : snocLast) [NumberField k]
-  (y : Fin m → k) U (N P : ℕ) v 𝒬 w, RelativeInequalityAt I ζ x (fun i => y i) → Is I P y → y I.z ≠ 0 → LieValuationPrimesCondition_3 D U (x false) → D.AddSubmonoidFormIsHomogeneousData U N v →
+  (y : Fin m → k) U (N P : ℕ) v 𝒬 w, PairThetaRatioTuple I ζ x (fun i => y i) → Is I P y → y I.z ≠ 0 → LieValuationPrimesCondition_3 D U (x false) → D.AddSubmonoidFormIsHomogeneousData U N v →
   2 ≤ P → Module.finrank ℚ k ≤ P → N ≤ 2 ^ P → PrimeValuationCondition I ζ m₀ c₁ P x y v 𝒬 w →
   MatrixDerivationCondition D (x false) (P ^ c) ∨ ∑ p ∈ 𝒬, Real.log p ≤ Height.logHeight (fun o : Option (Fin m) => o.elim 1 y) / P + P ^ c
 end PureShimura.H

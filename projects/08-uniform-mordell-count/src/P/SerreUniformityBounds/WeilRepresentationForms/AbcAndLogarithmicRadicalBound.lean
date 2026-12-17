@@ -17,7 +17,7 @@ section DepSubalgebraEndDegreeDepData
 
 variable {L : Subfield ℂ} (v : AbsoluteValue L ℝ) (hvImpl : IsNonarchimedean v)
 
-def abc_and_logarithmicRadicalBound : Subring L where
+def unitBallSubring : Subring L where
   carrier := {a | v a ≤ 1}
   mul_mem' {a b} ha hb := by
     have ha' : v a ≤ 1 := ha
@@ -30,7 +30,7 @@ def abc_and_logarithmicRadicalBound : Subring L where
   zero_mem' := by simp
   neg_mem' {a} ha := by simpa using ha
 
-def idealAbcAndLogarithmicRadicalBound : Ideal (abc_and_logarithmicRadicalBound v hvImpl) where
+def idealAbcAndLogarithmicRadicalBound : Ideal (unitBallSubring v hvImpl) where
   carrier := {a | v a < 1}
   add_mem' {a b} ha hb := (hvImpl a b).trans_lt (max_lt ha hb)
   zero_mem' := by simp
@@ -44,28 +44,28 @@ def idealAbcAndLogarithmicRadicalBound : Ideal (abc_and_logarithmicRadicalBound 
 theorem isMaximalInProof_11 : (idealAbcAndLogarithmicRadicalBound v hvImpl).IsMaximal := by
   rw [Ideal.isMaximal_iff]
   refine ⟨fun h => ?_, fun I x hle hx hxI => ?_⟩
-  · have h1 : v ((1 : abc_and_logarithmicRadicalBound v hvImpl) : L) < 1 := h
+  · have h1 : v ((1 : unitBallSubring v hvImpl) : L) < 1 := h
     simp at h1
   · have hx1 : v (x : L) = 1 := le_antisymm x.2 (not_lt.mp hx)
     have hx0 : (x : L) ≠ 0 := by
       intro h
       rw [h, map_zero] at hx1
       exact zero_ne_one hx1
-    have hinv : (x : L)⁻¹ ∈ abc_and_logarithmicRadicalBound v hvImpl := by
+    have hinv : (x : L)⁻¹ ∈ unitBallSubring v hvImpl := by
       show v (x : L)⁻¹ ≤ 1
       rw [map_inv₀, hx1, inv_one]
-    have h1 : (1 : abc_and_logarithmicRadicalBound v hvImpl) = ⟨(x : L)⁻¹, hinv⟩ * x :=
+    have h1 : (1 : unitBallSubring v hvImpl) = ⟨(x : L)⁻¹, hinv⟩ * x :=
       Subtype.ext (by simp [hx0])
     rw [h1]
     exact I.mul_mem_left _ hxI
 
 instance : (idealAbcAndLogarithmicRadicalBound v hvImpl).IsMaximal := isMaximalInProof_11 v hvImpl
 
-abbrev existsPresheafStalk : Type := abc_and_logarithmicRadicalBound v hvImpl ⧸ idealAbcAndLogarithmicRadicalBound v hvImpl
+abbrev existsPresheafStalk : Type := unitBallSubring v hvImpl ⧸ idealAbcAndLogarithmicRadicalBound v hvImpl
 
 noncomputable instance : Field (existsPresheafStalk v hvImpl) := Ideal.Quotient.field _
 
-noncomputable def rangeConditionImage : Subring ℂ := (abc_and_logarithmicRadicalBound v hvImpl).map L.subtype
+noncomputable def rangeConditionImage : Subring ℂ := (unitBallSubring v hvImpl).map L.subtype
 
 theorem algHomMemFieldRangeMem {z : ℂ} : z ∈ rangeConditionImage v hvImpl ↔ ∃ a : L, v a ≤ 1 ∧ (a : ℂ) = z := by
   simp only [rangeConditionImage, Subring.mem_map]
@@ -73,7 +73,7 @@ theorem algHomMemFieldRangeMem {z : ℂ} : z ∈ rangeConditionImage v hvImpl �
 
 noncomputable def idealQuotient_19 : rangeConditionImage v hvImpl →+* existsPresheafStalk v hvImpl :=
   (Ideal.Quotient.mk (idealAbcAndLogarithmicRadicalBound v hvImpl)).comp
-    ((abc_and_logarithmicRadicalBound v hvImpl).equivMapOfInjective L.subtype Subtype.val_injective).symm.toRingHom
+    ((unitBallSubring v hvImpl).equivMapOfInjective L.subtype Subtype.val_injective).symm.toRingHom
 
 noncomputable def reduce (z : ℂ) : existsPresheafStalk v hvImpl := by
   classical
@@ -119,12 +119,12 @@ theorem reduceEqResidue {a : L} (ha : v a ≤ 1) :
     reduce v hvImpl (a : ℂ) = Ideal.Quotient.mk (idealAbcAndLogarithmicRadicalBound v hvImpl) ⟨a, ha⟩ := by
   have hm : (a : ℂ) ∈ rangeConditionImage v hvImpl := (algHomMemFieldRangeMem v hvImpl).2 ⟨a, ha, rfl⟩
   rw [reduceEqIsLocalRing v hvImpl hm]
-  have he : ((abc_and_logarithmicRadicalBound v hvImpl).equivMapOfInjective L.subtype Subtype.val_injective).symm ⟨(a : ℂ), hm⟩ =
+  have he : ((unitBallSubring v hvImpl).equivMapOfInjective L.subtype Subtype.val_injective).symm ⟨(a : ℂ), hm⟩ =
       ⟨a, ha⟩ := by
     rw [RingEquiv.symm_apply_eq]
     rfl
   change Ideal.Quotient.mk _
-    (((abc_and_logarithmicRadicalBound v hvImpl).equivMapOfInjective L.subtype Subtype.val_injective).symm ⟨(a : ℂ), hm⟩) = _
+    (((unitBallSubring v hvImpl).equivMapOfInjective L.subtype Subtype.val_injective).symm ⟨(a : ℂ), hm⟩) = _
   rw [he]
 
 theorem reduceNeZero_2 {a : L} (ha : v a = 1) : reduce v hvImpl (a : ℂ) ≠ 0 := by

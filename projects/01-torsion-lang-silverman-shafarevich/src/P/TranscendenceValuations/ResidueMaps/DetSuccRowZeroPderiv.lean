@@ -24,8 +24,8 @@ theorem hsmImpl {ι : Type} {F : MvPolynomial ι k} (h : F.IsHomogeneous δ) (c 
   ring
 variable (D : Fin n → Derivation k K K)
 def algebraMapLeMul (r w : Fin (n + 2) → K) : Matrix (Fin (n + 2)) (Fin (n + 2)) K := Matrix.of (Fin.cons r (Fin.cons w fun a b => D a (w b)))
-theorem relativeInequalityAtDet {O : ValuationSubring K} (o : Over k O) {r w : Fin (n + 2) → K} (hr : ∀ i, r i ∈ O) (hw : ∀ i, w i ∈ O) : RelativeInequalityAt D O 1 (algebraMapLeMul D r w).det 1 := by
-  have s : ∀ (e : ℕ) (a g : K), a ∈ O → RelativeInequalityAt D O 1 g 1 → RelativeInequalityAt D O 1 ((-1) ^ e * a * g) 1 := fun e a g h q =>
+theorem relativeInequalityAtDet {O : ValuationSubring K} (o : Over k O) {r w : Fin (n + 2) → K} (hr : ∀ i, r i ∈ O) (hw : ∀ i, w i ∈ O) : BoundedByJacobianPower D O 1 (algebraMapLeMul D r w).det 1 := by
+  have s : ∀ (e : ℕ) (a g : K), a ∈ O → BoundedByJacobianPower D O 1 g 1 → BoundedByJacobianPower D O 1 ((-1) ^ e * a * g) 1 := fun e a g h q =>
     q.smul ((mul_one _).trans_le ((O.valuation_le_one_iff _).2 (mul_mem (pow_mem (neg_mem (one_mem O)) e) h)))
   rw [det_succ_row_zero]
   refine (submoduleInProof_104 D 1 1 k o).sum_mem fun j _ => s _ _ _ (hr j) ?_

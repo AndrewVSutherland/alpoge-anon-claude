@@ -37,7 +37,7 @@ end SiegelModularVarieties.InrInlCondition
 namespace SiegelOptimalBounds.U.MvPolynomialTopCondition
 open SiegelModularVarieties SiegelModularVarieties.GaloisOrbitLemmas SiegelModularVarieties.InrInlCondition
 
-theorem theoremProved : MvPolynomialTopCondition := by
+theorem thetaLevelChangeIdentities : MvPolynomialTopCondition := by
   rintro g _ _ h0 ⟨f, rfl⟩ ⟨t, rfl⟩
   have t0 := Nat.pos_of_mul_pos_left h0
   have pairIdentity : 0 < f := Nat.pos_of_mul_pos_left (Nat.pos_of_mul_pos_right h0)

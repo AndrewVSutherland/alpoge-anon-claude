@@ -75,7 +75,7 @@ theorem LeadingDenominatorCondition.transcendentalAeval_2 : Transcendental k (ae
 theorem LeadingDenominatorCondition.aevalNeZero_73 : aeval (aeval x (b.toAffinePoint_8 η)) (b.denom η) ≠ 0 := fun h0 =>
   hb.conjNeZero (transcendental_iff.1 (hb.transcendentalAeval_2 hxy) _ h0)
 
-theorem LeadingDenominatorCondition.theoremProved {t : NumData (BranchCarrierCarrier s.σ.g) s.branchInProof_2 k}
+theorem LeadingDenominatorCondition.chartRootsAndTraces {t : NumData (BranchCarrierCarrier s.σ.g) s.branchInProof_2 k}
     (ht : t.MonicEqnRangeNumData (b.fieldIdentity sc η) s.σ.irredInProof (s.elimInProof_23 η)) :
     t.ValuationConditionConjCondition (aeval x (b.toAffinePoint_8 η)) ((b.fieldIdentity sc η).valueImpl x y) :=
   ((NumData.coordIff_3 (fieldIdentity_6 hb.branch sc η) (by have := DepTauCardDepData.twoLeUnfoldLe s.σ; omega)

@@ -17,7 +17,7 @@ theorem gMemA (ch : PureShimura.N.EqvSymCondition) (p : matrixInProof_9 s E 0 y)
   have G := valuationLtOne s
   have h : ∀ Z, SubmoduleCondition s.H s.μ ⊤ Z → matrixInProof_40 s.H s.μ ℂ *ᵥ ex s.H Z *ᵥ a = 0 := fun Z l => funext fun i => by
     rw [matrixInProof_40, mulVec_diagonal]; split_ifs with b <;> simp [h Z l i, *]
-  have lo : ∀ v, SubmoduleCondition s.H s.μ ⊤ (matrixInProof_40 s.H s.μ ℂ *ᵥ v) := fun v => matrixMulVecDiagonal (by rw [mulVec_mulVec, SubmoduleSystem]) fun _ _ => trivial
+  have lo : ∀ v, SubmoduleCondition s.H s.μ ⊤ (matrixInProof_40 s.H s.μ ℂ *ᵥ v) := fun v => matrixMulVecDiagonal (by rw [mulVec_mulVec, weightProjectionIdempotent]) fun _ _ => trivial
   have pm : ∀ v : MatrixMvPolynomialCondition s.s.N ℂ, submoduleInProof_32 s.H {w | w ⬝ᵥ s.μ ≤ -1} v → matrixInProof_40 s.H s.μ ℂ *ᵥ v = v := fun v b => matrixEqZ (Λ := ⊤) fun i e =>
     ⟨le_antisymm (b i e) (abs_le.1 (G.w i)).1, trivial⟩
   have du : ∀ u, (∀ Z, SubmoduleCondition s.H s.μ ⊤ Z → ad s.H.L ℂ Z *ᵥ u = 0) → ad s.H.L ℂ u * matrixInProof_40 s.H s.μ ℂ = 0 ∧
@@ -52,7 +52,7 @@ theorem gMemA (ch : PureShimura.N.EqvSymCondition) (p : matrixInProof_9 s E 0 y)
     have := traceIdentity (L := s.H.L) (ad s.H.L ℂ (matrixInProof_40 s.H s.μ ℂ *ᵥ v) *ᵥ a) G.h
     rw [G.submoduleMvPolynomialEq, mulIdentity_9, mul_sub, b, sub_zero, trace_mul_comm, b', trace_zero, mulVecDotProductEq, neg_dotProduct, vecMulTransposeDotProductMulVecEq, neg_neg, mulVecDotProductEq, G.submoduleMvPolynomialEq, mulIdentity_9,
       sub_mulVec, h0, sub_zero, mulVec_neg, dotProduct_neg, neg_eq_zero, traceIdentityTraceMulCommEq, mulVec_mulVec, ← matrixIdentity_273, ← mulVec_mulVec,
-      dotProduct_mulVec, vecMul_transpose, mulVec_mulVec, SubmoduleSystem] at this
+      dotProduct_mulVec, vecMul_transpose, mulVec_mulVec, weightProjectionIdempotent] at this
     rwa [traceIdentityTraceMulCommEq]
   have a0 : submoduleInProof_32 s.H {w | w ⬝ᵥ s.μ = 0} a := fun i b => by
     have := congrFun (show arithmeticInProof_3 s.H s.μ ℂ *ᵥ a = 0 by rw [mulIdentity_9, sub_mulVec, h0, h3, sub_zero]) i

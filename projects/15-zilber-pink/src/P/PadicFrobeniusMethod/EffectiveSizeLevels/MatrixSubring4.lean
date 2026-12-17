@@ -64,7 +64,7 @@ theorem matrixSubring_2 : PadicFrobenius.ToSubringCondition := fun ext _ finrank
   obtain ⟨c0, -, h0⟩ := σ.matrixSubring_3
   obtain ⟨d, hd⟩ : ∃ d, d = s.s.N.factorial * ε.factorial := ⟨_, rfl⟩
   have d0 : 0 < d := hd ▸ by positivity
-  have := PureShimuraBounds.Y.RelativeInequalityAt.differentiableOnGtEval hd.le
+  have := PureShimuraBounds.Y.IteratedSizeBoundAt.differentiableOnGtEval hd.le
   obtain ⟨c, b1Impl, b2Impl, b3Impl⟩ : PureShimuraBounds.Y.matrixInProof_7 ((PureShimuraBounds.Y.subringInProof_5 c0).depGt ((PureShimuraBounds.Y.subringInProof_5 c1).depGt ((PureShimuraBounds.Y.subringInProof_5 c2).depGt ((PureShimuraBounds.Y.subringInProof_5 c3Impl).depGt ((PureShimuraBounds.Y.subringInProof_5 d).depGt (PureShimuraBounds.Y.subringInProof_5 ε)))))) 999 PureShimuraBounds.Y.subringInProof_5 fun c : ℕ => d ∣ c ∧ 2 * d ≤ c ∧ c0 + c1 + c2 + c3Impl + 2 * ε < c :=
     ⟨d * (c0 + c1 + c2 + c3Impl + 2 * ε + 2), dvd_mul_right _ _, by nlinarith, by nlinarith⟩
   refine ⟨c, by omega, fun p e mvPolynomialSubring hp Λ b ϱ B submoduleInProof_41 tor it valuationLePow => ?_⟩

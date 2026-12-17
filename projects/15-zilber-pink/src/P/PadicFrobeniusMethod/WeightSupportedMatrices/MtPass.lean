@@ -123,7 +123,7 @@ theorem yMemSubmodule {n : ℕ} (y : MatrixMvPolynomialCondition n ℝ) : y ∈ 
   rw [pi_eq_sum_univ' y]
   exact sum_mem fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨Pi.single i 1, trivial, funext fun j => by
     simp only [isAdicCompleteIdeal, Pi.single_apply]; split_ifs <;> simp⟩)
-theorem RelativeInequalityAt.surjectiveMvPolynomial {c x h} (a : RelativeInequalityAt P c x h) (u : IsUnit h) : Function.Surjective P.E.mulVec := fun z => by
+theorem PresentedInChartBy.surjectiveMvPolynomial {c x h} (a : PresentedInChartBy P c x h) (u : IsUnit h) : Function.Surjective P.E.mulVec := fun z => by
   obtain ⟨-, -, Q, ⟨d, -, α, ⟨-, -, β, -, -, e2, -⟩, -, -, e3Impl⟩, -, E₀, on, e4⟩ := a
   obtain ⟨z', hz⟩ : h⁻¹ *ᵥ z ∈ LinearMap.range E₀.mulVecLin := by
     rw [Submodule.eq_top_of_finrank_eq ((c.fr _ _ _ on).2.1.1.trans (Module.finrank_fin_fun ℂ).symm)]

@@ -98,17 +98,17 @@ theorem compactnessReg : SmoothHypersurfacesSubmoduleChart :=
       (x.submonoidCondition_2 a.openPartialHomeomorphEqTarget a.birationalInProof a.birationalInProof_2 a.birationalInProof_7 l.smoothHypersurfaces) (x.hMap_77 a.birationalInProof_4)
       (x.below a.birationalInProof_11 a.birationalInProof_12 (x.mvPolynomialDistinct a.birationalInProof_10)) x.explicitConstantsForm⟩
 
-theorem szpiroCount : ComputableNumberFieldCondition_2 ∧ ComputableMvPolynomialCondition ∧ SzpiroImpl ∧ CountImpl :=
+theorem computableHypersurfaceBounds : ComputableNumberFieldCondition_2 ∧ ComputableMvPolynomialCondition ∧ SzpiroImpl ∧ CountImpl :=
   have l := domProjectiveVarieties
   hyperbolicGtAck repDetIdentity natAckBound subalgebraInProof_48 valuationSubringMatrixCondition sizedHeightTransfer (arithmeticCondition_15 Arithmetic.BombieriLang.algebraicClosureInProof_3 explicitBounds_15.compactness)
     (arithmeticPoints_2 primrecNatAdd isOpenCommMap (aevalElimMap isOpenCommMap) (inlInrPairIdentityMap (soundMap isOpenCommMap)) Arithmetic.PointsImpl.towerCondition) (matrixRadicalArrGt mvPolynomialIsHomogeneous_2 l compactnessReg)
     l.flowInProof_4 (l.hMap_86 l.flowInProof_4) l.globalInProof_3 l.smoothHypersurfaces_5 l.smoothHypersurfaces_3 (l.hMap_144 l.flowInProof_4)
     (l.traceDual l.smoothHypersurfaces_5) l.flowInProof_3
 
-theorem szpiroCountSzpiroConjectureSharp : ComputableNumberFieldCondition_2 := szpiroCount.1
-theorem szpiroCountSzpiroConjectureSharp_2 : ComputableMvPolynomialCondition := szpiroCount.2.1
-theorem szpiroConjectureSharpOverField : SzpiroImpl := szpiroCount.2.2.1
-theorem countImpl : CountImpl := szpiroCount.2.2.2
+theorem szpiroCountSzpiroConjectureSharp : ComputableNumberFieldCondition_2 := computableHypersurfaceBounds.1
+theorem szpiroCountSzpiroConjectureSharp_2 : ComputableMvPolynomialCondition := computableHypersurfaceBounds.2.1
+theorem computableHypersurfaceHeightBound : SzpiroImpl := computableHypersurfaceBounds.2.2.1
+theorem countImpl : CountImpl := computableHypersurfaceBounds.2.2.2
 theorem mapsToMemRep : ComputableNumberFieldCondition_3 :=
   matrixComputableMap primrecNatAdd domProjectiveVarieties.flowInProof_4 (equivFinExistsMaxMap domProjectiveVarieties.flowInProof_4) (ackBoundFinrankPosMap domProjectiveVarieties.smoothHypersurfaces_3) szpiroCountSzpiroConjectureSharp
 theorem compactnessRegSpecialise : DomIntegralIdentityFinFaceData :=
@@ -126,7 +126,7 @@ namespace SmoothHypersurfaces.EffectiveCase
 
 theorem szpiroCountSzpiroConjectureSharp : ComputableNumberFieldCondition_2 := EffectiveFormImpl.szpiroCountSzpiroConjectureSharp
 theorem szpiroCountSzpiroConjectureSharp_2 : ComputableMvPolynomialCondition := EffectiveFormImpl.szpiroCountSzpiroConjectureSharp_2
-theorem szpiroConjectureSharpOverField : Szpiro := EffectiveFormImpl.szpiroConjectureSharpOverField
+theorem computableHypersurfaceHeightBound : Szpiro := EffectiveFormImpl.computableHypersurfaceHeightBound
 theorem countImpl : Count := EffectiveFormImpl.countImpl
 theorem mapsToMemRep : ComputableNumberFieldCondition_3 := EffectiveFormImpl.mapsToMemRep
 theorem compactnessRegSpecialise : DomIntegralIdentityFinFaceData := EffectiveFormImpl.compactnessRegSpecialise

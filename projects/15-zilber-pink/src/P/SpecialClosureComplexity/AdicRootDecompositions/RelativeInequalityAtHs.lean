@@ -18,15 +18,15 @@ theorem relativeInequalityAtHs [PureShimuraBounds.T.Sc] : PureShimura.AdicIndexB
   intro n
   obtain ⟨w, finsuppStrictBound, w1Impl, wbImpl, hw⟩ := mulIdentity_548 n
   obtain ⟨m, hm⟩ : ∃ m : ℕ, m = n + 1 := ⟨_, rfl⟩
-  have hRelativeInequalityAtIdentity_18 := PureShimuraBounds.T.RelativeInequalityAt.differentiableOnGtEval hm.le
+  have hRelativeInequalityAtIdentity_18 := PureShimuraBounds.T.IteratedSizeBoundAt.differentiableOnGtEval hm.le
   obtain ⟨s, hs'⟩ : ∃ s : ℕ, (s : ℝ) = ∑ k ∈ range (n + 1), |(w k : ℝ)| :=
     ⟨∑ k ∈ range (n + 1), (w k).natAbs, by simp [Nat.cast_natAbs]⟩
   obtain ⟨K, hK⟩ : ∃ K : ℕ, (K : ℝ) = 6 * m ^ 2 * m * (s ^ 2 + 1) := ⟨6 * m ^ 2 * m * (s ^ 2 + 1), by push_cast; rfl⟩
   obtain ⟨B, hB⟩ : ∃ B : ℕ, (B : ℝ) = (1 + 6 * m ^ 2) ^ n * n := ⟨(1 + 6 * m ^ 2) ^ n * n, by push_cast; rfl⟩
-  have is := PureShimuraBounds.T.RelativeInequalityAt.differentiableOnGtEval (show s ≤ (n + 1) * (n + 1).factorial from Nat.cast_le.1 (hs'.trans_le ((sum_le_card_nsmul _ _ ((n + 1).factorial : ℝ)
+  have is := PureShimuraBounds.T.IteratedSizeBoundAt.differentiableOnGtEval (show s ≤ (n + 1) * (n + 1).factorial from Nat.cast_le.1 (hs'.trans_le ((sum_le_card_nsmul _ _ ((n + 1).factorial : ℝ)
     fun k a => by rw [← Int.cast_abs, ← Int.natCast_natAbs]; exact_mod_cast wbImpl k (by simp at a; omega)).trans_eq (by simp))))
-  have iK := PureShimuraBounds.T.RelativeInequalityAt.differentiableOnGtEval (show K ≤ 6 * m ^ 2 * m * (s ^ 2 + 1) by exact_mod_cast hK.le)
-  have iMemRules := PureShimuraBounds.T.RelativeInequalityAt.differentiableOnGtEval (show B ≤ (1 + 6 * m ^ 2) ^ n * n by exact_mod_cast hB.le)
+  have iK := PureShimuraBounds.T.IteratedSizeBoundAt.differentiableOnGtEval (show K ≤ 6 * m ^ 2 * m * (s ^ 2 + 1) by exact_mod_cast hK.le)
+  have iMemRules := PureShimuraBounds.T.IteratedSizeBoundAt.differentiableOnGtEval (show B ≤ (1 + 6 * m ^ 2) ^ n * n by exact_mod_cast hB.le)
   refine ⟨(3 + (K + B)) * 2, fun D nn y hy g h => ?_⟩
   have aevalEqZero : (D.n : ℝ) + 1 ≤ m := by rw [hm]; exact_mod_cast Nat.succ_le_succ nn
   have m1 : (1 : ℝ) ≤ m := le_trans (le_add_of_nonneg_left D.n.cast_nonneg) aevalEqZero

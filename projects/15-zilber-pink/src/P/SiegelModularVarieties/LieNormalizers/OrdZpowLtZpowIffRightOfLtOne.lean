@@ -184,7 +184,7 @@ theorem mPosValuePos (SubringSubtypeCondition : DomIntegralIdentityFinFaceData) 
         rw [← add_mul, ← hW]; exact Nat.mul_le_mul_right _ (by have := isBigOInProof x; have := isBigOInProof (none, c₁); omega))
     obtain ⟨ξ, yz, hOrd_3, -, -, hLogBound_4, hOrd_7, hOrd_5, hOrd_8, hallImpl⟩ := hI k z ⟨_, hy.2.1⟩ 0 0 u u
       (fun x => u x ^ o (none, c₁) / z ^ o x) fun x => (u x ^ o (none, c₁) / z ^ o x)⁻¹
-    have hat : RelativeInequalityAt I c₀ T₁ T₁ fun i => ξ i := ⟨w₁.1, w₁.1, d₁ ▸ d, d₁ ▸ d, by simp only [hOrd_3],
+    have hat : PairThetaRatioTuple I c₀ T₁ T₁ fun i => ξ i := ⟨w₁.1, w₁.1, d₁ ▸ d, d₁ ▸ d, by simp only [hOrd_3],
       fun x => ⟨by simp only [hLogBound_4, euImpl], by simp only [hOrd_7, euImpl]⟩⟩
     have his : Is I C P ξ (.inr (Finset.univ.filter fun x => u x = 0, o, c₁)) := by
       refine ⟨by simpa [valuationEqOne_12] using z0, starIdentitySubEqAddNeg, fun x => (isBigOInProof x).trans (by omega), by rw [yz, hLogBound_4, valuationEqOne_12], fun x => by rw [hLogBound_4, hOrd_7],

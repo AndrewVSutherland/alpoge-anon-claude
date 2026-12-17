@@ -8,7 +8,7 @@ open Module Submodule Matrix
 theorem mulMemOfReal (n : ℤ) : (n : ℝ) ≠ 1 / 2 := fun h => by
   have : (2 * n : ℤ) = 1 := by exact_mod_cast (show (2 * n : ℝ) = 1 by rw [h]; norm_num)
   omega
-theorem fueterPolyaConjectureStatement {c : ℝ} (h : ∀ f : ℝ →ₗ[ℚ] ℚ, f 1 = 0 ∨ f 1 = 1 → ∃ n : ℤ, (n : ℝ) = f c) : ∃ n : ℤ, (n : ℝ) = c := by
+theorem existsIntOfRatDualValuesInt {c : ℝ} (h : ∀ f : ℝ →ₗ[ℚ] ℚ, f 1 = 0 ∨ f 1 = 1 → ∃ n : ℤ, (n : ℝ) = f c) : ∃ n : ℤ, (n : ℝ) = c := by
   by_cases m : c ∈ span ℚ {(1 : ℝ)}
   · obtain ⟨q, rfl⟩ := mem_span_singleton.1 m
     obtain ⟨f, e⟩ := Module.Projective.exists_dual_eq_one ℚ (one_ne_zero (α := ℝ))
@@ -35,7 +35,7 @@ theorem residualByPow (f : ℝ →ₗ[ℚ] ℚ) : ∃ T : E →+ E, (∀ z j, b.
 theorem aevalEqZero_3 (b' : Basis ι' ℝ E') (hb' : ∀ z, z ∈ Λ' ↔ ∀ i, ∃ n : ℤ, (n : ℝ) = b'.repr z i) (U : Submodule ℝ (E × E'))
     (rat : ∀ w ∈ U, w ∈ span ℝ {w | w ∈ U ∧ w.1 ∈ Λ ∧ w.2 ∈ Λ'}) (K : ∀ l ∈ Λ, ∀ z, (l, z) ∈ U → ∀ m : ℕ, m ≠ 0 → m • z ∈ Λ' → z ∈ Λ') :
     (∀ l ∈ Λ, ∀ z, (l, z) ∈ U → z ∈ Λ') ∧ ∀ z, (0, z) ∈ U → z = 0 := by
-  have k : ∀ l ∈ Λ, ∀ z, (l, z) ∈ U → z ∈ Λ' := fun l m z u => (hb' z).2 fun j => fueterPolyaConjectureStatement fun f o => by
+  have k : ∀ l ∈ Λ, ∀ z, (l, z) ∈ U → z ∈ Λ' := fun l m z u => (hb' z).2 fun j => existsIntOfRatDualValuesInt fun f o => by
     obtain ⟨T, -, t⟩ := residualByPow b hb f
     obtain ⟨T', s', t'⟩ := residualByPow b' hb' f
     have a : ∀ r : ℝ, (T (r • l), T' (r • z)) ∈ U := span_induction (p := fun w _ => ∀ r : ℝ, (T (r • w.1), T' (r • w.2)) ∈ U)

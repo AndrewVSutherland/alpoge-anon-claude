@@ -2,7 +2,7 @@ import P.InvariantKernelsAndNorms.TraceFormEmbeddings.ToBilinApplyToLinAlgEquiv
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.FixedLocusForms.SubmoduleSystem
+namespace PureShimura.FixedLocusForms.TraceFormEmbeddings
 open Matrix Finset Pointwise
 variable {m a b : ℕ} {T : ℝ} {x y : M m ℝ}
 def Bd (T : ℝ) (k : ℕ) (x : M m ℝ) : Prop := ∀ i j, |x i j| ≤ T ^ k
@@ -209,4 +209,4 @@ theorem xMemSpan {α P P' G G' : M m ℝ} {Λ : Submodule ℤ (M m ℝ)} {c N : 
   rwa [mul_assoc, Units.inv_mul_cancel_left, mul_assoc, ← mul_assoc G, j, one_mul, polynomialEqMvPolynomial, mul_vecMulVec, trace_vecMulVec,
     dotProduct_comm, zsmul_eq_mul, ← mul_zero (Δ : ℝ)] at this
 
-end PureShimura.FixedLocusForms.SubmoduleSystem
+end PureShimura.FixedLocusForms.TraceFormEmbeddings

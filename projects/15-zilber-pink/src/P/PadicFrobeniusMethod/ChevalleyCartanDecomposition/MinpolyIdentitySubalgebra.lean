@@ -184,7 +184,7 @@ theorem minpolyIdentitySubalgebra : LocCondition_3 := fun w minpolyIdentity finr
       rintro _ ⟨a, b, rfl⟩
       exact Set.mem_of_eq_of_mem (funext fun i => (Complex.ofReal_ratCast (a i)).symm : _ = comapIdentity (isAdicCompleteIdeal a)) (etaleLam.fr.2.2 a b)⟩
   obtain ⟨V, sigmaInProof⟩ := q.sigmaInProof
-  have one : ∀ k ν (z : e.Wˣ), e.toRingHomSubtype z = z → ∃ θ v, (∀ k, e.toRingHomSubtype (v k).1 = v k) ∧ SubmoduleSystem D p θ ∧ algebraicIndependentEqZero θ D.y₀ = D.y₀ ∧
+  have one : ∀ k ν (z : e.Wˣ), e.toRingHomSubtype z = z → ∃ θ v, (∀ k, e.toRingHomSubtype (v k).1 = v k) ∧ PIntegralAutomorphism D p θ ∧ algebraicIndependentEqZero θ D.y₀ = D.y₀ ∧
       padicIntDistinct e F * idealEqFinrank θ = padicIntDistinct e (logBound_4 e.H v * F) ∧ ∀ i, (p : e.W) ^ k ∣ (subMemSubmodule v (e.H.wt i)).1 - (z ^ (e.H.wt i ⬝ᵥ ν)).1 := fun k ν z f => by
     obtain ⟨ν, rfl, -⟩ := q.lift sigmaInProof ν
     obtain ⟨θ, v, a1, a2, a3, a4Impl, ackBound_2⟩ := finrankEqProd ν z k f
@@ -198,7 +198,7 @@ theorem minpolyIdentitySubalgebra : LocCondition_3 := fun w minpolyIdentity finr
   refine ⟨fun k t ⟨a, b⟩ => ?_, ?_⟩
   · obtain ⟨v, -, rfl⟩ := ChevalleyGroups.Decompositions.coeffIff.1 a
     rw [← Finset.univ_prod_mulSingle v]
-    refine Finset.prod_induction _ (fun v => ∃ θ, ∃ t' ∈ EvalMeasurableSetCondition e, SubmoduleSystem D p θ ∧ algebraicIndependentEqZero θ D.y₀ = D.y₀ ∧ padicIntDistinct e F * idealEqFinrank θ = padicIntDistinct e (t' * F) ∧
+    refine Finset.prod_induction _ (fun v => ∃ θ, ∃ t' ∈ EvalMeasurableSetCondition e, PIntegralAutomorphism D p θ ∧ algebraicIndependentEqZero θ D.y₀ = D.y₀ ∧ padicIntDistinct e F * idealEqFinrank θ = padicIntDistinct e (t' * F) ∧
       affineHeightIdeal p k t' (logBound_4 e.H v)) (fun v v' ⟨θ, t, a1, ⟨d, a2, a3⟩, a4Impl, ackBound_2, ackBound_3⟩ ⟨θ', t', b1Impl, ⟨d', b2Impl, b3Impl⟩, b4Impl, pointSubmoduleLePow, phiInProof⟩ =>
         ⟨θ * θ', t * t', ⟨mul_mem a1.1 b1Impl.1, by rw [Matrix.map_mul, a1.2, b1Impl.2]⟩, ⟨_, a2.mul_left b2Impl, K.mulApplyOfRealAdd a3 b3Impl⟩,
           by rw [mulIdentity_6, b4Impl, a4Impl], by rw [K.castEqMatrix, ← Matrix.mul_assoc, ackBound_2, cm, Matrix.mul_assoc, pointSubmoduleLePow, ← cm, Matrix.mul_assoc],

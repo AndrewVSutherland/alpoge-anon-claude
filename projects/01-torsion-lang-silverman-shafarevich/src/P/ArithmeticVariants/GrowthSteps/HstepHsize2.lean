@@ -7,7 +7,7 @@ namespace Arithmetic.Variants.PointsImpl.HeightTransferCondition_2
 open MvPolynomial NumberField AbcStatement Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.GrowthSteps Arithmetic.V.GrowthSteps.InverseInverseMulCancelRightTheory
 open Arithmetic.V.GrowthSteps.FinsetProdPowSubTheory Arithmetic.V.GrowthSteps.DegreeMapDomainDegreeDerivativeLtTheory
 open Arithmetic.V.EffectiveLogDerivatives.TopologicalSpaceENNRealCondition (subst)
-open Arithmetic.RelativeForm (RelativeInequalityAt heightImpl)
+open Arithmetic.RelativeForm (EtalePointTangentFrames heightImpl)
 open Fintype (card)
 
 namespace MvPowerSeriesCondition

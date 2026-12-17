@@ -21,7 +21,7 @@ theorem addMembership_40 (g r : ℕ) : I • (1 : Pt (g + r)) ∈ detEqUniv g r 
   exact PosDef.one
 
 theorem existsRelativeInequalityAt_3 (a : SubmoduleFrameSubalgebraEmbGraphData) {n g r : ℕ} {𝔲 : OptimalSubvarieties.Sub r} {D : Datum n} {ρ : MatrixMvPolynomialCondition n ℚ →ₗ[ℚ] matrixSymplecticGroup (g + r) ℚ} (p : PbImpl 𝔲 D ρ)
-    {T : Pt (g + r)} (h : T ∈ detEqUniv g r) : ∃ μ, RelativeInequalityAt ρ T μ := by
+    {T : Pt (g + r)} (h : T ∈ detEqUniv g r) : ∃ μ, ComplexStructureMatchesParam ρ T μ := by
   obtain ⟨𝔭, q, s⟩ := (a.l.extInProof_3 g r).2.1
   obtain ⟨x, e⟩ := (Submodule.span_le (p := LinearMap.range (finrankLeMinpoly ρ ℂ))).2 (by
     rintro _ ⟨A, m, rfl⟩
@@ -41,9 +41,9 @@ theorem subfieldIff (a : SubmoduleFrameSubalgebraEmbGraphData) (existsMvPolynomi
   have submoduleInProof_8 := a.b.extInProof_2 g r M c 𝒯 go
   obtain ⟨n, D, ρ, p⟩ := existsMvPolynomialIdeal g r 𝔲 𝒟.symm
   choose! ε hε using fun T => existsRelativeInequalityAt_3 a p (T := T)
-  have u1 : ∀ {T μ}, RelativeInequalityAt ρ T μ → ε T = μ := fun h => (toAffinePoint n g r 𝔲 D ρ p ℂ).1
+  have u1 : ∀ {T μ}, ComplexStructureMatchesParam ρ T μ → ε T = μ := fun h => (toAffinePoint n g r 𝔲 D ρ p ℂ).1
     (smul_right_injective _ (show 2 * I ≠ 0 by simp) ((hε _ h.1).2.symm.trans h.2))
-  have primrecGtUnpair : ∀ {T T' μ}, RelativeInequalityAt ρ T μ → RelativeInequalityAt ρ T' μ → T = T' := fun h h' =>
+  have primrecGtUnpair : ∀ {T T' μ}, ComplexStructureMatchesParam ρ T μ → ComplexStructureMatchesParam ρ T' μ → T = T' := fun h h' =>
     OptimalSubvarieties.ModelSequenceOfBlowupsCondition.injectiveLeCard (a.l.extInProof_9 g r _ h.1).1 (a.l.extInProof_9 g r _ h'.1).1 (h.2.trans h'.2.symm)
   have h₀ := hε _ (addMembership_40 g r)
   generalize ε (I • 1) = μ₀ at h₀
@@ -56,7 +56,7 @@ theorem subfieldIff (a : SubmoduleFrameSubalgebraEmbGraphData) (existsMvPolynomi
   replace psImpl := (psImpl n D μ₀ p0 Γ ar).1
   have minpolyIdentity : ∀ T ∈ detEqUniv g r, ε T ∈ hermitianDomain D μ₀ := fun T h => (p1 _).2 ⟨T, hε T h⟩
   have ijImpl : InjOn ε (detEqUniv g r) := fun T h T' h' e => primrecGtUnpair (hε T h) (e ▸ hε T' h')
-  have integrableGt : ∀ S ⊆ detEqUniv g r, ε '' S = {μ | ∃ T ∈ S, RelativeInequalityAt ρ T μ} := fun S s => Set.ext fun μ =>
+  have integrableGt : ∀ S ⊆ detEqUniv g r, ε '' S = {μ | ∃ T ∈ S, ComplexStructureMatchesParam ρ T μ} := fun S s => Set.ext fun μ =>
     ⟨fun ⟨T, t, e⟩ => ⟨T, t, e ▸ hε T (s t)⟩, fun ⟨T, t, e⟩ => ⟨T, t, u1 e⟩⟩
   have om : ∀ 𝔥 T, SiegelModularVarieties.fixedFieldMemIcc (OptimalSubvarieties.subgroupInProof_5 g r M) (OptimalSubvarieties.submoduleSubmodule 𝔥 T) ⊆ detEqUniv g r := by
     rintro 𝔥 T _ ⟨γ, b, T', t, rfl⟩
@@ -65,7 +65,7 @@ theorem subfieldIff (a : SubmoduleFrameSubalgebraEmbGraphData) (existsMvPolynomi
     fun T h T' h' => (e1 T _ _ (hε T h)).trans ⟨fun ⟨T'', t, e⟩ => primrecGtUnpair e (hε T' h') ▸ t, fun t => ⟨T', t, hε T' h'⟩⟩,
     fun W w => ⟨?_, fun h => ?_⟩, ?_, fun S' s => ?_⟩
   · rintro ⟨𝒮, s, rfl⟩
-    refine (psImpl _).2 ⟨⟨{F ∈ castGtDet D μ₀ | ∃ f ∈ 𝒮, ∀ T μ, RelativeInequalityAt ρ T μ → F μ = f T}, fun F h => h.1, Set.ext fun μ => ⟨?_, fun h => ?_⟩⟩,
+    refine (psImpl _).2 ⟨⟨{F ∈ castGtDet D μ₀ | ∃ f ∈ 𝒮, ∀ T μ, ComplexStructureMatchesParam ρ T μ → F μ = f T}, fun F h => h.1, Set.ext fun μ => ⟨?_, fun h => ?_⟩⟩,
       Subset.antisymm ?_ fun μ h => ⟨μ, h, eqvInProof_43 D Γ μ⟩⟩
     · rintro ⟨T, t, rfl⟩
       exact ⟨minpolyIdentity T t.1, fun F ⟨_, f, b, e⟩ => (e T _ (hε T t.1)).trans (t.2 f b)⟩

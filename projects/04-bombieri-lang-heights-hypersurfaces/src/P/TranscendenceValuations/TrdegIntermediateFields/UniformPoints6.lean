@@ -6,7 +6,7 @@ set_option autoImplicit false
 noncomputable section
 namespace UniformPoints.CompEquivIsTranscendenceBasisTheory_2.C
 open IntermediateField Set Submodule UniformBoundedness.ReductionModP.J UniformBounds.FramesAddNatLeAddNatIffTheory UniformBounds.IsLowerSetToDegLexTheory
-open UniformBounds (subringInProof_4 IntermediateFieldCharZeroCondition RelativeInequalityAt KillKillData Box EvalSubmoduleCondition NumberFieldHeightOneSpectrum ht finrankBound zeroLocusGt isTranscendenceBasisElim)
+open UniformBounds (subringInProof_4 IntermediateFieldCharZeroCondition BoundedByJacobianPower KillKillData Box EvalSubmoduleCondition NumberFieldHeightOneSpectrum ht finrankBound zeroLocusGt isTranscendenceBasisElim)
 open UniformPoints.C (submoduleInProof_184 submoduleInProof_30 castInProof_2 RelativeInequalityAtValuation_2 AddSubgroupEncardCondition pull valuationEqMatrix)
 open DynamicalSetting (AlgebraicClosureCarrier)
 theorem isDedekindDomainNeIsIntegral (uniformBounds_42 : UniformBounds.BoxConditionBoxCondition) (canonicalHeights_17 : UniformPoints.C.LogFinrankCondition) (valueNeZero_48 : UniformPoints.C.ValuationSubringInsertCondition) (uniformPoints_38 : UniformPoints.C.ValuationSubringInsertCondition_2) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (pderivGt : UniformBounds.MvPolynomialCardCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) {k K M F σ β κ : Type} [Field k] [CharZero k] [Field K] [Field M] [Field F]
@@ -16,7 +16,7 @@ theorem isDedekindDomainNeIsIntegral (uniformBounds_42 : UniformBounds.BoxCondit
     (powBoundCastInjective : Box k F (submoduleInProof_184 D μ y n : Set M) N) {s : β → F} {v : κ → M} {Dv : κ → Derivation F M M} (existsSubalgebraIsAlgebraic : IsTranscendenceBasis AlgebraicClosureCarrier s) (stepSub : subringInProof_4 v Dv) :
     ∃ (S τ : Type) (_ : Field S) (_ : Fintype τ) (_ : DecidableEq τ) (_ : Algebra M S) (_ : Algebra F S) (_ : Algebra AlgebraicClosureCarrier S) (_ : IsScalarTower F M S) (_ : IsScalarTower AlgebraicClosureCarrier F S)
       (ξ : τ → S) (Δ : β ⊕ τ ⊕ κ → Derivation AlgebraicClosureCarrier S S) (a c : M), subringInProof_4 (Sum.elim (algebraMap F S ∘ s) (Sum.elim ξ (algebraMap M S ∘ v))) Δ ∧ a ≠ 0 ∧ (y ^ 2)⁻¹ * c ≠ 0 ∧
-      (∀ O, KillKillData F O → ∀ m g, RelativeInequalityAt E O m g 1 → RelativeInequalityAt Dv O m (g * c ^ m) 1) ∧ ∀ p (x : Fin p → M), ∃ Ψ : ℕ → ℕ → Submodule F S,
+      (∀ O, KillKillData F O → ∀ m g, BoundedByJacobianPower E O m g 1 → BoundedByJacobianPower Dv O m (g * c ^ m) 1) ∧ ∀ p (x : Fin p → M), ∃ Ψ : ℕ → ℕ → Submodule F S,
         castInProof_2 Δ (algebraMap M S ((y ^ 2)⁻¹ * c)) (algebraMap M S ∘ x) Ψ ∧ EvalSubmoduleCondition (Ψ n 0) (algebraMap M S a) ξ N ∧ (∀ w, ∀ g ∈ submoduleInProof_184 D μ y w, algebraMap M S g ∈ Ψ w 0) ∧
         (IsEmpty κ → ∀ w, (∀ i, ξ i ∈ Ψ w 0) → Algebra.IsAlgebraic (adjoin k (submoduleInProof_184 D μ y w : Set M)) M) ∧
         ∀ w, ∀ q ∈ submoduleInProof_184 D μ y w, (∀ i, q * x i ∈ submoduleInProof_184 D μ y w) → ∀ w' d g, algebraMap M S g ∈ Ψ w' d → q ^ d * g ∈ span F (submoduleInProof_184 D μ y (w' + w * d) : Set M) := by

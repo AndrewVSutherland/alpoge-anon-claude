@@ -117,7 +117,7 @@ theorem sMemEval (modInProof : IntegralClosureBounds.CharZeroIsAlgClosedConditio
     (modInProof_15 : NumberFieldIsAlgebraicCondition_2) (hW : kroneckerMapTraceEnd) (hP : SiegelModularVarieties.GaloisOrbitLemmas.MvPolynomialCardCondition_6) (g r M m n : ℕ) (lv : Lw g M) (M0 : 0 < M) : ∃ C c : ℕ, ∀ X : ℕ, ∃ B : ℕ,
     ∀ (L : Type) [Field L] [CharZero L] [IsAlgClosed L] (I : submoduleSubmoduleZMod g r M m) (c₀ : toLexInProof g M) (t : ExpCondition_3 g r M)
     (T₁ T₂ : Pt (g + r)) (𝔲 : Sub r) (k : snocLast) [NumberField k] (y : Fin m → k) (Z : ℕ) (T : Fin (n + 1) → L)
-    (ξ : Fin m → L) (ev : subringInProof_12 T →+* ℂ) (N : ℕ), Dt I C t (fun i => y i) X Z T ξ ev N → RelativeInequalityAt I c₀ T₁ T₂ (fun i => y i) →
+    (ξ : Fin m → L) (ev : subringInProof_12 T →+* ℂ) (N : ℕ), Dt I C t (fun i => y i) X Z T ξ ev N → PairThetaRatioTuple I c₀ T₁ T₂ (fun i => y i) →
     X ^ c ≤ Z → M ≤ X → IsSymmSubCondition 𝔲 → Module.finrank ℚ (closedBallMembership 𝔲 T₁) = Module.finrank ℚ (closedBallMembership 𝔲 T₂) → PostCarrier 𝔲 (X ^ c) B T₁ T₂ t ∨
     submoduleInProof_3 k (fun O => (∀ i, (y i : ℂ) ∈ O) ∧ O.valuation (y I.z : ℂ) < 1 ∧ ∀ O' : ValuationSubring ℂ,
       O'.comap (algebraMap k ℂ) = O.comap (algebraMap k ℂ) → ∀ l n : ℕ, l.Prime → X < l → 0 < n →

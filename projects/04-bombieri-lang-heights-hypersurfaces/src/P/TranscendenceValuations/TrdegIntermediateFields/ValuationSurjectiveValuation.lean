@@ -20,11 +20,11 @@ theorem vanishingIdealIff {S τ : Type} [Field S] [Fintype τ] {v : τ → S} (n
   simp only [div_mul_cancel₀ _ valueNeZero_6, pow_succ, Finset.prod_mul_distrib]
   ring
 variable (uniformBounds_2 : RelativeInequalityAtCardCondition) {k L σ : Type} [Field k] [CharZero k] [Field L] [Algebra k L] [Fintype σ] [DecidableEq σ] {u : σ → L} {E : σ → Derivation k L L}
-  (f : subringInProof_4 u E) {U : ValuationSubring L} (d : KillKillData k U) {Θ a b m : L} (hValueNeZero_37 : Θ ≠ 0) (valuationSubringInProof_2 : ∀ g, RelativeInequalityAt E U 1 g 1 → U.valuation g ≤ U.valuation Θ) {n r : ℕ}
-  (H : ∀ β ≠ (0 : L), U.valuation a < U.valuation β ^ n ∨ U.valuation a ≤ U.valuation β ^ n ∧ RelativeInequalityAt E U 1 (b * Θ) (U.valuation β ^ r) →
-    RelativeInequalityAt E U 1 m (U.valuation β))
+  (f : subringInProof_4 u E) {U : ValuationSubring L} (d : KillKillData k U) {Θ a b m : L} (hValueNeZero_37 : Θ ≠ 0) (valuationSubringInProof_2 : ∀ g, BoundedByJacobianPower E U 1 g 1 → U.valuation g ≤ U.valuation Θ) {n r : ℕ}
+  (H : ∀ β ≠ (0 : L), U.valuation a < U.valuation β ^ n ∨ U.valuation a ≤ U.valuation β ^ n ∧ BoundedByJacobianPower E U 1 (b * Θ) (U.valuation β ^ r) →
+    BoundedByJacobianPower E U 1 m (U.valuation β))
 include uniformBounds_2 f d hValueNeZero_37 valuationSubringInProof_2
-theorem b0Impl {β : L} (hValuePos_27 : β ≠ 0) (h : RelativeInequalityAt E U 1 m (U.valuation β)) : U.valuation (m / Θ) ≤ U.valuation β := by
+theorem b0Impl {β : L} (hValuePos_27 : β ≠ 0) (h : BoundedByJacobianPower E U 1 m (U.valuation β)) : U.valuation (m / Θ) ≤ U.valuation β := by
   have p := (Valuation.pos_iff U.valuation).2 hValuePos_27
   have := valuationSubringInProof_2 _ (((uniformBounds_2 k L f.fg σ u E f U d).2.2 _ _ _ h).2.2 β⁻¹ 1 (by rw [map_inv₀, inv_mul_cancel₀ p.ne']))
   rw [map_mul, map_inv₀, inv_mul_le_iff₀ p] at this
@@ -39,7 +39,7 @@ theorem b2Impl (valuationIff : RelativeInequalityAtValuation) (n0 : 0 < n) {γ :
   obtain ⟨β, rfl⟩ := U.valuation_surjective γ
   have hValuePos_27 := (Valuation.ne_zero_iff _).1 hValuePos_30
   obtain ⟨-, k1Impl, k2Impl⟩ := uniformBounds_2 k L f.fg σ u E f U d
-  by_cases c : RelativeInequalityAt E U 1 Θ 1
+  by_cases c : BoundedByJacobianPower E U 1 Θ 1
   · exact b0Impl uniformBounds_2 f d hValueNeZero_37 valuationSubringInProof_2 hValuePos_27 (H β hValuePos_27 (.inr ⟨h, (k2Impl _ _ _ c).2.2 b _ (by rwa [mul_one])⟩))
   obtain ⟨z, i, natDegreeBound, un⟩ := (valuationIff k L f.fg σ u E f U d).resolve_left fun x => c (x Θ)
   have p := (Valuation.pos_iff U.valuation).2 un.1

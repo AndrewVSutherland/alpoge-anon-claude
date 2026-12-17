@@ -32,7 +32,7 @@ theorem logBound_260 (wr : CharZeroCastCondition) (auImpl : SpecialPointFrobeniu
   obtain ⟨cH, ch⟩ := ch
   have submoduleInProof_24 : 0 < (2 * c).factorial * (isKillingDistinct D.L ℤ).det.natAbs := mul_pos (Nat.factorial_pos _) (Int.natAbs_pos.2 fun z =>
     detNeZero (R := ℚ) D.mem ((Int.cast_det (isKillingDistinct D.L ℤ)).symm.trans (by rw [z, Int.cast_zero])))
-  have := PureShimuraBounds.Y.RelativeInequalityAt.differentiableOnGtEval (show Fintype.card (I c) ≤ 2 * c + 1 by rw [Fintype.card_coe, Int.card_Icc]; omega)
+  have := PureShimuraBounds.Y.IteratedSizeBoundAt.differentiableOnGtEval (show Fintype.card (I c) ≤ 2 * c + 1 by rw [Fintype.card_coe, Int.card_Icc]; omega)
   refine ⟨c, (nLePow_14 (Fintype.card (I c → I c)) e D.n ((2 * c).factorial * (isKillingDistinct D.L ℤ).det.natAbs) cH).instMaxInProof
     fun K hK 𝔱 x δ N j mt i f inlInr_2 g totalDegreeIffEval => ?_⟩
   obtain ⟨π, R, ν, pj, intermediateFieldFrame, subalgebraInProof_9, t⟩ := proj auImpl mt i f inlInr_2 g

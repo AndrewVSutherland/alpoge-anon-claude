@@ -125,7 +125,7 @@ theorem idealIdentityIdentity_6 (auImpl : SiegelModularVarieties.F.SubfieldCount
     refine ⟨(Units.mk0 _ z)⁻¹ • o.sec D.y₀, ((o.im.2 _ _).2 ⟨_, rfl⟩).symm.trans (o.sc _ y0Impl).1, fun i => ?_⟩
     rw [show T.ev _ (m.z i) = _ * T.ev _ (m.z i) from m.z1Impl i _ _, pow_one, Units.val_inv_eq_inv_val, Units.val_mk0, inv_mul_eq_div, hs i, hs i₀,
       mul_div_mul_left _ _ (left_ne_zero_of_mul (hs i₀ ▸ z)), ← Finset.prod_div_distrib]
-    exact prod_mem fun j _ => AdelicGaloisAction.SubmoduleSystem.existsSubfieldClosure auImpl lieClosure mkHu C M0 M3Impl (pderivGt D _ 𝔱 one.1).1 _ _
+    exact prod_mem fun j _ => AdelicGaloisAction.ShimuraDatumOperations.existsSubfieldClosure auImpl lieClosure mkHu C M0 M3Impl (pderivGt D _ 𝔱 one.1).1 _ _
   refine ⟨x, hx, rat, fun d f hf h => ?_⟩
   have pxImpl : ∀ x, o.pr x ∈ D.X := fun x => o.im.1.le ⟨x, rfl⟩
   have z1Impl : ∀ x, T.ev x f = 0 ↔ T.ev (o.sec (o.pr x)) f = 0 := fun x => by

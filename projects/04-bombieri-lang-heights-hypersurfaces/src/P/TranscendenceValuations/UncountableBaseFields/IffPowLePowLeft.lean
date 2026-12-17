@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 namespace UniformPoints.RelCutTheory.W
 open MvPolynomial Set
-open UniformBounds (RelativeInequalityAt TwoFamGenSymData ratFuncSubmodule ht)
+open UniformBounds (BoundedByJacobianPower TwoFamGenSymData ratFuncSubmodule ht)
 open UniformBoundedness.ReductionModP.J (evalInProof)
 open Fintype (card)
 open UniformPoints.W (Bd E)
@@ -30,13 +30,13 @@ theorem gam (logLeFinrank : UniformPoints.W.BinaryPolynomialTopCondition) (fixed
   have ⟨b0Impl, submoduleInProof_41, v, i, natDegreeBound, _⟩ := pd
   have comapInProof := (uniformBounds k K fg σ O v i natDegreeBound).1
   have pos : ∀ {a : K}, a ≠ 0 → 0 < O.valuation a := fun h => zero_lt_iff.2 ((map_ne_zero _).2 h)
-  have valuationBound : ∀ {w}, (∀ m g γ, RelativeInequalityAt D O m g γ ↔ O.valuation g ≤ γ * O.valuation w ^ m) → ∀ (q : K) n (u : σ → K), (∀ j, u j ∈ O) → O.valuation (q * evalInProof D u ^ n) ≤ O.valuation (q * w ^ n) :=
+  have valuationBound : ∀ {w}, (∀ m g γ, BoundedByJacobianPower D O m g γ ↔ O.valuation g ≤ γ * O.valuation w ^ m) → ∀ (q : K) n (u : σ → K), (∀ j, u j ∈ O) → O.valuation (q * evalInProof D u ^ n) ≤ O.valuation (q * w ^ n) :=
     fun iff q n u hu => by
       have := (iff 1 (evalInProof D u) 1).1 ⟨u, hu, by simp⟩
       rw [one_mul, pow_one] at this
       rw [map_mul, map_mul, map_pow, map_pow]
       exact mul_le_mul_right (pow_le_pow_left' this n) _
-  have key : ∀ w ≠ (0 : K), (∀ m g γ, RelativeInequalityAt D O m g γ ↔ O.valuation g ≤ γ * O.valuation w ^ m) → (∀ i, x (J i) / x b ∈ O) → AlgebraicIndependent k (fun i => x (J i) / x b) →
+  have key : ∀ w ≠ (0 : K), (∀ m g γ, BoundedByJacobianPower D O m g γ ↔ O.valuation g ≤ γ * O.valuation w ^ m) → (∀ i, x (J i) / x b ∈ O) → AlgebraicIndependent k (fun i => x (J i) / x b) →
       (∀ p ≠ (0 : MvPolynomial σ k), O.valuation π ^ (s * p.totalDegree) ≤ O.valuation (aeval (fun i => x (J i) / x b) p)) →
       singleIdentityLeD D ((m + m') * (2 * s + 1)) O π ∨ O.valuation (π ^ (s * a * (2 * s + 1)) * x b ^ s * w ^ m) ≤ O.valuation g := fun w finsuppStrictBound iff derivationGtGt algebraicIndependentElim low => by
     refine (lt_or_ge (O.valuation g) _).imp_left fun lt j t' ht' => ?_

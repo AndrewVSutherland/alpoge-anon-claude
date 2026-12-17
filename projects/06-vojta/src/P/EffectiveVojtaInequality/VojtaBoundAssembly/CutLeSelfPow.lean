@@ -121,9 +121,9 @@ private theorem polynomialLeNatDegree {α β F : Type} [CommRing F] (f : α → 
 
 private theorem relativeInequalityAtLtCard_2 (hCutEqMin : CutOutInWeightImpl) {G G' : ℕ → ℕ} (hG : Lift G G') {g : ℕ} {σ F : Type} [Fintype σ]
     [DecidableEq σ] [Field F] [CharZero F] {S : MvPolynomialSmallAevalIsLeftData σ} {c : S.γ → F} {t : σ → F} (hS : S.CardNatAbsCondition g)
-    (isIntegralInProof_181 : S.RelativeInequalityAt c t) (H : MvPolynomial (S.U ⊕ S.T) ℤ) (boundedDegree_138 : Bounded g H) (hHt : aeval (S.vEqAlgebraicIndependent c t) H = 0)
+    (isIntegralInProof_181 : S.EtaleParamsAndPoint c t) (H : MvPolynomial (S.U ⊕ S.T) ℤ) (boundedDegree_138 : Bounded g H) (hHt : aeval (S.vEqAlgebraicIndependent c t) H = 0)
     (hμ : aeval (Sum.elim (fun a : S.U => C (c a)) X : S.U ⊕ S.T → MvPolynomial S.T F) H ≠ 0) :
-    ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G' g) ∧ S'.RelativeInequalityAt c' t ∧ (∀ j', ∃ j, c' j' = c j) ∧
+    ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G' g) ∧ S'.EtaleParamsAndPoint c' t ∧ (∀ j', ∃ j, c' j' = c j) ∧
       S'.T.card < S.T.card := by
   set μ := aeval (Sum.elim (fun a : S.U => C (c a)) X : S.U ⊕ S.T → MvPolynomial S.T F) H with fractionalIdeal_5
   obtain ⟨l, j, hl, hE⟩ := hCutEqMin σ F F S.T (fun i => aeval (Sum.elim (fun j => C (c j)) X) (S.R i)) t μ isIntegralInProof_181.2
@@ -161,10 +161,10 @@ private theorem relativeInequalityAtLtCard_2 (hCutEqMin : CutOutInWeightImpl) {G
     exact hfunImpl ▸ hE
 
 private theorem relativeInequalityAtEqCard_3 (hCutEqMin : CutOutInWeightImpl) {G G' : ℕ → ℕ} (hG : Lift G G') {g : ℕ} {σ F : Type} [Fintype σ]
-    [Field F] [CharZero F] {S : MvPolynomialSmallAevalIsLeftData σ} {c : S.γ → F} {t : σ → F} (hS : S.CardNatAbsCondition g) (isIntegralInProof_181 : S.RelativeInequalityAt c t)
+    [Field F] [CharZero F] {S : MvPolynomialSmallAevalIsLeftData σ} {c : S.γ → F} {t : σ → F} (hS : S.CardNatAbsCondition g) (isIntegralInProof_181 : S.EtaleParamsAndPoint c t)
     (H : MvPolynomial (S.U ⊕ S.T) ℤ) (hH0 : H ≠ 0) (boundedDegree_138 : Bounded g H)
     (hμ : aeval (Sum.elim (fun a : S.U => C (c a)) X : S.U ⊕ S.T → MvPolynomial S.T F) H = 0) :
-    ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G' g) ∧ S'.RelativeInequalityAt c' t ∧ (∀ j', ∃ j, c' j' = c j) ∧
+    ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G' g) ∧ S'.EtaleParamsAndPoint c' t ∧ (∀ j', ∃ j, c' j' = c j) ∧
       S'.T = S.T ∧ S'.U.card < S.U.card := by
   classical
   have hE0 : sumAlgEquiv ℤ S.T S.U (rename Sum.swap H) ≠ 0 := by
@@ -216,9 +216,9 @@ private theorem disjSumGtRename {γ E F : Type} [Fintype γ] [Fintype E] [Field 
 
 private theorem relativeInequalityAtLtCard_4 (hCutEqMin : CutOutInWeightImpl) {G G' : ℕ → ℕ} (hG : Lift G G') {g : ℕ} {σ F : Type} [Fintype σ]
     [DecidableEq σ] [Field F] [NumberField F] {S : MvPolynomialSmallAevalIsLeftData σ} {c : S.γ → F} {t : σ → F} (hσ : Fintype.card σ ≤ g)
-    (hS : S.CardNatAbsCondition g) (isIntegralInProof_181 : S.RelativeInequalityAt c t) (r : ℝ) (P : MvPolynomial S.T F) (hP0 : P ≠ 0) (hNatDegreeLeN : P.totalDegree ≤ g)
+    (hS : S.CardNatAbsCondition g) (isIntegralInProof_181 : S.EtaleParamsAndPoint c t) (r : ℝ) (P : MvPolynomial S.T F) (hP0 : P ≠ 0) (hNatDegreeLeN : P.totalDegree ≤ g)
     (houseInProof_7 : ∀ α, ht (P.coeff α) ≤ r) (hEvalGtElim : eval (fun i : S.T => t i) P = 0) :
-    ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G' g) ∧ S'.RelativeInequalityAt c' t ∧ (∀ j', (∃ j, c' j' = c j) ∨ ht (c' j') ≤ r) ∧
+    ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G' g) ∧ S'.EtaleParamsAndPoint c' t ∧ (∀ j', (∃ j, c' j' = c j) ∨ ht (c' j') ≤ r) ∧
       S'.T.card < S.T.card := by
   classical
   let E := S.T → Fin (g + 1)

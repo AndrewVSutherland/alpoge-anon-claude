@@ -142,7 +142,7 @@ theorem framesData : FramesData where
 theorem finiteness : MatrixHcritCondition := (szpiro_2 mvPolynomialIsHomogeneous_2 domProjectiveVarieties smoothHypersurfaces_25 framesData).1
 theorem szpiroCountSzpiroConjectureSharp : ComputableNumberFieldCondition_2 := (szpiro_2 mvPolynomialIsHomogeneous_2 domProjectiveVarieties smoothHypersurfaces_25 framesData).2.1
 theorem szpiroCountSzpiroConjectureSharp_2 : ComputableMvPolynomialCondition := (szpiro_2 mvPolynomialIsHomogeneous_2 domProjectiveVarieties smoothHypersurfaces_25 framesData).2.2.1
-theorem szpiroConjectureSharpOverField : Quantitative.SzpiroImpl := (szpiro_2 mvPolynomialIsHomogeneous_2 domProjectiveVarieties smoothHypersurfaces_25 framesData).2.2.2.1
+theorem hypersurfaceHeightBound : Quantitative.SzpiroImpl := (szpiro_2 mvPolynomialIsHomogeneous_2 domProjectiveVarieties smoothHypersurfaces_25 framesData).2.2.2.1
 theorem smoothHypersurfacesQuantitative : Quantitative.NumberFieldHeightOneSpectrum_2 := (szpiro_2 mvPolynomialIsHomogeneous_2 domProjectiveVarieties smoothHypersurfaces_25 framesData).2.2.2.2.1
 theorem smoothHypersurfacesQuantitative_3 : Quantitative.CharZeroIsAlgClosedCondition_25 := (szpiro_2 mvPolynomialIsHomogeneous_2 domProjectiveVarieties smoothHypersurfaces_25 framesData).2.2.2.2.2.1
 theorem smoothHypersurfacesQuantitative_2 : Quantitative.MvPolynomialIdealCondition_3 := (szpiro_2 mvPolynomialIsHomogeneous_2 domProjectiveVarieties smoothHypersurfaces_25 framesData).2.2.2.2.2.2

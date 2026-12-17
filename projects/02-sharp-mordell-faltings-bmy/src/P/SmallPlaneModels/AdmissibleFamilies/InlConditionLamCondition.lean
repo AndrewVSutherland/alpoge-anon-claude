@@ -145,7 +145,7 @@ private theorem aevalAevalInProof_5 {F K : Type} [Field F] [Field K] [Algebra F 
 
 include hl in
 theorem inlMemFieldIdentity :
-    C.inlInr_31 (.inl (C.pair l).1) ∈ (C.fieldIdentity (.inl (C.pair l).1)).abc_and_logarithmicRadicalBound l := by
+    C.inlInr_31 (.inl (C.pair l).1) ∈ (C.fieldIdentity (.inl (C.pair l).1)).integralClosureAtPlace l := by
   obtain ⟨e', G, hr⟩ := C.existsPlaceIntermediateField he hl
   have hg := C.fieldIdentityInl he hl
   refine hg.abcAndLogarithmicRadicalBoundIffIs (IsIntegral.pow (aevalAevalInProof_5 (Frame.subringInclusion hg.yMemAbcAndLogarithmicRadicalBound)

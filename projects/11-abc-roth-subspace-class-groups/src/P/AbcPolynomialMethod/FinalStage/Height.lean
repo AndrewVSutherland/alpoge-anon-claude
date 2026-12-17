@@ -29,7 +29,7 @@ def heightImpl : ℝ := 1 + ∑ k, ht (𝓛.c k)
 def DerivationPderivCondition (x v : σ ⊕ Fin r → ℚ) : Prop :=
   ∀ i, ∑ l, mvPolynomialInProof_13 𝓛.c x (pderiv (.inr l) (𝓛.ρ i)) * v l = 0
 
-structure RelativeInequalityAt (x : σ ⊕ Fin r → ℚ) (V : Matrix σ (σ ⊕ Fin r) ℚ) (A : Matrix (Fin 𝓛.s) (σ ⊕ Fin r) ℚ) :
+structure EtalePointTangentFrames (x : σ ⊕ Fin r → ℚ) (V : Matrix σ (σ ⊕ Fin r) ℚ) (A : Matrix (Fin 𝓛.s) (σ ⊕ Fin r) ℚ) :
     Prop where
   ne_zero : ∀ l, x l ≠ 0
   zero : ∀ i, mvPolynomialInProof_13 𝓛.c x (𝓛.ρ i) = 0
@@ -67,7 +67,7 @@ def NumberFieldCardCondition : Prop := ∀ (σ : Type) [Fintype σ] [DecidableEq
   (x : σ ⊕ Fin r → ℚ) V A (J Λ : ℝ), 0 < r → 0 < 𝓛.s → 0 < k → card σ + r ≤ K →
   (∀ i, (JacobianCriterionHeights.TopologicalSpaceENNRealCondition.subst 𝓛.c (𝓛.ρ i)).totalDegree ≤ 2 ^ δ) → (K + 1) * (2 * l + δ + 10
       * K + 20) ≤ 2 ^ y →
-  100 * k * (K + 1) ^ 2 * (y + K + 1) ≤ l → 2 ^ (l + 1) ≤ a → 𝓛.CardNatAbsCondition g → 𝓛.RelativeInequalityAt x V A →
+  100 * k * (K + 1) ^ 2 * (y + K + 1) ≤ l → 2 ^ (l + 1) ≤ a → 𝓛.CardNatAbsCondition g → 𝓛.EtalePointTangentFrames x V A →
       𝓛.MatrixCardCondition_2 x A g Λ →
   (Q + 2) ^ G g * (𝓛.heightImpl + Λ) ≤ J → ∑ l, Height.logHeight₁ (x l) ≤ K * J →
     FinitePlaceInfinitePlaceCondition x V (J / k) → MvPolynomialTotalDegreeCondition_4 (G g) (J / (Q + 1)) fun i => x (.inl (𝓛.e i))

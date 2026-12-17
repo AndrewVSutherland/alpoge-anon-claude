@@ -10,7 +10,7 @@ def existsArithmeticAbelianHeights (k : Type) [Field k] : ValuationSubringIdealC
 
 variable {k : Type} [Field k]
 
-abbrev abc_and_logarithmicRadicalBound (u : ValuationSubringIdealCondition_2 k) : Subalgebra (Algebra.adjoin k {u}) (ValuationSubringIdealCondition_2 k) :=
+abbrev integralClosureOfAdjoin (u : ValuationSubringIdealCondition_2 k) : Subalgebra (Algebra.adjoin k {u}) (ValuationSubringIdealCondition_2 k) :=
   integralClosure (Algebra.adjoin k {u}) (ValuationSubringIdealCondition_2 k)
 
 def subgroupInProof_28 (s : Set (ValuationSubringIdealCondition_2 k)) : Subgroup (ValuationSubringIdealCondition_2 k ≃ₐ[k] ValuationSubringIdealCondition_2 k) :=
@@ -37,21 +37,21 @@ def PermEquivPermPhaseData : Prop := ∀ (L Ω F : Type) [Field L] [Field Ω] [A
   (h : ∀ (σ : Ω ≃ₐ[L] Ω), ∀ x ∈ S, σ x ∈ S) (e e' : S →+* F), (∀ (x : S) (c : L), x = algebraMap L Ω c → e x = e' x) →
     ∃ σ : Ω ≃ₐ[L] Ω, ∀ x : S, e' x = e ⟨σ x, h σ x x.2⟩
 
-def IdealAbcAndLogarithmicRadicalBound : Prop := ∀ (k : Type) [Field k] (u : ValuationSubringIdealCondition_2 k) (P : Ideal (abc_and_logarithmicRadicalBound u)),
-  u = existsArithmeticAbelianHeights k ∨ u = (existsArithmeticAbelianHeights k)⁻¹ → P.IsMaximal → (∀ x : abc_and_logarithmicRadicalBound u, ∃ c : abc_and_logarithmicRadicalBound u, IsAlgebraic k c.1 ∧ x - c ∈ P) ∧
-    ∃ O : ValuationSubring (ValuationSubringIdealCondition_2 k), (∀ x, x ∈ O ↔ ∃ a b : abc_and_logarithmicRadicalBound u, b ∉ P ∧ x * b = a) ∧
-      ∀ x : abc_and_logarithmicRadicalBound u, x.1 ∈ O.nonunits ↔ x ∈ P
+def IdealAbcAndLogarithmicRadicalBound : Prop := ∀ (k : Type) [Field k] (u : ValuationSubringIdealCondition_2 k) (P : Ideal (integralClosureOfAdjoin u)),
+  u = existsArithmeticAbelianHeights k ∨ u = (existsArithmeticAbelianHeights k)⁻¹ → P.IsMaximal → (∀ x : integralClosureOfAdjoin u, ∃ c : integralClosureOfAdjoin u, IsAlgebraic k c.1 ∧ x - c ∈ P) ∧
+    ∃ O : ValuationSubring (ValuationSubringIdealCondition_2 k), (∀ x, x ∈ O ↔ ∃ a b : integralClosureOfAdjoin u, b ∉ P ∧ x * b = a) ∧
+      ∀ x : integralClosureOfAdjoin u, x.1 ∈ O.nonunits ↔ x ∈ P
 
-def FlatIntermediateFieldCondition : Prop := ∀ (k : Type) [Field k] (y : ValuationSubringIdealCondition_2 k), y ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k) → y ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k)⁻¹ →
+def FlatIntermediateFieldCondition : Prop := ∀ (k : Type) [Field k] (y : ValuationSubringIdealCondition_2 k), y ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k) → y ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k)⁻¹ →
   IsAlgebraic k y
 
 def CorollariesCondition_43 : Prop := ∀ (k : Type) [Field k] (p : ℕ) [Fact p.Prime] [CharP k p] (s : Set (ValuationSubringIdealCondition_2 k))
   (χ : subgroupInProof_28 s →* Multiplicative (ZMod p)) (u : ValuationSubringIdealCondition_2 k), u = existsArithmeticAbelianHeights k ∨ u = (existsArithmeticAbelianHeights k)⁻¹ → CoeffEvalCondition_2 χ →
-    ∃ y ∈ abc_and_logarithmicRadicalBound u, ∀ σ : subgroupInProof_28 s, σ.1 y - y = ((χ σ).toAdd.val : ℕ)
+    ∃ y ∈ integralClosureOfAdjoin u, ∀ σ : subgroupInProof_28 s, σ.1 y - y = ((χ σ).toAdd.val : ℕ)
 
 def PrimeCharPCondition_114 : Prop := ∀ (k : Type) [Field k] (p : ℕ) [Fact p.Prime] [CharP k p] (s : Set (ValuationSubringIdealCondition_2 k)), s.Finite →
-  ∃ v : Finset (ValuationSubringIdealCondition_2 k), ∀ y ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k), ∀ y' ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k)⁻¹,
-    (∀ σ ∈ subgroupInProof_28 s, σ (y - y') = y - y') → ∃ i : ℕ, ∃ a ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k), ∃ a' ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k)⁻¹,
+  ∃ v : Finset (ValuationSubringIdealCondition_2 k), ∀ y ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k), ∀ y' ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k)⁻¹,
+    (∀ σ ∈ subgroupInProof_28 s, σ (y - y') = y - y') → ∃ i : ℕ, ∃ a ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k), ∃ a' ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k)⁻¹,
       (∀ σ ∈ subgroupInProof_28 s, σ a = a) ∧
         (y - y') ^ p ^ i - a - a' ∈ Submodule.span (algebraicClosure k (ValuationSubringIdealCondition_2 k)) (v : Set (ValuationSubringIdealCondition_2 k))
 
@@ -62,7 +62,7 @@ def PrimeCharPCondition_135 : Prop := ∀ (k : Type) [Field k] (p : ℕ) [Fact p
 def ValuationSubringInjectiveCondition_2 : Prop := ∀ (k : Type) [Field k] [Fintype k] (s : Set (ValuationSubringIdealCondition_2 k)) (N : ℕ), s.Finite →
   ∃ (m : ℕ) (a : Fin N → ValuationSubringIdealCondition_2 k) (O : Fin N → ValuationSubring (ValuationSubringIdealCondition_2 k))
     (φ : Fin N → ValuationSubringIdealCondition_2 k ≃ₐ[k] ValuationSubringIdealCondition_2 k), 0 < m ∧ Injective a ∧ ∀ i, IsAlgebraic k (a i) ∧
-      (∀ y ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k), y ∈ O i) ∧ existsArithmeticAbelianHeights k - a i ∈ (O i).nonunits ∧ (∀ x ∈ insert (existsArithmeticAbelianHeights k) s, φ i x = x) ∧
+      (∀ y ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k), y ∈ O i) ∧ existsArithmeticAbelianHeights k - a i ∈ (O i).nonunits ∧ (∀ x ∈ insert (existsArithmeticAbelianHeights k) s, φ i x = x) ∧
         ArithmeticActionToGrpCondition (O i) (φ i) (· ^ Fintype.card k ^ m)
 
 def ArithmeticAbelianHeightsCondition_115 : Prop := PermEquivPermPhaseData → IdealAbcAndLogarithmicRadicalBound → CorollariesCondition_43

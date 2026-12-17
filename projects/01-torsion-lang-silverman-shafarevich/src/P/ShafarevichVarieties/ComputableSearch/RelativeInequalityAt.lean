@@ -9,10 +9,10 @@ open MvPolynomial EffectiveDefinability.subalgebraInProof_5 EffectiveDefinabilit
 
 section
 variable {N r : ℕ} {J : Type} (Z Z' : Set ℂ) (e k : ℕ) (G : J → AddSubmonoidSubmoduleCarrier N ℂ) (χ : AddSubmonoidSubmoduleCarrier r ℂ) (a₀ : AddSubmonoidSubmoduleCarrier N ℂ) (a : Fin r → AddSubmonoidSubmoduleCarrier N ℂ) (f : Fin N → AddSubmonoidSubmoduleCarrier r ℂ) (x : Fin N → ℂ) (t : Fin r → ℂ)
-def RelativeInequalityAt : Prop := Pt G x ∧ eval x a₀ ≠ 0 ∧ ∀ o, eval x (a o) = eval x a₀ * t o
+def RationalMapSendsTo : Prop := Pt G x ∧ eval x a₀ ≠ 0 ∧ ∀ o, eval x (a o) = eval x a₀ * t o
 def MatrixGeneralPositionCondition : Prop := eval t χ = 0 ∧ ∀ u : Fin N × Fin N, x u.1 * eval t (f u.2) = x u.2 * eval t (f u.1)
 def Bd : Prop := χ ≠ 0 ∧ subalgebraInProof Z k χ ∧ (a₀.IsHomogeneous e ∧ subalgebraInProof Z' k a₀) ∧ (∀ o, (a o).IsHomogeneous e ∧ subalgebraInProof Z' k (a o)) ∧ (∀ i, subalgebraInProof Z' k (f i)) ∧
-  (∀ x t, RelativeInequalityAt G a₀ a x t → MatrixGeneralPositionCondition χ f x t) ∧ ∃ x t, RelativeInequalityAt G a₀ a x t ∧ ∃ i, eval t (f i) ≠ 0
+  (∀ x t, RationalMapSendsTo G a₀ a x t → MatrixGeneralPositionCondition χ f x t) ∧ ∃ x t, RationalMapSendsTo G a₀ a x t ∧ ∃ i, eval t (f i) ≠ 0
 def B2Impl : Prop := ∃ (a : Fin r → AddSubmonoidSubmoduleCarrier N ℂ) (f : Fin N → AddSubmonoidSubmoduleCarrier r ℂ), Bd Z Z' e k G χ a₀ a f
 end
 
@@ -42,7 +42,7 @@ theorem evalNeZero_47 (h : filterInProof_5 Γ r e k Z Z' G) (hχ : TotalDegreeMa
     fun _ _ w _ hu => eq K (evalGtIdentity K (pAImpl K w hx (derivationMatrixGt K hu).1 :) (pAImpl K w v (derivationMatrixGt K hu).2 :)) (evalGtIdentity K (pAImpl K w hx (derivationMatrixGt K hu).2 :) (pAImpl K w v (derivationMatrixGt K hu).1 :))),
     hFib.xiImpl K (fractionRingSubring K h.N) (Φ := fun z i => eval (t z) (f z i) ≠ 0) fun _ _ w _ hi => algebraMapNeZero K (pAImpl K w v hi :)⟩
 variable [∀ z, Fintype (J z)]
-theorem aevalIdentity_50 (h : filterInProof_5 Γ r e k Z Z' G) (h0 : TotalDegreeMatrixCondition Γ a₀) (ha : filterInProof Γ a) (hx : MatrixMvPolynomialCondition Γ x) (ht : MatrixMvPolynomialCondition Γ t) : MatrixPderivGtNotAndCases Γ fun z => RelativeInequalityAt (G z) (a₀ z) (a z) (x z) (t z) :=
+theorem aevalIdentity_50 (h : filterInProof_5 Γ r e k Z Z' G) (h0 : TotalDegreeMatrixCondition Γ a₀) (ha : filterInProof Γ a) (hx : MatrixMvPolynomialCondition Γ x) (ht : MatrixMvPolynomialCondition Γ t) : MatrixPderivGtNotAndCases Γ fun z => RationalMapSendsTo (G z) (a₀ z) (a z) (x z) (t z) :=
   analyticAtGtPolynomial K (analyticAtGtPolynomial K (notAevalOneNeZero K (hFib.evalIff_4 K (fractionRingSubring K h.N) hx)) (algebraicIndependentElim K h.t (Φ := fun z j => eval (x z) (G z j) = 0) fun _ _ w _ hj =>
     eq K (ev K pf (oneLtValuation K w h.N) (CardMvPolynomialCondition_2.natDegreeEqEval K w h.G hj) (pV K w hx :)) (tendstoAtTop K _))) (analyticAtGtPolynomial K (algebraMapNeZero K (ev K pf h.N h0 hx))
       (algebraicIndependentElim K (fractionRingSubring K h.r) (Φ := fun z o => eval (x z) (a z o) = eval (x z) (a₀ z) * t z o) fun _ _ w _ ho =>
@@ -52,12 +52,12 @@ theorem valuationLePow (h : filterInProof_5 Γ r e k Z Z' G) (hχ : TotalDegreeM
   have s4Impl := algebraicIndependentElim K (fractionRingSubring K h.r) (Φ := fun z o => (a z o).IsHomogeneous (e z) ∧ subalgebraInProof (Z' z) (k z) (a z o)) fun _ _ w _ ho =>
     analyticAtGtPolynomial K (withLpEqStar K memSupportIffCoeffSum (oneLtValuation K w h.N) (h.isPullbackSpec K w).Z' (CardMvPolynomialCondition_2.natDegreeEqEval K w ha ho) (oneLtValuation K w h.e)).2.1 (withLpEqStar K memSupportIffCoeffSum (oneLtValuation K w h.N) (h.isPullbackSpec K w).Z' (CardMvPolynomialCondition_2.natDegreeEqEval K w ha ho) (oneLtValuation K w h.k)).1
   have cardGt := algebraicIndependentElim K (fractionRingSubring K h.N) (Φ := fun z i => subalgebraInProof (Z' z) (k z) (f z i)) fun _ _ w _ hi => (withLpEqStar K memSupportIffCoeffSum (oneLtValuation K w h.r) (h.isPullbackSpec K w).Z' (CardMvPolynomialCondition_2.natDegreeEqEval K w hf hi) (oneLtValuation K w h.k)).1
-  have synthInstanceCheckSynthOrder := avImpl K (fractionRingSubring K h.N) (Φ := fun z x => ∀ t, RelativeInequalityAt (G z) (a₀ z) (a z) x t → MatrixGeneralPositionCondition (χ z) (f z) x t) fun _ σ w x hx =>
-    avImpl K (fractionRingSubring K (oneLtValuation K w h.r)) (Φ := fun b t => RelativeInequalityAt (G (σ b)) (a₀ (σ b)) (a (σ b)) (x b) t → MatrixGeneralPositionCondition (χ (σ b)) (f (σ b)) (x b) t) fun _ _ w' _ ht =>
+  have synthInstanceCheckSynthOrder := avImpl K (fractionRingSubring K h.N) (Φ := fun z x => ∀ t, RationalMapSendsTo (G z) (a₀ z) (a z) x t → MatrixGeneralPositionCondition (χ z) (f z) x t) fun _ σ w x hx =>
+    avImpl K (fractionRingSubring K (oneLtValuation K w h.r)) (Φ := fun b t => RationalMapSendsTo (G (σ b)) (a₀ (σ b)) (a (σ b)) (x b) t → MatrixGeneralPositionCondition (χ (σ b)) (f (σ b)) (x b) t) fun _ _ w' _ ht =>
       have m := renameEqCoeff K w w'
       integrableGtNorm K (aevalIdentity_50 K pf (h.isPullbackSpec K m) (pPImpl K m h0 :) (CardMvPolynomialCondition_2.morMvPolynomialGt K m ha :) (pV K w' hx :) ht) (evalNeZero_47 K pf (h.isPullbackSpec K m) (pPImpl K m hχ :) (CardMvPolynomialCondition_2.morMvPolynomialGt K m hf :) (pV K w' hx :) ht).1
-  have valuationSubringMembership := nodeInProof K (fractionRingSubring K h.N) (Φ := fun z x => ∃ t, RelativeInequalityAt (G z) (a₀ z) (a z) x t ∧ ∃ i, eval t (f z i) ≠ 0) fun _ σ w x hx =>
-    nodeInProof K (fractionRingSubring K (oneLtValuation K w h.r)) (Φ := fun b t => RelativeInequalityAt (G (σ b)) (a₀ (σ b)) (a (σ b)) (x b) t ∧ ∃ i, eval t (f (σ b) i) ≠ 0) fun _ _ w' _ ht =>
+  have valuationSubringMembership := nodeInProof K (fractionRingSubring K h.N) (Φ := fun z x => ∃ t, RationalMapSendsTo (G z) (a₀ z) (a z) x t ∧ ∃ i, eval t (f z i) ≠ 0) fun _ σ w x hx =>
+    nodeInProof K (fractionRingSubring K (oneLtValuation K w h.r)) (Φ := fun b t => RationalMapSendsTo (G (σ b)) (a₀ (σ b)) (a (σ b)) (x b) t ∧ ∃ i, eval t (f (σ b) i) ≠ 0) fun _ _ w' _ ht =>
       have m := renameEqCoeff K w w'
       analyticAtGtPolynomial K (aevalIdentity_50 K pf (h.isPullbackSpec K m) (pPImpl K m h0 :) (CardMvPolynomialCondition_2.morMvPolynomialGt K m ha :) (pV K w' hx :) ht) (evalNeZero_47 K pf (h.isPullbackSpec K m) (pPImpl K m hχ :) (CardMvPolynomialCondition_2.morMvPolynomialGt K m hf :) (pV K w' hx :) ht).2
   have c := withLpEqStar K memSupportIffCoeffSum h.r h.Z hχ h.k

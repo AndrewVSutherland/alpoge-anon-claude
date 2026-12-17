@@ -42,7 +42,7 @@ theorem valuationComap : (O.valuation.comap ι).IsEquiv (O'.valuation.comap ι')
     simp only [Valuation.comap_apply, ValuationSubring.valuation_le_one_iff, h]
 theorem submoduleSystem_27 (hA : SubgroupCoreConditionCondition_2) (lw : Lw g M) {L : ℕ} {𝓗 : matrixSymplecticGroup (g + r) ℤ → Prop} (ω z : E) {U U' : LtImpl (g + r) → F}
     {V V' : LtImpl (g + r) → F'} (hU : ∀ x, submoduleInProof_39 L x → (∃ e, ι e = U x ∧ ι' e = V x) ∧ ∃ e, ι e = U' x ∧ ι' e = V' x)
-    {t : ExpCondition_3 g r M} (p : SubmoduleSystem L 𝓗 (ι ω) (ι z) U U' O t) : SubmoduleSystem L 𝓗 (ι' ω) (ι' z) V V' O' t := by
+    {t : ExpCondition_3 g r M} (p : ThetaSymplecticWitness L 𝓗 (ι ω) (ι z) U U' O t) : ThetaSymplecticWitness L 𝓗 (ι' ω) (ι' z) V V' O' t := by
   have q := valuationComap ι ι' h
   rcases t with t | t
   · obtain ⟨γ, h1, ⟨k, h2⟩, h3⟩ := p
@@ -187,8 +187,8 @@ theorem valuationEqOne_14 (h : subringInProof_34 G c₀ ξ l σ q) (h' : subring
 theorem comapIffSubmoduleSystem (hA : SubgroupCoreConditionCondition_2) (lw : Lw g M) (I : submoduleSubmoduleZMod g r M m) {O : ValuationSubring ℂ} (h : subringInProof_34 G c₀ ξ l σ q)
     (e : ∀ a : G.K l T ξ, σ' a ∈ O.comap G.j ↔ σ a ∈ O.comap G.j) :
     ((O.comap G.j).valuation (σ' (ξ I.z)) < 1 ↔ O.valuation (q.2 I.z) < 1) ∧ ∀ 𝓗 (t : ExpCondition_3 g r M),
-      SubmoduleSystem l 𝓗 (ξ I.ζ) (ξ I.z) (G.U l) (G.U' l) (SiegelModularVarieties.GaloisOrbitLemmas.natDegreeNeEval_2 (O.comap G.j) σ') t ↔
-        SubmoduleSystem l 𝓗 (q.2 I.ζ) (q.2 I.z) (mulNotMemNonunits l c₀ (tj false q.1)) (mulNotMemNonunits l c₀ (tj true q.1)) O t := by
+      ThetaSymplecticWitness l 𝓗 (ξ I.ζ) (ξ I.z) (G.U l) (G.U' l) (SiegelModularVarieties.GaloisOrbitLemmas.natDegreeNeEval_2 (O.comap G.j) σ') t ↔
+        ThetaSymplecticWitness l 𝓗 (q.2 I.ζ) (q.2 I.z) (mulNotMemNonunits l c₀ (tj false q.1)) (mulNotMemNonunits l c₀ (tj true q.1)) O t := by
   let ι := G.j.comp (finrankBound (G.K l T ξ) σ : G.K l T ξ →+* 𝕃)
   rw [← h.1, ← h.1]
   refine ⟨(valuationComap (finrankBound (G.K l T ξ) σ' : G.K l T ξ →+* 𝕃) ι e).lt_one_iff_lt_one (x := ⟨_, intermediateFieldSubsetAdjoinMem_2 I.z⟩), fun 𝓗 t =>

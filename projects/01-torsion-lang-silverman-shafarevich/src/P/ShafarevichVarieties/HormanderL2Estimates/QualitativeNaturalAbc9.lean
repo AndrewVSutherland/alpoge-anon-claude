@@ -18,7 +18,7 @@ theorem ptsLeDetIdentity {p m : ℕ} (Z : UniformlyEncardCondition p) (S : Fin m
   refine ⟨B, c, fun q hq i => le_trans ?_ (grImpl ⟨q, hq⟩)⟩
   exact Finset.single_le_sum (f := fun i => ‖(S i).eval₂ (eval q.1) q.2‖) (fun _ _ => norm_nonneg _) (Finset.mem_univ i)
 
-theorem valuationLePow_3 (z : QualitativeNaturalAbc) : SubalgebraDerivationCondition_3 fun E _ _ p _ A τ _ _ y => ∀ g₀ : E, ∃ (t : E) (Z : UniformlyEncardCondition p) (R : Subalgebra ℂ E) (_ : A ≤ R) (ev : Space p × ℂ → R →ₐ[ℂ] ℂ),
+theorem valuationLePow_3 (z : ExplicitBoundsAndL2Inputs) : SubalgebraDerivationCondition_3 fun E _ _ p _ A τ _ _ y => ∀ g₀ : E, ∃ (t : E) (Z : UniformlyEncardCondition p) (R : Subalgebra ℂ E) (_ : A ≤ R) (ev : Space p × ℂ → R →ₐ[ℂ] ℂ),
     subalgebraMetric (fun i => (τ i : E)) t Z.eqn = 0 ∧ g₀ ∈ R ∧ (∀ i, ∃ S, subalgebraMetric (k := ℂ) (fun i => (τ i : E)) t S = aeval (fun i => (τ i : E)) Z.metricStrictBound * y i) ∧
       (∀ S, ∃ hS : subalgebraMetric (fun i => (τ i : E)) t S ∈ R, ∀ q ∈ Z.pts, ev q ⟨_, hS⟩ = derivationInProof_2 S q) ∧
       ∀ U σ, Z.IsOpenDifferentiableOnCondition U σ → ∀ a, AnalyticOnNhd ℂ (fun w => ev (w, σ w) a) U := by
@@ -38,7 +38,7 @@ theorem valuationLePow_3 (z : QualitativeNaturalAbc) : SubalgebraDerivationCondi
 end InclusionSubalgebraTheory
 open InclusionSubalgebraTheory
 
-theorem qualitativeNaturalAbc : QualitativeNaturalAbc → SpacePtsCondition_3 := by
+theorem qualitativeNaturalAbc : ExplicitBoundsAndL2Inputs → SpacePtsCondition_3 := by
   intro z E _ _ p m A τ δ₀ δ y b1Impl b2Impl b3Impl g₀ g0Impl
   have := b2Impl.mvPolynomialEqEval
   obtain ⟨t, Z, R, h, ev, d1, d2, d3, mulLePow, valuationIdentity_8⟩ := valuationLePow_3 z E p m A τ δ₀ δ y b1Impl b2Impl b3Impl (g₀ : E)⁻¹

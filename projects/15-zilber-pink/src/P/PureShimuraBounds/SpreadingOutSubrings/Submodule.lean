@@ -69,8 +69,8 @@ theorem submoduleInProof_317 (el : AdelicGaloisAction.NumberFieldSubfieldConditi
   obtain ⟨finiteTypeEqSpec, ex, al⟩ := (pt T m s.m).1 a
   have ok := dt.ok
   have coeffIffRange := dt.coeffIffRange
-  have f := fun x ε (h : a.RelativeInequalityAt x ε) => fr D s l H ν 𝒬 E₀ sh coeffEqSign K μ c a.A P _ 𝓔 _ ε ok dt.re (coeffIffRange x (subalgebraInProof_110 a h.1)) (relativeInequalityAt_13 prodEqZero h)
-  have iso : ∀ x ε, a.RelativeInequalityAt x ε → ∃ g, subsemiringDep P 𝒬 ε g := fun x ε h =>
+  have f := fun x ε (h : a.IsEvaluationHomAt x ε) => fr D s l H ν 𝒬 E₀ sh coeffEqSign K μ c a.A P _ 𝓔 _ ε ok dt.re (coeffIffRange x (subalgebraInProof_110 a h.1)) (relativeInequalityAt_13 prodEqZero h)
+  have iso : ∀ x ε, a.IsEvaluationHomAt x ε → ∃ g, subsemiringDep P 𝒬 ε g := fun x ε h =>
     let ⟨_, ⟨g, k, p, gi, e⟩, q⟩ := f x ε h; ⟨g, ((q g gi).2 evalIff_6).2 ⟨k, p, e⟩⟩
   have : CharZero μ.M := charZero_of_injective_algebraMap (algebraMap ℂ μ.M).injective
   have : CharZero a.A := (ψ.comp a.A.subtype).charZero

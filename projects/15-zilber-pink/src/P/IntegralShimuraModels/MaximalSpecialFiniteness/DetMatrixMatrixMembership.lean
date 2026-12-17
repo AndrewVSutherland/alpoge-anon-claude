@@ -79,8 +79,8 @@ theorem evalIffAeval (fn : YUCondition) (m0 : AdelicGaloisAction.modelInProof_2)
   obtain ⟨T₂, t₂⟩ := existsMulIdentityExistsImp (matInProof_2 h')
   obtain ⟨G, q, continuousLinearMapInProof⟩ := gam (α' := o.mat (δ⁻¹ * a)⁻¹) (A₁ := A₁ * γ.1) (A₂ := γ⁻¹.1 * A₂) hp v
     ((Nat.coprime_primes Nat.prime_three hp).2 p3Impl.symm) prodEqZero (zModIdentity n) (zModIdentity n') (C.wf _ _ _ _ n').2.2.1 u1
-    (fun N z => ⟨_, (wf.inv N z).2⟩) (by rw [AdelicGaloisAction.SubmoduleSystem.mulIdentity_7, a₁, ← e, map_mul, smul_mul_assoc])
-    (by rw [AdelicGaloisAction.SubmoduleSystem.mulIdentity_7, a₂, ← mulEqOne_35 e, _root_.mul_inv_rev, inv_inv, map_mul, mul_smul_comm]) (matEqOne _) t₁ t₂ c b (by
+    (fun N z => ⟨_, (wf.inv N z).2⟩) (by rw [AdelicGaloisAction.ShimuraDatumOperations.mulIdentity_7, a₁, ← e, map_mul, smul_mul_assoc])
+    (by rw [AdelicGaloisAction.ShimuraDatumOperations.mulIdentity_7, a₂, ← mulEqOne_35 e, _root_.mul_inv_rev, inv_inv, map_mul, mul_smul_comm]) (matEqOne _) t₁ t₂ c b (by
       have := eqvInProof_34 (submoduleInProof_396 (matInProof_2 h)) (submoduleInProof_396 h) (eqvInProof_9 (zModEqOne r))
       rw [← e', matrixEqOne_5, mul_one, ← map_mul, ← map_mul, ← map_mul, inv_mul_cancel, map_one] at this
       simp only [← map_mul]

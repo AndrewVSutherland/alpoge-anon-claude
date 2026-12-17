@@ -118,7 +118,7 @@ theorem pNeNatDegree (ok : G.SubringLamCondition I ξ) : ∃ p, MonicNatDegreeCo
 theorem fMembershipMem (ok : G.SubringLamCondition I ξ) (j : Bool) (a : Λ.A) : G.U j a ∈ subringInProof_15 ξ := by
   obtain ⟨p, s, e⟩ := pNeNatDegree ok
   exact aMemO.2 fun O h => aMemO.1 (subringIffIsIntegralElem.2 ⟨p, s.1, e j a⟩) O fun c => h _
-theorem subringMembership_18 {x : Bool → MatrixMvPolynomialCondition D.n ℝ} {S : Fin m → ℂ} (h : RelativeInequalityAt I ζ x S) (j : Bool) (a : Λ.A) : Λ.U I.c₀ (x j) a ∈ subringInProof_15 S :=
+theorem subringMembership_18 {x : Bool → MatrixMvPolynomialCondition D.n ℝ} {S : Fin m → ℂ} (h : PairThetaRatioTuple I ζ x S) (j : Bool) (a : Λ.A) : Λ.U I.c₀ (x j) a ∈ subringInProof_15 S :=
   fMembershipMem (G := ⟨fun j => Λ.U I.c₀ (x j), RingHom.id ℂ, x⟩) ⟨h, fun _ _ => rfl⟩ j a
 theorem existsUniformPointsOverSpec (uniformPoints_3 : SubringSpanBoundCondition) (z : IsIntegralSubgroupCondition C ζ) (ok : G.SubringLamCondition I ξ) {s : ℂ ≃+* ℂ} (fx : ∀ i, s (G.j (ξ i)) = G.j (ξ i)) (j : Bool) :
     ∃ g, ∀ a, s (G.j (G.U j a)) = G.j (Λ.mapDomainEqDegree g (G.U j) a) := by

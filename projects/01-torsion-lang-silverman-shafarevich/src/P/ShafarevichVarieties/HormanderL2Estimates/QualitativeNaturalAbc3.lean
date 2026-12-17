@@ -77,7 +77,7 @@ theorem mvPolynomialEqAdjoin (L : SpaceContDiffAtCondition) {Ω : Set (Space (n 
 end FinConsMapsToPreimageTheory
 open FinConsMapsToPreimageTheory
 
-theorem qualitativeNaturalAbc_14 : QualitativeNaturalAbc → SpaceClosedBallCondition_3 := by
+theorem qualitativeNaturalAbc_14 : ExplicitBoundsAndL2Inputs → SpaceClosedBallCondition_3 := by
   classical
   intro z n Z
   obtain ⟨Ω, root, a, psImpl, comapInProof, h1, h2⟩ := z.existsElimMulComm n Z

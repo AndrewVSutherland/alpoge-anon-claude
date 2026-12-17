@@ -99,7 +99,7 @@ theorem renameEqCoeff (h₀ : PosDefCondition ρ τ₀ y₀) : y ∈ affineHeigh
   exact (congrArg (SubRelCondition D) (f h)).mpr (P.appIdentity_4 M l h)
 variable (M3Impl : MorGtIsSymmCondition) (NumberFieldValuationCondition : DetMatrixCondition)
 include NumberFieldValuationCondition
-theorem centerInvariant (q : T ∈ detEqUniv g r) (h : LstSubgroupCondition D ρ T μ) : RelativeInequalityAt ρ T μ := by
+theorem centerInvariant (q : T ∈ detEqUniv g r) (h : LstSubgroupCondition D ρ T μ) : ComplexStructureMatchesParam ρ T μ := by
   obtain ⟨y, v, s, h, ev, mvPolynomialSubring, rfl⟩ := h
   have argInProof : finrankLeMinpoly ρ ℂ (comapIdentity y) = analyticAtIdentity 0 ((2 : ℂ)⁻¹ • matrixInProof_12 (ofRealIdentity (rankLeMinpoly T))) 0 0 := by
     rw [comapIdentityEqOfRealHom_3, h.2, mulIdentitySurjectiveEq, bIdentity_2 M]; exact ⟨by simp, by ext; simp [matrixInProof_12], by simp, by simp⟩
@@ -113,13 +113,13 @@ theorem centerInvariant (q : T ∈ detEqUniv g r) (h : LstSubgroupCondition D ρ
     zero_smul, sub_zero, add_zero, zero_add, neg_zero, mul_zero, sub_self]
   refine ⟨.inr (by ring), ?_, ?_, ?_⟩ <;> match_scalars <;> ring_nf <;> norm_num [I_sq]
 include M3Impl
-theorem co (h : RelativeInequalityAt ρ T μ) : LstSubgroupCondition D ρ T μ := by
+theorem co (h : ComplexStructureMatchesParam ρ T μ) : LstSubgroupCondition D ρ T μ := by
   obtain ⟨y, a⟩ := P.existsTransposeSmulSmulMulAssoc M l h.1.2
   obtain ⟨v, b⟩ := P.gEqInl M (0 : ℝ) spanIdentity_13 (morGt T) isSymm_zero
   obtain ⟨s, c⟩ := P.gEqInl M (0 : ℂ) spanIdentity_13 0 ((M3Impl g r).1 T h.1).2.1
   exact ⟨y, v, s, a, b, c, P.injectiveInProof_85 (smul_right_injective _ (mul_ne_zero two_ne_zero I_ne_zero)
     (h.2.symm.trans (P.centerInvariant M l NumberFieldValuationCondition h.1 ⟨y, v, s, a, b, c, rfl⟩).2))⟩
-theorem pts (h₀ : RelativeInequalityAt ρ T₀ μ₀) : μ₀ ∈ pts D ∧ ∀ μ, μ ∈ hermitianDomain D μ₀ ↔ ∃ T, RelativeInequalityAt ρ T μ := by
+theorem pts (h₀ : ComplexStructureMatchesParam ρ T₀ μ₀) : μ₀ ∈ pts D ∧ ∀ μ, μ ∈ hermitianDomain D μ₀ ↔ ∃ T, ComplexStructureMatchesParam ρ T μ := by
   obtain ⟨y₀, v₀, s₀, h, hvImpl, hs, rfl⟩ := P.co M l M3Impl NumberFieldValuationCondition h₀
   have u := (P.cartanMatrixIdentity M).2 ⟨_, hvImpl⟩
   have w := (P.univIdentity_2 M).2 ⟨_, hs⟩

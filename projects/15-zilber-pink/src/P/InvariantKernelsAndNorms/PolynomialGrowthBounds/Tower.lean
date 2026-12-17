@@ -4,7 +4,7 @@ import P.InvariantKernelsAndNorms.PolynomialGrowthBounds.CutOutInWeightMatrixCon
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.FixedLocusForms.hMap_24
-open Matrix SubmoduleSystem ModCastBetaReduceTheory
+open Matrix TraceFormEmbeddings ModCastBetaReduceTheory
 open W (aevalIff_2 matrixInProof_6 subgroupInProof_4 subgroupRingAut DenMatrixCondition IsStarProjectionCondition PrimeMatrixCondition)
 open InvariantKernel (TrdegOverCondition submonoidInProof_4 KInProof isAlgebraicIff SubmoduleMvPolynomialCondition_2)
 variable {m X Y B : ℕ} {D D₀ : Dt} {ρ : Fin D.n → FlipCondition m ℚ} {ψ a : FlipCondition m ℚ} {z : FlipCondition m ℝ} {t : Fin 2 → FlipCondition D.n ℚ} {e : Fin 2 → FlipCondition m ℚ}

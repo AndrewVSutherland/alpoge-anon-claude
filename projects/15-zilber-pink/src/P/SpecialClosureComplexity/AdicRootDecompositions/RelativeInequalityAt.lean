@@ -55,7 +55,7 @@ structure TotalDegreeValuationSubringCondition (T' : Submodule K (MatrixMvPolyno
   mem : h ∈ T ∧ x ∈ T ∧ E ∈ Set.range R.z ∧ F ∈ Set.range R.z ∧ (x - e *ᵥ x = μ - e *ᵥ μ ∨ e *ᵥ x = x)
   w : hw ∈ T' ∧ e *ᵥ hw = hw ∧ hw ≠ 0 ∧ Zd L c hw
 variable (L) in
-def RelativeInequalityAt (T : Submodule K (MatrixMvPolynomialCondition n K)) (c : ℕ) (e : FlipCondition n K) (ψ : Matrix (Fin n') (Fin n) K) (h hw : MatrixMvPolynomialCondition n K) (r : ℝ) : Prop :=
+def FiltrationStabilizerIndexBound (T : Submodule K (MatrixMvPolynomialCondition n K)) (c : ℕ) (e : FlipCondition n K) (ψ : Matrix (Fin n') (Fin n) K) (h hw : MatrixMvPolynomialCondition n K) (r : ℝ) : Prop :=
   (∀ i, CondSuccCondition v r (lo L hw i) (lo L h i) ∧ CondSuccCondition v r (lo L h i) (lo L hw i)) ∧ (∃ a, InjInjectivePadicValNatData L v c e ψ T a) ∧
   ∀ 𝒜, Is L v e ψ 𝒜 → (intermediateFieldAlgebraicClosure L v h r).relIndex 𝒜 ≠ 0 ∧ (intermediateFieldAlgebraicClosure L v h r).relIndex 𝒜 ≤ (2 * c + 1) ^ n
 end
@@ -80,7 +80,7 @@ def IsAlgClosedDenCondition : Prop := ∀ n, ∃ c₀, ∀ c, c₀ ≤ c → ∀
   (isKillingDistinct L K).det ≠ 0 → subringInProof_5 L e → R.submoduleInProof_25 e → μ ∈ T → Zd L 1 μ → e *ᵥ μ ≠ 0 → a ∈ T → a ≠ 0 → e *ᵥ a = a → Zd L c a →
   ∃ h x E F B, TotalDegreeValuationSubringCondition R T c e μ h x E F h B ∧ ∀ i, ∀ y ∈ wt L a i, e *ᵥ y = y → (i = 0 → y ∈ wt L h 0) ∧ (i ≤ 0 → y ∈ lo L h 0)
 def MvPolynomialTotalDegreeCondition_3 : Prop := UniformBoundsCondition fun c C _ _ L _ _ _ _ T T' R _ v b e ψ => ∀ μ ∈ T, Zd L 1 μ → e *ᵥ μ ≠ 0 → ∀ i j, b ^ C < v.ν (ψ i j) →
-  ∃ h x E F hw B r, TotalDegreeValuationSubringCondition R T' c e μ h x E F hw B ∧ 0 < r ∧ r ^ c * v.ν (ψ i j) ≤ b ^ C ∧ RelativeInequalityAt L v T c e ψ h hw r
+  ∃ h x E F hw B r, TotalDegreeValuationSubringCondition R T' c e μ h x E F hw B ∧ 0 < r ∧ r ^ c * v.ν (ψ i j) ≤ b ^ C ∧ FiltrationStabilizerIndexBound L v T c e ψ h hw r
 
 structure valuationSubringInProof (l : ℕ) [Fact l.Prime] extends Val ℂ where
   κ : ℚ_[l] →+* ℂ

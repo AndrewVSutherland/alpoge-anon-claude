@@ -57,15 +57,15 @@ theorem lamIff (cbImpl : MvPolynomialValuationCondition s.H.L c) : mvPolynomialI
     rw [dotProduct_neg]; omega, trivial⟩)
   rw [e]
   refine submoduleAddSubmonoid.add (fun i j n => ?_) fun i j n => ?_
-  · have h1 := Matrix.ext_iff.2 ((sub_mul _ _ _).trans (congrArg₂ (· - ·) SubmoduleSystem a')) i j
-    have h2 := Matrix.ext_iff.2 ((mul_sub _ _ _).trans ((congrArg₂ (· - ·) SubmoduleSystem b).trans (sub_self _))) i j
+  · have h1 := Matrix.ext_iff.2 ((sub_mul _ _ _).trans (congrArg₂ (· - ·) weightProjectionIdempotent a')) i j
+    have h2 := Matrix.ext_iff.2 ((mul_sub _ _ _).trans ((congrArg₂ (· - ·) weightProjectionIdempotent b).trans (sub_self _))) i j
     generalize matrixInProof_40 s.H s.μ ℂ - noncommRing_2 (homogeneousComponentEqBind s.H.L c) = X at n h1 h2
     simp only [matrixInProof_40, mul_diagonal, diagonal_mul, Matrix.zero_apply] at h1 h2
     have := w i
     rw [Set.mem_setOf, sub_dotProduct]
     split_ifs at h1 h2 <;> first | omega | simp_all
-  · have h1 := Matrix.ext_iff.2 ((mul_sub _ _ _).trans (congrArg₂ (· - ·) a SubmoduleSystem)) i j
-    have h2 := Matrix.ext_iff.2 ((sub_mul _ _ _).trans ((congrArg₂ (· - ·) b' SubmoduleSystem).trans (sub_self _))) i j
+  · have h1 := Matrix.ext_iff.2 ((mul_sub _ _ _).trans (congrArg₂ (· - ·) a weightProjectionIdempotent)) i j
+    have h2 := Matrix.ext_iff.2 ((sub_mul _ _ _).trans ((congrArg₂ (· - ·) b' weightProjectionIdempotent).trans (sub_self _))) i j
     generalize noncommRing (homogeneousComponentEqBind s.H.L c) - matrixInProof_40 s.H (-s.μ) ℂ = X at n h1 h2
     simp only [matrixInProof_40, mul_diagonal, diagonal_mul, Matrix.zero_apply, dotProduct_neg] at h1 h2
     have := w j

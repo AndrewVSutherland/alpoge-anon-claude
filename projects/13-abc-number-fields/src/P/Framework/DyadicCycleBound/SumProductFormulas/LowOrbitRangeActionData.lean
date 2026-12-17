@@ -61,7 +61,7 @@ private lemma submoduleMatrixSubmodule_4 {l a cardFactorial J M γ : ℕ} {𝓜 
     {X Λ C submoduleInProof_23 submoduleInProof_49 matrixSubmodule_2 : Type} [Fintype X] [Fintype Λ] [Fintype C] [Fintype submoduleInProof_49] [Fintype matrixSubmodule_2]
     {st : X → Λ → Option (Option (submoduleInProof_23 ⊕ submoduleInProof_49 × Bool))} {op : X → C → (Λ → submoduleInProof_6 l) → submoduleInProof_3} {v : (submoduleInProof_23 → submoduleInProof_6 l) → submoduleInProof_3}
     (h : ParDisjointSpanSpanData.MatrixSubmoduleCondition_13 γ st op matrixSubmodule_2 J M) {cl : Option Λ ↪ (Fin J → F)} (hl : cl none = 0)
-    (hopImpl : ∀ v c, op v c = 1 ∨ 𝓜.RelativeInequalityAt Λ (op v c)) (hinImpl : ∀ o, ∃! p : X × Λ, st p.1 p.2 = some (some (.inl o)))
+    (hopImpl : ∀ v c, op v c = 1 ∨ 𝓜.IsShiftedBaseInstance Λ (op v c)) (hinImpl : ∀ o, ∃! p : X × Λ, st p.1 p.2 = some (some (.inl o)))
     (eqnCutSubIff : ∀ t, (∀ b, ∃! p : X × Λ, st p.1 p.2 = some (some (.inr (t, b)))) ∨
       ∀ b v i, st v i ≠ some (some (.inr (t, b))))
     (hvImpl : ∀ x, v x = ∑ y : submoduleInProof_49 → submoduleInProof_6 l, adjoinEqTop (∀ t, (∀ b v i, st v i ≠ some (some (.inr (t, b)))) → y t = 0) *

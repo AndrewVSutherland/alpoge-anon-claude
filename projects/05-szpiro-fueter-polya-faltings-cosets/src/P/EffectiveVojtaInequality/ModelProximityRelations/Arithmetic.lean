@@ -89,10 +89,10 @@ theorem arithmeticInProof_12 : AbcStatementRelativeInequalityAt_2 := by
   have hr₁ : 1 ≤ ((G^[2 * g + 1] g' : ℕ) : ℝ) * r :=
     hr.trans (mul_le_mul_of_nonneg_right (by exact_mod_cast bLePow hG _ g') hr0.le)
   have round : ∀ k (S : MvPolynomialSmallAevalIsLeftData σ) (c : S.γ → F), k ≤ g → S.CardNatAbsCondition (G^[2 * k] g) →
-      S.RelativeInequalityAt c (x ∘ .inl) → (∀ j, (G' g' : ℝ) * ht (c j) ≤ ∑ l, ht (x l)) →
+      S.EtaleParamsAndPoint c (x ∘ .inl) → (∀ j, (G' g' : ℝ) * ht (c j) ≤ ∑ l, ht (x l)) →
       (Exceptional (G' g) (x ∘ .inl) ∨ ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G' g) ∧
-          S'.RelativeInequalityAt c' (x ∘ .inl) ∧ (∀ j, ht (c' j) ≤ r * ∑ l, ht (x l)) ∧ S'.T.card < S.T.card) ∨
-        ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G^[2 * (k + 1)] g) ∧ S'.RelativeInequalityAt c' (x ∘ .inl) ∧
+          S'.EtaleParamsAndPoint c' (x ∘ .inl) ∧ (∀ j, ht (c' j) ≤ r * ∑ l, ht (x l)) ∧ S'.T.card < S.T.card) ∨
+        ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G^[2 * (k + 1)] g) ∧ S'.EtaleParamsAndPoint c' (x ∘ .inl) ∧
           (∀ j, (G' g' : ℝ) * ht (c' j) ≤ ∑ l, ht (x l)) ∧ S'.T = S.T ∧ S'.U.card < S.U.card := by
     intro k S c hk hS isIntegralInProof_181 hc
     have hgk : g ≤ G^[2 * k] g := bLePow hG _ _
@@ -128,9 +128,9 @@ theorem arithmeticInProof_12 : AbcStatementRelativeInequalityAt_2 := by
         exact elimPos _ (hc j)
       · exact hj
   have key : ∀ m k (S : MvPolynomialSmallAevalIsLeftData σ) (c : S.γ → F), S.U.card ≤ m → k + m ≤ g →
-      S.CardNatAbsCondition (G^[2 * k] g) → S.RelativeInequalityAt c (x ∘ .inl) → (∀ j, (G' g' : ℝ) * ht (c j) ≤ ∑ l, ht (x l)) →
+      S.CardNatAbsCondition (G^[2 * k] g) → S.EtaleParamsAndPoint c (x ∘ .inl) → (∀ j, (G' g' : ℝ) * ht (c j) ≤ ∑ l, ht (x l)) →
       Exceptional (G' g) (x ∘ .inl) ∨ ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G' g) ∧
-        S'.RelativeInequalityAt c' (x ∘ .inl) ∧ (∀ j, ht (c' j) ≤ r * ∑ l, ht (x l)) ∧ S'.T.card < S.T.card := by
+        S'.EtaleParamsAndPoint c' (x ∘ .inl) ∧ (∀ j, ht (c' j) ≤ r * ∑ l, ht (x l)) ∧ S'.T.card < S.T.card := by
     intro m
     induction m with
     | zero =>

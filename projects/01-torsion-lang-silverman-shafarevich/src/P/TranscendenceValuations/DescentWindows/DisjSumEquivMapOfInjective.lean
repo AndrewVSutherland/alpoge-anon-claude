@@ -81,7 +81,7 @@ theorem traceEndInlInjective (hcAnd : CharZeroExceptionalCondition) : CharZeroCa
   have A : ∀ i, AlgOfSize (T 2 k) (fun t : S => x (.inl t)) (x (.inl i)) := fun i => if m : i ∈ S then
     exceptionalInProof_2 (algOfSize_11 (fun t : S => x (.inl t)) ⟨i, m⟩) (by omega) else ⟨ρ i, fun o => d i (by simp [o]),
       boundedDegree_10 (b i) (cMFieldProperties 1 1 (Le.mul (j := 0) (.subInProof_2 h2) (.subInProof_2 (xBound_2 1 k)))), s i m⟩
-  obtain ⟨L, _, _, _, φ, -⟩ := proveClosedDistanceConstraints K
+  obtain ⟨L, _, _, _, φ, -⟩ := existsAlgClosedCharZeroEmbedding K
   obtain ⟨z', hz⟩ := push φ z
   have evalIff_4 := fun i => (hz _ (v i).1).2.trans (v i).2
   refine ⟨⟨L, (φ ∘ x) ∘ .inl, (φ ∘ x) ∘ .inr, z', ?_, fun i => aevalIdentity_7 φ (A i),

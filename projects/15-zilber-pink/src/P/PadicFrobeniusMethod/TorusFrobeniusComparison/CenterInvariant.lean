@@ -28,13 +28,13 @@ theorem mulEqIsOfFinOrder (J : CoprimeSupportSupMatrixToEData e k) : ∃ (V : su
     rw [t.hm.2.1]; exact J.nb.2 (v.comp π) ((t.hm.1.jjImpl v).trans j)⟩
 variable (r : SubmoduleMatrixCondition e E₀)
 include r
-theorem rtImpl (b : SubmoduleSystem D p β) (on : J.subringInProof_3 z (algebraicIndependentEqZero β D.y₀) E) : ∃ ε, padicIntDistinct e ε * E * idealEqFinrank β = E₀ ∧ KeepKeepData J z ε := by
+theorem rtImpl (b : PIntegralAutomorphism D p β) (on : J.subringInProof_3 z (algebraicIndependentEqZero β D.y₀) E) : ∃ ε, padicIntDistinct e ε * E * idealEqFinrank β = E₀ ∧ KeepKeepData J z ε := by
   obtain ⟨x, ε, e1, e2, e3Impl, e4, e5⟩ := r.2 _ J.countableMvPolynomial _ J.ha β _ E b on
   obtain rfl : z.comp J.I.x = x := RingHom.ext fun f => injectiveInProof_9 e.toLoc (DFunLike.congr_fun e1 f)
   obtain ⟨G, f⟩ := (κ.ex κ.valuationInProof_2.2.1 κ.natDegreeEqQ (κ.subalgebraSubring J) (z.comp J.I.x)).1
   have c := e5 G ⟨_, J.natDegreeEqQ, f⟩
   exact ⟨ε, e4, e2, e3Impl, G, f, c, κ.mvPolynomialNeAeval κ.valuationInProof_2.2.1 κ.natDegreeEqQ f e2.1 e3Impl derivationSubmodule_2 c⟩
-theorem starIdentity (b : SubmoduleSystem D p β) (on : J.subringInProof_3 z (algebraicIndependentEqZero β D.y₀) E) (u : padicIntDistinct e ε * E * idealEqFinrank β = E₀) : KeepKeepData J z ε := by
+theorem starIdentity (b : PIntegralAutomorphism D p β) (on : J.subringInProof_3 z (algebraicIndependentEqZero β D.y₀) E) (u : padicIntDistinct e ε * E * idealEqFinrank β = E₀) : KeepKeepData J z ε := by
   obtain ⟨ε', v, t⟩ := κ.rtImpl r b on
   obtain ⟨d, -, b⟩ := b
   have := congrArg (fun x : subringInProof_4 e => x * idealEqFinrank β⁻¹) (v.trans u.symm)

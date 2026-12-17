@@ -54,7 +54,7 @@ theorem evalNeZero_61 (f : UniformBounds.subringInProof_4 z D) (O : ValuationSub
   exact Finset.prod_ne_zero_iff.2 fun j _ => c0 j
 
 theorem valuationEqOne_2 (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds : UpdateSubringCondition) (valuationIff : RelativeInequalityAtValuation) (f : UniformBounds.subringInProof_4 z D) {V : ValuationSubring K} (comapInProof : KillKillData k V) (w : Fin n → K) {y : K}
-    (hy : 1 < V.valuation y) : RelativeInequalityAt D V 1 (aevalInProof_3 D w) (V.valuation y) := by
+    (hy : 1 < V.valuation y) : BoundedByJacobianPower D V 1 (aevalInProof_3 D w) (V.valuation y) := by
   obtain h | ⟨u, i, natDegreeBound, un⟩ := valuationIff k K f.fg _ z D f V comapInProof
   · exact (h _).mono hy.le
   by_cases finsuppStrictBound : aevalInProof_3 D w = 0
@@ -90,7 +90,7 @@ theorem valuationLtOne (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds :
   intro V comapInProof
   obtain ⟨l', w, isUnitInProof, h⟩ := hL V comapInProof.1 comapInProof.2
   replace h : V.valuation g ≤ V.valuation (a l' * aevalInProof_3 D w ^ m) := h
-  have key : RelativeInequalityAt D V 1 (aevalInProof_3 D w) (UniformBounds.ht (Sum.elim (fun i => x i / x j) fun l' => a l' / a l) V) := by
+  have key : BoundedByJacobianPower D V 1 (aevalInProof_3 D w) (UniformBounds.ht (Sum.elim (fun i => x i / x j) fun l' => a l' / a l) V) := by
     by_cases o : subalgebraMvPolynomial J V.valuation x
     · refine ⟨w, fun i => (V.valuation_le_one_iff _).1 (isUnitInProof o i).le, ?_⟩
       rw [pow_one, valuationIdentity_244 (isUnitInProof o)]

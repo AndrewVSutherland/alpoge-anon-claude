@@ -6,7 +6,7 @@ set_option autoImplicit false
 noncomputable section
 namespace UniformPoints.MtCardLtOfInjectiveOfNotMemTheory
 open MvPolynomial Set Module Submodule
-open UniformBounds (ratFuncSubmodule TwoFamGenSymData RelativeInequalityAt ht)
+open UniformBounds (ratFuncSubmodule TwoFamGenSymData BoundedByJacobianPower ht)
 open UniformBounds.IsLowerSetToDegLexTheory (iffRelativeInequalityAt)
 open ValuationHeightToolkit (Over)
 open Fintype (card)
@@ -120,8 +120,8 @@ theorem sMemEval (fg : ∀ m, (ratFuncSubmodule D m).FG) {s l j : ℕ} (hs : car
   replace d := fun α => ((d α).trans (Nat.mul_le_mul_right _ hs)).trans_eq (mul_assoc _ _ _).symm
   exact ⟨p α, a0, d α, fun O o => lead O.valuation z (fun α q => top α fun e => q (by rw [e, map_zero])) fun α =>
     UniformBounds.UnreachableTacticUnusedTacticTheory.valuationLePow_5 o (evalMembership (subset_span (mem_insert _ _)) (fun i => subset_span (mem_insert_of_mem _ (mem_range_self i))) (d α))⟩
-theorem relativeInequalityAt_17 [Fintype ι] {x : ι → K} {y : σ → K} {O : ValuationSubring K} (h : RelativeInequalityAt D O 1 1 (ht y O ^ (2 * card σ))) (r : range y ⊆ range x) {M : ℕ} (lt : card σ < M)
-    (v : O.valuation a ≤ ht y O ^ m) : RelativeInequalityAt D O m a (ht x O ^ (2 * M * m)) := by
+theorem relativeInequalityAt_17 [Fintype ι] {x : ι → K} {y : σ → K} {O : ValuationSubring K} (h : BoundedByJacobianPower D O 1 1 (ht y O ^ (2 * card σ))) (r : range y ⊆ range x) {M : ℕ} (lt : card σ < M)
+    (v : O.valuation a ≤ ht y O ^ m) : BoundedByJacobianPower D O m a (ht x O ^ (2 * M * m)) := by
   have := (h.pow m).smul (g' := a) (γ' := ht x O ^ (2 * M * m)) ((mul_le_mul' v le_rfl).trans (by
     rw [← pow_mul, ← _root_.pow_add]
     exact (pow_le_pow_left' (UniformBounds.logHeightBound_2 r) _).trans (pow_le_pow_right' (UniformBounds.oneBound_2 x O) (by nlinarith))))

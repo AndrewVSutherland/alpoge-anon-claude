@@ -61,7 +61,7 @@ theorem injectiveIdentity_2 (e : A ≃+* A') (f : B ≃+* B') (h : ∀ a, f (alg
             exact f.injective (((ev q).symm.trans hq).trans (map_zero f).symm)
           have := Ideal.mem_map_of_mem (map (e : A →+* A')) this
           rwa [Ideal.map_span, ← Set.range_comp] at this }
-  obtain ⟨δ', h'⟩ := (NodalFamilyLemmas.szpiroCount.integralInProof_5 A' B').1 n P'
+  obtain ⟨δ', h'⟩ := (NodalFamilyLemmas.nodalFamilyFacts.integralInProof_5 A' B').1 n P'
   have key : ∀ b, δ' (f b) = f (δ b) := fun b => by
     rw [← P.aeval_val_σ b, hP, ← ev, ← ev, ← ringHomMapDetGt_2]
     exact h' _

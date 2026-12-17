@@ -61,7 +61,7 @@ theorem mulIdentity_776 {A B B' : Type} [CommRing A] [CommRing B] [CommRing B'] 
     (hf : ∀ a, f (algebraMap A B' a) = algebraMap A B a) {δ : Derivation A B B} {δ' : Derivation A B' B'}
     (h₁ : IsDualising δ) (h₁' : IsDualising δ') (h₂' : IsNodal δ') : ∃ a, ∀ x, f (δ' x) = a * δ (f x) := by
   obtain ⟨δ'', hTag_2, -, k⟩ := injectiveIdentity_2 (RingEquiv.refl A) f hf h₁' h₂'
-  obtain ⟨a, rfl⟩ := (NodalFamilyLemmas.szpiroCount.integralInProof_5 A B).2 δ δ'' h₁ hTag_2
+  obtain ⟨a, rfl⟩ := (NodalFamilyLemmas.nodalFamilyFacts.integralInProof_5 A B).2 δ δ'' h₁ hTag_2
   exact ⟨a, fun x => (k x).symm⟩
 
 theorem mulIdentity_1496 {s : Set L} {δ : Derivation R (gen R s) (gen R s)} (h₁ : IsDualising δ) (d : Derivation K L L)

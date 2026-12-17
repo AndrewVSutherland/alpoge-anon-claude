@@ -95,12 +95,12 @@ end EqZeroOfBasicOpenEqBotCoeIInfTheory
 open EqZeroOfBasicOpenEqBotCoeIInfTheory R1Impl
 
 open scoped CategoryTheory.MonObj in
-theorem EqZeroOfBasicOpenEqBotCoeIInfTheory.evalEqZero_122 {I : Type} [Finite I] (c : OverSpecOpensData A.X I) {x : MatrixMvPolynomialMatrixZeroLocus A → I → AlgebraicNumbers} (hx : ∀ P, c.RelativeInequalityAt P.xIdentity_2 (x P))
+theorem EqZeroOfBasicOpenEqBotCoeIInfTheory.evalEqZero_122 {I : Type} [Finite I] (c : OverSpecOpensData A.X I) {x : MatrixMvPolynomialMatrixZeroLocus A → I → AlgebraicNumbers} (hx : ∀ P, c.IsHomogeneousCoordsOf P.xIdentity_2 (x P))
     {p : MvPolynomial (Σ _ : Fin 3, I) AlgebraicNumbers} {d : Fin 3 →₀ ℕ}
     (hp : IsWeightedHomogeneous (fun s : Σ _ : Fin 3, I => Finsupp.single s.1 1) p d)
     (h : ∀ P Q, eval (fun s => x (![P, Q, P + Q] s.1) s.2) p = 0) (R : Type) [CommRing R]
     (e : AlgebraicNumbers →+* R) (P Q : Pt A (e.comp (algebraMap K AlgebraicNumbers))) {y : Fin 3 → I → R}
-    (hy : ∀ j, c.RelativeInequalityAt (![P, Q, P + Q] j).xIdentity_2 (y j)) : eval₂ e (fun s => y s.1 s.2) p = 0 := by
+    (hy : ∀ j, c.IsHomogeneousCoordsOf (![P, Q, P + Q] j).xIdentity_2 (y j)) : eval₂ e (fun s => y s.1 s.2) p = 0 := by
   let u : grpOver A ⟶ Spec (.of AlgebraicNumbers) := pullback.snd _ _
   let t : pullback u u ⟶ Spec (.of AlgebraicNumbers) := pullback.fst u u ≫ u
   have : IsLocallyNoetherian (grpOver A) := LocallyOfFiniteType.isLocallyNoetherian u
@@ -131,7 +131,7 @@ theorem EqZeroOfBasicOpenEqBotCoeIInfTheory.evalEqZero_122 {I : Type} [Finite I]
     have k := hf (ringHomEqAlgebraMap K) s hs' (P := additiveOfMul _) (Q := additiveOfMul _) rfl rfl
     generalize additiveOfMul (elimBound_3 t (ringHomEqAlgebraMap K) s hs' ≫ a) = P' at k
     generalize additiveOfMul (elimBound_3 t (ringHomEqAlgebraMap K) s hs' ≫ b) = Q' at k
-    have m := fun i => OverSpecOpensData.RelativeInequalityAt.chartImpl c (hx (![P', Q', P' + Q'] i)) (j i)
+    have m := fun i => OverSpecOpensData.IsHomogeneousCoordsOf.chartImpl c (hx (![P', Q', P' + Q'] i)) (j i)
     have n : ∀ i, IsUnit (x (![P', Q', P' + Q'] i) (j i)) := fun i => (m i).1.1 (by
       rw [← k]
       exact fun w hw => iInf_le (fun i => f i ⁻¹ᵁ c.U (j i)) i (hV hw))
@@ -159,12 +159,12 @@ theorem EqZeroOfBasicOpenEqBotCoeIInfTheory.evalEqZero_122 {I : Type} [Finite I]
   rw [show (fun s : Σ _ : Fin 3, I => y s.1 s.2) = _ from funext fun s => hValuationSubringGtPowerSeries s.1 s.2,
     evalIff e hp fun i => y i (j i), ← v, mul_zero]
 
-theorem evalEqZero_100 (c : OverSpecOpensData A.X ι) {x : MatrixMvPolynomialMatrixZeroLocus A → ι → AlgebraicNumbers} (hx : ∀ P, c.RelativeInequalityAt P.xIdentity_2 (x P))
+theorem evalEqZero_100 (c : OverSpecOpensData A.X ι) {x : MatrixMvPolynomialMatrixZeroLocus A → ι → AlgebraicNumbers} (hx : ∀ P, c.IsHomogeneousCoordsOf P.xIdentity_2 (x P))
     {p : MvPolynomial (Σ _ : Fin 3, ι) AlgebraicNumbers} {d : Fin 3 →₀ ℕ}
     (hp : IsWeightedHomogeneous (fun s : Σ _ : Fin 3, ι => Finsupp.single s.1 1) p d)
     (h : ∀ P Q, eval (fun s => x (![P, Q, P + Q] s.1) s.2) p = 0) (R : Type) [CommRing R]
     (e : AlgebraicNumbers →+* R) (P Q : Pt A (e.comp (algebraMap K AlgebraicNumbers))) {y : Fin 3 → ι → R}
-    (hy : ∀ j, c.RelativeInequalityAt (![P, Q, P + Q] j).xIdentity_2 (y j)) : eval₂ e (fun s => y s.1 s.2) p = 0 :=
+    (hy : ∀ j, c.IsHomogeneousCoordsOf (![P, Q, P + Q] j).xIdentity_2 (y j)) : eval₂ e (fun s => y s.1 s.2) p = 0 :=
   evalEqZero_122 c hx hp h R e P Q hy
 
 end ChartsAndUniformization

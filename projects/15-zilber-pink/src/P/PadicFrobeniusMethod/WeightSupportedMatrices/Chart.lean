@@ -15,7 +15,7 @@ theorem lowIdentity_11 (h : SubmoduleCondition s.H s.μ Λ Z) (k : SubmoduleCond
 theorem submoduleAddMemMem (h : submoduleAddSubmonoid s.H Λ q) (k : a ∈ continuousLinearMapProj_3 s Λ) : q *ᵥ a ∈ continuousLinearMapProj_3 s Λ := 
   show submoduleInProof_32 s.H Λ (q *ᵥ a) from h.valuationStrictBound (show submoduleInProof_32 s.H Λ a from k) fun _ b _ c => Λ.add_mem b c
 theorem matrixInProof_890 (k : a ∈ continuousLinearMapProj_3 s Λ) : SubmoduleCondition s.H s.μ Λ (matrixInProof_40 s.H s.μ ℂ *ᵥ a) :=
-  matrixMulVecDiagonal (by rw [mulVec_mulVec, SubmoduleSystem]) (submoduleAddMemMem (diagonalInProof_2 Λ.zero_mem _) k)
+  matrixMulVecDiagonal (by rw [mulVec_mulVec, weightProjectionIdempotent]) (submoduleAddMemMem (diagonalInProof_2 Λ.zero_mem _) k)
 theorem matrixMembership_21 : Tn s Λ a ↔ ∀ Z, SubmoduleCondition s.H s.μ Λ Z → matrixInProof_40 s.H s.μ ℂ *ᵥ ex s.H (-Z) *ᵥ a ∈ continuousLinearMapProj_3 s Λ :=
   forall₂_congr fun Z _ => forall_congr' fun i => by
     rw [matrixInProof_40, mulVec_diagonal]; split_ifs with h <;> simp [h]
@@ -71,7 +71,7 @@ theorem aevalNeElim (A : GeneralPositionMatrixCondition_2 s U t y Λ E) (l : Sub
   obtain ⟨b', g, e⟩ := A.2.2.ge (submoduleAddMemMem ((valuationLtOne s).submoduleIsUnitIffIsUnitDet l).2 c)
   rw [sub_eq_zero.1 ((mulVec_sub _ _ _).symm.trans ((k (b - b')).2 (by
     rw [mulVec_sub, mulVec_sub, mulVec_sub, e, mulVec_mulVec _ (ex s.H (-Z)) (ex s.H Z), (valuationLtOne s).unfoldExpNegEq l, one_mulVec,
-      mulVec_mulVec _ (matrixInProof_40 _ _ _) (matrixInProof_40 _ _ _), SubmoduleSystem, sub_self])))]
+      mulVec_mulVec _ (matrixInProof_40 _ _ _) (matrixInProof_40 _ _ _), weightProjectionIdempotent, sub_self])))]
   exact submoduleEqIntegralBound.le (g.2 x n)
 theorem matrixSubset (A : GeneralPositionMatrixCondition_2 s U t y Λ E) (h : DerivationSubmoduleDiagonalCondition s.H Λ q) (f : AddSubgroupMonoEqZeroOfNegEqZeroOf s.H s.μ q) : GeneralPositionMatrixCondition_2 s U t y Λ (q * E) :=
   ⟨A.1, matrixInProof_249 A.2.1 h.1 f, Set.Subset.antisymm (Set.forall_mem_image.2 fun b m => mulVec_mulVec b q E ▸
@@ -240,7 +240,7 @@ theorem submoduleSpanSubset : SubmoduleLieCondition := by
   exact W.smul_mem _ (lw _ (matrixInProof_890 ((hW v).2 n)))
 
 variable {C : D.BaseBaseIsAlgebraicYData} {p : ℕ} [Fact p.Prime] {e : padicAlgCl D C p} {P : Pt e}
-theorem matrixEqMul_66 {c x h} (a : RelativeInequalityAt P c x h) : ∃ E, matrixInProof_9 e.tosubmoduleInProof_7 E 0 P.y ∧ P.E = h * E := by
+theorem matrixEqMul_66 {c x h} (a : PresentedInChartBy P c x h) : ∃ E, matrixInProof_9 e.tosubmoduleInProof_7 E 0 P.y ∧ P.E = h * E := by
   obtain ⟨-, -, Q, ⟨d, -, α, k, b, -, g⟩, -, E, o, f⟩ := a
   obtain ⟨⟨i, m, -⟩, r, -⟩ := c.fr _ _ _ o
   have := matrixInProof_273 (s := e.tosubmoduleInProof_7) (E' := E * matrixInProof_3.idealEqFinrank α) ⟨m, by rwa [neg_zero, valueNeZero_15, Matrix.one_mul]⟩ (addIff k) (by

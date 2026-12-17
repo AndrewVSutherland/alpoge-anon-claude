@@ -4,7 +4,7 @@ import P.PureShimuraVarieties.ShimuraDatumOperations.MulIdentityAndCongrRight
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 noncomputable section
-namespace PureShimura.AdelicGaloisAction.SubmoduleSystem
+namespace PureShimura.AdelicGaloisAction.ShimuraDatumOperations
 open Matrix Module PureShimura.L PureShimura.Dt
 variable {D D' E : Dt} {e : Fin D.n ⊕ Fin D'.n ≃ Fin E.n} {α : PrimrecConstCondition D'.n D.n ℚ} {U : CoeffConstantZeroCondition D.n}
 
@@ -49,4 +49,4 @@ theorem evalDistinctEqComapSubmodule (m0 : modelInProof_2) (addBound_2 : Torsion
   rw [← b'.2, add_sub_cancel]
   exact injectiveGtExpSym (w := fun N => fromBlocksIdentity e (u N) (v N)) i p expSym_3 ⟨_, n', q'⟩
 
-end PureShimura.AdelicGaloisAction.SubmoduleSystem
+end PureShimura.AdelicGaloisAction.ShimuraDatumOperations

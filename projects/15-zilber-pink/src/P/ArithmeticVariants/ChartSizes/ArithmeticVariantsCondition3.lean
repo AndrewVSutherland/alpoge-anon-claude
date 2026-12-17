@@ -26,7 +26,7 @@ def MatrixMvPolynomialCondition_2 : Prop := MvPolynomialBoundedDegreeCondition �
   (∀ i, ∑ j, aeval w (M i j) * y j = aeval w (b i)) → ∀ j, QuotOfSize ((card ι + 1) * (g + card ι + 1)) w (y j)
 
 def MatrixRelativeInequalityAtCondition : Prop := ∀ (σ : Type) [Fintype σ] [DecidableEq σ] (r g : ℕ) (𝓛 : IsAlgClosedCharZeroCondition_2 σ r)
-  (x : σ ⊕ Fin r → ℚ) (V : Matrix σ (σ ⊕ Fin r) ℚ) (A : Matrix (Fin 𝓛.s) (σ ⊕ Fin r) ℚ), 𝓛.CardNatAbsCondition g → 𝓛.RelativeInequalityAt x V A →
+  (x : σ ⊕ Fin r → ℚ) (V : Matrix σ (σ ⊕ Fin r) ℚ) (A : Matrix (Fin 𝓛.s) (σ ⊕ Fin r) ℚ), 𝓛.CardNatAbsCondition g → 𝓛.EtalePointTangentFrames x V A →
   ∀ l, (∀ i, QuotOfSize (arithmeticVariants_2 (card σ + r) g) (Sum.elim 𝓛.c x) (V i l)) ∧
     ∀ k, QuotOfSize (arithmeticVariants_2 (card σ + r) g) (Sum.elim 𝓛.c x) (A k l)
 

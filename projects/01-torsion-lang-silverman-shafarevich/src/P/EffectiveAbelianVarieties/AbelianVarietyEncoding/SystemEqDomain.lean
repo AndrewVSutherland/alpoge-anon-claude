@@ -48,15 +48,15 @@ private theorem xIdentityEqSpecMap_4 (K : snocLast) [NumberField K] {e : Algebra
     exact SetLike.ext_iff.1 hu.ker _
   · rw [rep]
     exact (hu.aMemIntermediateField z).2 ⟨a, y, q⟩
-  · obtain ⟨a, q⟩ := ((hP.trans (rep z)).symm ▸ hu.co z).smul.1 (ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.map c e k)
+  · obtain ⟨a, q⟩ := ((hP.trans (rep z)).symm ▸ hu.co z).smul.1 (ChartsAndUniformization.OverSpecOpensData.IsHomogeneousCoordsOf.map c e k)
     exact ⟨(a : ℂ)⁻¹, inv_ne_zero a.ne_zero, (eq_inv_smul_iff₀ a.ne_zero).2 q.symm⟩
-  · obtain ⟨Q, hQ, hQ'⟩ := ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.sizeBound c (algebraMap K AlgebraicNumbers) e (P := (u z).hom)
+  · obtain ⟨Q, hQ, hQ'⟩ := ChartsAndUniformization.OverSpecOpensData.IsHomogeneousCoordsOf.sizeBound c (algebraMap K AlgebraicNumbers) e (P := (u z).hom)
       ((hu.co z).smul.2 ⟨Units.mk0 a⁻¹ (inv_ne_zero a₀), (eq_inv_smul_iff₀ a₀).2 q.symm⟩)
     obtain rfl : Q = P := ChartsAndUniformization.injectiveTensorProduct B e ((AllData.Pt.ext hQ').trans (hP.trans (rep z)).symm)
     exact hQ
   · rw [rep, rep] at q
-    have k := ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.map c σ (hu.co z)
-    obtain ⟨a, ha⟩ := (hu.co z').smul.1 (show c.RelativeInequalityAt (u z').xIdentity_2 _ from (congrArg (c.RelativeInequalityAt · _) q).mpr k)
+    have k := ChartsAndUniformization.OverSpecOpensData.IsHomogeneousCoordsOf.map c σ (hu.co z)
+    obtain ⟨a, ha⟩ := (hu.co z').smul.1 (show c.IsHomogeneousCoordsOf (u z').xIdentity_2 _ from (congrArg (c.IsHomogeneousCoordsOf · _) q).mpr k)
     exact ⟨a, congrFun ha⟩
 
 theorem SpacePtsConditionCondition.IsAdmissibleImpl.systemEqDomain {K : snocLast} [NumberField K] {g k m n q R : ℕ} {c : SpacePtsConditionCondition g k m} {ζ : AlgebraicNumbers}

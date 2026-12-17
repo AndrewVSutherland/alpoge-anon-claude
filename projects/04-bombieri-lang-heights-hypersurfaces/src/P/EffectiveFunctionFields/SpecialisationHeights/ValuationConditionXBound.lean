@@ -175,7 +175,7 @@ theorem valuationConditionXBound : LiftValuationConditionCondition := by
     mul_ne_zero (mul_ne_zero (pow_ne_zero _ hp) (pow_ne_zero _ ha0)) rEqZero
   have differentiableOnEqExp : ∀ (avImpl : AbsoluteValue E ℝ) (w : Place E), (∀ y, avImpl y ≤ 1 → w.norm y ≤ 1) →
       ∃ a, AlgOfSize s X.τ a ∧ Q.HermiteCondition (z.val ∘ x) avImpl (z.val a) ∧
-        X.RelativeInequalityAt X.ValuationSubringAlgebraMapCondition_2 z.val w (G' s₂) m (Q.pow x p ^ L * a ^ j * f) := by
+        X.HasPlaceIntegralWitness X.ValuationSubringAlgebraMapCondition_2 z.val w (G' s₂) m (Q.pow x p ^ L * a ^ j * f) := by
     intro avImpl w hw
     obtain ⟨a, r, c, ha0, hasImpl, hcs, hHbelowHroots, hc, hbelow, zzImpl, hzzImpl, hroots⟩ :=
       integerInProof_17 s n Q X x ℝ (fun y => avImpl (z.val y)) hQ uniformPointsHbasisApply

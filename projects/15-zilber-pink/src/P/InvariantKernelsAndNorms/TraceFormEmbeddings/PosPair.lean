@@ -13,7 +13,7 @@ variable [PureShimuraBounds.SizeBounds.Sc]
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.FixedLocusForms.sourceInProof
-open Matrix Finset SubmoduleSystem PureShimura.L PureShimura.Top.U Polynomial NumberField Filter
+open Matrix Finset TraceFormEmbeddings PureShimura.L PureShimura.Top.U Polynomial NumberField Filter
 open W (aevalIff_2 matrixInProof_6 TrdegOverCondition_2 IsStarProjectionCondition PrimeMatrixCondition Pair DenMatrixCondition)
 open InvariantKernel (instValuationSubringMax CardSubMembershipCondition IsFieldAdjoinCondition MvPolynomialTopCondition_54)
 open E.TraceCompCommExtIffMulVecTheory (prodGt mvPolynomialIff_2 LtImpl elimSubmodule)

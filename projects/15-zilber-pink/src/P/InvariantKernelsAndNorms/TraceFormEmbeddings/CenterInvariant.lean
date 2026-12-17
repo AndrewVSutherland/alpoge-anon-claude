@@ -6,7 +6,7 @@ import P.PureShimuraVarieties.RootsAndWeights.StarExpSeriesHasSumExp
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.FixedLocusForms.OperatorTraceMulCommTheory
-open Matrix Polynomial SubmoduleSystem InvariantKernel.A Topology
+open Matrix Polynomial TraceFormEmbeddings InvariantKernel.A Topology
 open W (aevalIff_2 matrixInProof_6 subgroupInProof_4 Pair)
 open NormedSpace (exp)
 variable {D : Dt} {m : ℕ} {ρ : Fin D.n → FlipCondition m ℚ} {ψ a : FlipCondition m ℚ} {z A B : FlipCondition m ℝ} {t : Fin 2 → FlipCondition D.n ℚ} {e : Fin 2 → FlipCondition m ℚ}

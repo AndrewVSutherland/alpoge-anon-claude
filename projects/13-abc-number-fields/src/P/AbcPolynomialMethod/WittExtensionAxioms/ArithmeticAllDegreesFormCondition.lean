@@ -3,7 +3,7 @@ import P.AbcPolynomialMethod.WittExtensionAxioms.MatrixFinrankIdentity
 open Filter
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFactTheory_2
+namespace Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepFactTheory_2
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits ArithmeticProofFramework.PrimePowerModules ArithmeticProofFramework.PrimePowerModules.WittCellGeometry Arithmetic.AllDegreesForm RadialMetricAction
 
 def PrimeSubfieldCondition_29 : Prop := ∀ (p : ℕ) [Fact p.Prime] {m : ℕ} {Ω M : FiniteMassSubmoduleSystem.{0} (ResidueGeometry.PrimeFieldClosure p)} {κ : ℝ}
@@ -37,4 +37,4 @@ def PrimeNeZeroCondition_79 : Prop := ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W
 def ArithmeticAllDegreesFormCondition_84 : Prop :=
   PrimeSubfieldCondition_29 → PrimeNeZeroCondition_77 → PrimeDepCondition_16 → PrimeNeZeroCondition_78 → PrimeNeZeroCondition_79 → PrimeNeZeroCondition_57
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFactTheory_2
+end Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepFactTheory_2

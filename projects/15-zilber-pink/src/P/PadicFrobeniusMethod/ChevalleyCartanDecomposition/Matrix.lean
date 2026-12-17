@@ -78,7 +78,7 @@ theorem totalDegreeEqAeval_2 (w : SubringCountableCondition) (e : Loc p) {H : Si
 variable {D : Dt} {𝒞 : D.BaseBaseIsAlgebraicYData} [Fact p.Prime] {e : padicAlgCl D 𝒞 p}
 theorem logBoundIdentity_7 {n l} (H : SingleSubmoduleSpanCoprimeData n l) (u : Fin l → e.Wˣ) : padicIntDistinct e (logBound_4 H u) = logBound_4 H fun k => Units.map (submoduleInProof_37 e.toLoc : e.W →* ℂ) (u k) := logBoundIdentity_3 H (submoduleInProof_37 e.toLoc) u
 variable (e) in
-def matrixInProof_2 : Prop := ∀ ν (z : e.Wˣ) (k : ℕ), e.toRingHomSubtype z = z → ∃ (θ : FlipCondition D.n ℚ) (u : Fin e.l₀ → e.Wˣ), SubmoduleSystem D p θ ∧
+def matrixInProof_2 : Prop := ∀ ν (z : e.Wˣ) (k : ℕ), e.toRingHomSubtype z = z → ∃ (θ : FlipCondition D.n ℚ) (u : Fin e.l₀ → e.Wˣ), PIntegralAutomorphism D p θ ∧
   algebraicIndependentEqZero θ D.y₀ = D.y₀ ∧ idealEqFinrank θ * e.P₀ = e.P₀ * padicIntDistinct e (logBound_4 e.H₀ u) ∧ (∀ k, e.toRingHomSubtype (u k) = u k) ∧ ∀ w, (p : e.W) ^ k ∣ (subMemSubmodule u w).1 - (z ^ (w ⬝ᵥ ν)).1 ∧
     ((∀ (σ : valuationSubringArithmeticAction) V, arithmeticRoth e.H₀ e.H₀ (e.P₀⁻¹ * e.P₀.map σ) V → (w ᵥ* V) ⬝ᵥ ν = 0) → subMemSubmodule u w = 1)
 variable {s op m ν h k T} (t : mvPolynomialInProof_2 e) (r : StdProjectionData e.H₀ s op m ν h) (rangeLeStar : ∀ a, (∃ o ∈ s, a = o ∨ a = op o) ↔ ∃ σ, subalgebraInProof_9 e.P₀ σ a k) (flipCondition : k ∈ s)
@@ -186,7 +186,7 @@ theorem mvPolynomialInProof_2.comapEqValuation (valuationSubringInProof_3 : IsAl
   · exact ⟨-1, by simp [q, inv_neg, sub_eq_add_neg]⟩
 include hT
 theorem mvPolynomialInProof_2.polynomialMvPolynomial (finrankEqProd : matrixInProof_2 e) {measureInProof_22} (z : ∀ a σ, subalgebraInProof_9 e.P₀ σ a k → e.H₀.wt a ⬝ᵥ measureInProof_22 = 0) {b : e.Wˣ} (c : e.toRingHomSubtype b = b) : ∃ (θ : FlipCondition D.n ℚ) (u : Fin e.l₀ → e.Wˣ),
-    SubmoduleSystem D p θ ∧ idealEqFinrank θ * e.P₀ = e.P₀ * padicIntDistinct e (logBound_4 e.H₀ u) ∧ (∀ k, e.toRingHomSubtype (u k) = u k) ∧ (∀ w, (p : e.W) ∣ (subMemSubmodule u w).1 - (b ^ (w ⬝ᵥ measureInProof_22)).1) ∧
+    PIntegralAutomorphism D p θ ∧ idealEqFinrank θ * e.P₀ = e.P₀ * padicIntDistinct e (logBound_4 e.H₀ u) ∧ (∀ k, e.toRingHomSubtype (u k) = u k) ∧ (∀ w, (p : e.W) ∣ (subMemSubmodule u w).1 - (b ^ (w ⬝ᵥ measureInProof_22)).1) ∧
       subMemSubmodule u (e.H₀.wt k) = 1 ∧ (∀ g ∈ U e.H₀ e.w.V.toSubring {v | ∃ a σ, subalgebraInProof_9 e.P₀ σ a k ∧ e.H₀.wt a = v}, Commute (padicIntDistinct e (logBound_4 e.H₀ u)) g) ∧
       (∀ x ∈ D.submoduleSubmodule T D.y₀, matrixInProof_3.algebraicIndependentEqZero θ x = x) ∧ ∀ α, matrixInProof_3.StepSubmoduleSystemCondition D e.r 3 T α → Commute α θ := by
   obtain ⟨θ, u, a1, -, a2, a3, a4Impl⟩ := finrankEqProd measureInProof_22 b 1 c

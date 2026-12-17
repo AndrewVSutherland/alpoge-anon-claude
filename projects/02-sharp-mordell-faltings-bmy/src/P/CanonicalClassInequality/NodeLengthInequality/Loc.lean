@@ -73,7 +73,7 @@ structure OrderTacticData (ω : Ω) (io : S.endInProof → Fin ρ) (la : Fin ρ 
   one : ∀ j, (∀ β ∈ P, io β ≠ j) → la j = 1
   size : ∀ j, 1 ≤ b (la j)
 
-def RelativeInequalityAt (β : S.endInProof) (V : ValuationSubring F) : Prop := (∀ a ∈ M.idealMvPowerSeries β, a ∈ V) ∧ matrixLog M P (S.topInProof β) / matrixLog M P β ∈ V
+def ContainsNodeRingAndRatio (β : S.endInProof) (V : ValuationSubring F) : Prop := (∀ a ∈ M.idealMvPowerSeries β, a ∈ V) ∧ matrixLog M P (S.topInProof β) / matrixLog M P β ∈ V
 
 def natDegreeNeEval_2 (io : S.endInProof → Fin ρ) (la : Fin ρ → Ω) (β : S.endInProof) : Fin ρ → Ω :=
   if β ∈ P ∨ S.topInProof β ∈ P then Pi.single (io β) (la (io β)) else 0
@@ -85,11 +85,11 @@ structure LamInsertRangeFillData (τ : Ω) (lam : S.endInProof → Fin ρ → F)
     (d d' : Finset (ExplicitConstantsFormCarrier Ω F ρ)) : Prop where
   hasFDerivAtIdentity : (∀ i ∈ d, i.c = 1) ∧ (mvPolynomialSubring d : Set (Fin ρ → Ω)) = insert 0 (.range fun j => Pi.single j (la j))
   toLexIdentity : ∃ d₀, LamInsertRangeParData X M P τ lam G d₀ ∧ (∀ V, injectiveIdentity d V = injectiveIdentity d₀ V) ∧ ∀ i ∈ d₀, ∃ i' ∈ d, i'.φ = i.φ
-  top : ∀ β V, RelativeInequalityAt M P β V → mvPolynomialPolynomial_3 d V = V.valuation (G β * matrixLog M P β ^ k β / M.gen X β)
-  sec : ∀ β V, RelativeInequalityAt M P β V → ∀ g ∈ valuationLtIsAlgebraic d, g - g.2 • (lam β, 1) ∈
+  top : ∀ β V, ContainsNodeRingAndRatio M P β V → mvPolynomialPolynomial_3 d V = V.valuation (G β * matrixLog M P β ^ k β / M.gen X β)
+  sec : ∀ β V, ContainsNodeRingAndRatio M P β V → ∀ g ∈ valuationLtIsAlgebraic d, g - g.2 • (lam β, 1) ∈
     aevalIdentity_2 V (G β * matrixLog M P β ^ k β) (insert ((matrixLog M P β ^ 2)⁻¹ • up F (natDegreeNeEval_2 P io (1 : Fin ρ → Ω) β)) (analyticAtIdentity F la))
-  fill : ∀ β V, RelativeInequalityAt M P β V → aevalIdentity_2 V (G β * matrixLog M P β ^ k β) (analyticAtIdentity F la) ≤ weierstrassPIdentity (valuationLtIsAlgebraic d) V ⊓ weierstrassPIdentity (valuationLtIsAlgebraic d') V
-  sub : ∀ β V, RelativeInequalityAt M P β V →
+  fill : ∀ β V, ContainsNodeRingAndRatio M P β V → aevalIdentity_2 V (G β * matrixLog M P β ^ k β) (analyticAtIdentity F la) ≤ weierstrassPIdentity (valuationLtIsAlgebraic d) V ⊓ weierstrassPIdentity (valuationLtIsAlgebraic d') V
+  sub : ∀ β V, ContainsNodeRingAndRatio M P β V →
     weierstrassPIdentity (valuationLtIsAlgebraic d') V = aevalIdentity_2 V (G β) {up F (natDegreeNeEval_2 P io la β)} ⊔ aevalIdentity_2 V (G β * matrixLog M P β ^ k β) (analyticAtIdentity F la)
 
 end Model

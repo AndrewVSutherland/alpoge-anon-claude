@@ -69,15 +69,15 @@ def evalFinrankIdentity [Fintype σ] [Fintype ι] (u : σ → B) (b : ι → B) 
   adjoin (adjoin F (range u)) {θ} = ⊤ ∧ φ ≠ 0 ∧ ∀ O, Over F O → O.valuation φ * ht b O ≤ ht u O ^ C ∧ ((∀ i, u i ∈ O) → O.valuation (MvPolynomial.aeval u p) = 1 → Et O θ χ)
 theorem relativeInequalityAtValuation {Λ P Q : Type} [Algebra F L] [Fintype σ] [DecidableEq σ] [Fintype Λ] [Fintype Q] {D : σ → Derivation F L L} {O : ValuationSubring L} (o : Over F O) {m c C : ℕ}
     (α : Λ ⊕ Fin (c * C + c) → B →ₐ[F] L) (ρ : P → B) (x : Q → L) {f v : Λ ⊕ Fin (c * C + c) → L} (v0 : ∀ l, v l ≠ 0) (h2 : ∀ l, ∃ f' ∈ Submodule.span F (range ρ) ^ C, α l f' = f l * v l)
-    {G : L} {h : O.ValueGroup} (g1 : RelativeInequalityAt D O m G (h ^ c)) (g2 : ∀ q, RelativeInequalityAt D O m (G * x q) (h ^ c)) (continuousLinearMapInProof : ∀ π : _ → P, RelativeInequalityAt D O m (G * ∏ l, α l (ρ (π l))) (h ^ c))
-    (hb : ∀ l, h ≤ O.valuation (v (.inr l))) : RelativeInequalityAt D O (C * m + m) (G ^ C * (∏ l, f l) * G) (ht x O * ∏ l, O.valuation (v (.inl l)))⁻¹ := by
+    {G : L} {h : O.ValueGroup} (g1 : BoundedByJacobianPower D O m G (h ^ c)) (g2 : ∀ q, BoundedByJacobianPower D O m (G * x q) (h ^ c)) (continuousLinearMapInProof : ∀ π : _ → P, BoundedByJacobianPower D O m (G * ∏ l, α l (ρ (π l))) (h ^ c))
+    (hb : ∀ l, h ≤ O.valuation (v (.inr l))) : BoundedByJacobianPower D O (C * m + m) (G ^ C * (∏ l, f l) * G) (ht x O * ∏ l, O.valuation (v (.inl l)))⁻¹ := by
   obtain ⟨u, hu, u0, euImpl⟩ := valuationDistinct x O
-  have h1 : RelativeInequalityAt D O m (G * u) (h ^ c) := by
+  have h1 : BoundedByJacobianPower D O m (G * u) (h ^ c) := by
     rcases hu with e | ⟨π, e⟩
     · rw [e, mul_one]; exact g1
     · rw [← e]; exact g2 π
   choose f' hf' efImpl using h2
-  have h3 : RelativeInequalityAt D O (C * m) (G ^ C * ∏ l, α l (f' l)) ((h ^ c) ^ C) := powLeSubmodule (o := o) le_rfl C (detEqFromCols α ρ G (submoduleInProof_104 D m (h ^ c) F o) continuousLinearMapInProof C f' hf')
+  have h3 : BoundedByJacobianPower D O (C * m) (G ^ C * ∏ l, α l (f' l)) ((h ^ c) ^ C) := powLeSubmodule (o := o) le_rfl C (detEqFromCols α ρ G (submoduleInProof_104 D m (h ^ c) F o) continuousLinearMapInProof C f' hf')
   have h4 := (h3.mul h1).smul (g' := (u * ∏ l, v l)⁻¹) (γ' := (ht x O * ∏ l, O.valuation (v (.inl l)))⁻¹) (by
     rw [map_inv₀, map_mul, map_prod, euImpl, Fintype.prod_sum_type, ← pow_mul, ← pow_add]
     refine comapIffValuation_5 ?_ (Finset.prod_ne_zero_iff.2 fun l _ => (map_ne_zero _).2 (v0 _))
@@ -143,10 +143,10 @@ theorem rangeEqIdeal (hP : NumberFieldSubfieldCondition) (hD : IntermediateField
     refine (bkImpl O o).2 (fun i => h (some i)) (le_antisymm ((O.valuation_le_one_iff _).2 (MvPolynomial.eval₂_mem (fun _ _ => o _) fun i => h (some i))) ?_)
     have := (O.valuation_le_one_iff _).2 (h none)
     rwa [Option.elim, map_inv₀, inv_le_one₀ (O.valuation.pos_iff.2 pairIdentity)] at this
-  have h0 : ∀ π : Equiv.Perm _, RelativeInequalityAt D O m (g • colIdentity ψ ι * (colIdentity ψ (ι ∘ π) / colIdentity ψ ι)) (ht (algebraMap Ω L ∘ b) O ^ c) := fun π => by
+  have h0 : ∀ π : Equiv.Perm _, BoundedByJacobianPower D O m (g • colIdentity ψ ι * (colIdentity ψ (ι ∘ π) / colIdentity ψ ι)) (ht (algebraMap Ω L ∘ b) O ^ c) := fun π => by
     rw [smul_mul_assoc, mul_div_cancel₀ _ b0Impl]
     exact hg π O o
-  have h3 : RelativeInequalityAt D O m (g • colIdentity ψ ι) (ht (algebraMap Ω L ∘ b) O ^ c) := by
+  have h3 : BoundedByJacobianPower D O m (g • colIdentity ψ ι) (ht (algebraMap Ω L ∘ b) O ^ c) := by
     have := hg 1 O o
     rwa [Equiv.Perm.coe_one, Function.comp_id] at this
   have q := fun l => ackMembership h1 h2 pairIdentity (mNePolynomial h1 h2 dp) toOverBaseChange (α l) (w := algebraMap _ L ∘ fun a => β l (w a)) (vAddRingChar l) (b' := algebraMap Ω L ∘ b) (fun i => cα l (b i)) (bkImpl _ (pMemIdeal l o.2)).1

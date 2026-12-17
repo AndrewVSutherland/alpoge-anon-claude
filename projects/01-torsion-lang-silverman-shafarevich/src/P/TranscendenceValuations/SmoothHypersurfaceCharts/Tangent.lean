@@ -113,7 +113,7 @@ theorem chartAtEqFderiv (F : subringInProof_4 z D) (D' : Fin n → Derivation k 
   exact evalIdentity_30 F.dual (AlgHom.id k E) D' u
 
 theorem idealMemAdjoin (F : subringInProof_4 z D) (D' : Fin n → Derivation k E E) (O : ValuationSubring E) (h : ∀ b, ∀ a ∈ O, D' b a ∈ O) {M : ℕ} {g : E}
-    (hg : RelativeInequalityAt D O M g 1) : g * evalInProof D' z ^ M ∈ O := by
+    (hg : BoundedByJacobianPower D O M g 1) : g * evalInProof D' z ^ M ∈ O := by
   obtain ⟨u, hu, h1⟩ := hg
   have h2 := valuationLeOne_18 D' O u fun a b => h a _ (hu b)
   rw [chartAtEqFderiv F, map_mul] at h2
@@ -146,7 +146,7 @@ theorem freeAlgebraLePow (valuationIff : RelativeInequalityAtValuation) (F : sub
   · exact hq O' h' u i h1 h2
 
 omit [CharZero k] in
-theorem relativeInequalityAt_37 {O : ValuationSubring E} (h : ∀ a, RelativeInequalityAt D O 1 a 1) (M : ℕ) (g : E) : RelativeInequalityAt D O (M + 1) g 1 := by
+theorem relativeInequalityAt_37 {O : ValuationSubring E} (h : ∀ a, BoundedByJacobianPower D O 1 a 1) (M : ℕ) (g : E) : BoundedByJacobianPower D O (M + 1) g 1 := by
   simpa using ((h 1).pow M).mul (h g)
 
 theorem rangeEqIdeal (o : SmoothHypersurfacesProjectiveData) (ex : ∀ A : Subalgebra k E, A.FG → IsFractionRing A E → ∃ 𝓛, HasDerivAtCondition A 𝓛) {q : ℕ} (y : Fin q → E)
@@ -180,7 +180,7 @@ theorem rangeEqIdeal (o : SmoothHypersurfacesProjectiveData) (ex : ∀ A : Subal
     hValuationSubring_2 _ (fun ν => kf _ _ (locInProof_63 ν) (hA ν).1 (specInProof ν)) fun ν => kf _ _ (hlowerEq ν) (hB ν).1 (specInProof_3 ν), fun M g H => ?_⟩
   have one : ∀ (O : ValuationSubring E) (π : E), (∀ i, y i ∈ O) → g * π ^ (M - M ⌈/⌉ μ O) = g := fun O π h => by
     rw [fixedFieldMemIcc.2.1 O h, ceilDiv_one, Nat.sub_self, pow_zero, mul_one]
-  have hRelativeInequalityAtEqBy_2 : ∀ O, KillKillData k O → ∀ π, IooCarrierCondition O π → RelativeInequalityAt D O M (g * π ^ M) 1 := by
+  have hRelativeInequalityAtEqBy_2 : ∀ O, KillKillData k O → ∀ π, IooCarrierCondition O π → BoundedByJacobianPower D O M (g * π ^ M) 1 := by
     intro O hO π hπ
     obtain ⟨ν, sub, -, dt⟩ := cBImpl O hO.2
     have e1 : (Matrix.of fun b i => D₂ ν b (z₂ ν i) / z₂ ν i).det = (∏ i, z₂ ν i)⁻¹ * evalInProof (D₂ ν) (z₂ ν) := by

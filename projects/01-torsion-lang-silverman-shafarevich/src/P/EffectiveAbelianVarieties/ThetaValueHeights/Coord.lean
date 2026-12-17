@@ -19,10 +19,10 @@ theorem formNeZero_2 (a : V (Fin g)) : ∃ i, Z.form i a ≠ 0 := by
 
 theorem wNeForm {σ : RingAut ℂ} {x x' : V (Fin g)} (h : Z.MatrixAlgCondition σ x x') :
     ∃ w : ℂ, w ≠ 0 ∧ ∀ i, σ (Z.form i x) = w * Z.form i x' := by
-  have hx : (coordImpl c).RelativeInequalityAt (specMapImpl (σ : ℂ →+* ℂ) ≫ (Z.cover x).xIdentity_2) fun i => σ (Z.form i x) :=
-    ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.map (coordImpl c) (σ : ℂ →+* ℂ) (Z.valueIdentity x)
+  have hx : (coordImpl c).IsHomogeneousCoordsOf (specMapImpl (σ : ℂ →+* ℂ) ≫ (Z.cover x).xIdentity_2) fun i => σ (Z.form i x) :=
+    ChartsAndUniformization.OverSpecOpensData.IsHomogeneousCoordsOf.map (coordImpl c) (σ : ℂ →+* ℂ) (Z.valueIdentity x)
   rw [← h] at hx
-  obtain ⟨w, hw⟩ := (ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.smul (coordImpl c) (Z.valueIdentity x')).1 hx
+  obtain ⟨w, hw⟩ := (ChartsAndUniformization.OverSpecOpensData.IsHomogeneousCoordsOf.smul (coordImpl c) (Z.valueIdentity x')).1 hx
   exact ⟨w, w.ne_zero, fun i => congrFun hw i⟩
 
 theorem fixAlgebraMap {σ : GaloisIsCommMonObjOfIsProperOfTheory.submoduleMatrix_2 (e '' K)} {x x' : V (Fin g)} {w : ℂ} (w₀ : w ≠ 0)
@@ -31,12 +31,12 @@ theorem fixAlgebraMap {σ : GaloisIsCommMonObjOfIsProperOfTheory.submoduleMatrix
     RingHom.ext fun z => σ.2 _ ⟨_, z.2, rfl⟩
   set Q := Pt.map A (σ.1 : ℂ →+* ℂ) fix (Z.cover x)
   have hQ : Q.xIdentity_2 = specMapImpl (σ.1 : ℂ →+* ℂ) ≫ (Z.cover x).xIdentity_2 := rfl
-  have h₁ : (coordImpl c).RelativeInequalityAt Q.xIdentity_2 fun i => σ.1 (Z.form i x) :=
-    hQ ▸ ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.map (coordImpl c) (σ.1 : ℂ →+* ℂ) (Z.valueIdentity x)
-  have h₂ : (coordImpl c).RelativeInequalityAt Q.xIdentity_2 (Z.form · x') :=
-    (ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.smul (coordImpl c) h₁).2 ⟨(Units.mk0 w w₀)⁻¹, funext fun i => by
+  have h₁ : (coordImpl c).IsHomogeneousCoordsOf Q.xIdentity_2 fun i => σ.1 (Z.form i x) :=
+    hQ ▸ ChartsAndUniformization.OverSpecOpensData.IsHomogeneousCoordsOf.map (coordImpl c) (σ.1 : ℂ →+* ℂ) (Z.valueIdentity x)
+  have h₂ : (coordImpl c).IsHomogeneousCoordsOf Q.xIdentity_2 (Z.form · x') :=
+    (ChartsAndUniformization.OverSpecOpensData.IsHomogeneousCoordsOf.smul (coordImpl c) h₁).2 ⟨(Units.mk0 w w₀)⁻¹, funext fun i => by
       simp [h i, Units.smul_def, w₀]⟩
-  have e₁ : Q.hom = (Z.cover x').hom := ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.ext (coordImpl c) h₂ (Z.valueIdentity x')
+  have e₁ : Q.hom = (Z.cover x').hom := ChartsAndUniformization.OverSpecOpensData.IsHomogeneousCoordsOf.ext (coordImpl c) h₂ (Z.valueIdentity x')
   show (Z.cover x').xIdentity_2 = _
   rw [← hQ]
   exact (congrArg (fun P => P.left) e₁).symm

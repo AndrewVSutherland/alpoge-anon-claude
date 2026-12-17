@@ -72,7 +72,7 @@ theorem existsNumberFieldSubalgebra (hC : SubringNumberFieldCondition) (hH : Con
     (fun c => (ι (u c) - ι' (u c)) / (ι (u c₁) - ι' (u c₁))) fun _ => 0
   have u0 : ∀ c ∈ T, u c ≠ 0 := fun c hc e => by simpa [e] using un₁ c hc
   have z0 : ι (u c₁) - ι' (u c₁) ≠ 0 := sub_ne_zero.2 fun e => hNeInProof (by rw [← hι, ← hι', e])
-  have hat : RelativeInequalityAt I c₀ τ τ' fun i => y i :=
+  have hat : PairThetaRatioTuple I c₀ τ τ' fun i => y i :=
     ⟨hinImpl.1, hτ', n0, by rw [hs']; exact mul_ne_zero s0 ((map_ne_zero σ₁).2 n0), by simp only [hOrd_3, hι],
       fun c => ⟨by simp only [hLogBound_4, hι, hu], by simp only [hOrd_7, hι', hu']⟩⟩
   have his : Is I P y (.inl (T, c₁)) := by
@@ -164,7 +164,7 @@ theorem addPos (hC : SubringNumberFieldCondition) (hH : ContainsSpecialLinearCar
   obtain ⟨z0, a0, ⟨b, hb⟩, -⟩ := hQ p₁ hp₁
   obtain ⟨y, yz, hOrd_3, -, -, hLogBound_4, hOrd_7, hOrd_5, hOrd_8, hallImpl⟩ := hI k (u c₁) ⟨_, hinImpl.2.2.1⟩ 0 0 u u
     (fun c => u c ^ a c₁ / u c₁ ^ a c) fun c => (u c ^ a c₁ / u c₁ ^ a c)⁻¹
-  have hat : RelativeInequalityAt I c₀ τ τ fun i => y i :=
+  have hat : PairThetaRatioTuple I c₀ τ τ fun i => y i :=
     ⟨hinImpl.1, hinImpl.1, n0, n0, by simp only [hOrd_3], fun c => ⟨by simp only [hLogBound_4, hu], by simp only [hOrd_7, hu]⟩⟩
   have his : Is I P y (.inr (Finset.univ.filter fun c => u c = 0, a, c₁)) := by
     refine ⟨by simpa using z0, a0, ha, by rw [yz, hLogBound_4], fun c => by rw [hLogBound_4, hOrd_7], fun c hc => by simpa [hLogBound_4] using hc,

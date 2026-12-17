@@ -10,7 +10,7 @@ development is a code such as `w911996` or `P.M00010`; those archives are kept u
 7 December 2026 and published as Lean files at <https://alpo.ge/statements_only.tar.gz>; a copy is in
 [`statements/`](statements/). This repository is a readable edition of the proofs:
 
-* every coded identifier and module name is replaced by a readable one ([`names/`](names/)). For 2,193
+* every coded identifier and module name is replaced by a readable one ([`names/`](names/)). For 2,330
   declarations, namespaces and fields a name was chosen individually ([`names/renames.tsv`](names/renames.tsv)):
   504 are the names the published statements give to the same definitions, and the others were chosen by reading
   the declaration and what it is used for, each with a written description. All other names are machine-made: a
@@ -372,6 +372,23 @@ its declarations.
 
    The final tree was then built and verified in full on 16 December; those are the results reported under
    [Verification](#verification).
+5. **Inherited words replaced.** The dictionary gives a code one word wherever it occurs. Some words were read off
+   one declaration (a reviewed definition, or a name, type or target in the published statements), and every other
+   declaration with the same code carried the word as well; step 4 left most of these alone. So
+   `abc_and_logarithmicRadicalBound` named eight subrings cut out by an absolute value, such as {a | w a ≤ 1} in a
+   number field, and two integral closures; `RelativeInequalityAt` named 46 declarations and namespaces besides
+   the relative abc inequality; and `parameterInProof_3.szpiroConjectureSharpOverField`, cited by a proof file, is a
+   height bound for hypersurfaces. These 137 declarations and namespaces, carrying ten words, now have names of
+   their own, with descriptions, in [`names/renames.tsv`](names/renames.tsv) (basis `Inherited word replaced`).
+   [`tools/fix_inherited_words.py`](tools/fix_inherited_words.py) applied them. It takes the references from the
+   explorer's dependency graphs instead of a build, renames an occurrence when the enclosing declaration depends
+   on the entity or when the namespaces in scope resolve the name to it, leaves alone every
+   occurrence that may be a local name, a structure field or a named argument, and adds its replacements to
+   [`names/occurrences/`](names/occurrences/), so that `tools/check_final.py` still reproduces `projects/`.
+   Structure fields that carry these words (for example
+   `ZeroRelativeInequalityAtSubmodule_2.RelativeInequalityAt`), three definitions that share a name with such
+   fields, and file names keep the dictionary's word: renaming fields needs the positions of a build. This step
+   came after the verification of 16 December, and the tree with these names has not yet been built.
 
 ## License
 

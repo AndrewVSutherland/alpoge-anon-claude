@@ -22,8 +22,8 @@ structure ackIterateSuccApply : Prop where
     ∀ x' G' Y, repEqZero p e.H (subMemSubmodule a) e.toRingHomSubtype x' G' → PrimrecPrimrecRelCondition e.H (subMemSubmodule a) (Ideal.span {(p : e.W)}) x x' Y → CommuteIsHomogeneousCondition e.toRingHomSubtype G G' Y
   G : ∃ c, matrixInProof_61 e.H c ∧ IsUnit (c.factorial : e.W)
   elimBound : SubringCountableCondition
-  hk : ∀ (P : Pt e) c x h, RelativeInequalityAt P c x h → ∀ η ∈ e.subfieldOneMem, (∃ c' x' h', RelativeInequalityAt (P.existsDetNatAbs η) c' x' h') ∧
-    ∀ c' x' h', RelativeInequalityAt (P.existsDetNatAbs η) c' x' h' → ∃ k ∈ ChevalleyGroups.G e.H ⊤ e.w.V.toSubring, AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ k ∧ h = h' * k
+  hk : ∀ (P : Pt e) c x h, PresentedInChartBy P c x h → ∀ η ∈ e.subfieldOneMem, (∃ c' x' h', PresentedInChartBy (P.existsDetNatAbs η) c' x' h') ∧
+    ∀ c' x' h', PresentedInChartBy (P.existsDetNatAbs η) c' x' h' → ∃ k ∈ ChevalleyGroups.G e.H ⊤ e.w.V.toSubring, AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ k ∧ h = h' * k
   comapInProof_2 : ∀ P Q : Pt e, KillingFormToSubmoduleCondition P Q → ∀ η ∈ subgroupZMod D p, KillingFormToSubmoduleCondition (P.existsDetNatAbs η) (Q.existsDetNatAbs η)
 theorem algebraMapIdentity_6 (ty : PointsUniformCondition) (nat : MatrixConditionMatrixCondition) (idealIdentity : ValuationConditionInlCondition) (fb : MvPolynomialSubringCondition_2) (auImpl : ChevalleyGroups.SubfieldCountableCondition) (elimBound : SubringCountableCondition) (red : SubmoduleIsHomogeneousCondition) : SubgroupTopCondition_2 fun e _ => ackIterateSuccApply e := fun D C g s => by
   obtain ⟨c1, c0, h1⟩ := subfieldInProof_5 ty nat idealIdentity _ _ g.H g.hH.1
@@ -141,7 +141,7 @@ theorem ackIterateSuccApply.zIdentity_42 (m : a ∈ e.𝒜 M) (m' : b ∈ e.𝒜
   obtain ⟨w, w1Impl, rfl⟩ := o.ul _ _ _ y x E.pderivEqTotalDegree (negSubNegMem (E.isIntegralIdeal (u ▸ fun f => n (φ f))))
   exact ⟨w, E.inj m m' o ((n.euclideanSpace_2 rangeIoiDivisorsImage_2.reflImpl).euclideanSpace_2 (subIff_9.1 (subLtOne (subringInProof_131 E.submoduleSubgroup).valuationStrictBound_2 fun f =>
     idealBound_4 e.ι (map_sub e.ι _ _ ▸ Ideal.mem_map_of_mem e.ι (w1Impl f) :)))) u, rfl⟩
-theorem ackIterateSuccApply.relativeInequalityAtIff {x x'} (u : RelativeInequalityAt P c x h) (v : RelativeInequalityAt P c x' h') (n : rangeIoiDivisorsImage_2 x x') : x = x' ∧ h = h' := by
+theorem ackIterateSuccApply.relativeInequalityAtIff {x x'} (u : PresentedInChartBy P c x h) (v : PresentedInChartBy P c x' h') (n : rangeIoiDivisorsImage_2 x x') : x = x' ∧ h = h' := by
   obtain ⟨y, a, F, w, k, o⟩ := mulMemExistsSingle_2 u
   obtain ⟨y', a', F', w', k', o'⟩ := mulMemExistsSingle_2 v
   obtain ⟨d, cd, α, hk, t1, t2, t3Impl⟩ := mulLeftMulIdentity (mulIdentityAdjoinIff w) w'
@@ -150,9 +150,9 @@ theorem ackIterateSuccApply.relativeInequalityAtIff {x x'} (u : RelativeInequali
   obtain rfl := wittVectorIdentity o powBoundInProof n
   exact ⟨rfl, gIdentity o (by
     rw [← show h' * (F' * idealEqFinrank (algebraMapIffMul γ)) = h * F from (Matrix.mul_assoc _ _ _).symm.trans t3Impl, ← eIdentity_3 E.submoduleSubgroup dvd_rfl o powBoundInProof])⟩
-theorem ackIterateSuccApply.colIdentity {x x'} (u : RelativeInequalityAt P c x h) (u' : RelativeInequalityAt (P.existsDetNatAbs η) c' x' h') : ∃ M, ∃ a ∈ e.𝒜 M, ∃ z φ φ' Γ Γ' α, subringMvPolynomial_3 a c φ Γ 1 ∧
+theorem ackIterateSuccApply.colIdentity {x x'} (u : PresentedInChartBy P c x h) (u' : PresentedInChartBy (P.existsDetNatAbs η) c' x' h') : ∃ M, ∃ a ∈ e.𝒜 M, ∃ z φ φ' Γ Γ' α, subringMvPolynomial_3 a c φ Γ 1 ∧
     subringMvPolynomial_3 a c' φ' Γ' α ∧ RingHom.comp z φ = x ∧ RingHom.comp z φ' = x' ∧ h * comapIffValuation e (Γ.map z) = h' * comapIffValuation e (Γ'.map z) ∧ ∀ Q z' k k', KillingFormToSubmoduleCondition Q P →
-      rangeIoiDivisorsImage_2 z z' → RelativeInequalityAt Q c (z'.comp φ) k → k * comapIffValuation e (Γ.map z') = k' * comapIffValuation e (Γ'.map z') → RelativeInequalityAt (Q.existsDetNatAbs η) c' (z'.comp φ') k' := by
+      rangeIoiDivisorsImage_2 z z' → PresentedInChartBy Q c (z'.comp φ) k → k * comapIffValuation e (Γ.map z') = k' * comapIffValuation e (Γ'.map z') → PresentedInChartBy (Q.existsDetNatAbs η) c' (z'.comp φ') k' := by
   have h3 := E.submoduleSubgroup
   obtain ⟨y, a₀, F, w, mvPolynomialInProof, o⟩ := mulMemExistsSingle_2 u
   obtain ⟨y', a', F', w', k1Impl, o'⟩ := mulMemExistsSingle_2 u'

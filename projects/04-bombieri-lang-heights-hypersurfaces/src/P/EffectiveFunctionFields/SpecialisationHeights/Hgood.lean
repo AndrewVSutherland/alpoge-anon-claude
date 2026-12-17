@@ -306,11 +306,11 @@ theorem hgood_2 : LiftValuationConditionCondition_2 := by
   have hSystem := fun q (hq : Q.pow x q ≠ 0) => locInProof_62 s₂ n m j L Q X F E z x f q hQ hR₀ hFamIdentity_24 (by omega) rEqZero hfs₂
     hFilterConditionIdentity_5 idealSpan_48 hq
   have hinf : ∀ v : InfinitePlace E, ∃ a, AlgOfSize s X.τ a ∧ Q.HermiteCondition (z.val ∘ x) v.1 (z.val a) ∧
-      X.RelativeInequalityAt X.ValuationSubringAlgebraMapCondition_2 z.val (.inl v) (G s₂) m (Q.pow x (p (.inl v)) ^ L * a ^ j * f) :=
+      X.HasPlaceIntegralWitness X.ValuationSubringAlgebraMapCondition_2 z.val (.inl v) (G s₂) m (Q.pow x (p (.inl v)) ^ L * a ^ j * f) :=
     fun v => (hSystem (p (.inl v)) (hp0 _)).1 v
   have hfin : ∀ v : FinitePlace E, ∃ a, AlgOfSize s X.τ a ∧ Q.HermiteCondition (z.val ∘ x) v.1 (z.val a) ∧
       ((v ∈ aevalEqZero_3 E S ∨ v (N : E) ≠ 1) →
-        X.RelativeInequalityAt X.ValuationSubringAlgebraMapCondition_2 z.val (.inr v) (G s₂) m (Q.pow x (p (.inr v)) ^ L * a ^ j * f)) ∧
+        X.HasPlaceIntegralWitness X.ValuationSubringAlgebraMapCondition_2 z.val (.inr v) (G s₂) m (Q.pow x (p (.inr v)) ^ L * a ^ j * f)) ∧
       (v ∉ aevalEqZero_3 E S → v (N : E) = 1 → X.ElimIntDegreeCondition z F v (G s₂) m (Q.pow x (p (.inr v)) ^ L * a ^ j * f)) := by
     intro v
     obtain ⟨differentiableOnEqExp, hreg⟩ := (hSystem (p (.inr v)) (hp0 _)).2 v

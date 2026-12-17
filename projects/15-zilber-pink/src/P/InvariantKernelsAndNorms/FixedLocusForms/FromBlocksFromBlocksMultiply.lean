@@ -5,7 +5,7 @@ import P.SiegelSubdomainBounds.SubdomainZeroEstimates.Zmultiples
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.FixedLocusForms.hMap_24
-open Matrix SiegelModularVarieties SubmoduleSystem
+open Matrix SiegelModularVarieties TraceFormEmbeddings
 open W (aevalIff_2 matrixInProof_6 subgroupInProof_4 subgroupRingAut Pair DenMatrixCondition)
 open InvariantKernel (traceLeMul TrdegOverCondition instValuationSubringMax submonoidInProof_4 submonoidEnd_2 rangeInclusion DetToRCondition SubmoduleLiftCondition isAlgebraicIff)
 variable {m g g' X Y B₁ : ℕ}

@@ -59,7 +59,7 @@ theorem c3Impl (mvPolynomialEval_4 : IsNoetherianRingFiniteTypeCondition) (logGt
         (congrArg₂ (· * ·) (toPIdentitySubringEq A (t.finrankBound δ.mulMemToSubmodule.le) h1) (toPIdentitySubringEq A (t'.finrankBound δ'.mulMemToSubmodule.le) h4)).trans
           (Eq.trans (by ring) (congrArg₂ (· * ·) (toPIdentitySubringEq A (t.finrankBound δ.mulMemToSubmodule.le) h2) (toPIdentitySubringEq A (t'.finrankBound δ'.mulMemToSubmodule.le) h3)).symm)
     have l2Impl : W.S δ'.j ≤ δ₁.S := eSImpl ▸ le_sup_right
-    have t₁ : δ₁.RelativeInequalityAt ζ y := Pt.finrankBound (ε := ((comapIffValuation_3 v ζ).comp δ₁.lam).comp (inclusion eSImpl.ge)) (Pt.submoduleEqTop (fun r => by
+    have t₁ : δ₁.PointOfChartSpecialization ζ y := Pt.finrankBound (ε := ((comapIffValuation_3 v ζ).comp δ₁.lam).comp (inclusion eSImpl.ge)) (Pt.submoduleEqTop (fun r => by
       obtain ⟨u, w⟩ := finsuppAntidiagIffDegree.2.1 r
       have := t r
       rw [← e] at this

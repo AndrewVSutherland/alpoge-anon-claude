@@ -35,14 +35,14 @@ def mvPolynomialInProof_104 {σ : Type} {r : ℕ} (𝓛 : IsAlgClosedCharZeroCon
 
 def MatrixSpanCondition : Prop := MvPolynomialBoundedDegreeCondition → ∀ (σ γ' : Type) [Fintype σ] [DecidableEq σ] [Fintype γ'] (s r r' g D W l' : ℕ)
   (𝓛 : IsAlgClosedCharZeroCondition_2 σ r) (ε : Fin s ≃ σ) (c' : γ' → ℚ) (x : σ ⊕ Fin r → ℚ) V A (ν : Matrix (Fin r') (σ ⊕ Fin r) ℚ)
-  (span : σ → Fin 𝓛.s ⊕ Fin r'), 𝓛.CardNatAbsCondition g → 𝓛.RelativeInequalityAt x V A → r' ≤ card σ →
+  (span : σ → Fin 𝓛.s ⊕ Fin r'), 𝓛.CardNatAbsCondition g → 𝓛.EtalePointTangentFrames x V A → r' ≤ card σ →
   (∀ b l, QuotOfSize g (Sum.elim c' x) (ν b l)) →
   let P := aevalMatrixDependent 𝓛 ε W D l' x V A ν span
   P.Finite ∧ P.ncard ≤ arithmeticVariants_5 (card σ + r) 𝓛.s W ∧
     ∀ y ∈ P, QuotOfSize (arithmeticVariants_4 (card σ + r) g W D l') (Sum.elim (Sum.elim 𝓛.c c') x) y
 
 def RelativeInequalityAtBoundedDegree : Prop := ∀ (σ γ' : Type) [Fintype σ] [DecidableEq σ] (r g : ℕ) (𝓛 : IsAlgClosedCharZeroCondition_2 σ r) (c' : γ' → ℚ)
-  (x : σ ⊕ Fin r → ℚ) V A, 𝓛.CardNatAbsCondition g → 𝓛.RelativeInequalityAt x V A → (∀ i, Bounded g (mvPolynomialInProof_104 𝓛 γ' i)) ∧
+  (x : σ ⊕ Fin r → ℚ) V A, 𝓛.CardNatAbsCondition g → 𝓛.EtalePointTangentFrames x V A → (∀ i, Bounded g (mvPolynomialInProof_104 𝓛 γ' i)) ∧
     AevalPderivCondition (Finset.univ.map (𝓛.e.trans (Function.Embedding.inl)))
       (fun i => subst (Sum.elim 𝓛.c c') (mvPolynomialInProof_104 𝓛 γ' i)) x
 

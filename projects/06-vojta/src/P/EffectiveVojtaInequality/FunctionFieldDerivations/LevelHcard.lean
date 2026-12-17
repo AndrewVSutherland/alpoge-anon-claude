@@ -35,7 +35,7 @@ private theorem univInProof_17 (σ : Type) [Fintype σ] (g : ℕ) : (univInProof
     fun _ => ⟨by simp [univInProof_15], by simp [univInProof_15]⟩⟩
 
 private theorem univGtElim {σ F : Type} [Fintype σ] [Field F] (t : σ → F) :
-    (univInProof_15 σ).RelativeInequalityAt (fun j => j.elim) t :=
+    (univInProof_15 σ).EtaleParamsAndPoint (fun j => j.elim) t :=
   ⟨⟨fun i => i.elim, fun _ _ _ => funext fun i => i.elim⟩,
     ⟨fun i hi => absurd (Finset.mem_univ i) hi, fun _ hvImpl _ => funext fun l => hvImpl l (Finset.mem_univ l)⟩⟩
 
@@ -67,9 +67,9 @@ theorem levelHcard : LiftConditionLiftCondition := by
     have := hG.addLeMax (g + 1) g
     exact_mod_cast (show 0 < G^[k] E by omega)
   have step : ∀ (k i : ℕ) (S : MvPolynomialSmallAevalIsLeftData σ) (c : S.γ → F), k ≤ g → i + S.T.card ≤ g → S.CardNatAbsCondition (G^[i] g) →
-      S.RelativeInequalityAt c (x ∘ .inl) → (∀ j, G (G^[k] E) * ht (c j) ≤ ∑ l, ht (x l)) →
+      S.EtaleParamsAndPoint c (x ∘ .inl) → (∀ j, G (G^[k] E) * ht (c j) ≤ ∑ l, ht (x l)) →
       Exceptional (G^[i + 1] g) (x ∘ .inl) ∨ ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G^[i + 1] g) ∧
-        S'.RelativeInequalityAt c' (x ∘ .inl) ∧ (∀ j, ht (c' j) ≤ 1 / (G^[k] E : ℝ) * ∑ l, ht (x l)) ∧ S'.T.card < S.T.card := by
+        S'.EtaleParamsAndPoint c' (x ∘ .inl) ∧ (∀ j, ht (c' j) ≤ 1 / (G^[k] E : ℝ) * ∑ l, ht (x l)) ∧ S'.T.card < S.T.card := by
     intro k i S c hk hi hS hc hcj
     have hgi : g ≤ G^[i] g := hG.bLePow i g
     have hd' : G^[i] g ≤ G^[k] E :=
@@ -79,7 +79,7 @@ theorem levelHcard : LiftConditionLiftCondition := by
     exact level (G^[i] g) σ ν ρ S (hcard.trans hgi) (fun l => boundedDegree hgi (hρ l)) hS F (G^[k] E) _ hd' hr
       x v c hT hc (mulLeMulOfNonnegRight hgi hV) (hm k hk) hcj
   have key : ∀ (k i : ℕ) (S : MvPolynomialSmallAevalIsLeftData σ) (c : S.γ → F), k ≤ g → S.T.card ≤ k → i + S.T.card ≤ g →
-      S.CardNatAbsCondition (G^[i] g) → S.RelativeInequalityAt c (x ∘ .inl) → (∀ j, G (G^[k] E) * ht (c j) ≤ ∑ l, ht (x l)) →
+      S.CardNatAbsCondition (G^[i] g) → S.EtaleParamsAndPoint c (x ∘ .inl) → (∀ j, G (G^[k] E) * ht (c j) ≤ ∑ l, ht (x l)) →
       Exceptional (G^[g + 1] g) (x ∘ .inl) := by
     intro k
     induction k with

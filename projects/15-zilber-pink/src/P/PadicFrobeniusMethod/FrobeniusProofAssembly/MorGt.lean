@@ -115,7 +115,7 @@ theorem matrixSubringRed : MvPolynomialTopCondition_86 := fun D C g s => let (.i
   ⟨c + 1, c.succ_pos, fun p _ e a b n₀ M N => ⟨_, h p e a (Nat.lt_of_succ_lt b) n₀ M N⟩⟩
 theorem mvPolynomialSubring_6 (n₀ : ℕ) : SubgroupTopCondition (naturalInProof_36 := (PureShimuraBounds.Y.mvPolynomialInProof_3 13)) (Sₜ := PureShimuraBounds.Y.subringInProof_5 n₀) fun {_ _ p _} e c => ∀ M N, LtPowSelfCondition e n₀ M N ((M * N * p) ^ c) := fun D C g s =>
   let (.intro (b := _) c ⟨F, hF, h⟩) := matrixSubring_33 matrixMvPolynomial arithmeticActionIdentity_3 topEquivFin derivationEqTop red selGrp D C g s
-  have := PureShimuraBounds.Y.RelativeInequalityAt.differentiableOnGtEval hF
+  have := PureShimuraBounds.Y.IteratedSizeBoundAt.differentiableOnGtEval hF
   ⟨c + 1 + morGt_2 (C.r 3) D.n F n₀, by positivity, fun p _ e a b M N γ θ ι S P t l k u v => let ⟨i, m⟩ := Finset.card_pos.1 k.pos
     h p e a (by omega) n₀ M N γ θ ι S P t l ((Nat.pow_le_pow_right (mul_pos (mul_pos l.1 (v i m).2.2.2.2.1) mvPolynomialIsHomogeneous.pos)
       (Nat.le_add_left _ _)).trans_lt k) u v⟩

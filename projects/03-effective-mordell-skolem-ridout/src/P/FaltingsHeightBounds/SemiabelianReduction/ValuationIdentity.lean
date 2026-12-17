@@ -95,7 +95,7 @@ theorem toOverInProof_3 (k : Type) [Field k] (B : AbelianVariety k) :
 
 end isFunctionFieldField
 
-theorem isFunctionFieldField : CMFieldPropertiesImpl := by
+theorem isFunctionFieldField : SplitToriAbelianSemiabelian := by
   intro k _
   exact ⟨isFunctionFieldField.overSpec_13 k, isFunctionFieldField.toOverInProof_3 k⟩
 

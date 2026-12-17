@@ -2,7 +2,7 @@ import P.AbcPolynomialMethod.ArtinHasseExponentials.PrimeNeZeroCondition
 
 open Filter Topology
 noncomputable section
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl
+namespace Arithmetic.AllDegreesForm.MixedDepthWittComparison
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules
 
 namespace SubmoduleLatticeHomCondition
@@ -57,4 +57,4 @@ theorem keyEval_2 (h : SubmoduleTendstoCondition_2) : SubmoduleLatticeHomConditi
       exact evalBoundInProof_24 x (forAllData_15 x hallImpl fun a ha => (ha (b a)).2)
     exact (RealValuedLattice.strict.monotone hle).trans_eq (hvalImpl _)
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl
+end Arithmetic.AllDegreesForm.MixedDepthWittComparison

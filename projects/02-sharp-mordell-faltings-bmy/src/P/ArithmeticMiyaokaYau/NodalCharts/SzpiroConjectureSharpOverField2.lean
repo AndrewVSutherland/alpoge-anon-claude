@@ -14,7 +14,7 @@ theorem le (s : NumberFieldSmoothCurveCondition_13) {F : Type} [Field F] [Number
 theorem finitePlaceLeInfinitePlace (s : NumberFieldSmoothCurveCondition_13) (h : NumberFieldAddSubmonoidCondition) : ArithmeticCondition_274 :=
   fun g d ε a b => (h g d ε a b).imp fun _ h F _ _ C S N c d e f => le s (h F C S N c d e f)
 
-theorem szpiroConjectureSharpOverField (s : NumberFieldSmoothCurveCondition_13) (h : SzpiroImpl) : ArithmeticCondition_178 :=
+theorem stableNodeCountBound (s : NumberFieldSmoothCurveCondition_13) (h : SzpiroImpl) : ArithmeticCondition_178 :=
   fun g d ε a b => (h g d ε a b).imp fun _ h F _ _ C S N c d e f => le s (h F C S N c d e f)
 
 theorem maximalIdealIdentity (s : NumberFieldSmoothCurveCondition_13) (h : LogDiscrCondition_2) : LogDiscrCondition_3 :=

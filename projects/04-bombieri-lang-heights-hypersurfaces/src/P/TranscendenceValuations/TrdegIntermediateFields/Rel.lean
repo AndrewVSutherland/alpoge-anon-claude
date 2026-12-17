@@ -139,11 +139,11 @@ theorem elimEval_2 {X : M} {u : σ → M} {D : Option σ → Derivation k M M} (
     · rw [Matrix.updateCol_ne (by simp), Matrix.one_apply]
       exact h.dual a (some j)
 theorem idealMemAdjoin [CharZero k] (natDegreeBound : UpdateSubringCondition) {u : σ → L} {E : σ → Derivation k L L} (h : subringInProof_4 (k := k) u E) {O : ValuationSubring L} {i : σ} (d : IsTranscendenceBasisValuation k O u i)
-    (p : IooCarrierCondition O (u i)) {μ a : ℕ} (z : μ = 0) {G : Set L} (hG : ∀ g ∈ G, KillKillData k O → ¬ (∀ a, RelativeInequalityAt E O 1 a 1) → RelativeInequalityAt E O a (g * u i ^ (a - a ⌈/⌉ μ)) 1)
+    (p : IooCarrierCondition O (u i)) {μ a : ℕ} (z : μ = 0) {G : Set L} (hG : ∀ g ∈ G, KillKillData k O → ¬ (∀ a, BoundedByJacobianPower E O 1 a 1) → BoundedByJacobianPower E O a (g * u i ^ (a - a ⌈/⌉ μ)) 1)
     {g : L} (m : g ∈ span k G) : u i ^ a * g ∈ O := by
   obtain ⟨r, -, -, -, s, -⟩ := natDegreeBound k L h.fg σ O u i d
   have o := (Valuation.pos_iff O.valuation).2 p.1
-  have t : ∀ a g, RelativeInequalityAt E O a g 1 → O.valuation g ≤ 1 := fun a g ⟨v, b, c⟩ => by
+  have t : ∀ a g, BoundedByJacobianPower E O a g 1 → O.valuation g ≤ 1 := fun a g ⟨v, b, c⟩ => by
     have := p.2.2 _ ((s E h v).2 b)
     rw [map_mul, mul_le_iff_le_one_left o] at this
     exact c.trans (by rw [one_mul]; exact pow_le_one' this a)
@@ -235,7 +235,7 @@ theorem aMemIntermediateField (vEqZero : MatrixIsHomogeneousCondition) (pderivGt
       let w' := Sum.elim (algebraMap k S' ∘ s) (Sum.elim Empty.elim (algebraMap S' S' ∘ (Option.elim · X' (algebraMap S S' ∘ w))))
       subringInProof_4 (k := k) (Option.elim · (algebraMap L M (u i) * X) (algebraMap L M ∘ u)) D ∧ subringInProof_4 (k := k) (Option.elim · X' (algebraMap S S' ∘ w)) D' ∧
       subringInProof_4 (k := k₀) u' E' ∧ subringInProof_4 (k := k₀) w' Δ' ∧ IsTranscendenceBasisValuation k₀ O' u' (.inr (some i)) ∧ u' (.inr (some i)) = algebraMap L M (u i) ∧ (∀ j, rel φ' (u' j.1) (w' (ε' j))) ∧
-      ∀ U Θ, KillKillData k U → (∀ g, RelativeInequalityAt D U 1 g 1 → U.valuation g ≤ U.valuation Θ) → KillKillData k₀ U ∧ ∀ g, RelativeInequalityAt E' U 1 g 1 → U.valuation g ≤ U.valuation (algebraMap L M (u i) * Θ) := by
+      ∀ U Θ, KillKillData k U → (∀ g, BoundedByJacobianPower D U 1 g 1 → U.valuation g ≤ U.valuation Θ) → KillKillData k₀ U ∧ ∀ g, BoundedByJacobianPower E' U 1 g 1 → U.valuation g ≤ U.valuation (algebraMap L M (u i) * Θ) := by
   have q := aevalEqPolynomial_2 t a ((map_ne_zero _).1 p.1)
   have c1 := coneImpl t a f.tb
   have c2 := coneImpl q.1 q.2 f.tb

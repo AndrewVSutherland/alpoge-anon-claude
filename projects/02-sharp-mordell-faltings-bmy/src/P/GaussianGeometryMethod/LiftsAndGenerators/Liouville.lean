@@ -113,7 +113,7 @@ def DepOrderReductionHypothesesCondition : Prop := ∀ {A : SubmoduleMaskElimMas
   (c : T.V → T.ι → K.C → ℤ), K.LamLowDepData → E.AtomRulesTheory.OrderReductionHypotheses T s m → RulesCondition T → K.Q = 100 * m ^ 3 → M ≠ 0 → NormFinrankDepCondition K a.q M →
   AdmLogSmallMachineData T Q' K.J a.q M y e → (∀ r ∈ T.rules, r.z ∈ equivFinInProof_2 ∧ a.IntegralIdentityLogCondition_2 r.ω) → DepAdmDepData a equivFinInProof_2 y e m₀ c → DepForAllDataCondition_4 V → DepCondition_12 V →
   DepSigCondition V → DepForAllDataCondition_3 V → ∃ L : E.AtomRulesTheory.RelativeInequalityAtArithmeticData T s m (fun v l => normFinrank (y v l) / K.J) (35 * m ^ 3) (1 / (1200 * (m : ℝ) ^ 6)),
-    ∀ x : submoduleInProof_6 (E.AtomRulesTheory.RelativeInequalityAt T), RealValuedLattice.val (x.eval L.val) =
+    ∀ x : submoduleInProof_6 (E.AtomRulesTheory.TaggedWeightedPoint T), RealValuedLattice.val (x.eval L.val) =
       RealValuedLattice.val ((x.map (G.DepTightData.map fun v : E.AtomRulesTheory.Pt T => c v.1)).eval V.val)
 def DepMatrixCondition_2 : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : RealDepData A n) (dep : ι → ℕ) (P : A.PrImpl)
   (E : FilterPrimesPrimesCondition A n P (matrixInProof_2 dep × K.C)) (u : ι → WittVectorSubfieldCarrier P.1), P ∈ K.S.W → IsUniformLocal (fun ω α => E α ω) → (∀ l, IsUnit (u l)) →

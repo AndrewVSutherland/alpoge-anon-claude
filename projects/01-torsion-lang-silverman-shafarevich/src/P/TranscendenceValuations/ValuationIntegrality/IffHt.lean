@@ -4,7 +4,7 @@ set_option autoImplicit false
 noncomputable section
 namespace UniformPoints.ZeroLtIffLeSupTheory
 open MvPolynomial Set
-open UniformBounds (RelativeInequalityAt TwoFamGenSymData ratFuncSubmodule ht)
+open UniformBounds (BoundedByJacobianPower TwoFamGenSymData ratFuncSubmodule ht)
 open UniformBoundedness.ReductionModP.J (evalInProof)
 open Fintype (card)
 

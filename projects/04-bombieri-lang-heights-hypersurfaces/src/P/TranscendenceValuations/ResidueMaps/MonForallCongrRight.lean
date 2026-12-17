@@ -63,7 +63,7 @@ def ValuationSubringSurjectiveCondition_3 : Prop := ∀ (L S σ σ' : Type) [Fie
   (∀ c : AlgebraicClosureCarrier, mvPowerSeries φ (algebraMap AlgebraicClosureCarrier L c) (algebraMap AlgebraicClosureCarrier S c)) → subringInProof_4 (k := AlgebraicClosureCarrier) u E → IsTranscendenceBasisValuation AlgebraicClosureCarrier O u i → IooCarrierCondition O (u i) → (∀ j, mvPowerSeries φ (u j.1) (w (ε j))) → subringInProof_4 (k := AlgebraicClosureCarrier) w Δ →
   ∀ (v : σ' → S) (P : MvPolynomial σ' AlgebraicClosureCarrier) A n r g η, evalInProof Δ v ≠ 0 → 0 < n → r % n = 1 % n → ∀ γ ∈ P.support, mvPowerSeries φ g ((A * ∏ i, v i) ^ n) →
     mvPowerSeries φ (u i * η) ((A * ∏ i, v i) ^ r * MvPolynomial.aeval v P / (∏ i, v i ^ (γ i + 1)) * evalInProof Δ v) → ∃ m, mvPowerSeries φ (u i * m) (A * evalInProof Δ v) ∧
-    ∀ U, KillKillData AlgebraicClosureCarrier U → ∀ a, ∀ β ≠ (0 : L), RelativeInequalityAt E U (n * a) g (U.valuation β ^ n) → RelativeInequalityAt E U (r * a + 1) η (U.valuation β ^ r) → RelativeInequalityAt E U (a + 1) m (U.valuation β)
+    ∀ U, KillKillData AlgebraicClosureCarrier U → ∀ a, ∀ β ≠ (0 : L), BoundedByJacobianPower E U (n * a) g (U.valuation β ^ n) → BoundedByJacobianPower E U (r * a + 1) η (U.valuation β ^ r) → BoundedByJacobianPower E U (a + 1) m (U.valuation β)
 
 theorem uniformBounds_111 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition) (rel : UniformBounds.MvPolynomialCardCondition) (log : UniformBounds.EncArrCondition) (redPtsImage : ValuationSubringSurjectiveCondition_3) : UniformBounds.RangeAlgebraMapCondition := by
   intro Ω L S β σ _ _ _ _ _ _ _ _ _ _ _ _ O φ t y D s y' Δ fg _ f natDegreeBound un injectiveIdentity lo cs hs hy f' F ι _ _ _ x hF

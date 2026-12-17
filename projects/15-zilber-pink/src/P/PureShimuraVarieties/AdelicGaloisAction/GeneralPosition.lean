@@ -20,7 +20,7 @@ open Matrix PureShimura.L PureShimura.GradedRingModels PureShimura.GradedRingMod
 open PureShimura.LT.A (B fderivIdentityEvalEq adjoinEqA matrixInProof_49 mulVecDotProductEq_8 mulIdentity_14 singleIdentity_12 mulVecDotProductEq_4 comapIdentityIffSubmodule)
 open PureShimura.matrixInProof_3.TopAdjoinIUnionTheory (integralBoundLeLinearMap integralBoundIff valueEqZero_49 aevalIff_2)
 open PureShimura.AdelicGaloisAction (PrimrecConstCondition isAlgebraicIff castInProof injectiveMatrix existsElimInl existsElimInl_2 HdImpl ExpSymYData Pair subalgebraInProof_9 fromBlocksIdentity degreeOfEqMinpoly expSym_3)
-open PureShimura.AdelicGaloisAction.SubmoduleSystem (mulIdentity_7 castRingHomEq_3)
+open PureShimura.AdelicGaloisAction.ShimuraDatumOperations (mulIdentity_7 castRingHomEq_3)
 open PureShimura.matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv subalgebraMvPolynomial DimFinrankCondition ValuationPrimesFinrankCondition ContainsSpecialLinearImpl idealEqFinrank)
 open PureShimura.Top.U (mvPolynomialIdentity_22)
 

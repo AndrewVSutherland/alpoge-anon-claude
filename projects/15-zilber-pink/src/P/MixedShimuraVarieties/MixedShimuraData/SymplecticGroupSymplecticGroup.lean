@@ -62,7 +62,7 @@ theorem ofRealIdentity_38 (a : FlipCondition n ℝ) (μ : MatrixMvPolynomialCond
 theorem spanIdentity_13 : SubringIsHomogeneousOneData (0 : matrixSymplecticGroup g ℝ) := by simp [SubringIsHomogeneousOneData]
 
 variable {ρ : MatrixMvPolynomialCondition n ℚ →ₗ[ℚ] matrixSymplecticGroup (g + r) ℚ} {T : Pt (g + r)} {μ : MatrixMvPolynomialCondition n ℂ} {p : matrixSymplecticGroup (g + r) ℝ} {a : FlipCondition n ℝ}
-theorem iffRelativeInequalityAtSmul (M1Impl : SubringSubalgebraCondition) (NumberFieldValuationCondition : DetMatrixCondition) : RelativeInequalityAt ρ T μ ↔ T ∈ detEqUniv g r ∧ finrankLeMinpoly ρ ℝ (ofRealMulVec μ) = subringSubalgebra_5 (ofRealIdentity (rankLeMinpoly T)) (morGt T) ((ssImpl T).map im) ∧
+theorem iffRelativeInequalityAtSmul (M1Impl : SubringSubalgebraCondition) (NumberFieldValuationCondition : DetMatrixCondition) : ComplexStructureMatchesParam ρ T μ ↔ T ∈ detEqUniv g r ∧ finrankLeMinpoly ρ ℝ (ofRealMulVec μ) = subringSubalgebra_5 (ofRealIdentity (rankLeMinpoly T)) (morGt T) ((ssImpl T).map im) ∧
     finrankLeMinpoly ρ ℝ (xiImpl μ) = subringInProof_86 (morGt T) ((ssImpl T).map re) := and_congr_right fun h => by
   have k : ∀ x : MatrixMvPolynomialCondition n ℝ, finrankLeMinpoly ρ ℂ (comapIdentity x) = matrixInProof_12 (finrankLeMinpoly ρ ℝ x) := fun x => by
     ext; simp [finrankLeMinpoly, matrixInProof_12, comapIdentity, Fintype.linearCombination_apply, Matrix.sum_apply]
@@ -78,8 +78,8 @@ theorem iffRelativeInequalityAtSmul (M1Impl : SubringSubalgebraCondition) (Numbe
   simp [← Matrix.ext_iff, matrixInProof_12, Complex.ext_iff, forall_and]
 
 theorem valuationStrictBound (l : coefficientNormImpl) (M1Impl : SubringSubalgebraCondition) (M2 : CharZeroSymplecticGroupCondition) (M3Impl : MorGtIsSymmCondition) (NumberFieldValuationCondition : DetMatrixCondition) {γ : matrixSymplecticGroup g ℝ} (s : γ ∈ symplecticGroup (Fin g) ℝ) {b : subringInProof_9 g r ℝ}
-    {c : subalgebraInProof_3 r ℝ} (cs : c.IsSymm) (A : AdImpl ρ ℝ (mulMembership γ b c) a) (h : RelativeInequalityAt ρ T μ) {τ : Pt g} (t : τ ∈ pNeEval g) (e : ofRealIdentity τ = γ * ofRealIdentity (rankLeMinpoly T) * γ⁻¹) :
-    RelativeInequalityAt ρ (mvPolynomialEqAeval τ (γ * morGt T + b) (ssImpl T + matrixInProof_12 (c + (2 : ℝ)⁻¹ • bkImpl b (γ * morGt T)))) (a.map ofReal *ᵥ μ) := by
+    {c : subalgebraInProof_3 r ℝ} (cs : c.IsSymm) (A : AdImpl ρ ℝ (mulMembership γ b c) a) (h : ComplexStructureMatchesParam ρ T μ) {τ : Pt g} (t : τ ∈ pNeEval g) (e : ofRealIdentity τ = γ * ofRealIdentity (rankLeMinpoly T) * γ⁻¹) :
+    ComplexStructureMatchesParam ρ (mvPolynomialEqAeval τ (γ * morGt T + b) (ssImpl T + matrixInProof_12 (c + (2 : ℝ)⁻¹ • bkImpl b (γ * morGt T)))) (a.map ofReal *ᵥ μ) := by
   obtain ⟨m, x, y⟩ := (iffRelativeInequalityAtSmul M1Impl NumberFieldValuationCondition).1 h
   obtain ⟨m', p1, p2, p3Impl, -⟩ := (M3Impl g r).2.1 τ t (γ * morGt T + b) _ (((M3Impl g r).1 T m).2.1.add
     ((cs.add (((M1Impl g r).1 ℝ 0 0 0 0 0 b (γ * morGt T) 0 0).2.2.2.1.smul (2 : ℝ)⁻¹)).map ofReal))
@@ -118,7 +118,7 @@ theorem injColIdentity (l : coefficientNormImpl) (M1Impl : SubringSubalgebraCond
       have := q2Impl.conjTranspose_mul_mul_same (B := γ⁻¹) (mulVec_injective_iff_isUnit.2 (.of_mul_eq_one _ (i2Impl s)))
       rwa [conjTranspose_eq_transpose_of_trivial, SiegelModularVarieties.matrixInProof_17, mul_neg, neg_mul, ← mul_assoc, ← symInProof s, mul_assoc (J _ _), mul_assoc (J _ _)] at this)
     exact (zilberPinkConjectureEqToL _).2 ⟨_, valuationStrictBound l M1Impl M2 M3Impl NumberFieldValuationCondition s cs A h t e⟩
-  have subMembership : ∀ T μ, RelativeInequalityAt ρ T μ → finrankLeMinpoly ρ ℝ (ad D.L ℝ (xiImpl μ) *ᵥ ofRealMulVec μ) = analyticAtIdentity 0 0 0 ((4 : ℝ) • (ssImpl T).map im) := fun T μ h => by
+  have subMembership : ∀ T μ, ComplexStructureMatchesParam ρ T μ → finrankLeMinpoly ρ ℝ (ad D.L ℝ (xiImpl μ) *ᵥ ofRealMulVec μ) = analyticAtIdentity 0 0 0 ((4 : ℝ) • (ssImpl T).map im) := fun T μ h => by
     obtain ⟨m, x, y⟩ := (iffRelativeInequalityAtSmul M1Impl NumberFieldValuationCondition).1 h
     rw [colIdentity, x, y, subringSubalgebra_5, subringInProof_86, ((M1Impl g r).1 ℝ _ _ 0 _ _ _ _ _ _).2.2.2.2 spanIdentity_13 ((l g).1 (rankLeMinpoly T) m.2).2.1, transposeNegMatrixEq]
     congr 1

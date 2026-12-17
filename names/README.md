@@ -33,13 +33,14 @@ the readable edition and the module it became in the first layout, made by
 [`tools/cluster_all.py`](../tools/cluster_all.py) and [`tools/relayout.py`](../tools/relayout.py). The 26 edited files
 in [`edits/base/`](../edits/base/) (step 3) are at their paths in this layout.
 
-**`renames.tsv`** (2,193 rows; step 4, the final names). Columns `release_name` (the qualified name in the release,
+**`renames.tsv`** (2,330 rows; step 4, the final names, and step 5). Columns `release_name` (the qualified name in the release,
 which identifies the declaration, namespace or field), `kind`, `name` (the new last component), `qualified_name`
 (the new qualified name), `basis`, `confidence`, `differs_between_projects` and `description`. These are the names
 chosen deliberately; every name not in the table keeps the dictionary's word. `basis` says where a name comes from:
 `Read from the source` (1,157 rows), `Published statements` (504), `First review` (216), `Same word and statement`
 (138), `Changed after the second check` (65), `Second review` (62), `Follows the first framework version` (27),
-`Decided after review` (18), `Parallel definition` (6). `differs_between_projects` is empty when the declaration
+`Decided after review` (18), `Parallel definition` (6), `Inherited word replaced` (137, step 5 of
+[How this edition was made](../README.md#how-this-edition-was-made)). `differs_between_projects` is empty when the declaration
 reads the same in every project that has it; otherwise it gives the groups of projects that share one version (for
 example `14 projects | zeros`). The descriptions are editorial summaries, written and checked against the source by
 Claude readers; they are not the authors', and the Lean text is the authority. No docstrings or comments were added

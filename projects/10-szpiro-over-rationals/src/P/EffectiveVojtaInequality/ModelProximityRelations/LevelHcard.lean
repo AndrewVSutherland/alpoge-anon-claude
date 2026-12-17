@@ -101,7 +101,7 @@ private lemma emptyElim_13 (σ : Type) [Fintype σ] (g : ℕ) : (emptyElim_12 σ
     fun _ ↦ by simp [emptyElim_12, Bounded]⟩
 
 private lemma emptyElimRelativeInequalityAt {σ F : Type} [Fintype σ] [Field F] (t : σ → F) :
-    (emptyElim_12 σ).RelativeInequalityAt Empty.elim t :=
+    (emptyElim_12 σ).EtaleParamsAndPoint Empty.elim t :=
   ⟨⟨nofun, fun _ _ _ ↦ funext nofun⟩,
     ⟨fun i hi ↦ absurd (Finset.mem_univ i) hi,
       fun _ hvImpl _ ↦ funext fun l ↦ hvImpl l (Finset.mem_univ l)⟩⟩
@@ -133,9 +133,9 @@ theorem levelHcard : LiftConditionLiftCondition := by
     exact logDiscrLeAdd hJImpl hGenusEqG
   generalize logDiscr_16 G E (finrank ℚ F) = m at hsucc hpos hmono htop
   have step : ∀ s a (S : MvPolynomialSmallAevalIsLeftData σ) (c : S.γ → F), s ≤ K → g ≤ a → G^[s + 1] a ≤ E → S.CardNatAbsCondition a →
-      S.RelativeInequalityAt c (x ∘ .inl) → (∀ j, (m (s + 1) : ℝ) * ht (c j) ≤ ∑ l, ht (x l)) →
+      S.EtaleParamsAndPoint c (x ∘ .inl) → (∀ j, (m (s + 1) : ℝ) * ht (c j) ≤ ∑ l, ht (x l)) →
       Exceptional (G' g) (x ∘ .inl) ∨ ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G a) ∧
-        S'.RelativeInequalityAt c' (x ∘ .inl) ∧ (∀ j, (m s : ℝ) * ht (c' j) ≤ ∑ l, ht (x l)) ∧
+        S'.EtaleParamsAndPoint c' (x ∘ .inl) ∧ (∀ j, (m s : ℝ) * ht (c' j) ≤ ∑ l, ht (x l)) ∧
         S'.T.card < S.T.card := by
     intro s a S c hs hga haE hS hc hcoefImpl
     rw [hsucc] at hcoefImpl
@@ -158,7 +158,7 @@ theorem levelHcard : LiftConditionLiftCondition := by
       calc (m s : ℝ) * ht (c' j) ≤ m s * (1 / m s * ∑ l, ht (x l)) := by gcongr; exact hFinrankIdentity j
         _ = ∑ l, ht (x l) := by field_simp
   have key : ∀ s a (S : MvPolynomialSmallAevalIsLeftData σ) (c : S.γ → F), S.T.card ≤ s → s ≤ K → g ≤ a →
-      G^[s + 1] a ≤ E → S.CardNatAbsCondition a → S.RelativeInequalityAt c (x ∘ .inl) →
+      G^[s + 1] a ≤ E → S.CardNatAbsCondition a → S.EtaleParamsAndPoint c (x ∘ .inl) →
       (∀ j, (m (s + 1) : ℝ) * ht (c j) ≤ ∑ l, ht (x l)) → Exceptional (G' g) (x ∘ .inl) := by
     intro s
     induction s with

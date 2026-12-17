@@ -11,7 +11,7 @@ variable {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {s : DepTauCardDepData} {K : 
 variable {R Q : Type} [CommRing R] [CommRing Q] (δ : W.CardSubMembershipCondition v M R)
 theorem mapDomainEqDegree (r : W.subringInProof_54 v.V M δ.j (δ.S.map Ψ.toRingHom)) (fx : ∀ a ∈ W.S δ.j, Ψ a = a) {x₀ : R →+* v.V}
     (h : ∀ a : δ.S, W.subringInProof_10 y (Ψ a) (x₀ (δ.lam a))) : ∃ δ' : W.CardSubMembershipCondition v M R, δ.subringInProof_5 δ' (.id R) ∧
-      ∀ (x : R →+* v.V) y, (∀ a : δ.S, W.subringInProof_10 y (Ψ a) (x (δ.lam a))) → δ'.RelativeInequalityAt x y := by
+      ∀ (x : R →+* v.V) y, (∀ a : δ.S, W.subringInProof_10 y (Ψ a) (x (δ.lam a))) → δ'.PointOfChartSpecialization x y := by
   have e : (δ.lam.comp (auxData δ.S Ψ.toRingHom).symm.toRingHom).comp (inclusion r.le) = δ.φ := RingHom.ext fun a =>
     congrArg δ.lam (Subtype.ext (Ψ.injective ((aIdentity_63 (f := Ψ.toRingHom) _).trans (fx a a.2).symm)))
   have q : ∀ (x : R →+* v.V) y, (∀ a : δ.S, W.subringInProof_10 y (Ψ a) (x (δ.lam a))) →
@@ -39,7 +39,7 @@ theorem sig (tendstoGtCompletion : AddSubmonoidProjCondition) (x : R →+* v.V) 
 variable (pt : SubmoduleCondition_6)
 include pt
 theorem up (η : R →+* Q) (g : submoduleCompletion p (η.comp δ.φ ∘ (W.P δ.j).t)) (r : Q) (n : ¬ (p : Q) ∣ r) :
-    ∃ (x : Q →+* v.V) (y : _), δ.RelativeInequalityAt (x.comp η) y ∧ IsUnit (x r) ∧ ∀ a, IsAlgebraic ℚ (x a : ℂ) := by
+    ∃ (x : Q →+* v.V) (y : _), δ.PointOfChartSpecialization (x.comp η) y ∧ IsUnit (x r) ∧ ∀ a, IsAlgebraic ℚ (x a : ℂ) := by
   obtain ⟨x₀, y, h⟩ := δ.pt
   obtain ⟨x, a, b, c⟩ := (isRegularPos p v.V _ R _ P.pr.1 v.lt P.pr.2.2.1 δ.grImpl x₀).1 Q η r g n
   obtain ⟨y, e⟩ := ((pt D C s K W l H N A δ.j).2.2 _ _ _ ((comapIffValuation_3 v (x.comp η)).comp δ.lam) δ.mulMemToSubmodule).1 fun b c' f =>
@@ -75,7 +75,7 @@ theorem primeCoprimeIffNotDvd (tendstoGtCompletion : AddSubmonoidProjCondition) 
       rwa [pS, Subring.map_map] at this) (fun a n => (congrArg (W.π _) (fx a n)).trans (A.aIdentity_43 m n)) g2
     exact ⟨δ', a, b x y g2⟩
   · obtain ⟨Ψ, t⟩ := A.act σ _ _ _ (submoduleMatrix_103 A P h) k
-    have c : ∀ (x x' : R →+* v.V) y y' w, δ.RelativeInequalityAt x y → (∀ r, (x' r : ℂ) = σ (x r)) → C.SrcTgtCoreConditionToRData σ y y' w → expSym M (w M) (u M) →
+    have c : ∀ (x x' : R →+* v.V) y y' w, δ.PointOfChartSpecialization x y → (∀ r, (x' r : ℂ) = σ (x r)) → C.SrcTgtCoreConditionToRData σ y y' w → expSym M (w M) (u M) →
         ∀ a : δ.S, W.subringInProof_10 y' (Ψ a) (x' (δ.lam a)) := fun x x' y y' w e f k c a =>
       (f _).symm ▸ (t.lv M L a).2 (δ.mulMemToSubmodule.idealMembership_2.2.1 a.2) _ _ _ _ k c (e a)
     obtain ⟨x, y, e, -, f⟩ := up δ A P isRegularPos pt (.id R) δ.grImpl 1 (oneDivisibility δ.grImpl)

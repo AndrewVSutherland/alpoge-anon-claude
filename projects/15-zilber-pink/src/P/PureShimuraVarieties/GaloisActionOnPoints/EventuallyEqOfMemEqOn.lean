@@ -34,7 +34,7 @@ theorem idealIdentity_61 (a : StarCastGtCondition D g) (h : f =ᶠ[𝓝[D.X] (g 
   (((continuous_const.matrix_mulVec continuous_id).continuousWithinAt.tendsto_nhdsWithin a.2).eventually h).mono
     fun y e => congrArg (· / D.castGt (g.map ofReal) y ^ k) e
 variable (K k θ σ S θ') in
-def SubringLamCondition : Prop := ∀ x ∈ S, ∃ d, RelativeInequalityAt K k θ θ' σ x d
+def SubringLamCondition : Prop := ∀ x ∈ S, ∃ d, GaloisTwistMatchesAt K k θ θ' σ x d
 
 variable (cn : AutomorphicForms.BasisAevalIdentityCondition) (matrixIdentityEqToP : LamBijectiveCondition) (ofRealIdentity : ToRCondition) (vanishingIdealEqIdeal_2 : DifferentiableAnalyticOnNhdCondition) (rk : ProConditionIdealCondition) (natDegreeEqQ : ProConditionSubmoduleCondition) (boundedDegreePolynomial : ContractibleSpaceIsPreconnected) (b2Impl : SubmoduleContractibleSpaceCondition)
 include cn in
@@ -58,7 +58,7 @@ theorem idealMatrix_2 (K : HasDerivAtCondition D) (B : BsImpl 3 k θ) {w : ℕ} 
 include natDegreeEqQ in
 theorem lift (B : BsImpl 3 k θ) {ι : Type} [Finite ι] (w : ι → ℕ) (F : ι → DerivationMatrixCondition D) (o : submoduleInProof_28 D S) (t : ContractibleSpace S)
     (a : SubringLamCondition K k θ θ' S c.σ) (m : c.y' ∈ S) (j : K.idealInProof_4 c k θ θ') (h : ∀ i, k ∣ w i ∧ CardMonoCondition D (w i) (F i)) : ∃ F' : ι → DerivationMatrixCondition D,
-      (∀ i, K.J c (w i) (F i) (F' i)) ∧ ∀ x ∈ S, ∃ d, RelativeInequalityAt K k θ θ' c.σ x d ∧ ∀ i, K.J d (w i) (F i) (F' i) := by
+      (∀ i, K.J c (w i) (F i) (F' i)) ∧ ∀ x ∈ S, ∃ d, GaloisTwistMatchesAt K k θ θ' c.σ x d ∧ ∀ i, K.J d (w i) (F i) (F' i) := by
   have := Fintype.ofFinite ι
   choose u hu using fun i => (h i).1
   obtain rfl : w = fun i => k * u i := funext hu
@@ -71,7 +71,7 @@ theorem symInProof (h : K.J d k f f') (a : EqOn f φ D.X) : K.J d k φ f' := by
   exact (i _ _ _).2 ((submoduleEqM matrixIdentityEqToP ((i _ _ _).1 h)).2 (a.eventuallyEq_of_mem self_mem_nhdsWithin))
 theorem mvPolynomialInProof_22 (h : K.J d k f f') (o : submoduleInProof_28 D S) (m : d.y' ∈ S) (a : EqOn f' φ' S) : K.J d k f φ' :=
   (submoduleEqM matrixIdentityEqToP h).2 (a.eventuallyEq_of_mem (o _ m).2)
-theorem RelativeInequalityAt.continuousAtGt (h : RelativeInequalityAt K k θ θ' σ x d) (o : submoduleInProof_28 D S) (m : x ∈ S) (a : EqOn θ₁ θ' S) : RelativeInequalityAt K k θ θ₁ σ x d :=
+theorem GaloisTwistMatchesAt.continuousAtGt (h : GaloisTwistMatchesAt K k θ θ' σ x d) (o : submoduleInProof_28 D S) (m : x ∈ S) (a : EqOn θ₁ θ' S) : GaloisTwistMatchesAt K k θ θ₁ σ x d :=
   ⟨h.1, h.2.1, fun i => mvPolynomialInProof_22 matrixIdentityEqToP (h.2.2 i) o (h.2.1.symm ▸ m) fun _ z => (congrFun (a z) i).symm⟩
 theorem SubringLamCondition.differentiableAtGtTop (a : SubringLamCondition K k θ θ' S σ) (i : Fin r) : ∀ y ∈ S, AnalyticAtCondition_2 D (θ' · i) y := fun y m =>
   (a y m).elim fun _ e => e.2.1 ▸ EventuallyEqOfMemInterSelfTheory.differentiableAtGtTop matrixIdentityEqToP (e.2.2 i)
@@ -80,7 +80,7 @@ theorem eqOnInProof_6 (o : submoduleInProof_28 D (S ∩ T)) (p : IsPreconnected 
     (e : ∀ i, (θ' · i) =ᶠ[𝓝[D.X] x] (θ₁ · i)) : EqOn θ' θ₁ (S ∩ T) := fun _ z => funext fun i =>
   (vanishingIdealEqIdeal_2 D _).2.2 _ _ o p (fun y u => ⟨a.differentiableAtGtTop matrixIdentityEqToP i y u.1, b.differentiableAtGtTop matrixIdentityEqToP i y u.2⟩) x m (e i) z
 include rk in
-theorem int (B : BsImpl 3 k θ) {j : ℕ} (h : CardMonoCondition D (k * j) f) (σ : ℂ ≃+* ℂ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ x d θ' f', RelativeInequalityAt K k θ θ' σ x d →
+theorem int (B : BsImpl 3 k θ) {j : ℕ} (h : CardMonoCondition D (k * j) f) (σ : ℂ ≃+* ℂ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ x d θ' f', GaloisTwistMatchesAt K k θ θ' σ x d →
     K.J d (k * j) f f' → ‖f' x‖ ≤ C * (1 + ‖θ' x‖) ^ j := by
   obtain ⟨_, _, _, _, _, R, -, -, -, -, -, m, e⟩ := (rk D K k r θ B).2 Unit (fun _ => j) (fun _ => f) (fun _ => h) _ AutomorphicForms.P.mvPolynomialEqSum
   obtain ⟨C, c0, hC⟩ := logHeightBound _ ((m ()).map (MvPolynomial.map (σ : ℂ →+* ℂ)))
@@ -158,7 +158,7 @@ theorem polynomialIdentity_2 (B : BsImpl 3 k θ) {ρ : ℝ} {𝒜 : Set (FlipCon
     exact (e ⟨1, one⟩ this).trans (e1 ⟨1, one⟩ ⟨this, m⟩)
   · obtain ⟨a, q, m⟩ := mem_iUnion₂.1 m
     have := (oneBound _ (aevalMemSubmodule ⟨a, q⟩)).le m
-    exact (ok ⟨a, q⟩ x this).imp fun d z => RelativeInequalityAt.continuousAtGt matrixIdentityEqToP z (op _).1 this (e ⟨a, q⟩)
+    exact (ok ⟨a, q⟩ x this).imp fun d z => GaloisTwistMatchesAt.continuousAtGt matrixIdentityEqToP z (op _).1 this (e ⟨a, q⟩)
 
 theorem expBound_6 : ProConditionIdealCondition_2 := fun D K k r θ B c θ' r₀ l 𝒜 n l1 singleMembership one j A comapIffValuation o => by
   have p := c.ok.2.1
@@ -168,7 +168,7 @@ theorem expBound_6 : ProConditionIdealCondition_2 := fun D K k r θ B c θ' r₀
   have p0 := ((b2Impl D _ p r₀).2.1 n).1
   have aevalMemSubmodule := fun a q => GaloisActionOnPoints.K.comapIdentity_6 (A a q).1.1
   have jjImpl : ∀ {θ₁}, EqOn θ₁ θ' (fromBlocksIdentity D c.y' r₀) → K.idealInProof_4 c k θ θ₁ ∧ ∀ a ∈ 𝒜, K.idealInProof_4 c k (idealMatrix D a k θ) (idealMatrix D a k θ₁) := fun e =>
-    ⟨(RelativeInequalityAt.continuousAtGt matrixIdentityEqToP ⟨rfl, rfl, j⟩ (op _) p0 e).2.2, fun a q i => (submoduleEqM matrixIdentityEqToP ((A a q).2.2 i)).2 (idealIdentity_61 (aevalMemSubmodule a q)
+    ⟨(GaloisTwistMatchesAt.continuousAtGt matrixIdentityEqToP ⟨rfl, rfl, j⟩ (op _) p0 e).2.2, fun a q i => (submoduleEqM matrixIdentityEqToP ((A a q).2.2 i)).2 (idealIdentity_61 (aevalMemSubmodule a q)
       (eventuallyEq_of_mem (op _ _ (A a q).2.1).2 fun _ z => (congrFun (e z) i).symm))⟩
   choose t t1 t2 using show ∀ m : ℕ, ∃ θ₁, EqOn θ₁ θ' (fromBlocksIdentity D c.y' r₀) ∧ SubringLamCondition K k θ θ₁ (fromBlocksIdentity D c.y' (l ^ m * r₀)) c.σ from fun m => by
     induction m with
@@ -191,7 +191,7 @@ theorem expBound_6 : ProConditionIdealCondition_2 := fun D K k r θ B c θ' r₀
       fun m z => ⟨z.1, transLeIdealSubset (le_trans ?_ (mul_le_mul_of_nonneg_right z.2.le tendstoGtAtTop.le)) (hC y q).1⟩
     rw [mul_right_comm, add_mul, div_mul_cancel₀ _ tendstoGtAtTop.ne']
     exact mul_le_mul_of_nonneg_right ((le_abs_self C).trans (by linarith)) (by positivity)
-  have ok : SubringLamCondition K k θ ψ D.X c.σ := fun y q => (ex y q).elim fun m z => (t2 _ y z.2).imp fun d u => RelativeInequalityAt.continuousAtGt matrixIdentityEqToP u (op _) z.2 (e _)
+  have ok : SubringLamCondition K k θ ψ D.X c.σ := fun y q => (ex y q).elim fun m z => (t2 _ y z.2).imp fun d u => GaloisTwistMatchesAt.continuousAtGt matrixIdentityEqToP u (op _) z.2 (e _)
   have e0 : EqOn ψ θ' (fromBlocksIdentity D c.y' r₀) := ((e 0).mono (transLeIdealSubset (le 0))).trans (t1 0)
   obtain ⟨E, hE⟩ : ∃ E : ℝ, ∀ a ∈ 𝒜, ∀ i, ∀ x ∈ D.X, ‖ψ (matrixInProof_4 a *ᵥ x) i‖ ≤ E * (1 + ‖ψ x‖) := by
     refine (((eventually_all_finite singleMembership).2 fun a q => eventually_all.2 fun i => ?_ : ∀ᶠ E : ℝ in atTop, _)).exists

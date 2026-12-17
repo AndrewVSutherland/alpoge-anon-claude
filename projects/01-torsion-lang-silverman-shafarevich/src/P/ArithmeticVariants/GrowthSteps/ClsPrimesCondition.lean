@@ -4,7 +4,7 @@ import P.ArithmeticVariants.GrowthSteps.HstepHcoordHcoordHspan
 noncomputable section
 namespace Arithmetic.Variants.PointsImpl.HeightTransferCondition_4
 open MvPolynomial NumberField Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.GrowthSteps
-open Arithmetic.RelativeForm (RelativeInequalityAt heightImpl MatrixCardCondition_2 SubMatrixLowRelEqCases)
+open Arithmetic.RelativeForm (EtalePointTangentFrames heightImpl MatrixCardCondition_2 SubMatrixLowRelEqCases)
 open AbcStatement (ht)
 open Fintype (card)
 
@@ -16,7 +16,7 @@ def CharZeroElimCondition : Prop := ∀ (K γ σ τ : Type) [Field K] [CharZero 
 
 def NumberFieldMatrixCondition_34 : Prop := ∀ (F γ σ : Type) [Field F] [NumberField F] [Fintype γ] [Fintype σ] [DecidableEq σ]
   (r : ℕ) (𝓛 : IsAlgClosedCharZeroCondition_2 σ r) (c₀ : 𝓛.γ → F) (x : σ ⊕ Fin r → F) (V : Matrix σ (σ ⊕ Fin r) F)
-  (A : Matrix (Fin 𝓛.s) (σ ⊕ Fin r) F), RelativeInequalityAt 𝓛 c₀ x V A → ∀ ρ : Fin r → MvPolynomial (σ ⊕ Fin r) ℤ,
+  (A : Matrix (Fin 𝓛.s) (σ ⊕ Fin r) F), EtalePointTangentFrames 𝓛 c₀ x V A → ∀ ρ : Fin r → MvPolynomial (σ ⊕ Fin r) ℤ,
   (∀ i, 𝓛.ρ i = rename .inr (ρ i)) → ∀ (𝒮 : FieldCharZeroCharZeroData γ 𝓛.s (σ ⊕ Fin r)) (c : γ → F) (t : Fin 𝓛.s → F) (ϑ : F),
   t = (fun i => x (.inl (𝓛.e i))) → 𝒮.coordImpl c t ϑ = x →
   (∀ j l, 𝒮.valuationIdentity_9 c t ϑ (Sum.elim 0 (Pi.single j 1)) l = A j l / x l) →
@@ -71,7 +71,7 @@ def ArithmeticVariantsCondition_85 : Prop := ∀ (a : ℕ) (G G' : ℕ → ℕ),
 def NumberFieldMatrixCondition_47 : Prop := ∀ (a : ℕ) (G G' : ℕ → ℕ), MatrixTranslateIsSymmPhaseCases a G G' → ∀ (F γ σ : Type) [Field F] [NumberField F]
   [Fintype γ] [Fintype σ] [DecidableEq σ] (r g : ℕ) (𝓛 : IsAlgClosedCharZeroCondition_2 σ r) (c₀ : 𝓛.γ → F) (x : σ ⊕ Fin r → F)
   (V : Matrix σ (σ ⊕ Fin r) F) (A : Matrix (Fin 𝓛.s) (σ ⊕ Fin r) F), (card σ + r + 1) ^ (card σ + 1) ≤ a →
-  RelativeInequalityAt 𝓛 c₀ x V A → ∀ ρ : Fin r → MvPolynomial (σ ⊕ Fin r) ℤ, (∀ i, 𝓛.ρ i = rename .inr (ρ i)) →
+  EtalePointTangentFrames 𝓛 c₀ x V A → ∀ ρ : Fin r → MvPolynomial (σ ⊕ Fin r) ℤ, (∀ i, 𝓛.ρ i = rename .inr (ρ i)) →
   ∀ (𝒮 : FieldCharZeroCharZeroData γ 𝓛.s (σ ⊕ Fin r)) (c : γ → F) (t : Fin 𝓛.s → F) (ϑ : F) (Λ₀ Λ : ℝ),
   t = (fun i => x (.inl (𝓛.e i))) → 𝒮.CardNatAbsCondition ρ (G g) → 0 ≤ Λ₀ → Λ₀ ≤ Λ → (∀ k, ht (c k) ≤ Λ) → 𝒮.RegularImpl c t ϑ →
   𝒮.coordImpl c t ϑ = x → QuotOfSize (G g) (Sum.elim c x) ϑ →

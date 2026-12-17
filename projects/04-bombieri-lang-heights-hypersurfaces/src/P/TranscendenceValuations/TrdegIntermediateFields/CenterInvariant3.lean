@@ -14,7 +14,7 @@ theorem finrankEqSubmodule {O : ValuationSubring K} [IsDiscreteValuationRing O] 
   exact ⟨n, by rw [show a = ε * π ^ n from congrArg Subtype.val e, map_mul, O.valuation_unit, one_mul, map_pow]⟩
 theorem aevalIdentity_5 (j : K →+* M) (O : ValuationSubring M) (a b : K) : (O.comap j).valuation a ≤ (O.comap j).valuation b ↔ O.valuation (j a) ≤ O.valuation (j b) :=
   (Valuation.isEquiv_iff_val_le_one (v := (O.comap j).valuation) (v' := O.valuation.comap j)).2 (((O.comap j).valuation_le_one_iff _).trans (O.valuation_le_one_iff _).symm) a b
-theorem triv {D : σ → Derivation k K K} {O : ValuationSubring K} (h : ∀ a, RelativeInequalityAt D O 1 a 1) {m : ℕ} (m0 : 0 < m) (g : K) : RelativeInequalityAt D O m g 1 := by
+theorem triv {D : σ → Derivation k K K} {O : ValuationSubring K} (h : ∀ a, BoundedByJacobianPower D O 1 a 1) {m : ℕ} (m0 : 0 < m) (g : K) : BoundedByJacobianPower D O m g 1 := by
   obtain ⟨a, a1, a2⟩ : ∃ a, 1 ≤ O.valuation a ∧ O.valuation g ≤ O.valuation a := (le_total 1 (O.valuation g)).elim (fun l => ⟨g, l, le_rfl⟩) fun l => ⟨1, (map_one _).ge, l.trans (map_one _).ge⟩
   obtain ⟨u, m, l⟩ := h a
   rw [one_mul, pow_one] at l
@@ -38,10 +38,10 @@ theorem detEqFromCols (h : σ → K) : evalInProof E (Option.elim · y (algebraM
   · simpa using F.dual none none
 
 theorem centerInvariant (vEqZero : MatrixIsHomogeneousCondition) (valuationIff : RelativeInequalityAtValuation) (uniformBounds : UpdateSubringCondition) (uniformBounds_2 : RelativeInequalityAtCardCondition) {O : ValuationSubring M} (comapInProof : KillKillData k O) (submoduleInProof_2 : (∀ a, algebraMap K M a ∈ O) ∨ IsDiscreteValuationRing (O.comap (algebraMap K M)))
-    {m μ : ℕ} (m0 : 0 < m) (valueNeZero_2 : 0 < μ) {g : K} (hg : KillKillData k (O.comap (algebraMap K M)) → ∀ π, IooCarrierCondition (O.comap (algebraMap K M)) π → RelativeInequalityAt D (O.comap (algebraMap K M)) m (g * π ^ (m - m ⌈/⌉ μ)) 1) :
-    (∀ ϖ, IooCarrierCondition O ϖ → RelativeInequalityAt E O m (algebraMap K M g * y ^ m * (y ^ 2)⁻¹ ^ m * ϖ ^ m) 1 ∧ ((∃ a, algebraMap K M a ∉ O) → RelativeInequalityAt E O m (algebraMap K M g * y ^ m * (y ^ 2)⁻¹ ^ m * ϖ ^ (m - 1)) 1)) ∧
-    ∀ (ι : Type) (b : ι → K), ∀ w > 0, b ≠ 0 → (∀ r > 0, (∀ i π, IooCarrierCondition (O.comap (algebraMap K M)) π → RelativeInequalityAt D (O.comap (algebraMap K M)) w (b i * π ^ (w - w ⌈/⌉ r)) 1) → μ ≤ r) →
-      1 ≤ O.valuation (algebraMap K M g * y ^ m) → (∀ i, algebraMap K M (b i) * y ^ w ∈ O) → RelativeInequalityAt E O m (algebraMap K M g * y ^ m * (y ^ 2)⁻¹ ^ m) 1 := by
+    {m μ : ℕ} (m0 : 0 < m) (valueNeZero_2 : 0 < μ) {g : K} (hg : KillKillData k (O.comap (algebraMap K M)) → ∀ π, IooCarrierCondition (O.comap (algebraMap K M)) π → BoundedByJacobianPower D (O.comap (algebraMap K M)) m (g * π ^ (m - m ⌈/⌉ μ)) 1) :
+    (∀ ϖ, IooCarrierCondition O ϖ → BoundedByJacobianPower E O m (algebraMap K M g * y ^ m * (y ^ 2)⁻¹ ^ m * ϖ ^ m) 1 ∧ ((∃ a, algebraMap K M a ∉ O) → BoundedByJacobianPower E O m (algebraMap K M g * y ^ m * (y ^ 2)⁻¹ ^ m * ϖ ^ (m - 1)) 1)) ∧
+    ∀ (ι : Type) (b : ι → K), ∀ w > 0, b ≠ 0 → (∀ r > 0, (∀ i π, IooCarrierCondition (O.comap (algebraMap K M)) π → BoundedByJacobianPower D (O.comap (algebraMap K M)) w (b i * π ^ (w - w ⌈/⌉ r)) 1) → μ ≤ r) →
+      1 ≤ O.valuation (algebraMap K M g * y ^ m) → (∀ i, algebraMap K M (b i) * y ^ w ∈ O) → BoundedByJacobianPower E O m (algebraMap K M g * y ^ m * (y ^ 2)⁻¹ ^ m) 1 := by
   rcases valuationIff k M F.fg _ _ E F O comapInProof with h | ⟨U, i, d, p⟩
   · exact ⟨fun _ _ => ⟨triv h m0 _, fun _ => triv h m0 _⟩, fun _ _ _ _ _ _ _ _ => triv h m0 _⟩
   have y0Impl : y ≠ 0 := F.tb.1.ne_zero none
@@ -53,10 +53,10 @@ theorem centerInvariant (vEqZero : MatrixIsHomogeneousCondition) (valuationIff :
   have L : ∀ h : σ → K, O.valuation (algebraMap K M (evalInProof D h)) * O.valuation (U i) ≤ J * ∏ b, O.valuation (algebraMap K M (h b)) := fun h => by
     rw [← detEqFromCols f F, (ch _ E F).2 E' F', map_mul, mul_assoc, ← map_mul, finiteIndexInProof_19, mul_assoc]
     exact mul_le_mul_right ((logLeNatAbs E' F' _).1.trans_eq (Fintype.prod_option _)) _
-  have A : ∀ ϖ, IooCarrierCondition O ϖ → ∀ n, O.valuation (algebraMap K M g) * O.valuation (U i) ^ n ≤ J ^ m → RelativeInequalityAt E O m (algebraMap K M g * y ^ m * (y ^ 2)⁻¹ ^ m * ϖ ^ n) 1 := fun ϖ q n l => ⟨U, mU, by
+  have A : ∀ ϖ, IooCarrierCondition O ϖ → ∀ n, O.valuation (algebraMap K M g) * O.valuation (U i) ^ n ≤ J ^ m → BoundedByJacobianPower E O m (algebraMap K M g * y ^ m * (y ^ 2)⁻¹ ^ m * ϖ ^ n) 1 := fun ϖ q n l => ⟨U, mU, by
     rw [hDLeG, div_mul_eq_mul_div, map_div₀, map_mul, map_pow, map_pow, div_le_iff₀ (pow_pos ((Valuation.pos_iff _).2 y0Impl) m), one_mul, ← mul_pow, ← finiteIndexInProof_19]
     exact (mul_le_mul_right (pow_le_pow_left' (p.2.2 _ q.2.1) n) _).trans l⟩
-  have A0Impl : O.valuation (algebraMap K M g) ≤ J ^ m → RelativeInequalityAt E O m (algebraMap K M g * y ^ m * (y ^ 2)⁻¹ ^ m) 1 := fun l => by simpa using A _ p 0 (by simpa using l)
+  have A0Impl : O.valuation (algebraMap K M g) ≤ J ^ m → BoundedByJacobianPower E O m (algebraMap K M g * y ^ m * (y ^ 2)⁻¹ ^ m) 1 := fun l => by simpa using A _ p 0 (by simpa using l)
   have pr : ∀ h : σ → K, (∀ b, algebraMap K M (h b) ∈ O) → ∀ s, ∏ b ∈ s, O.valuation (algebraMap K M (h b)) ≤ 1 := fun h q s => Finset.prod_le_one fun b _ => (O.valuation_le_one_iff _).2 (q b)
   by_cases al : ∀ a, algebraMap K M a ∈ O
   · have l := (L z).trans (mul_le_of_le_one_right' (pr z (fun _ => al _) _))
@@ -89,7 +89,7 @@ theorem centerInvariant (vEqZero : MatrixIsHomogeneousCondition) (valuationIff :
   have l := L u
   rw [polynomialEqMvPolynomial, ← Finset.prod_erase_mul _ _ (Finset.mem_univ e), map_mul, map_mul, mul_right_comm, ← mul_assoc, mul_le_mul_iff_left₀ ((Valuation.pos_iff _).2 u0)] at l
   replace l := l.trans (mul_le_of_le_one_right' (pr u mu _))
-  have T : ∀ (n r : ℕ) x π, 0 < r → IooCarrierCondition (O.comap (algebraMap K M)) π → (RelativeInequalityAt D (O.comap (algebraMap K M)) n (x * π ^ (n - n ⌈/⌉ r)) 1 ↔
+  have T : ∀ (n r : ℕ) x π, 0 < r → IooCarrierCondition (O.comap (algebraMap K M)) π → (BoundedByJacobianPower D (O.comap (algebraMap K M)) n (x * π ^ (n - n ⌈/⌉ r)) 1 ↔
       O.valuation (algebraMap K M x) ≤ O.valuation (algebraMap K M c) ^ n * O.valuation (U i) ^ (α * (n ⌈/⌉ r))) := fun n r x π tendstoGtAtTop t => by
     have s : n ⌈/⌉ r + (n - n ⌈/⌉ r) = n := Nat.add_sub_cancel' ((ceilDiv_le_iff_le_mul tendstoGtAtTop).2 (Nat.le_mul_of_pos_left n tendstoGtAtTop))
     rw [(uniformBounds_2 k K f.fg _ z D f _ derivationSubmodule).2.1 u e n _ _ d' q, one_mul, map_mul, map_pow, le_antisymm (q.2.2 _ t.2.1) (t.2.2 _ q.2.1), polynomialEqMvPolynomial, map_mul, mul_pow, ← congrArg ((O.comap (algebraMap K M)).valuation (u e) ^ ·) s, pow_add, ← mul_assoc,

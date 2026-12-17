@@ -120,7 +120,7 @@ theorem cardIdentityEqSingle {ι : Type} [Finite ι] (x : ι → matrixSymplecti
 theorem derivationIdentity_7 (z : matrixSymplecticGroup g ℤ) : ψ (derivationInProof z) = φ z := by ext i j; simp [derivationInProof]
 theorem algebraMapIdentity_157 (q : ℚ) (a : matrixSymplecticGroup g ℚ) : ψ (q • a) = q • ψ a := by ext i j; simp [Rat.smul_def]
 
-theorem theoremProved (hl1Impl : coefficientNormImpl) (pairIdentity : ThetaFunctions.subfieldInProof_4) : SubdomainZilberPink.LieSymplecticGroupCondition := by
+theorem normalizerCongruenceConjugation (hl1Impl : coefficientNormImpl) (pairIdentity : ThetaFunctions.subfieldInProof_4) : SubdomainZilberPink.LieSymplecticGroupCondition := by
   classical
   intro g 𝔥 τ h u hu hn
   have hd : IsUnit u.det := SymplecticGroup.symplectic_det hu

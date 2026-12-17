@@ -29,7 +29,7 @@ theorem lieSubalgebra_2 : SubalgebraSubringCondition H g := ⟨γ.lieInProof_4 h
 end
 
 variable {D : Dt} {𝒞 : D.BaseBaseIsAlgebraicYData} {p : ℕ} [Fact p.Prime] (e : padicAlgCl D 𝒞 p)
-def RelativeInequalityAt {Q : ∀ {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {p : ℕ} [Fact p.Prime], padicAlgCl D C p → ℕ → Prop} (_ : SubgroupTopCondition_2 Q) : Prop := ∃ c, Q e c
+def HoldsForSomeConstAt {Q : ∀ {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {p : ℕ} [Fact p.Prime], padicAlgCl D C p → ℕ → Prop} (_ : SubgroupTopCondition_2 Q) : Prop := ∃ c, Q e c
 structure filterInProof_5 : Prop where
   elimBound : SubringCountableCondition
   mvPolynomialSubring : ProdSymCondition
@@ -43,11 +43,11 @@ structure filterInProof_5 : Prop where
 structure submoduleSubmonoidEnd (𝔥 : filterInProof_5) : Prop where
   h3 : 3 < p
   valuationLtOne : ChevalleyGroups.TwoFamGenSymData e.H e.W
-  fb : RelativeInequalityAt e (toE (toP PureShimura.FrobeniusLifts.starIdentity_3))
-  subfieldNat : RelativeInequalityAt e 𝔥.subfieldNat
-  subringEqRingHom : RelativeInequalityAt e (toE (toP 𝔥.subringEqRingHom))
-  nb : RelativeInequalityAt e 𝔥.nb
-  span : RelativeInequalityAt e 𝔥.span
+  fb : HoldsForSomeConstAt e (toE (toP PureShimura.FrobeniusLifts.starIdentity_3))
+  subfieldNat : HoldsForSomeConstAt e 𝔥.subfieldNat
+  subringEqRingHom : HoldsForSomeConstAt e (toE (toP 𝔥.subringEqRingHom))
+  nb : HoldsForSomeConstAt e 𝔥.nb
+  span : HoldsForSomeConstAt e 𝔥.span
 theorem subfieldInProof_5 (𝔥 : filterInProof_5) : SubgroupTopCondition_2 fun e _ => submoduleSubmonoidEnd e 𝔥 :=
   submoduleAbsLeGt (toE (toP subalgebraInProof_186)) <| submoduleAbsLeGt (toE (toP PureShimura.FrobeniusLifts.starIdentity_3)) <| submoduleAbsLeGt 𝔥.subfieldNat <| submoduleAbsLeGt (toE (toP 𝔥.subringEqRingHom)) <| submoduleAbsLeGt 𝔥.nb <| submoduleAbsLeGt 𝔥.span <|
     langSilvermanConjectureCanonical fun _ _ p _ e _ h3 _ a _ b _ c _ d _ f _ g => ⟨h3, g _ (𝔥.elimBound.2 p e.toLoc).2.1, ⟨0, f⟩, ⟨0, d⟩, ⟨0, c⟩, ⟨0, b⟩, ⟨0, a⟩⟩
@@ -67,9 +67,9 @@ abbrev CoprimeSupportSupMatrixToEData.subringInProof_3 (J : CoprimeSupportSupMat
 theorem CoprimeSupportSupMatrixToEData.detNeAlgebraMap (J : CoprimeSupportSupMatrixToEData e k) (z : J.U.S →+* e.W) : IsUnit (J.I.e.map z).det := isUnitDet (aevalIdentityMembership J.I.fr.1 z).1.1
 theorem injectiveInProof_11 (u : padicIntDistinct e g = padicIntDistinct e g') : g = g' := Matrix.map_injective (Subtype.val_injective.comp (injectiveInProof_9 e.toLoc)) u
 theorem oneIdentity_28 : padicIntDistinct e (1 : submoduleSystemCoprime e) = 1 := map_one (e.w.V.subtype.comp e.ι).mapMatrix
-theorem submoduleSystem_4 : SubmoduleSystem D p α → SubmoduleSystem D p β → SubmoduleSystem D p (α * β) := fun ⟨_, a, b⟩ ⟨_, c, d⟩ => ⟨_, a.mul_left c, mulApplyOfRealAdd b d⟩
-theorem submoduleSystem_8 : SubmoduleSystem D p α → SubmoduleSystem D p α⁻¹ := fun ⟨_, a, b⟩ => ⟨_, a, addIff b⟩
-theorem submoduleSystem_12 (h : DenEqvCondition D D 1 α) : SubmoduleSystem D p α := ⟨1, Nat.coprime_one_left p, h⟩
+theorem submoduleSystem_4 : PIntegralAutomorphism D p α → PIntegralAutomorphism D p β → PIntegralAutomorphism D p (α * β) := fun ⟨_, a, b⟩ ⟨_, c, d⟩ => ⟨_, a.mul_left c, mulApplyOfRealAdd b d⟩
+theorem submoduleSystem_8 : PIntegralAutomorphism D p α → PIntegralAutomorphism D p α⁻¹ := fun ⟨_, a, b⟩ => ⟨_, a, addIff b⟩
+theorem submoduleSystem_12 (h : DenEqvCondition D D 1 α) : PIntegralAutomorphism D p α := ⟨1, Nat.coprime_one_left p, h⟩
 theorem submoduleIff_34 : z ∈ submoduleInProof J.I E₀ ↔ z ∈ J.U.mvPowerSeries_2 ∧ submoduleResidueField J.U (submoduleSystemSubring J.I E₀ 1) z :=
   and_congr_right' (forall_congr' fun _ => imp_congr_left ⟨fun h z _ o => h z o, fun h z o => h z o.1 o⟩)
 theorem isUnitIff_2 : g ∈ HsImpl e k E₀ ↔ g ∈ EvalCondition_2 e.H e.μ e.toRingHomSubtype ∧ ∀ J : CoprimeSupportSupMatrixToEData e k, ∀ z ∈ submoduleSystemSubring J.I E₀ g, submoduleResidueField J.U (submoduleSystemSubring J.I E₀ 1) z :=
@@ -101,7 +101,7 @@ theorem coeffIffRange (q : (idealValuationSubring p A).IsPrime) : ∃ x : FlipCo
       gInProof_2 (spanIffG_2 (nonsing_inv_mul_cancel_right _ _ (isUnitDet u)).symm) (spanIffMapMul ε h)
 omit P l b u f t o
 
-theorem trans (s : z ∈ J.U.mvPowerSeries_2) (s' : z' ∈ J'.U.mvPowerSeries_2) (hβ : SubmoduleSystem D p β) (on : J.subringInProof_3 z y E) (hcovInProof : J'.subringInProof_3 z' (algebraicIndependentEqZero β y) E')
+theorem trans (s : z ∈ J.U.mvPowerSeries_2) (s' : z' ∈ J'.U.mvPowerSeries_2) (hβ : PIntegralAutomorphism D p β) (on : J.subringInProof_3 z y E) (hcovInProof : J'.subringInProof_3 z' (algebraicIndependentEqZero β y) E')
     (hc : E' * idealEqFinrank β = padicIntDistinct e c * E) (hh : affineHeightIdeal p k (J'.I.e.map z' * c) (h * J.I.e.map z)) (hg : affineHeightIdeal p k (h * g) g')
     (L : subInProof_13 J.U (submoduleSystemSubring J.I E₀ g) z) : subInProof_13 J'.U (submoduleSystemSubring J'.I E₀ g') z' := by
   obtain ⟨_, sp⟩ := κ.span

@@ -112,7 +112,7 @@ theorem traceMemSpan (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonica
   have hOutIdentity := a.G.f.coeffX
   have fa : ∀ (γ : submoduleAddSubmonoid (g + r)) (β : submoduleAddSubmonoid g) v c (u : memPts DsImpl.n) δ (η : memPts E.n), OptimalSubvarieties.baseVarInProof γ → derivationInProof γ.1 = OptimalSubvarieties.mulMembership (derivationInProof β.1) v c → subgroupInProof b β.1 u.1 →
       η.1 = AdelicGaloisAction.fromBlocksIdentity e u.1 δ.1 → ∀ T ∈ OptimalSubvarieties.detEqUniv g r, ∀ z, AdelicGaloisAction.degreeOfEqMinpoly e (π (OptimalSubvarieties.rankLeMinpoly (SiegelModularVarieties.arithmeticActionImpl γ.1 T))) (arithmeticAction δ z) = arithmeticAction η (AdelicGaloisAction.degreeOfEqMinpoly e (π (OptimalSubvarieties.rankLeMinpoly T)) z) :=
-    fun γ β v c u δ η i q t k T m z => by rw [(coeffMembershipEqDerivation a i q).1 T m, h.arithmeticActionImpl hOutIdentity t (τ := OptimalSubvarieties.rankLeMinpoly T) m.2, AdelicGaloisAction.SubmoduleSystem.arithmeticActionIdentity_36 k]
+    fun γ β v c u δ η i q t k T m z => by rw [(coeffMembershipEqDerivation a i q).1 T m, h.arithmeticActionImpl hOutIdentity t (τ := OptimalSubvarieties.rankLeMinpoly T) m.2, AdelicGaloisAction.ShimuraDatumOperations.arithmeticActionIdentity_36 k]
   refine ⟨fun γ i δ o => ?_, fun η o => ?_⟩
   swap
   · obtain ⟨u, oneMemPow, δ, powBoundInProof, k⟩ := (l1 3 η dvd_rfl).1 o
@@ -125,17 +125,17 @@ theorem traceMemSpan (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonica
   have hJTranspose_2 := (((x.lv D 3).1 δ).1 o).1
   have hJTranspose : PureShimura.ArithmeticActionCondition_2 E.L E.y₀ η := ⟨fun z => by
     obtain ⟨z, z', rfl⟩ := uIdentity_2 e z
-    rw [k, surjectiveMulVecEq, p.1, p.1, AdelicGaloisAction.SubmoduleSystem.eIdentity_5, AdelicGaloisAction.SubmoduleSystem.eIdentity_5, auImpl.1, hJTranspose_2.1], Set.ext fun z => by
+    rw [k, surjectiveMulVecEq, p.1, p.1, AdelicGaloisAction.ShimuraDatumOperations.eIdentity_5, AdelicGaloisAction.ShimuraDatumOperations.eIdentity_5, auImpl.1, hJTranspose_2.1], Set.ext fun z => by
     constructor
     · rintro ⟨w, m, rfl⟩
       obtain ⟨w, w', rfl⟩ := uIdentity_2 e w
-      rw [AdelicGaloisAction.SubmoduleSystem.arithmeticActionIdentity_36 k]
+      rw [AdelicGaloisAction.ShimuraDatumOperations.arithmeticActionIdentity_36 k]
       exact (p.2.1 _ _).2 ⟨auImpl.2.le ⟨w, ((p.2.1 _ _).1 m).1, rfl⟩, hJTranspose_2.2.le ⟨w', ((p.2.1 _ _).1 m).2, rfl⟩⟩
     · intro m
       obtain ⟨z, z', rfl⟩ := uIdentity_2 e z
       obtain ⟨w, m1, rfl⟩ := auImpl.2.ge ((p.2.1 _ _).1 m).1
       obtain ⟨w', prodEqMul, rfl⟩ := hJTranspose_2.2.ge ((p.2.1 _ _).1 m).2
-      exact ⟨_, (p.2.1 _ _).2 ⟨m1, prodEqMul⟩, AdelicGaloisAction.SubmoduleSystem.arithmeticActionIdentity_36 k⟩⟩
+      exact ⟨_, (p.2.1 _ _).2 ⟨m1, prodEqMul⟩, AdelicGaloisAction.ShimuraDatumOperations.arithmeticActionIdentity_36 k⟩⟩
   have f := fa γ β _ _ u δ η i q t k
   refine ⟨η, hJTranspose, fun cg => (l1 3 η dvd_rfl).2 ⟨u, ((x.lv DsImpl 3).1 u).2 ⟨auImpl, expSymIffCardIdentity.2 ?_⟩, δ, o, k⟩,
     fun z m => ⟨⟨OptimalSubvarieties.arithmeticActionMembership a.G a.l i m.1, hJTranspose_2.2.le ⟨_, m.2, rfl⟩⟩, f _ m.1 _⟩, fun l => ?_⟩
@@ -188,7 +188,7 @@ theorem traceMemSpan (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonica
     refine congrArg (fun V => Submodule.map _ (_ ⊓ V)) (Submodule.ext fun w => ?_)
     obtain ⟨w, w', rfl⟩ := uIdentity_2 e w
     show rangeInclusion ℚ b ((algebraMapIffMul η *ᵥ AdelicGaloisAction.degreeOfEqMinpoly e w w') ∘ (e ∘ .inl)) ∈ natDegreeNeEval_2 𝔩 ↔ rangeInclusion ℚ b (AdelicGaloisAction.degreeOfEqMinpoly e w w' ∘ (e ∘ .inl)) ∈ natDegreeNeEval_2 l.1
-    rw [algebraMapIffMul, k, AdelicGaloisAction.SubmoduleSystem.castIdentity_5 _ Int.cast_zero, surjectiveMulVecEq, inlEqA, inlEqA, cp,
+    rw [algebraMapIffMul, k, AdelicGaloisAction.ShimuraDatumOperations.castIdentity_5 _ Int.cast_zero, surjectiveMulVecEq, inlEqA, inlEqA, cp,
       show derivationInProof β.1 * _ = _ * derivationInProof β.1 from t.map (Int.castRingHom ℚ) w, mul_nonsing_inv_cancel_right _ _ hSymplecticGroupIdentity]
     rfl
   · rintro 𝔲 rfl
@@ -240,9 +240,9 @@ theorem existsMemPtsSubgroupZMod (s3Impl : SiegelModularVarieties.NumberFieldInd
   have t : ∀ (A : FlipCondition D.n ℝ) B, (AdelicGaloisAction.fromBlocksIdentity e A B).trace = A.trace + B.trace := fun A B => by
     simp [trace, ← e.sum_comp, fromBlocksIdentity_6]
   rw [(funext elimIdentity_16 : AdelicGaloisAction.degreeOfEqMinpoly e u u' ∘ e = _), (funext elimIdentity_16 : AdelicGaloisAction.degreeOfEqMinpoly e v v' ∘ e = _), fromBlocks_mulVec, singleIdentity_8, q,
-    AdelicGaloisAction.SubmoduleSystem.castIdentity_5 _ Int.cast_zero]
+    AdelicGaloisAction.ShimuraDatumOperations.castIdentity_5 _ Int.cast_zero]
   simp only [Sum.elim_comp_inl, Sum.elim_comp_inr, zero_mulVec, add_zero, zero_add, sumElim_dotProduct_sumElim, singleIdentity_8, traceIdentity_2, h.1, surjectiveMulVecEq,
-    AdelicGaloisAction.SubmoduleSystem.eIdentity_5, t]
+    AdelicGaloisAction.ShimuraDatumOperations.eIdentity_5, t]
   ring
 section
 variable {κ : Type} [Fintype κ] [DecidableEq κ]

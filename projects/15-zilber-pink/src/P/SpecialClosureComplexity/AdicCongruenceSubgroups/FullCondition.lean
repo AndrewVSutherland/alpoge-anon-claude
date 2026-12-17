@@ -24,7 +24,7 @@ theorem fullCondition_10 [PureShimuraBounds.T.Sc] (mulBoundInProof : PureShimura
   obtain ⟨cardFactorial, constantCoeffEqAdd⟩ := constantCoeffEqAdd C C' (by omega)
   obtain ⟨toSubringInProof, sc⟩ := sc C C' (by omega)
   obtain ⟨e₁, h₁⟩ : ∃ x, x = 1 + (C' + 2) + 1 := ⟨_, rfl⟩
-  have hRelativeInequalityAtIdentity_3 := PureShimuraBounds.T.RelativeInequalityAt.differentiableOnGtEval h₁.le
+  have hRelativeInequalityAtIdentity_3 := PureShimuraBounds.T.IteratedSizeBoundAt.differentiableOnGtEval h₁.le
   refine ⟨(e₁ + cm + 1) * isNonarchimedeanFactorial + (e₁ * toSubringInProof + 1 + 1 + 1 + 1) * cm + ((1 + ((C' + 2) * 2 + 4)) * cardFactorial + 0 + 1),
     fun D D' i q s τ q₁ κ hf E Z r R R' r1 ⟨r2, addBound⟩ factorialBound hZImpl hr g hg => ?_⟩
   replace mulBoundInProof := mulBoundInProof D D' i q s τ q₁ κ hf

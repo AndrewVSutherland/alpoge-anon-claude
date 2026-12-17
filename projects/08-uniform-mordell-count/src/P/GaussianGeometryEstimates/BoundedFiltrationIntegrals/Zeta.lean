@@ -13,24 +13,24 @@ open RadialMetricAction ResidueGeometry
 
 section Weights
 variable {n : ℕ} {σ : Type}
-def szpiroCount (n : ℕ) (t : σ → ℝ≥0) : σ × Fin n → ℝ≥0 := fun q => top n (t q.1) q.2
+def topLevelWeight (n : ℕ) (t : σ → ℝ≥0) : σ × Fin n → ℝ≥0 := fun q => top n (t q.1) q.2
 
 theorem topEqLast (t : ℝ≥0) (j : Fin (n + 1)) : top (n + 1) t j = if j = Fin.last n then t else 0 := by
   simp [top, Fin.ext_iff]
-theorem szpiroCountIdentity (s t : σ → ℝ≥0) : szpiroCount n (s + t) = szpiroCount n s + szpiroCount n t := by
+theorem szpiroCountIdentity (s t : σ → ℝ≥0) : topLevelWeight n (s + t) = topLevelWeight n s + topLevelWeight n t := by
   funext q
-  simp only [szpiroCount, top, Pi.add_apply]
+  simp only [topLevelWeight, top, Pi.add_apply]
   split_ifs <;> simp
 theorem topLeOne : ∑ j, top n 1 j ≤ 1 := by
   cases n <;> simp [topEqLast]
 theorem topEqMul (κ : ℝ) : eNNRealLeMetric n κ (top n 1) = n * κ := by
   cases n <;> simp [eNNRealLeMetric, topEqLast, apply_ite NNReal.toReal]
 theorem szpiroCountEqSum [Fintype σ] [DecidableEq σ] (κ : ℝ) (s t : σ → ℝ≥0) :
-    ∑ x, ∑ y, (szpiroCount n s x : ℝ) * cardEqT σ n κ x y * szpiroCount n t y = (∑ α, (s α : ℝ) * t α) * (n * κ) := by
+    ∑ x, ∑ y, (topLevelWeight n s x : ℝ) * cardEqT σ n κ x y * topLevelWeight n t y = (∑ α, (s α : ℝ) * t α) * (n * κ) := by
   cases n with
   | zero => simp
   | succ n =>
-    simp only [Fintype.sum_prod_type, szpiroCount, topEqLast, apply_ite NNReal.toReal, cardEqT, Finset.sum_mul]
+    simp only [Fintype.sum_prod_type, topLevelWeight, topEqLast, apply_ite NNReal.toReal, cardEqT, Finset.sum_mul]
     refine Finset.sum_congr rfl fun α _ => ?_
     simp
     ring
@@ -55,16 +55,16 @@ include hE
 theorem valueEqZero_87 : ζ E 0 = 0 := by
   rw [← RadialMetricAction.valueEqZero_3 (ζ E 0), ← h.smul E 0 0 hE, _root_.smul_zero]
 theorem matrixEqSum_12 (s t : σ → ℝ≥0) :
-    RadialMetricAction.conePairing (ζ E (szpiroCount n s)) (ζ E (szpiroCount n t)) = (∑ α, (s α : ℝ) * t α) * (n * κ) := by
+    RadialMetricAction.conePairing (ζ E (topLevelWeight n s)) (ζ E (topLevelWeight n t)) = (∑ α, (s α : ℝ) * t α) * (n * κ) := by
   rw [h.gram E _ _ hE, szpiroCountEqSum]
 theorem matrixIdentity_173 (a b c : σ × Fin n → ℝ≥0) :
     RadialMetricAction.conePairing (ζ E a) (ζ E (b + c)) = RadialMetricAction.conePairing (ζ E a) (ζ E b) + RadialMetricAction.conePairing (ζ E a) (ζ E c) := by
   simp only [h.gram E _ _ hE, Pi.add_apply, NNReal.coe_add, mul_add, Finset.sum_add_distrib]
-theorem szpiroCountEqZeta (α : σ) : ζ E (szpiroCount n (Pi.single α 1)) = zeta ζ (E α) := by
+theorem szpiroCountEqZeta (α : σ) : ζ E (topLevelWeight n (Pi.single α 1)) = zeta ζ (E α) := by
   rw [h.sub E ⟨fun _ : Unit => α, fun _ _ _ => rfl⟩ _ hE fun q hq => ?_]
   · exact congrArg (ζ _) (funext fun q => congrArg (top n · q.2) (Pi.single_eq_same α 1))
   · have : q.1 ≠ α := fun e => hq ⟨(), e.symm⟩
-    simp [szpiroCount, top, this]
+    simp [topLevelWeight, top, this]
 
 variable {Δ : Type} {Z : MixedSampleSpace → Δ} (hi : Indep (fun ω α => E α ω) Z) {y y' : W.M.F}
 include hi
@@ -118,7 +118,7 @@ end One
 
 section Two
 theorem zetaEqSzpiroCount {E : Fin 2 → MixedSampleSpace → ZMod (p ^ n)} (hE : IsUniformLocal fun ω α => E α ω) :
-    zeta ζ (E 0) ⊞₂ zeta ζ (E 1) = ζ E (szpiroCount n 1) := by
+    zeta ζ (E 0) ⊞₂ zeta ζ (E 1) = ζ E (topLevelWeight n 1) := by
   rw [← szpiroCountEqZeta h hE, ← szpiroCountEqZeta h hE, ← h.add E _ _ hE, ← szpiroCountIdentity]
   congr 2
   funext α
@@ -128,7 +128,7 @@ theorem zetaIdentity_2 {A B : MixedSampleSpace → ZMod (p ^ n)} (hu : IsUniform
   have h₁ : IsUniformLocal fun ω α => ![A, B] α ω := coordGt_2.2 hu
   have h₂ : IsUniformLocal fun ω α => ![fun ω => A ω + B ω, B] α ω := coordGt_2.2 (addGt_2 hu)
   refine (zetaEqSzpiroCount h h₂).trans (Eq.trans ?_ (zetaEqSzpiroCount h h₁).symm)
-  rw [← h.mvPolynomialDvdAeval ![A, B] (szpiroCount n 1) 0 1 1 1 zero_ne_one isUnit_one h₁ fun _ => le_rfl]
+  rw [← h.mvPolynomialDvdAeval ![A, B] (topLevelWeight n 1) 0 1 1 1 zero_ne_one isUnit_one h₁ fun _ => le_rfl]
   congr 1
   funext α
   fin_cases α <;> simp

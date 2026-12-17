@@ -3,7 +3,7 @@ import P.InvariantKernelsAndNorms.TraceFormEmbeddings.CenterInvariant
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.FixedLocusForms.OperatorTraceMulCommTheory
-open Matrix Polynomial SubmoduleSystem InvariantKernel.A
+open Matrix Polynomial TraceFormEmbeddings InvariantKernel.A
 open W (aevalIff_2 matrixInProof_6 subgroupInProof_4 Pair)
 theorem mulEqPow_2 : SubalgebraEndCondition_2 := fun _ m => ⟨0, fun D ρ ψ a z y t e X q _ R fderivEqAdd => by
   obtain ⟨p, a0, evalIdentity_4⟩ := R.pair

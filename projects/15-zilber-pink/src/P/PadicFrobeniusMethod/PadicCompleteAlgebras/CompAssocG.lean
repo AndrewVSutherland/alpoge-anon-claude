@@ -204,7 +204,7 @@ theorem valueEqZero_259 (h : DenEqvCondition D D d α) {x : MatrixMvPolynomialCo
 theorem mulVecMulVecSubmoduleSystem (h : DenEqvCondition D D d β) (u : DisjointRenamingCondition e.w D α) (v : DisjointRenamingCondition e.w D β) : DisjointRenamingCondition e.w D (α * β) := fun x c => by
   rw [castEqMatrix, ← mulVec_mulVec]
   exact (v x c).trans (u _ (valueEqZero_259 h c))
-theorem sumMemMulMem_3 (h : SubmoduleSystem D p β) : DisjointRenamingCondition e.w D β := by
+theorem sumMemMulMem_3 (h : PIntegralAutomorphism D p β) : DisjointRenamingCondition e.w D β := by
   obtain ⟨d, c, h⟩ := h
   have k : ∀ β, DenEqvCondition D D d β → ∀ x : MatrixMvPolynomialCondition D.n ℂ, (∀ i, x i ∈ e.w.V) → ∀ i, (idealEqFinrank β *ᵥ x) i ∈ e.w.V := fun β h x u i =>
     show ∑ j, idealEqFinrank β i j * x j ∈ e.w.V from sum_mem fun j _ => mul_mem (by

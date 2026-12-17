@@ -8,7 +8,7 @@ variable [PureShimuraBounds.EffectiveWitnesses.MvPolynomialCarrier_2]
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.PowerSeriesExpansions.Q
-open Matrix PureShimura.PadicFrobenius PureShimura.PadicFrobenius.K PureShimura.L Filter Topology PureShimura.AdelicGaloisAction PureShimura.AdelicGaloisAction.SubmoduleSystem
+open Matrix PureShimura.PadicFrobenius PureShimura.PadicFrobenius.K PureShimura.L Filter Topology PureShimura.AdelicGaloisAction PureShimura.AdelicGaloisAction.ShimuraDatumOperations
 open SubgroupZModCondition (SubfieldWittVectorCondition dNotMemAdjoin subringInProof isAlgebraicIff)
 open matrixInProof_3 (DenEqvCondition algebraicIndependentEqZero idealEqFinrank)
 variable {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {p : ℕ}

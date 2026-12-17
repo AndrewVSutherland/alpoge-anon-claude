@@ -17,5 +17,5 @@ theorem UniformBounds.CompEquivPosIffTheory.uniformBounds_49 (vEqZero : UniformB
     refine ⟨ζ, (prodIdentity_21 ⟨tb, du⟩ hz).trans_ne (inv_ne_zero p), ?_⟩
     rw [v, map_mul, mul_pow] at l
     rwa [prodIdentity_21 ⟨tb, du⟩ hz, map_pow, map_inv₀, inv_pow, ← one_div, lt_div_iff₀ (pow_pos (valuationPos p) m)]
-  · have : UniformBounds.RelativeInequalityAt D O (m + 1) (s * π ^ (m + 1 - (m + 1) ⌈/⌉ (m + 1))) 1 := kl O d π u
+  · have : UniformBounds.BoundedByJacobianPower D O (m + 1) (s * π ^ (m + 1 - (m + 1) ⌈/⌉ (m + 1))) 1 := kl O d π u
     rwa [UniformBounds.CompEquivPosIffTheory.MatrixSubmoduleInlCondition.primeLogbPrime] at this

@@ -30,7 +30,7 @@ def InrBoundGenCondition : Prop := CharZeroIsHomogeneousCondition_4 fun _ n d E 
 
 def GenValuationSubringCondition : Prop := CharZeroIsHomogeneousCondition_4 fun N n _ E R _ _ _ _ G l S x D => ∀ a b e γ, IsHomogeneousEvalCondition n a b e (gen G) γ →
   (∀ (k : ℕ) (f : AddSubmonoidSubmoduleCarrier N E) (O : ValuationSubring R), f.IsHomogeneous (b * k) → Over E O →
-    UniformBounds.RelativeInequalityAt D O (a * k) (aeval x f / aeval x (gam γ l S) ^ k) 1) ∧ (0 < a → 0 < b → GT.GeneralType E R)
+    UniformBounds.BoundedByJacobianPower D O (a * k) (aeval x f / aeval x (gam γ l S) ^ k) 1) ∧ (0 < a → 0 < b → GT.GeneralType E R)
 
 def CharZeroSubalgebraCondition_7 (Q : ∀ (k L : Type) [Field k] [Field L] [Algebra k L] (_ : Subalgebra k L), Prop) : Prop :=
   ∀ (k L : Type) [Field k] [CharZero k] [Field L] [Algebra k L] (B : Subalgebra k L) [IsFractionRing B L], B.FG → Q k L B

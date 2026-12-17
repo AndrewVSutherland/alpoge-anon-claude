@@ -16,7 +16,7 @@ def PrimeOddCondition : Prop := ∀ g (l : ℕ), l.Prime → Odd l → ∀ τ �
 def LieSubmonoidCondition : Prop := ∀ g σ (τ : Pt g) u (𝔥 : Lie g) N₀ v, SrcTgtCoreConditionToRData σ τ τ u → submonoidInProof_3 4 (u 4) → LieValuationPrimesCondition_3 𝔥 τ → AddSubmonoidFormIsHomogeneousData 𝔥 N₀ v →
   ∀ N : ℕ, 0 < N → ∀ A B : matrixSymplecticGroup g ℤ, CoreCondition N (u N * A) (B * u N) → CoreCondition N (u N * eNNRealIdentity v A) (eNNRealIdentity v B * u N)
 def SubringLieCondition_2 : Prop := ∀ g M m, subringInProof g M → ∀ (I : CardZModCondition g M m) c₀ a τ τ' (S : Fin m → ℂ) X (𝔥 : Lie g) N₀ v (l : ℕ),
-  RelativeInequalityAt I c₀ τ τ' S → Is I X S (.inl a) → (∀ i, IsAlgebraic ℚ (S i)) → LieValuationPrimesCondition_3 𝔥 τ → AddSubmonoidFormIsHomogeneousData 𝔥 N₀ v → l.Prime → Odd l →
+  PairThetaRatioTuple I c₀ τ τ' S → Is I X S (.inl a) → (∀ i, IsAlgebraic ℚ (S i)) → LieValuationPrimesCondition_3 𝔥 τ → AddSubmonoidFormIsHomogeneousData 𝔥 N₀ v → l.Prime → Odd l →
   ∃ v', ∀ (O : ValuationSubring ℂ) σ, O.valuation (M * l : ℂ) = 1 → (∀ i, S i ∈ O) → IsAlgebraicValuationCondition O σ →
     (∀ c, σ (S (I.u c)) = S (I.u' c)) → subalgebraInProof_6 l v v' (S I.ζ) (S I.z) (detNeAlgebraMap l c₀ τ) (detNeAlgebraMap l c₀ τ') O (.inl a : PrimrecPrimrecRelCondition g M)
 def SubringLieCondition_3 : Prop := ∀ g M, subringInProof g M → ∀ (c₀ : toLexInProof g M) (τ : Pt g) (k : snocLast) (𝔥 : Lie g) N₀ v (l a₁ : ℕ)
@@ -29,7 +29,7 @@ def SubringCharZeroCondition_8 : Prop := ∀ g M m n, subringInProof g M → ∀
   l.Prime → Odd l → G.SubringLamCondition I c₀ l ξ → G.MatrixGeneralPositionCondition c₀ l (val ev) τ τ' → S I.z ≠ 0 → w.valuation (2 * N : ℂ) = 1 → (∀ i, S i ∈ w) →
   subalgebraInProof_6 l v v' (S I.ζ) (S I.z) (detNeAlgebraMap l c₀ τ) (detNeAlgebraMap l c₀ τ') w t → IntegralClosureBounds.Over (mvPolynomialInProof_8 T) (MvPolynomial.X 0) O →
   O.valuation (ξ I.z) < 1 → SubringValuationCondition T (G.K T ξ) ev w O → (t.isLeft → SubmonoidSubmoduleCondition (ξ I.ζ) G.U G.U' O) →
-  SubmoduleSystem l v v' (ξ I.ζ) (ξ I.z) G.U G.U' O t
+  ThetaSymplecticWitness l v v' (ξ I.ζ) (ξ I.z) G.U G.U' O t
 def SubalgebraIsTranscendenceBasis : Prop := ∀ m n (L : Type) [Field L] [CharZero L] [IsAlgClosed L] (S : Fin m → ℂ) X Z (T : Fin (n + 1) → L) ξ ev N (i₀ : Fin m) (Q : MvPolynomial (Fin m) ℤ)
   (E : IntermediateField (submoduleMatrix_5 T) L) [FiniteDimensional (submoduleMatrix_5 T) E] (O : ValuationSubring L) (w : ValuationSubring ℂ)
   (ψ : L) (M₀ : ℕ), ModelInProof S X Z T ξ ev N → T 0 = ξ i₀ * MvPolynomial.aeval ξ Q → ξ i₀ ∈ E → ψ ∈ E → ψ ∈ subringInProof_15 T →

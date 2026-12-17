@@ -84,7 +84,7 @@ variable [Fact p.Prime] {e : padicAlgCl D C p}
 def subsemiringMvPolynomial (M : ℕ) (k : FlipCondition D.n (expAevalIdentity p)) (P : Pt e) (y : MatrixMvPolynomialCondition D.n ℝ) (E : subringInProof_4 e) : Prop :=
   k ∈ existsSingle D p 3 ∧ ∃ a ∈ existsSingle D p M, PadicFrobenius.Eq P ⟨y, a * k, E⟩
 def KInProof (P : Pt e) (h : FlipCondition e.s.N ℂ) : Prop := IsUnit h ∧ ∃ c x, ∃ k : FlipCondition e.s.N e.w.V, Lie.IsUnitCondition e.H.L k ∧ AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ k ∧
-  RelativeInequalityAt P c x (h * k.map e.w.V.subtype)
+  PresentedInChartBy P c x (h * k.map e.w.V.subtype)
 def ElimInrCondition_2 (P : Pt e) (h : FlipCondition e.s.N ℂ) (Z : MatrixMvPolynomialCondition e.s.N ℂ) (Q : Pt e) : Prop := subringInProof_13 P Q ∧ matrixInProof_9 e.tosubmoduleInProof_7 (h⁻¹ * Q.E) Z Q.y
 variable (e) in
 def subringInProof_5 (B : ℕ) (Z : MatrixMvPolynomialCondition e.s.N ℂ) : Prop := ad e.H.L ℂ Z ^ 3 = 0 ∧ ∀ i, e.v.ν (Z i) ≤ (p : ℝ)⁻¹ ^ B
@@ -96,9 +96,9 @@ def MatrixPosDefCondition_3 : Prop := SubgroupTopCondition_2 fun {D _ p _} e _ =
   ∀ (P : Pt e) h, KInProof P h → (∀ M k y E, subsemiringMvPolynomial M k P y E → matrixInProof_9 e.tosubmoduleInProof_7 (h⁻¹ * E) 0 y) ∧ ∀ Z, subringInProof_5 e 1 Z →
     (∃ Q, ElimInrCondition_2 P h Z Q) ∧ ∀ Q, ElimInrCondition_2 P h Z Q → KInProof Q (h * ex e.H Z) ∧ ∀ Q', ElimInrCondition_2 P h Z Q' → PadicFrobenius.Eq Q Q'
 def OneCardCondition_2 : Prop := SubgroupTopCondition_2 fun {_ C p _} e _ => ∀ M k (P : Pt e) c h (σ : Type) [Finite σ] (F : c.R →+* MvPowerSeries σ e.w.V), subringInProof p M →
-  RelativeInequalityAt P c (MvPowerSeries.constantCoeff.comp F) h → ∀ i f₀, matrixInProof_3.OverSpecOpensData c i f₀ → ∀ κ f, SubfieldWittVectorCondition C e.v M κ f →
+  PresentedInChartBy P c (MvPowerSeries.constantCoeff.comp F) h → ∀ i f₀, matrixInProof_3.OverSpecOpensData c i f₀ → ∀ κ f, SubfieldWittVectorCondition C e.v M κ f →
     ∃ G : MvPowerSeries σ e.w.V, ∀ (ev : MvPowerSeries σ e.w.V →ₐ[e.w.V] e.w.V) Q h' y E, KillingFormToSubmoduleCondition P Q →
-      RelativeInequalityAt Q c (ev.toRingHom.comp F) h' → subsemiringMvPolynomial M k Q y E → matrixInProof_3.HasDerivAtCondition e.w C i y ∧ f y / C.θ 3 y i ^ κ = (ev G).1
+      PresentedInChartBy Q c (ev.toRingHom.comp F) h' → subsemiringMvPolynomial M k Q y E → matrixInProof_3.HasDerivAtCondition e.w C i y ∧ f y / C.θ 3 y i ^ κ = (ev G).1
 def ElimIsHomogeneousCondition : Prop := SubgroupTopCondition_2 fun {_ C p _} e _ => ∀ M k (P : Pt e) h y E Z w, subringInProof p M → KInProof P h → subsemiringMvPolynomial M k P y E → subringInProof_5 e 1 Z →
   addSubgroupInProof e.tosubmoduleInProof_7 (h⁻¹ * E) Z w → ∃ i, matrixInProof_3.HasDerivAtCondition e.w C i y ∧ ∀ κ f, SubfieldWittVectorCondition C e.v M κ f → ∃ S : PowerSeries e.w.V,
     SubringDerivationMvPowerSeriesData (fun z => f (w z) / C.θ 3 (w z) i ^ κ) (S.map e.w.V.subtype) ∧ ∀ (ev : PowerSeries e.w.V →ₐ[e.w.V] e.w.V) Q y' E',

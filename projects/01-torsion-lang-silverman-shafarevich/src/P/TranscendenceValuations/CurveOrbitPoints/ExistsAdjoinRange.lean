@@ -64,7 +64,7 @@ theorem existsAdjoinRange_2 [IsAlgClosed k] [CharZero k] (ht : algebraicIndepend
     exact div_mem (prod_mem fun i _ => pow_mem (this _) _) (prod_mem fun i _ => pow_mem (this _) _)
   have u1 := mulNotMemNonunits (RingHom.id Ω) fun i => ⟨i, 1, (one_smul _ _).symm⟩
   have primrecGtUnpair : Transcendental k u := fun z => by
-    obtain ⟨c, e⟩ := proveClosedDistanceConstraints (algebraMap k Ω) z.isIntegral
+    obtain ⟨c, e⟩ := integralElemMemRangeOfAlgClosed (algebraMap k Ω) z.isIntegral
     have := hs (fun i => α i - β i) c (by
       simp only [e, hu, zpow_sub₀ (s0 _), zpow_natCast, Finset.prod_div_distrib])
     exact ne (Finsupp.ext fun i => Int.natCast_inj.1 (sub_eq_zero.1 (congrFun this i)))

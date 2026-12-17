@@ -24,7 +24,7 @@ private theorem sumIdentity_193 {α : Type} (l : List α) (u : α → ℝ) (N : 
   | nil => simp
   | cons a l ih => simp only [List.map_cons, List.sum_cons, ih, add_mul]
 
-def submoduleRelativeInequalityAt (T : FinDecDepRulesData) (maxIdentity : T.V → ℝ) (s : UltrafilterTendstoAtTopRepData) : List (submoduleInProof_6 (RelativeInequalityAt T)) := T.rules.flatMap fun r =>
+def submoduleRelativeInequalityAt (T : FinDecDepRulesData) (maxIdentity : T.V → ℝ) (s : UltrafilterTendstoAtTopRepData) : List (submoduleInProof_6 (TaggedWeightedPoint T)) := T.rules.flatMap fun r =>
   up T s true (srcStrictBound maxIdentity r) :: (up T s true (srcStrictBound maxIdentity r) ⊓ up T s false (r.K T.o)) :: r.pl.flatMap fun f =>
     [up T s true (srcStrictBound maxIdentity r) ⊓ up T s false f.P, up T s true (srcStrictBound maxIdentity r) ⊓ up T s true (.atom (.t r.z {f.ϖ} r.θ))]
 
@@ -35,22 +35,22 @@ theorem ruleInProof (h : OrderReductionHypotheses T s m) (hl : ∀ r ∈ T.rules
   ⟨(show (IhCases.t r.z r.T r.θ : IhCases T.ι T.V).SubringLamCondition T.k from (h.wf.rule r hr).1).1, hl r hr⟩
 
 theorem forAllDataLeRules (h : OrderReductionHypotheses T s m) (hl : ∀ r ∈ T.rules, 0 ≤ maxIdentity r.z ∧ maxIdentity r.z ≤ T.k) :
-    (∀ x ∈ submoduleRelativeInequalityAt T maxIdentity s, x.ForAllDataInProof (RelativeInequalityAt.SubringLamCondition T m) ∧ subalgebraMvPolynomial_2 x ≤ 35 * m ^ 3) ∧
+    (∀ x ∈ submoduleRelativeInequalityAt T maxIdentity s, x.ForAllDataInProof (TaggedWeightedPoint.SubringLamCondition T m) ∧ subalgebraMvPolynomial_2 x ≤ 35 * m ^ 3) ∧
     ((submoduleRelativeInequalityAt T maxIdentity s).map subalgebraMvPolynomial_2).sum ≤ 35 * m ^ 3 ∧ ∀ r ∈ T.rules, up T s true (srcStrictBound maxIdentity r) ∈ submoduleRelativeInequalityAt T maxIdentity s ∧
       (up T s true (srcStrictBound maxIdentity r) ⊓ up T s false (r.K T.o)) ∈ submoduleRelativeInequalityAt T maxIdentity s ∧
       ∀ f ∈ r.pl, (up T s true (srcStrictBound maxIdentity r) ⊓ up T s false f.P) ∈ submoduleRelativeInequalityAt T maxIdentity s ∧
         (up T s true (srcStrictBound maxIdentity r) ⊓ up T s true (.atom (.t r.z {f.ϖ} r.θ))) ∈ submoduleRelativeInequalityAt T maxIdentity s := by
   have hk : T.k ≤ m := h.k
-  have hMaxIdentityIdentity : ∀ r ∈ T.rules, (up T s true (srcStrictBound maxIdentity r)).ForAllDataInProof (RelativeInequalityAt.SubringLamCondition T m) := fun r hr =>
+  have hMaxIdentityIdentity : ∀ r ∈ T.rules, (up T s true (srcStrictBound maxIdentity r)).ForAllDataInProof (TaggedWeightedPoint.SubringLamCondition T m) := fun r hr =>
     (hokRelativeInequalityAt T s m h r.z r.T _ (ruleInProof h hl hr)).mono fun _ ha => ha.1
-  have hForAllDataIdentity_2 : ∀ r ∈ T.rules, (up T s false (r.K T.o)).ForAllDataInProof (RelativeInequalityAt.SubringLamCondition T m) := fun r hr =>
+  have hForAllDataIdentity_2 : ∀ r ∈ T.rules, (up T s false (r.K T.o)).ForAllDataInProof (TaggedWeightedPoint.SubringLamCondition T m) := fun r hr =>
     (relativeInequalityAtDistCondition T s m h _ (h.wf.rule r hr).2.1).mono fun _ ha => ha.1
-  have hForAllDataIdentity_3 : ∀ r ∈ T.rules, ∀ f ∈ r.pl, (up T s false f.P).ForAllDataInProof (RelativeInequalityAt.SubringLamCondition T m) := fun r hr f hf =>
+  have hForAllDataIdentity_3 : ∀ r ∈ T.rules, ∀ f ∈ r.pl, (up T s false f.P).ForAllDataInProof (TaggedWeightedPoint.SubringLamCondition T m) := fun r hr f hf =>
     (relativeInequalityAtDistCondition T s m h _ ((ruleUnfold T h.wf r hr).2 f hf).1).mono fun _ ha => ha.1
   have hRules_2 : ∀ r ∈ T.rules, ∀ f ∈ r.pl,
-      (up T s true (.atom (.t r.z {f.ϖ} r.θ))).ForAllDataInProof (RelativeInequalityAt.SubringLamCondition T m) := fun r hr f hf =>
+      (up T s true (.atom (.t r.z {f.ϖ} r.θ))).ForAllDataInProof (TaggedWeightedPoint.SubringLamCondition T m) := fun r hr f hf =>
     (hokRelativeInequalityAt T s m h r.z {f.ϖ} r.θ ((ruleForAllData T h.wf T.k le_rfl r hr).2.2.2.2.2.2 f hf).2.2.2.2).mono fun _ ha => ha.1
-  have hallImpl : ∀ x ∈ submoduleRelativeInequalityAt T maxIdentity s, x.ForAllDataInProof (RelativeInequalityAt.SubringLamCondition T m) := by
+  have hallImpl : ∀ x ∈ submoduleRelativeInequalityAt T maxIdentity s, x.ForAllDataInProof (TaggedWeightedPoint.SubringLamCondition T m) := by
     intro x hx
     obtain ⟨r, hr, hx⟩ := List.mem_flatMap.1 hx
     rcases List.mem_cons.1 hx with rfl | hx
@@ -170,9 +170,9 @@ theorem sumLeRel (hH : OrderReductionHypotheses T s m) (hl : ∀ r ∈ T.rules, 
     nlinarith [mul_nonneg h0 (sub_nonneg.2 h2)]
   have hAStrictBound : 1 ≤ m := by exact_mod_cast hm1
   have injRingHom := hH.k
-  have hForAllDataIdentity_4 : (up T s true (srcStrictBound maxIdentity r)).ForAllDataInProof (fun a => RelativeInequalityAt.SubringLamCondition T m a ∧ RelativeInequalityAt.relativeInequalityAt_2 T (some r.z) a) :=
+  have hForAllDataIdentity_4 : (up T s true (srcStrictBound maxIdentity r)).ForAllDataInProof (fun a => TaggedWeightedPoint.SubringLamCondition T m a ∧ TaggedWeightedPoint.relativeInequalityAt_2 T (some r.z) a) :=
     hokRelativeInequalityAt T s m hH r.z r.T _ (ruleInProof hH hl hr)
-  have hForAllDataIdentity : (up T s false (r.K T.o)).ForAllDataInProof (fun a => RelativeInequalityAt.SubringLamCondition T m a ∧ RelativeInequalityAt.relativeInequalityAt_2 T none a) :=
+  have hForAllDataIdentity : (up T s false (r.K T.o)).ForAllDataInProof (fun a => TaggedWeightedPoint.SubringLamCondition T m a ∧ TaggedWeightedPoint.relativeInequalityAt_2 T none a) :=
     relativeInequalityAtDistCondition T s m hH (r.K T.o) (hH.wf.rule r hr).2.1
   have hPowEqBy_10 : subalgebraMvPolynomial_2 (up T s true (srcStrictBound maxIdentity r)) ≤ 7 * m ^ 2 := by
     simpa [srcStrictBound, subalgebraMvPolynomial_2] using cardDep T s m hH true (srcStrictBound maxIdentity r)
@@ -186,8 +186,8 @@ theorem sumLeRel (hH : OrderReductionHypotheses T s m) (hl : ∀ r ∈ T.rules, 
   have heightLeFinrank : subalgebraMvPolynomial_2 (up T s true (srcStrictBound maxIdentity r)) + subalgebraMvPolynomial_2 (up T s false (r.K T.o)) ≤ w := by omega
   have hCutEqMin : ((up T s true (srcStrictBound maxIdentity r)).eval L.val ⊔ (up T s false (r.K T.o)).eval L.val) ⊓
       L.val (G.UltrafilterTendstoAtTopRepData.aevalEqRange T.dep s r.ω r.γ) ≤ (up T s false (r.K T.o)).eval L.val := by
-    have hc : ((G.UltrafilterTendstoAtTopRepData.M T.dep s : submoduleInProof_6 (RelativeInequalityAt T)).eval L.val ⊓ L.val (G.UltrafilterTendstoAtTopRepData.aevalEqRange T.dep s r.ω r.γ)) ⊔
-        (G.UltrafilterTendstoAtTopRepData.idealMvPowerSeries T.dep s : submoduleInProof_6 (RelativeInequalityAt T)).eval L.val ≤ (up T s false (r.K T.o)).eval L.val :=
+    have hc : ((G.UltrafilterTendstoAtTopRepData.M T.dep s : submoduleInProof_6 (TaggedWeightedPoint T)).eval L.val ⊓ L.val (G.UltrafilterTendstoAtTopRepData.aevalEqRange T.dep s r.ω r.γ)) ⊔
+        (G.UltrafilterTendstoAtTopRepData.idealMvPowerSeries T.dep s : submoduleInProof_6 (TaggedWeightedPoint T)).eval L.val ≤ (up T s false (r.K T.o)).eval L.val :=
       (atomMemMap T s L.val r).1
     exact (inf_le_inf_right _ (sup_le (submoduleEvalIdentity T s L.val true (srcStrictBound maxIdentity r)) (submoduleEvalIdentity T s L.val false (r.K T.o)))).trans
       (le_sup_left.trans hc)
@@ -237,7 +237,7 @@ theorem sumLeRel (hH : OrderReductionHypotheses T s m) (hl : ∀ r ∈ T.rules, 
   rw [hrw]
   linarith
 
-theorem relLeAdd_2 {𝒲 : List (submoduleInProof_6 (RelativeInequalityAt T))} (hε : 0 ≤ ε) (hw : ∀ x ∈ 𝒲, subalgebraMvPolynomial_2 x ≤ w) {p : ℕ} [Fact p.Prime]
+theorem relLeAdd_2 {𝒲 : List (submoduleInProof_6 (TaggedWeightedPoint T))} (hε : 0 ≤ ε) (hw : ∀ x ∈ 𝒲, subalgebraMvPolynomial_2 x ≤ w) {p : ℕ} [Fact p.Prime]
     [NeZero p] {W : ResidueGeometry.ResidueGaussianGeometry p} (ζ : Ultralimits.BotStepLinesCases W T.n) (σ : ℝ)
     (E : G.matrixInProof_2 T.dep → ResidueGeometry.MixedSampleSpace → ZMod (p ^ T.n)) (y' : T.V → T.ι → ℤ)
     (hy : ∀ l, ((y' T.o l : ℤ) : ZMod (p ^ T.n)) = 0)

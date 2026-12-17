@@ -69,7 +69,7 @@ theorem charZeroCharZeroOfInjectiveAlgebra_18 : SmoothHypersurfacesProjectiveDat
     rw [mul_assoc, ← mul_pow, mul_comm (X.A.v p (e (evalInProof D u)))]
     exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (mul_nonneg (pos p).le ((X.A.v p).nonneg _)) q M) ((X.A.v p).nonneg _)
   have k1Impl (p) (u : Fin r → E) (h : ∀ j, u j ∈ X.O p) := (key p u (fun _ => 1) (fun _ => zero_le_one) fun i j => mvPolynomialIff p i _ (h j)).trans_eq Finset.prod_const_one
-  have loc (M G) (g : subalgebraInProof_8 D μ M (fun _ => 1) G) (g' : ∀ O (n : ℕ) (u : Fin n → E) i, IsTranscendenceBasisValuation k O u i → ¬ ValuationHeightToolkit.Over Ω O → RelativeInequalityAt D O M G (O.valuation (γ O))) (p) :
+  have loc (M G) (g : subalgebraInProof_8 D μ M (fun _ => 1) G) (g' : ∀ O (n : ℕ) (u : Fin n → E) i, IsTranscendenceBasisValuation k O u i → ¬ ValuationHeightToolkit.Over Ω O → BoundedByJacobianPower D O M G (O.valuation (γ O))) (p) :
       X.A.v p (e G) * (X.A.v p (c p).det * X.A.v p (e (evalInProof η y))) ^ M ≤ max 1 (X.A.v p (e (γ (X.O p)))) := by
     obtain ⟨u, i, D', s, natDegreeBound, un, f', hξ, s1, s2⟩ := (X.germ p).frame
     by_cases pMemIdeal : ValuationHeightToolkit.Over Ω (X.O p)

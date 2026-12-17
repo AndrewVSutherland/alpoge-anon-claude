@@ -27,7 +27,7 @@ def WeierstrassCurveProjectiveCondition_3 : Prop := ∀ (W : WeierstrassCurve.Pr
 
 def IsUnitRelativeInequalityAtCondition {K : snocLast} (A : OverSpecGrpGaloisData K) (c : OverSpecOpensData A.X (Fin 3)) (f : MvPolynomial (Fin 3) K) : Prop :=
   ∀ (R : Type) [CommRing R] (e : K →+* R) (y : Fin 3 → R), (∃ j, IsUnit (y j)) →
-    ((∃ P : Pt A e, c.RelativeInequalityAt P.xIdentity_2 y) ↔ eval₂ e y f = 0)
+    ((∃ P : Pt A e, c.IsHomogeneousCoordsOf P.xIdentity_2 y) ↔ eval₂ e y f = 0)
 
 def NumberFieldWeierstrassCurveCondition_52 : Prop := WeierstrassCurveProjectiveCondition_2 → WeierstrassCurveProjectiveCondition_3 → ∀ (K : snocLast) [NumberField K] (W : WeierstrassCurve.Projective K)
   [W.IsElliptic], ∃ (A : OverSpecGrpGaloisData K) (c : OverSpecOpensData A.X (Fin 3)), AllData.dim A = 1 ∧ IsUnitRelativeInequalityAtCondition A c W.polynomial

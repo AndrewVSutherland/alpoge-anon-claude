@@ -34,7 +34,7 @@ theorem comapIffValuation_2 (auImpl : SiegelModularVarieties.F.SubfieldCountable
       have := right_ne_zero_of_mul h0
       field_simp
     rw [this]
-    exact prod_mem fun j _ => AdelicGaloisAction.SubmoduleSystem.existsSubfieldClosure auImpl lieClosure mkHu C p d h _ _
+    exact prod_mem fun j _ => AdelicGaloisAction.ShimuraDatumOperations.existsSubfieldClosure auImpl lieClosure mkHu C p d h _ _
   rintro a c ⟨j, f, -, g, -, hf, hg, n, -, k⟩
   have : c = T.ev (u • x) f / T.ev (u • x) g := by
     rw [show T.ev (u • x) f = u.1 ^ j * T.ev x f from hf u x, show T.ev (u • x) g = u.1 ^ j * T.ev x g from hg u x, ← k]

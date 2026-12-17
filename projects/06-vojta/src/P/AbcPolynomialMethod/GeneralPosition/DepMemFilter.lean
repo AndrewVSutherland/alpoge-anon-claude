@@ -4,7 +4,7 @@ import P.AbcPolynomialMethod.GeneralPosition.DepDepIdentity
 open Filter
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFrobeniusTheory
+namespace Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepFrobeniusTheory
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits ArithmeticProofFramework.PrimePowerModules ArithmeticProofFramework.PrimePowerModules.WittCellGeometry ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials Arithmetic.AllDegreesForm
 open ArithmeticProofFramework.ResidueGeometry (PrimeFieldClosure ResidueGaussianGeometry)
 
@@ -23,4 +23,4 @@ theorem depMemFilter : DepPrimeCondition_5 := by
     rw [G.pointInProof, (hZImpl dep p W n ζ ξ κ l E hC d.valuationIdentity_2 σ s).2.2.2 ω γ]
     exact G.AtomsMeasurableSetBiInterTheory.valAlgebraMap d ⟨⟨(i, 0), (hDepPos_3 i).1⟩⟩ hA hN hΔ ω γ
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFrobeniusTheory
+end Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepFrobeniusTheory

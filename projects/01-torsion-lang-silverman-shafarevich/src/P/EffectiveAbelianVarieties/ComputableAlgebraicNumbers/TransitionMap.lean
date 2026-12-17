@@ -158,7 +158,7 @@ theorem IsHomogeneousCondition.def [Finite ι] {P : A → ComputableAlgebraicNum
 variable {K K' : Type} [Field K] [IsAlgClosed K] [Field K'] [IsAlgClosed K'] {ε : AlgebraicNumbers →+* K}
 
 theorem IsHomogeneousCondition.decide [Finite ι] {P : A → (ι → K) → Prop}
-    (h : IsHomogeneousCondition (Ω := fun _ => K) (RelativeInequalityAt ε) fun a _ x => P a x) : ComputablePred fun a => ∀ x, P a x := by
+    (h : IsHomogeneousCondition (Ω := fun _ => K) (SingletonEmbeddingFamily ε) fun a _ x => P a x) : ComputablePred fun a => ∀ x, P a x := by
   obtain ⟨Q, h1, h2, h3⟩ := h.lift
   have t (a) (c : subringMvPolynomial_2 AlgebraicNumbers) : (∀ x, P a x) ↔ ∀ x, Q a c.Ω c.e x :=
     (forall_congr' (h3 a ⟨⟩)).trans (submoduleInProof_43.transfer (P := fun Ω _ e => ∀ x, Q a Ω e x)
@@ -170,12 +170,12 @@ theorem IsHomogeneousCondition.decide [Finite ι] {P : A → (ι → K) → Prop
     ⟨fun k m => k ⟨K, ε⟩ Empty.elim ((t a _).1 m), fun k c _ m => k ((t a c).2 m)⟩⟩
 
 theorem IsHomogeneousCondition.relativeInequalityAtEmpty {P : A → Prop}
-    (h : IsHomogeneousCondition (Ω := fun _ => K) (RelativeInequalityAt ε) fun a _ (_ : Empty → K) => P a) : ComputablePred P :=
+    (h : IsHomogeneousCondition (Ω := fun _ => K) (SingletonEmbeddingFamily ε) fun a _ (_ : Empty → K) => P a) : ComputablePred P :=
   (IsHomogeneousCondition.decide (P := fun a _ => P a) h).of_eq fun _ => ⟨fun k => k Empty.elim, fun k _ => k⟩
 
 theorem IsHomogeneousCondition.transitionMapImpl [Finite ι] (f : K →+* K') {P : A → (ι → K') → Prop}
-    (h : IsHomogeneousCondition (Ω := fun _ => K') (RelativeInequalityAt (f.comp ε)) fun a _ x => P a x) :
-    IsHomogeneousCondition (Ω := fun _ => K) (RelativeInequalityAt ε) fun a _ x => P a fun k => f (x k) := by
+    (h : IsHomogeneousCondition (Ω := fun _ => K') (SingletonEmbeddingFamily (f.comp ε)) fun a _ x => P a x) :
+    IsHomogeneousCondition (Ω := fun _ => K) (SingletonEmbeddingFamily ε) fun a _ x => P a fun k => f (x k) := by
   obtain ⟨Q, h1, h2, h3⟩ := h.lift
   exact (h1.pull fun _ : PUnit.{2} => ⟨K, ε⟩).congr fun a i x =>
     ((h2 a).map f ε x).symm.trans (h3 a i _).symm

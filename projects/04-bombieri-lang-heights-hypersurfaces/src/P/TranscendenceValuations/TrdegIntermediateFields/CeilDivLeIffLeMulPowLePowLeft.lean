@@ -42,21 +42,21 @@ theorem ackBound {w r μ e c m : ℕ} (tendstoGtAtTop : 0 < r) (valueNeZero_2 : 
 
 variable {k K σ : Type} [Field k] [Field K] [Algebra k K] [Fintype σ] [DecidableEq σ] {z : σ → K} {D : σ → Derivation k K K}
   {O : ValuationSubring K} {π : K} {m : ℕ}
-theorem all (t : ∀ a, RelativeInequalityAt D O 1 a 1) (m0 : 0 < m) (a : K) : RelativeInequalityAt D O m a 1 := by
+theorem all (t : ∀ a, BoundedByJacobianPower D O 1 a 1) (m0 : 0 < m) (a : K) : BoundedByJacobianPower D O m a 1 := by
   obtain ⟨b, hb⟩ := O.valuation_surjective (max 1 (O.valuation a))
   obtain ⟨u, p, q⟩ := t b
   rw [hb, one_mul, pow_one, max_le_iff] at q
   exact ⟨u, p, q.2.trans ((le_self_pow q.1 m0.ne').trans_eq (one_mul _).symm)⟩
-theorem relativeInequalityAt_6 {a b : K} (h : RelativeInequalityAt D O m a 1) (l : O.valuation b ≤ O.valuation a) : RelativeInequalityAt D O m b 1 := h.imp fun _ q => ⟨q.1, l.trans q.2⟩
+theorem relativeInequalityAt_6 {a b : K} (h : BoundedByJacobianPower D O m a 1) (l : O.valuation b ≤ O.valuation a) : BoundedByJacobianPower D O m b 1 := h.imp fun _ q => ⟨q.1, l.trans q.2⟩
 theorem swap {E : Type} [Field E] (φ : E →+* K) (un : IooCarrierCondition O π) {ϖ a : E} (u : IooCarrierCondition (O.comap φ) ϖ) {s : ℕ}
-    (h : RelativeInequalityAt D O m (φ a * π ^ s) 1) : RelativeInequalityAt D O m (φ (a * ϖ ^ s)) 1 := relativeInequalityAt_6 h (by
+    (h : BoundedByJacobianPower D O m (φ a * π ^ s) 1) : BoundedByJacobianPower D O m (φ (a * ϖ ^ s)) 1 := relativeInequalityAt_6 h (by
   simp only [map_mul, map_pow]
   exact mul_le_mul_right (pow_le_pow_left' (un.2.2 _ (oneLtValuation φ u).1) s) _)
 
 variable [CharZero k] (vEqZero : MatrixIsHomogeneousCondition) (valuationIff : RelativeInequalityAtValuation) (uniformBounds : UpdateSubringCondition) (uniformBounds_2 : RelativeInequalityAtCardCondition) (f : subringInProof_4 z D)
 include vEqZero valuationIff uniformBounds uniformBounds_2 f
 theorem logLeNatAbs (comapInProof : KillKillData k O) (un : IooCarrierCondition O π) (m0 : 0 < m) {c : ℕ} (cm : c ≤ m) (g : K) :
-    RelativeInequalityAt D O m (g * π ^ (m - c)) 1 ↔ ∃ u : σ → K, O.valuation g ≤ O.valuation (π ^ c * (evalInProof D u / ∏ i, u i) ^ m) := by
+    BoundedByJacobianPower D O m (g * π ^ (m - c)) 1 ↔ ∃ u : σ → K, O.valuation g ≤ O.valuation (π ^ c * (evalInProof D u / ∏ i, u i) ^ m) := by
   have p0 := O.valuation.pos_iff.2 un.1
   obtain ⟨s, rfl⟩ := Nat.exists_eq_add_of_le cm
   rw [Nat.add_sub_cancel_left]
@@ -88,12 +88,12 @@ variable {F L : Type} [Field F] [CharZero F] [Field L] [Algebra F L] {z' : σ �
   (φ : K →+* L) (matrixMvPolynomial : ∀ u, evalInProof D' (φ ∘ u) = φ (evalInProof D u)) {U : ValuationSubring L} {ϖ : L} (comapInProof : KillKillData F U) (un : IooCarrierCondition U ϖ)
 include matrixMvPolynomial
 omit vEqZero valuationIff uniformBounds uniformBounds_2 [CharZero k] [CharZero F] in
-theorem triv (t : ∀ a, φ a ∈ U) (l : U.valuation ϖ < 1) (g : K) (s : ℕ) : RelativeInequalityAt D' U m (φ g * ϖ ^ s) 1 := ⟨φ ∘ z, fun _ => t _, by
+theorem triv (t : ∀ a, φ a ∈ U) (l : U.valuation ϖ < 1) (g : K) (s : ℕ) : BoundedByJacobianPower D' U m (φ g * ϖ ^ s) 1 := ⟨φ ∘ z, fun _ => t _, by
   rw [matrixMvPolynomial, show evalInProof D z = 1 from (congrArg Matrix.det (Matrix.ext f.dual)).trans Matrix.det_one, map_one, map_one, one_pow, one_mul]
   exact (U.valuation_le_one_iff _).2 (mul_mem (t g) (pow_mem ((U.valuation_le_one_iff _).1 l.le) s))⟩
 include f' comapInProof un
 theorem up (comapInProof_12 : KillKillData k (U.comap φ)) {g : K} {c c' : ℕ} (le : c' ≤ c) (cm : c ≤ m)
-    (h : ∀ π, IooCarrierCondition (U.comap φ) π → RelativeInequalityAt D (U.comap φ) m (g * π ^ (m - c)) 1) : RelativeInequalityAt D' U m (φ g * ϖ ^ (m - c')) 1 := by
+    (h : ∀ π, IooCarrierCondition (U.comap φ) π → BoundedByJacobianPower D (U.comap φ) m (g * π ^ (m - c)) 1) : BoundedByJacobianPower D' U m (φ g * ϖ ^ (m - c')) 1 := by
   obtain ⟨π, u0, -⟩ := isDiscreteValuationRingNeTop comapInProof_12.1
   rcases m.eq_zero_or_pos with rfl | m0
   · obtain ⟨u, p, q⟩ := h π u0
@@ -106,9 +106,9 @@ theorem up (comapInProof_12 : KillKillData k (U.comap φ)) {g : K} {c c' : ℕ} 
   exact mul_le_mul_left ((pow_le_pow_left' l c).trans (pow_le_pow_right_of_le_one' un.2.1.le le)) _
 
 theorem algebraMapMemEval (comapInProof_12 : KillKillData k (U.comap φ)) {g b : K} {r μ w : ℕ} (tendstoGtAtTop : 0 < r) (valueNeZero_2 : 0 < μ) (finsuppStrictBound : 0 < w)
-    (h : ∀ π, IooCarrierCondition (U.comap φ) π → RelativeInequalityAt D (U.comap φ) m (g * π ^ (m - m ⌈/⌉ (r + 1))) 1) (u0 : IooCarrierCondition (U.comap φ) π)
-    (nb : ¬ RelativeInequalityAt D (U.comap φ) w (b * π ^ (w - w ⌈/⌉ r)) 1) (hb : RelativeInequalityAt D' U w (φ b * ϖ ^ (w - w ⌈/⌉ μ)) 1) :
-    RelativeInequalityAt D' U m (φ g * ϖ ^ (m - m ⌈/⌉ μ)) 1 := by
+    (h : ∀ π, IooCarrierCondition (U.comap φ) π → BoundedByJacobianPower D (U.comap φ) m (g * π ^ (m - m ⌈/⌉ (r + 1))) 1) (u0 : IooCarrierCondition (U.comap φ) π)
+    (nb : ¬ BoundedByJacobianPower D (U.comap φ) w (b * π ^ (w - w ⌈/⌉ r)) 1) (hb : BoundedByJacobianPower D' U w (φ b * ϖ ^ (w - w ⌈/⌉ μ)) 1) :
+    BoundedByJacobianPower D' U m (φ g * ϖ ^ (m - m ⌈/⌉ μ)) 1 := by
   rcases m.eq_zero_or_pos with rfl | m0
   · exact up vEqZero valuationIff uniformBounds uniformBounds_2 f f' φ matrixMvPolynomial comapInProof un comapInProof_12 (by simp) (isAlgClosedIsLocalRing _ _) h
   obtain ⟨u, q⟩ := (logLeNatAbs vEqZero valuationIff uniformBounds uniformBounds_2 f comapInProof_12 u0 m0 (isAlgClosedIsLocalRing _ _) g).1 (h π u0)

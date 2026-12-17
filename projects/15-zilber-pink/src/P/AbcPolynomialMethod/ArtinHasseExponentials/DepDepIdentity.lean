@@ -2,7 +2,7 @@ import P.AbcPolynomialMethod.ArtinHasseExponentials.PrimeDepCondition
 import P.AbcPolynomialMethod.ArtinHasseExponentials.InrGt
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepWittVectorTheory_2
+namespace Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepWittVectorTheory_2
 open ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials.ProdEqOneDepTheory MvPolynomial
 
 theorem depDepIdentity_4 : PrimeDepCondition_13 := by
@@ -13,4 +13,4 @@ theorem depDepIdentity_4 : PrimeDepCondition_13 := by
     wittVectorFrobenius hp]
   rfl
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepWittVectorTheory_2
+end Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepWittVectorTheory_2

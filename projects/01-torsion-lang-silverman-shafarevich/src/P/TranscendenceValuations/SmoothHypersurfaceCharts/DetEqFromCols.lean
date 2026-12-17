@@ -41,21 +41,21 @@ variable [Algebra k K] [Fintype σ] [DecidableEq σ] [Fintype σ'] [DecidableEq 
   {O : ValuationSubring K} {m : ℕ} {g : K} {γ : O.ValueGroup}
 theorem compEquivDual (h : subringInProof_4 z D) (e : σ' ≃ σ) : subringInProof_4 (k := k) (z ∘ e) (D ∘ e) :=
   ⟨h.fg, h.tb.comp_equiv e, fun _ _ => (h.dual _ _).trans (if_congr e.injective.eq_iff rfl rfl)⟩
-theorem relativeInequalityAt_16 (e : σ' ≃ σ) (h : RelativeInequalityAt (D ∘ e) O m g γ) : RelativeInequalityAt D O m g γ := by
+theorem relativeInequalityAt_16 (e : σ' ≃ σ) (h : BoundedByJacobianPower (D ∘ e) O m g γ) : BoundedByJacobianPower D O m g γ := by
   obtain ⟨u, p, q⟩ := h
   refine ⟨u ∘ e.symm, fun i => p _, ?_⟩
   have : evalInProof D (u ∘ e.symm) = evalInProof (D ∘ e) u := by
     rw [evalInProof, evalInProof, ← Matrix.det_submatrix_equiv_self e]
     exact congrArg _ (Matrix.ext fun a b => by simp)
   rwa [this]
-theorem relativeInequalityAt_11 (h : ∀ a, RelativeInequalityAt D O 1 a 1) (p : 0 < m) (g : K) : RelativeInequalityAt D O m g 1 := by
+theorem relativeInequalityAt_11 (h : ∀ a, BoundedByJacobianPower D O 1 a 1) (p : 0 < m) (g : K) : BoundedByJacobianPower D O m g 1 := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero p.ne'
   simpa using ((h 1).pow m).mul (h g)
-theorem relativeInequalityAtIff_3 {β : K} (h : RelativeInequalityAt D O m (g * β) 1) (p : 0 < γ) (l : γ ≤ O.valuation β) : RelativeInequalityAt D O m g γ⁻¹ := by
+theorem relativeInequalityAtIff_3 {β : K} (h : BoundedByJacobianPower D O m (g * β) 1) (p : 0 < γ) (l : γ ≤ O.valuation β) : BoundedByJacobianPower D O m g γ⁻¹ := by
   have b0Impl : β ≠ 0 := O.valuation.pos_iff.1 (p.trans_le l)
   have := h.smul (g' := β⁻¹) (γ' := γ⁻¹) (by rw [mul_one, map_inv₀]; exact inv_anti₀ p l)
   rwa [mul_comm g, inv_mul_cancel_left₀ b0Impl] at this
-theorem relativeInequalityAt {u : σ → K} (p : ∀ i, u i ∈ O) (n : evalInProof D u ≠ 0) (h : g / evalInProof D u ^ m ∈ O) : RelativeInequalityAt D O m g 1 :=
+theorem relativeInequalityAt {u : σ → K} (p : ∀ i, u i ∈ O) (n : evalInProof D u ≠ 0) (h : g / evalInProof D u ^ m ∈ O) : BoundedByJacobianPower D O m g 1 :=
   ⟨u, p, by rw [one_mul, ← map_pow]; exact (valuationIff_4 O (pow_ne_zero _ n)).1 h⟩
 variable [CharZero k]
 theorem finrankIdentity (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (f : IntermediateFieldCharZeroCondition k K) (h : IsTranscendenceBasis k z) : ∃ D, subringInProof_4 (k := k) z D := (vEqZero k K f σ z h).1.exists
@@ -100,7 +100,7 @@ theorem finrankEqSubmodule [Algebra k L] [Fintype I] [DecidableEq I] (a : subrin
 variable [Algebra k Ω] [Algebra Ω K] [IsScalarTower k Ω K] [Fintype τ] [DecidableEq τ] {t : τ → Ω} {D₀ : τ → Derivation k Ω Ω}
   {E : σ → Derivation Ω K K} {E' : τ ⊕ σ → Derivation k K K}
 theorem pderivGt (rel : UniformBounds.MvPolynomialCardCondition) (a : subringInProof_4 z E) (b : subringInProof_4 (Sum.elim (algebraMap Ω K ∘ t) z) E') :
-    (∀ i a, E' (.inr i) a = E i a) ∧ ∀ O, KillKillData Ω O → ∀ m g γ, RelativeInequalityAt E' O m g γ ↔ RelativeInequalityAt E O m g γ :=
+    (∀ i a, E' (.inr i) a = E i a) ∧ ∀ O, KillKillData Ω O → ∀ m g γ, BoundedByJacobianPower E' O m g γ ↔ BoundedByJacobianPower E O m g γ :=
   rel k Ω K _ σ _ E' E Function.Embedding.inr b a (by
     rintro (i | i) h
     exacts [⟨t i, rfl⟩, (h ⟨i, rfl⟩).elim])

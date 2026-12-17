@@ -21,7 +21,7 @@ def PointCondition {k : Type} [CommRing k] (G : GroupScheme k) (n : ℕ) : Prop 
 def LocallyOfFiniteTypeQuasiCompact {S : Scheme.{0}} (X : Over S) : Prop := LocallyOfFiniteType X.hom ∧ QuasiCompact X.hom
 
 def FiniteTypeRangeCondition {k R : Type} [Field k] [CommRing R] [Algebra k R] (f : R →ₐ[k] ValuationSubringIdealCondition_2 k) : Prop :=
-  Algebra.FiniteType k R ∧ existsArithmeticAbelianHeights k ∈ f.range ∧ ∀ y, f y ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k)
+  Algebra.FiniteType k R ∧ existsArithmeticAbelianHeights k ∈ f.range ∧ ∀ y, f y ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k)
 
 def TangentImpl : Prop := ∀ (k K : Type) [CommRing k] [Field K] [Algebra k K] (G : GroupScheme k) (n : ℕ)
   (v : spec k (DualNumber K) ⟶ G.X), (n : K) ≠ 0 → specMapImpl (TrivSqZeroExt.fstHom k K K) ≫ v = 1 → v ^ n = 1 → v = 1

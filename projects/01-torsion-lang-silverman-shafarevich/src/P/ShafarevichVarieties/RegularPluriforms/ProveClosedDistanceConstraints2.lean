@@ -5,7 +5,7 @@ noncomputable section
 namespace ProjectiveVarieties.B.derivativeEqSubmodule
 open Set IntermediateField
 
-theorem proveClosedDistanceConstraints {k Ω ι : Type} [Field k] [Field Ω] [Algebra k Ω] [IsAlgClosed Ω] {τ : ι → Ω} (h : AlgebraicIndependent k τ) :
+theorem existsAlgClosureWithTranscBasis {k Ω ι : Type} [Field k] [Field Ω] [Algebra k Ω] [IsAlgClosed Ω] {τ : ι → Ω} (h : AlgebraicIndependent k τ) :
     ∃ (E : IntermediateField k Ω) (τ' : ι → E), IsAlgClosed E ∧ (∀ z, z ∈ E ↔ IsAlgebraic (adjoin k (range τ)) z) ∧
       IsTranscendenceBasis k τ' ∧ algebraMap E Ω ∘ τ' = τ := by
   obtain ⟨E, a, b⟩ : ∃ E : IntermediateField k Ω, IsAlgClosed E ∧ ∀ z, z ∈ E ↔ IsAlgebraic (adjoin k (range τ)) z :=

@@ -15,13 +15,13 @@ def SmoothModelIsProperCondition_2 (A : OverSpecGrpGaloisData K) (w : MatrixSubm
 
 def NumberFieldCondition_19 : Prop := ∀ (K : snocLast) [NumberField K] (A : OverSpecGrpGaloisData K) (w : MatrixSubmoduleArithmeticAction K), SmoothModelIsProperCondition_2 A w → MvPolynomialSubtypeCondition A w
 
-noncomputable def abc_and_logarithmicRadicalBound {p : ℕ} [Fact p.Prime] (e : AlgebraicNumbers →+* PadicAlgCl p) : ValuationSubring AlgebraicNumbers :=
+noncomputable def padicEmbeddingValuationSubring {p : ℕ} [Fact p.Prime] (e : AlgebraicNumbers →+* PadicAlgCl p) : ValuationSubring AlgebraicNumbers :=
   ((NormedField.valuation (K := PadicAlgCl p)).comap e).valuationSubring
 
-theorem abcAndLogarithmicRadicalBoundIffIs {p : ℕ} [Fact p.Prime] {e : AlgebraicNumbers →+* PadicAlgCl p} {z : AlgebraicNumbers} : z ∈ abc_and_logarithmicRadicalBound e ↔ ‖e z‖ ≤ 1 := Iff.rfl
+theorem abcAndLogarithmicRadicalBoundIffIs {p : ℕ} [Fact p.Prime] {e : AlgebraicNumbers →+* PadicAlgCl p} {z : AlgebraicNumbers} : z ∈ padicEmbeddingValuationSubring e ↔ ‖e z‖ ≤ 1 := Iff.rfl
 
-theorem isLocalRingIffNorm {p : ℕ} [Fact p.Prime] {e : AlgebraicNumbers →+* PadicAlgCl p} {z : abc_and_logarithmicRadicalBound e} :
-    z ∈ IsLocalRing.maximalIdeal (abc_and_logarithmicRadicalBound e) ↔ ‖e z‖ < 1 :=
+theorem isLocalRingIffNorm {p : ℕ} [Fact p.Prime] {e : AlgebraicNumbers →+* PadicAlgCl p} {z : padicEmbeddingValuationSubring e} :
+    z ∈ IsLocalRing.maximalIdeal (padicEmbeddingValuationSubring e) ↔ ‖e z‖ < 1 :=
   Valuation.mem_maximalIdeal_iff _ _
 
 omit [NumberField K] in
@@ -65,9 +65,9 @@ theorem powOneAlgebraMap : NumberFieldCondition_19 := by
   have hw : w = AlgebraicNumberSetting.PadicAlgClNormedFieldTheory.isPrimeIffEval (E.e.comp (algebraMap K AlgebraicNumbers)) := by
     ext z
     exact E.above z
-  let a : localRingImpl w →+* abc_and_logarithmicRadicalBound E.e := ((algebraMap K AlgebraicNumbers).comp (localRingImpl w).subtype).codRestrict _ fun z =>
+  let a : localRingImpl w →+* padicEmbeddingValuationSubring E.e := ((algebraMap K AlgebraicNumbers).comp (localRingImpl w).subtype).codRestrict _ fun z =>
     (AlgebraicNumberSetting.PadicAlgClNormedFieldTheory.valuationIffNorm_2 (E.e.comp (algebraMap K AlgebraicNumbers))).1 (hw ▸ z.2)
-  let ρ : abc_and_logarithmicRadicalBound E.e →+* abc_and_logarithmicRadicalBound E.e := ((g.1 : AlgebraicNumbers →+* AlgebraicNumbers).comp (abc_and_logarithmicRadicalBound E.e).subtype).codRestrict _ fun z => by
+  let ρ : padicEmbeddingValuationSubring E.e →+* padicEmbeddingValuationSubring E.e := ((g.1 : AlgebraicNumbers →+* AlgebraicNumbers).comp (padicEmbeddingValuationSubring E.e).subtype).codRestrict _ fun z => by
     simpa using add_mem (abcAndLogarithmicRadicalBoundIffIs.2 (hg z z.2).le) z.2
   have hρ : ρ.comp a = a := RingHom.ext fun z => Subtype.ext (g.2 _ z.1.2)
   obtain ⟨j, ⟨inj, surjectiveMulVec⟩, nat⟩ := bijectiveEqSubtype φ (a := a) rfl

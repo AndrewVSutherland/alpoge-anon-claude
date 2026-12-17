@@ -30,7 +30,7 @@ def ElimZeroCondition : Prop := ∃ c ∈ e.𝒜 3, ∃ x y a E y' u E', ∃ h :
   c.subringInProof_3 (τ'.comp x) y' E' ∧ Eq ⟨y', u * a, h.map τ * E'⟩ P'
 theorem ofRealIdentity_8 (s : numberFieldHeight τ P P') (t : Eq P' Q') : numberFieldHeight τ P Q' :=
   let ⟨c, x, x', h, u, v, w, y', k, k', E, m, l, r⟩ := s; ⟨c, x, x', h, u, relativeInequalityAtIff v t, w, y', k, k', E, m, l, mulLeftMulIdentity r t⟩
-theorem relativeInequalityAtFinrank {x} (u : RelativeInequalityAt P c x h) (g) : RelativeInequalityAt (P.finrankIdentity g) c x (g.map e.K.subtype * h) :=
+theorem relativeInequalityAtFinrank {x} (u : PresentedInChartBy P c x h) (g) : PresentedInChartBy (P.finrankIdentity g) c x (g.map e.K.subtype * h) :=
   let ⟨_, _, _, w, k, o⟩ := mulMemExistsSingle_2 u; relativeInequalityAt u.1 (by rw [Matrix.mul_assoc]; exact finrankIdentity_5 w g) k o
 theorem finrankIdentity_69 (s : numberFieldHeight τ P P') (ψ : e.K ≃+* e.K) (co : ∀ a, (ψ a : ℂ) = τ a) (g) : numberFieldHeight τ (P.finrankIdentity g) (P'.finrankIdentity (g.map ψ)) := by
   obtain ⟨c, x, x', h, u, v, w, y', k, k', E, m, l, r⟩ := s
@@ -62,7 +62,7 @@ theorem ringHomSubtype (s : numberFieldHeight τ P P') : ElimZeroCondition P P' 
   obtain ⟨y', j, r⟩ := G.ex (yMembership_3 (subringMatrix_2 o))
   obtain ⟨γ, g, (rfl : z = _), (rfl : b = _)⟩ := ((coprimeMatrixMeasure h3 fn G s (coprimeMatrix t) r).symm.trans (coprimeMatrix t')).subMembership h3 (mulMemExistsSingle r.1 k) k'
   exact ⟨c, u.1, x, y, a, E, y', j, _, h, t, k.1, o, r, subringInProof_75 g o', mulLeftMulIdentity (coprimeOneLeftCoprimeMatrix g rfl rfl (Matrix.mul_assoc _ _ _)) (mulIdentityAdjoinIff t')⟩
-theorem existsDerivation {x} (u : RelativeInequalityAt P c x h) : ∃ P', numberFieldHeight τ P P' ∧ RelativeInequalityAt P' c (τ'.comp x) (h.map τ) := by
+theorem existsDerivation {x} (u : PresentedInChartBy P c x h) : ∃ P', numberFieldHeight τ P P' ∧ PresentedInChartBy P' c (τ'.comp x) (h.map τ) := by
   obtain ⟨y, a, E, t, k, o⟩ := mulMemExistsSingle_2 u
   obtain ⟨y', j, r⟩ := G.ex (yMembership_3 (subringMatrix_2 o))
   obtain ⟨E', o'⟩ := G.on u.1 o r
@@ -72,7 +72,7 @@ theorem existsDerivation {x} (u : RelativeInequalityAt P c x h) : ∃ P', number
   have v := relativeInequalityAt (h := h.map τ) u.1 coprimeOneLeftAdjoinIff (mulMemExistsSingle r.1 k) o'
   exact ⟨_, ⟨c, x, _, h, u, v, fun f => G.co _, z, w, i, F, m, l, s⟩, v⟩
 theorem aIdentity_58 (s : numberFieldHeight τ P P') (s' : numberFieldHeight τ Q Q') (t : Eq P Q) : Eq P' Q' := matrixInProof_784 h3 fn G (ringHomSubtype h3 fn G s) (ringHomSubtype h3 fn G s') t
-theorem relativeInequalityAt_32 {x} (s : numberFieldHeight τ P P') (u : RelativeInequalityAt P c x h) : RelativeInequalityAt P' c (τ'.comp x) (h.map τ) :=
+theorem relativeInequalityAt_32 {x} (s : numberFieldHeight τ P P') (u : PresentedInChartBy P c x h) : PresentedInChartBy P' c (τ'.comp x) (h.map τ) :=
   let ⟨_, r, v⟩ := existsDerivation h3 fn G u; relativeInequalityAtIff v (aIdentity_58 h3 fn G r s coprimeOneLeftAdjoinIff)
 theorem existsDerivationMatrix (n : modularFormCard D p) (s : numberFieldHeight τ P P') (g : η ∈ subgroupZMod D p) : numberFieldHeight τ (P.existsDetNatAbs η) (P'.existsDetNatAbs η) := by
   obtain ⟨c, m, x, y, a, E, y', u, E', h, w, k, o, r, o', v⟩ := ringHomSubtype h3 fn G s

@@ -195,7 +195,7 @@ variable [CharZero k] [Algebra k L] [Fintype σ] [DecidableEq σ]
 theorem valuationLeOne_11 {z : σ → L} {D : σ → Derivation k L L} (h : ∀ a b, D a (z b) = if a = b then 1 else 0) : evalInProof D z = 1 :=
   (congrArg _ (Matrix.ext fun a b => (h a b).trans Matrix.one_apply.symm)).trans Matrix.det_one
 theorem differentiableAtEqToP (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) {z z' : σ → L} {D D' : σ → Derivation k L L} (a : subringInProof_4 z' D) (b : subringInProof_4 z D') {O : ValuationSubring L} {m : ℕ} {g : L} {γ : O.ValueGroup}
-    (h : RelativeInequalityAt D' O m g γ) : RelativeInequalityAt D O m (evalInProof D z ^ m * g) γ := h.imp fun u h => ⟨h.1, by
+    (h : BoundedByJacobianPower D' O m g γ) : BoundedByJacobianPower D O m (evalInProof D z ^ m * g) γ := h.imp fun u h => ⟨h.1, by
   rw [(matrixMvPolynomial vEqZero a b).2 u, map_mul, map_mul, map_pow, mul_pow, mul_left_comm]
   exact mul_le_mul' le_rfl h.2⟩
 variable [Algebra k F] [Algebra F L] [IsScalarTower k F L] [Fintype τ] [DecidableEq τ] {t : τ → F} {D₀ : τ → Derivation k F F} (f₀ : subringInProof_4 t D₀)
@@ -211,7 +211,7 @@ theorem evalEqAlgebraMap_5 (u : τ → F) (w : σ → L) : evalInProof E (Sum.el
   exacts [(f₀.algebraMapIdentity submoduleZMod _).1 i, rfl, (f₀.algebraMapIdentity submoduleZMod _).2 i, rfl]
 theorem up [Fintype ι] {b : ι → F} {m c : ℕ} {g : F} (h : TwoFamGenSymData D₀ m (fun O => ht b O ^ c) g) {O : ValuationSubring L} (comapInProof : KillKillData k O)
     (supportEqUpdate : (∀ a, algebraMap F L a ∈ O) ∨ IsDiscreteValuationRing (O.comap (algebraMap F L))) :
-    RelativeInequalityAt E O m (algebraMap F L g) (ht (algebraMap F L ∘ b) O ^ c * (ht s O ^ (2 * Fintype.card σ)) ^ m) := by
+    BoundedByJacobianPower E O m (algebraMap F L g) (ht (algebraMap F L ∘ b) O ^ c * (ht s O ^ (2 * Fintype.card σ)) ^ m) := by
   obtain ⟨u, hu, q⟩ : ∃ u : τ → F, (∀ i, algebraMap F L (u i) ∈ O) ∧
       O.valuation (algebraMap F L g) ≤ ht (algebraMap F L ∘ b) O ^ c * O.valuation (algebraMap F L (evalInProof D₀ u)) ^ m := by
     rcases supportEqUpdate with o | o
@@ -250,7 +250,7 @@ theorem size (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (rel : Unifo
     (existsSubalgebraIsAlgebraic : IsTranscendenceBasis W s) (subringInProof_8 : subringInProof_4 z D) (sub : range s ⊆ range z) {m c l r : ℕ} {b : Fin l → F} {ψ : Fin r → W} {g : F}
     (H : CharZeroCondition_3 k F W (Λ × Fin r) fun _ _ _ _ _ ι => ValuationCondition k t y ι m c b (g • colIdentity ψ ι)) {j : Λ × Fin r → L →ₐ[F] M} (P : PadicAlgClCondition j) {DDImpl : _} (mvPolynomialLam : subringInProof_4 (k := k) (Z t z j) DDImpl)
     {O : ValuationSubring M} (comapInProof : KillKillData k O) (supportEqUpdate : ∀ (K : Type) [Field K] (f : K →+* M), (∀ a, f a ∈ O) ∨ IsDiscreteValuationRing (O.comap f)) :
-    RelativeInequalityAt DDImpl O m (g • colIdentity (fun i => evalInProof D (Sum.elim (algebraMap W L ∘ y) s) ^ m * algebraMap W L (ψ i)) j)
+    BoundedByJacobianPower DDImpl O m (g • colIdentity (fun i => evalInProof D (Sum.elim (algebraMap W L ∘ y) s) ^ m * algebraMap W L (ψ i)) j)
       (ht (algebraMap F M ∘ b) O ^ c * ht (fun p : (Λ × Fin r) × (κ ⊕ σ) => j p.1 (z p.2)) O ^ (2 * Fintype.card ((Λ × Fin r) × σ) * m)) := by
   have := zeroLocusGt k F
   obtain ⟨ptsImage, -, -, tb, -⟩ := pow.2 F L subringInProof_8.fg aMemIntermediateField M _ j P

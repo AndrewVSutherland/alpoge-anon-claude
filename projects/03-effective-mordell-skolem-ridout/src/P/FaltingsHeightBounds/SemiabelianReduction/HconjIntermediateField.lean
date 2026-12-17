@@ -10,12 +10,12 @@ section ratFunc_102
 
 variable {k : Type} [Field k]
 
-theorem abcAndLogarithmicRadicalBound_5 : existsArithmeticAbelianHeights k ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k) :=
+theorem abcAndLogarithmicRadicalBound_5 : existsArithmeticAbelianHeights k ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k) :=
   (mem_integralClosure_iff _ _).2 (isIntegral_algebraMap (R := Algebra.adjoin k {existsArithmeticAbelianHeights k})
     (x := ⟨existsArithmeticAbelianHeights k, Algebra.self_mem_adjoin_singleton k _⟩))
 
 theorem cMemAbcAndLogarithmicRadicalBound {c : ValuationSubringIdealCondition_2 k} (hc : IsAlgebraic k c) :
-    c ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k) :=
+    c ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k) :=
   (mem_integralClosure_iff _ _).2 (hc.isIntegral.tower_top (A := Algebra.adjoin k {existsArithmeticAbelianHeights k}))
 
 theorem algebraMapEqPolynomial_2 :
@@ -27,13 +27,13 @@ theorem algebraMapEqPolynomial_2 :
   · simp [existsArithmeticAbelianHeights, IsScalarTower.algebraMap_apply (Polynomial k) (RatFunc k) (ValuationSubringIdealCondition_2 k),
       RatFunc.algebraMap_X]
 
-theorem polynomialIdentity_213 (x : abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k)) (f : Polynomial k) :
-    ((Polynomial.aeval x f : abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k)) : ValuationSubringIdealCondition_2 k) =
+theorem polynomialIdentity_213 (x : integralClosureOfAdjoin (existsArithmeticAbelianHeights k)) (f : Polynomial k) :
+    ((Polynomial.aeval x f : integralClosureOfAdjoin (existsArithmeticAbelianHeights k)) : ValuationSubringIdealCondition_2 k) =
       Polynomial.aeval (x : ValuationSubringIdealCondition_2 k) f := by
   simpa using (Polynomial.aeval_algHom_apply
-    (IsScalarTower.toAlgHom k (abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k)) (ValuationSubringIdealCondition_2 k)) x f).symm
+    (IsScalarTower.toAlgHom k (integralClosureOfAdjoin (existsArithmeticAbelianHeights k)) (ValuationSubringIdealCondition_2 k)) x f).symm
 
-theorem isIntegralPolynomial_2 {y : ValuationSubringIdealCondition_2 k} (hy : y ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k)) :
+theorem isIntegralPolynomial_2 {y : ValuationSubringIdealCondition_2 k} (hy : y ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k)) :
     IsIntegral (Polynomial k) y := by
   obtain ⟨p, hpmImpl, hp⟩ := (mem_integralClosure_iff _ _).1 hy
   let ψ : Polynomial k →ₐ[k] Algebra.adjoin k {existsArithmeticAbelianHeights k} :=
@@ -55,7 +55,7 @@ theorem isIntegralPolynomial_2 {y : ValuationSubringIdealCondition_2 k} (hy : y 
 
 theorem abcAndLogarithmicRadicalBound_4 (τ : ValuationSubringIdealCondition_2 k →+* ValuationSubringIdealCondition_2 k)
     (hk : ∀ c : k, τ (algebraMap k _ c) = algebraMap k _ c) (ht : τ (existsArithmeticAbelianHeights k) = existsArithmeticAbelianHeights k) :
-    ∀ x ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k), τ x ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k) := by
+    ∀ x ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k), τ x ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k) := by
   have hR : ∀ r ∈ Algebra.adjoin k {existsArithmeticAbelianHeights k}, τ r = r := by
     intro r hr
     induction hr using Algebra.adjoin_induction with
@@ -70,8 +70,8 @@ theorem abcAndLogarithmicRadicalBound_4 (τ : ValuationSubringIdealCondition_2 k
     ext r; exact hR r.1 r.2
   rw [← hc, ← Polynomial.hom_eval₂, hp, map_zero]
 
-theorem zEqZero_20 {P : Ideal (abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k))} (hP : P ≠ ⊤)
-    {z : abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k)} (hz : IsAlgebraic k (z : ValuationSubringIdealCondition_2 k)) (hzPImpl : z ∈ P) : z = 0 := by
+theorem zEqZero_20 {P : Ideal (integralClosureOfAdjoin (existsArithmeticAbelianHeights k))} (hP : P ≠ ⊤)
+    {z : integralClosureOfAdjoin (existsArithmeticAbelianHeights k)} (hz : IsAlgebraic k (z : ValuationSubringIdealCondition_2 k)) (hzPImpl : z ∈ P) : z = 0 := by
   by_contra h
   have hz0Impl : (z : ValuationSubringIdealCondition_2 k) ≠ 0 := fun h' => h (Subtype.ext h')
   have hinv := cMemAbcAndLogarithmicRadicalBound hz.inv
@@ -120,8 +120,8 @@ theorem polynomialEqMinpoly (k : Type) [Field k] (N : ℕ) :
   exact ⟨b, hb, hbe.symm⟩
 
 theorem isMaximalMemP {f : Polynomial k} (hf : 0 < f.natDegree) :
-    ∃ P : Ideal (abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k)), P.IsMaximal ∧
-      Polynomial.aeval (⟨existsArithmeticAbelianHeights k, abcAndLogarithmicRadicalBound_5⟩ : abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k)) f ∈ P := by
+    ∃ P : Ideal (integralClosureOfAdjoin (existsArithmeticAbelianHeights k)), P.IsMaximal ∧
+      Polynomial.aeval (⟨existsArithmeticAbelianHeights k, abcAndLogarithmicRadicalBound_5⟩ : integralClosureOfAdjoin (existsArithmeticAbelianHeights k)) f ∈ P := by
   let intermediateFieldFrame := Algebra.adjoin k {existsArithmeticAbelianHeights k}
   let t0 : intermediateFieldFrame := ⟨existsArithmeticAbelianHeights k, Algebra.self_mem_adjoin_singleton k _⟩
   have htrImpl : Transcendental k (existsArithmeticAbelianHeights k) := by
@@ -151,7 +151,7 @@ theorem isMaximalMemP {f : Polynomial k} (hf : 0 < f.natDegree) :
   obtain ⟨P0, hP0, hAlgHomIdentity⟩ := Ideal.exists_le_maximal (Ideal.span {Polynomial.aeval t0 f})
     (by rwa [Ne, Ideal.span_singleton_eq_top])
   obtain ⟨Q, hQ, hQP⟩ := Ideal.exists_ideal_over_maximal_of_isIntegral
-    (S := abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k)) P0 (by
+    (S := integralClosureOfAdjoin (existsArithmeticAbelianHeights k)) P0 (by
       intro x hx
       have hx0 : x = 0 := Subtype.ext (by
         have := congrArg Subtype.val ((RingHom.mem_ker).1 hx)
@@ -159,8 +159,8 @@ theorem isMaximalMemP {f : Polynomial k} (hf : 0 < f.natDegree) :
       rw [hx0]; exact P0.zero_mem)
   refine ⟨Q, hQ, ?_⟩
   have hmem : Polynomial.aeval t0 f ∈ Q.under intermediateFieldFrame := hQP ▸ hAlgHomIdentity (Ideal.subset_span rfl)
-  have heq : algebraMap intermediateFieldFrame (abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k)) (Polynomial.aeval t0 f) =
-      Polynomial.aeval (⟨existsArithmeticAbelianHeights k, abcAndLogarithmicRadicalBound_5⟩ : abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k)) f := by
+  have heq : algebraMap intermediateFieldFrame (integralClosureOfAdjoin (existsArithmeticAbelianHeights k)) (Polynomial.aeval t0 f) =
+      Polynomial.aeval (⟨existsArithmeticAbelianHeights k, abcAndLogarithmicRadicalBound_5⟩ : integralClosureOfAdjoin (existsArithmeticAbelianHeights k)) f := by
     apply Subtype.ext
     rw [polynomialIdentity_213]
     simp [t0, intermediateFieldFrame, Polynomial.aeval_subalgebra_coe]
@@ -184,13 +184,13 @@ section ratFunc_98
 
 variable {k : Type} [Field k]
 
-theorem evalEqZero_197 (y : abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k)) (g : Polynomial (Polynomial k))
+theorem evalEqZero_197 (y : integralClosureOfAdjoin (existsArithmeticAbelianHeights k)) (g : Polynomial (Polynomial k))
     (hg : Polynomial.aeval (y : ValuationSubringIdealCondition_2 k) g = 0) :
-    g.eval₂ (Polynomial.aeval (⟨existsArithmeticAbelianHeights k, abcAndLogarithmicRadicalBound_5⟩ : abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k))).toRingHom y
+    g.eval₂ (Polynomial.aeval (⟨existsArithmeticAbelianHeights k, abcAndLogarithmicRadicalBound_5⟩ : integralClosureOfAdjoin (existsArithmeticAbelianHeights k))).toRingHom y
       = 0 := by
   apply Subtype.ext
-  have hc : (algebraMap (abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k)) (ValuationSubringIdealCondition_2 k)).comp
-      (Polynomial.aeval (⟨existsArithmeticAbelianHeights k, abcAndLogarithmicRadicalBound_5⟩ : abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k))).toRingHom =
+  have hc : (algebraMap (integralClosureOfAdjoin (existsArithmeticAbelianHeights k)) (ValuationSubringIdealCondition_2 k)).comp
+      (Polynomial.aeval (⟨existsArithmeticAbelianHeights k, abcAndLogarithmicRadicalBound_5⟩ : integralClosureOfAdjoin (existsArithmeticAbelianHeights k))).toRingHom =
       algebraMap (Polynomial k) (ValuationSubringIdealCondition_2 k) := by
     rw [algebraMapEqPolynomial_2]
     refine Polynomial.ringHom_ext (fun c => ?_) ?_
@@ -201,8 +201,8 @@ theorem evalEqZero_197 (y : abc_and_logarithmicRadicalBound (existsArithmeticAbe
         Polynomial.aeval_X]
       rfl
   have := Polynomial.hom_eval₂ g
-    (Polynomial.aeval (⟨existsArithmeticAbelianHeights k, abcAndLogarithmicRadicalBound_5⟩ : abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k))).toRingHom
-    (algebraMap (abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k)) (ValuationSubringIdealCondition_2 k)) y
+    (Polynomial.aeval (⟨existsArithmeticAbelianHeights k, abcAndLogarithmicRadicalBound_5⟩ : integralClosureOfAdjoin (existsArithmeticAbelianHeights k))).toRingHom
+    (algebraMap (integralClosureOfAdjoin (existsArithmeticAbelianHeights k)) (ValuationSubringIdealCondition_2 k)) y
   rw [hc] at this
   exact this.trans hg
 
@@ -256,14 +256,14 @@ theorem cardEqZ [Fintype k] {F : Type} [Field F] [Algebra k F]
   rw [hd2Impl, hd1Impl, ← pow_mul, ← pow_mul, ← mul_assoc, ← hj] at key
   exact congrArg Subtype.val key
 
-theorem cardMemP [Fintype k] (P : Ideal (abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k))) [P.IsMaximal]
+theorem cardMemP [Fintype k] (P : Ideal (integralClosureOfAdjoin (existsArithmeticAbelianHeights k))) [P.IsMaximal]
     (f : Polynomial k) (rEqZero : f ≠ 0) (A D : ℕ) (hfA : f.natDegree ≤ A)
-    (hfP : Polynomial.aeval (⟨existsArithmeticAbelianHeights k, abcAndLogarithmicRadicalBound_5⟩ : abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k)) f ∈ P)
-    (y : abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k)) (hyi : IsIntegral (Polynomial k) (y : ValuationSubringIdealCondition_2 k))
+    (hfP : Polynomial.aeval (⟨existsArithmeticAbelianHeights k, abcAndLogarithmicRadicalBound_5⟩ : integralClosureOfAdjoin (existsArithmeticAbelianHeights k)) f ∈ P)
+    (y : integralClosureOfAdjoin (existsArithmeticAbelianHeights k)) (hyi : IsIntegral (Polynomial k) (y : ValuationSubringIdealCondition_2 k))
     (hyDImpl : (minpoly (Polynomial k) (y : ValuationSubringIdealCondition_2 k)).natDegree ≤ D) :
     y ^ (Fintype.card k ^ (A * D).factorial) - y ∈ P := by
-  let _ : Field (abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k) ⧸ P) := Ideal.Quotient.field P
-  let mvPowerSeries_4 : abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k) := ⟨existsArithmeticAbelianHeights k, abcAndLogarithmicRadicalBound_5⟩
+  let _ : Field (integralClosureOfAdjoin (existsArithmeticAbelianHeights k) ⧸ P) := Ideal.Quotient.field P
+  let mvPowerSeries_4 : integralClosureOfAdjoin (existsArithmeticAbelianHeights k) := ⟨existsArithmeticAbelianHeights k, abcAndLogarithmicRadicalBound_5⟩
   let π := Ideal.Quotient.mkₐ k P
   have hb : Polynomial.aeval (π mvPowerSeries_4) f = 0 := by
     rw [Polynomial.aeval_algHom_apply, Ideal.Quotient.mkₐ_eq_mk,
@@ -286,18 +286,18 @@ theorem cardMemP [Fintype k] (P : Ideal (abc_and_logarithmicRadicalBound (exists
   rw [← Ideal.Quotient.eq]
   simpa [π, map_pow] using key
 
-theorem abcAndLogarithmicRadicalBoundMemOf (P : Ideal (abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k))) [hP : P.IsPrime]
+theorem abcAndLogarithmicRadicalBoundMemOf (P : Ideal (integralClosureOfAdjoin (existsArithmeticAbelianHeights k))) [hP : P.IsPrime]
     (O : ValuationSubring (ValuationSubringIdealCondition_2 k))
-    (hO : ∀ x, x ∈ O ↔ ∃ a b : abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k), b ∉ P ∧ x * b = a)
-    (hN : ∀ x : abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k), x.1 ∈ O.nonunits ↔ x ∈ P)
+    (hO : ∀ x, x ∈ O ↔ ∃ a b : integralClosureOfAdjoin (existsArithmeticAbelianHeights k), b ∉ P ∧ x * b = a)
+    (hN : ∀ x : integralClosureOfAdjoin (existsArithmeticAbelianHeights k), x.1 ∈ O.nonunits ↔ x ∈ P)
     (φ : ValuationSubringIdealCondition_2 k →+* ValuationSubringIdealCondition_2 k) (Q : ℕ)
-    (hAbcAndLogarithmicRadicalBound : ∀ x ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k), φ x ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k))
-    (hφ : ∀ x : abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k), (⟨φ x, hAbcAndLogarithmicRadicalBound x x.2⟩ : abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k)) - x ^ Q ∈ P) :
+    (hAbcAndLogarithmicRadicalBound : ∀ x ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k), φ x ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k))
+    (hφ : ∀ x : integralClosureOfAdjoin (existsArithmeticAbelianHeights k), (⟨φ x, hAbcAndLogarithmicRadicalBound x x.2⟩ : integralClosureOfAdjoin (existsArithmeticAbelianHeights k)) - x ^ Q ∈ P) :
     ArithmeticActionToGrpCondition O φ (· ^ Q) := by
   intro x hx
   obtain ⟨a, b, hb, hab⟩ := (hO x).1 hx
-  let isLocalizationAway_4 : abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k) := ⟨φ a, hAbcAndLogarithmicRadicalBound a a.2⟩
-  let abcAndLogarithmicRadicalBound_7 : abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k) := ⟨φ b, hAbcAndLogarithmicRadicalBound b b.2⟩
+  let isLocalizationAway_4 : integralClosureOfAdjoin (existsArithmeticAbelianHeights k) := ⟨φ a, hAbcAndLogarithmicRadicalBound a a.2⟩
+  let abcAndLogarithmicRadicalBound_7 : integralClosureOfAdjoin (existsArithmeticAbelianHeights k) := ⟨φ b, hAbcAndLogarithmicRadicalBound b b.2⟩
   have hBMemRoots : b ^ Q ∉ P := fun h => hb (hP.mem_of_pow_mem Q h)
   have startInProof : abcAndLogarithmicRadicalBound_7 ∉ P := by
     intro h
@@ -308,13 +308,13 @@ theorem abcAndLogarithmicRadicalBoundMemOf (P : Ideal (abc_and_logarithmicRadica
   have sumSubtypeAddSumSubtype_2 : φ x * φ b = φ a := by rw [← map_mul, hab]
   have hRatFunc_5 : φ x ∈ O := (hO _).2 ⟨isLocalizationAway_4, abcAndLogarithmicRadicalBound_7, startInProof, sumSubtypeAddSumSubtype_2⟩
   refine ⟨hRatFunc_5, O.pow_mem hx Q, ?_⟩
-  let B : abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k) := abcAndLogarithmicRadicalBound_7 * b ^ Q
+  let B : integralClosureOfAdjoin (existsArithmeticAbelianHeights k) := abcAndLogarithmicRadicalBound_7 * b ^ Q
   have hB : B ∉ P := by
     intro h
     rcases hP.mem_or_mem h with h | h
     · exact startInProof h
     · exact hBMemRoots h
-  let n : abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k) := isLocalizationAway_4 * b ^ Q - a ^ Q * abcAndLogarithmicRadicalBound_7
+  let n : integralClosureOfAdjoin (existsArithmeticAbelianHeights k) := isLocalizationAway_4 * b ^ Q - a ^ Q * abcAndLogarithmicRadicalBound_7
   have hn : n ∈ P := by
     have : n = (isLocalizationAway_4 - a ^ Q) * b ^ Q - a ^ Q * (abcAndLogarithmicRadicalBound_7 - b ^ Q) := by ring
     rw [this]
@@ -344,12 +344,12 @@ variable {k : Type} [Field k]
 
 theorem insertMemAbcAndLogarithmicRadical [Fintype k] (hconj : PermEquivPermPhaseData) (s : Set (ValuationSubringIdealCondition_2 k))
     (E : IntermediateField (RatFunc k) (ValuationSubringIdealCondition_2 k)) [FiniteDimensional (RatFunc k) E]
-    (insertInProof_7 : insert (existsArithmeticAbelianHeights k) s ⊆ E) (P : Ideal (abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k))) [P.IsMaximal]
+    (insertInProof_7 : insert (existsArithmeticAbelianHeights k) s ⊆ E) (P : Ideal (integralClosureOfAdjoin (existsArithmeticAbelianHeights k))) [P.IsMaximal]
     (f : Polynomial k) (rEqZero : f ≠ 0) (A : ℕ) (hfA : f.natDegree ≤ A)
-    (hfP : Polynomial.aeval (⟨existsArithmeticAbelianHeights k, abcAndLogarithmicRadicalBound_5⟩ : abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k)) f ∈ P) :
+    (hfP : Polynomial.aeval (⟨existsArithmeticAbelianHeights k, abcAndLogarithmicRadicalBound_5⟩ : integralClosureOfAdjoin (existsArithmeticAbelianHeights k)) f ∈ P) :
     ∃ φ : ValuationSubringIdealCondition_2 k ≃ₐ[k] ValuationSubringIdealCondition_2 k, (∀ x ∈ insert (existsArithmeticAbelianHeights k) s, φ x = x) ∧
-      ∃ hS : ∀ x ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k), φ x ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k),
-        ∀ x : abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k), (⟨φ x, hS x x.2⟩ : abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k)) -
+      ∃ hS : ∀ x ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k), φ x ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k),
+        ∀ x : integralClosureOfAdjoin (existsArithmeticAbelianHeights k), (⟨φ x, hS x x.2⟩ : integralClosureOfAdjoin (existsArithmeticAbelianHeights k)) -
           x ^ (Fintype.card k ^ (A * Module.finrank (RatFunc k) E).factorial) ∈ P := by
   classical
   obtain ⟨p, hchar⟩ := CharP.exists k
@@ -363,7 +363,7 @@ theorem insertMemAbcAndLogarithmicRadical [Fintype k] (hconj : PermEquivPermPhas
   have : Algebra.IsAlgebraic L (ValuationSubringIdealCondition_2 k) := Algebra.IsAlgebraic.tower_top (K := E) L
   have : IsAlgClosure L (ValuationSubringIdealCondition_2 k) := ⟨inferInstance, inferInstance⟩
   have : IsGalois L (ValuationSubringIdealCondition_2 k) := ⟨⟩
-  let S := abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k)
+  let S := integralClosureOfAdjoin (existsArithmeticAbelianHeights k)
   let _ : Field (S ⧸ P) := Ideal.Quotient.field P
   have : ExpChar (S ⧸ P) p := expChar_of_injective_ringHom (algebraMap k (S ⧸ P)).injective p
   have hfix : ∀ z ∈ E, ∀ σ : ValuationSubringIdealCondition_2 k ≃ₐ[L] ValuationSubringIdealCondition_2 k, σ z = z := by
@@ -443,10 +443,10 @@ theorem hconjIntermediateField : ArithmeticAbelianHeightsCondition_114 := by
   choose φ ratFunc_97 hAbcAndLogarithmicRadicalBound hφ using hfr
   have oneLeExpExp : ∀ i, Polynomial.aeval (c i : ValuationSubringIdealCondition_2 k) (f i) = 0 := by
     intro i
-    let mvPowerSeries_4 : abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k) := ⟨existsArithmeticAbelianHeights k, abcAndLogarithmicRadicalBound_5⟩
+    let mvPowerSeries_4 : integralClosureOfAdjoin (existsArithmeticAbelianHeights k) := ⟨existsArithmeticAbelianHeights k, abcAndLogarithmicRadicalBound_5⟩
     have hmemP : Polynomial.aeval (c i) (f i) ∈ P i := by
       obtain ⟨r, hr⟩ := Polynomial.sub_dvd_eval_sub (c i) mvPowerSeries_4
-        ((f i).map (algebraMap k (abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k))))
+        ((f i).map (algebraMap k (integralClosureOfAdjoin (existsArithmeticAbelianHeights k))))
       rw [Polynomial.eval_map_algebraMap, Polynomial.eval_map_algebraMap] at hr
       have hsplit : Polynomial.aeval (c i) (f i) =
           (Polynomial.aeval (c i) (f i) - Polynomial.aeval mvPowerSeries_4 (f i)) +
@@ -456,7 +456,7 @@ theorem hconjIntermediateField : ArithmeticAbelianHeightsCondition_114 := by
       refine (P i).add_mem ((P i).mul_mem_right r ?_) (hfP i)
       have := (P i).neg_mem (hc i).2
       rwa [neg_sub] at this
-    have halg : IsAlgebraic k ((Polynomial.aeval (c i) (f i) : abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k)) : ValuationSubringIdealCondition_2 k) := by
+    have halg : IsAlgebraic k ((Polynomial.aeval (c i) (f i) : integralClosureOfAdjoin (existsArithmeticAbelianHeights k)) : ValuationSubringIdealCondition_2 k) := by
       rw [polynomialIdentity_213]
       exact ((mem_integralClosure_iff _ _).1 (adjoin_le_integralClosure (hc i).1.isIntegral
         (Polynomial.aeval_mem_adjoin_singleton k _))).isAlgebraic

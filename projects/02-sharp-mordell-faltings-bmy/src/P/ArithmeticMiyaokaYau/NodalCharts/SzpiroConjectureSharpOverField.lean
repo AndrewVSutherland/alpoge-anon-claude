@@ -55,7 +55,7 @@ theorem logGt_18 (hE : NumberFieldSmoothCurveCondition_19) (f : NumberFieldSmoot
   rw [hN]
   linarith [mul_le_mul_of_nonneg_left h2 hε.le]
 
-theorem szpiroConjectureSharpOverField (hL : NumberFieldAddSubmonoidCondition) (hD : NumberFieldSmoothCurveCondition_14) : SzpiroImpl := both hL (logHeightLeFinrank_3 hD) fun g hg => by
+theorem separatedNodeCountBound (hL : NumberFieldAddSubmonoidCondition) (hD : NumberFieldSmoothCurveCondition_14) : SzpiroImpl := both hL (logHeightLeFinrank_3 hD) fun g hg => by
   obtain ⟨c, e, c0, -, c1⟩ := valuationIdentity_5 hg
   refine ⟨1, one_pos, c, c0, fun F _ _ C N _ _ h1 h2 => mono h1 ?_⟩
   rw [e]

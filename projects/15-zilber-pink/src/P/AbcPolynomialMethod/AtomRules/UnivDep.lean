@@ -5,12 +5,12 @@ namespace Arithmetic.E.AtomRulesTheory.filterInProof
 open ArithmeticProofFramework
 open ArithmeticProofFramework.PrimePowerModules (submoduleInProof_6 UltrafilterTendstoAtTopRepData)
 
-theorem depInProof_119 (T : Arithmetic.FinDecDepRulesData) (s : UltrafilterTendstoAtTopRepData) {𝔏 : Type} [Lattice 𝔏] (val : RelativeInequalityAt T → 𝔏) :
+theorem depInProof_119 (T : Arithmetic.FinDecDepRulesData) (s : UltrafilterTendstoAtTopRepData) {𝔏 : Type} [Lattice 𝔏] (val : TaggedWeightedPoint T → 𝔏) :
     (G.UltrafilterTendstoAtTopRepData.idealMvPowerSeries T.dep s (V := Pt T)).eval val ≤ (G.UltrafilterTendstoAtTopRepData.M T.dep s (V := Pt T)).eval val := by
   rw [G.UltrafilterTendstoAtTopRepData.idealMvPowerSeries, submoduleInProof_6.evalIdentity_20]
   exact inf_le_left
 
-theorem depBound_26 (T : Arithmetic.FinDecDepRulesData) (s : UltrafilterTendstoAtTopRepData) {𝔏 : Type} [Lattice 𝔏] (val : RelativeInequalityAt T → 𝔏)
+theorem depBound_26 (T : Arithmetic.FinDecDepRulesData) (s : UltrafilterTendstoAtTopRepData) {𝔏 : Type} [Lattice 𝔏] (val : TaggedWeightedPoint T → 𝔏)
     (a : Arithmetic.IhCases T.ι (Pt T)) :
     (G.UltrafilterTendstoAtTopRepData.S T.dep s a).eval val ≤ (G.UltrafilterTendstoAtTopRepData.M T.dep s (V := Pt T)).eval val := by
   cases a <;>
@@ -25,7 +25,7 @@ theorem submoduleEvalIdentity : ArithmeticLatticeCondition_3 := by
   | sup x y ih ih' => exact sup_le ih ih'
   | inf x y ih _ => exact inf_le_left.trans ih
 
-theorem depInProof_97 (T : Arithmetic.FinDecDepRulesData) (s : UltrafilterTendstoAtTopRepData) {𝔏 : Type} [Lattice 𝔏] (val : RelativeInequalityAt T → 𝔏)
+theorem depInProof_97 (T : Arithmetic.FinDecDepRulesData) (s : UltrafilterTendstoAtTopRepData) {𝔏 : Type} [Lattice 𝔏] (val : TaggedWeightedPoint T → 𝔏)
     (β : G.FamElimInrDepNilData T.dep) :
     (G.UltrafilterTendstoAtTopRepData.depInProof_7 T.dep s β (V := Pt T)).eval val ≤ val ⟨(0 : Pt T), 0, Pi.single β 1, 0⟩ := by
   rw [G.UltrafilterTendstoAtTopRepData.depInProof_7, submoduleInProof_6.evalIdentity_20, submoduleInProof_6.atomIdentity, submoduleInProof_6.atomIdentity]

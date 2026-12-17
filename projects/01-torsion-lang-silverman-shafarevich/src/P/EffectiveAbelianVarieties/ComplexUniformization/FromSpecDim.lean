@@ -20,19 +20,19 @@ namespace subfieldInProof_2
 
 open Filter Topology
 
-theorem xNeZero_9 {σ : K →+* ℂ} {P : Pt A σ} {x : ι → ℂ} (h : c.RelativeInequalityAt P.xIdentity_2 x) : x ≠ 0 := by
+theorem xNeZero_9 {σ : K →+* ℂ} {P : Pt A σ} {x : ι → ℂ} (h : c.IsHomogeneousCoordsOf P.xIdentity_2 x) : x ≠ 0 := by
   obtain ⟨j, -, h, -⟩ := h
   rintro rfl
   exact h.ne_zero rfl
 
-theorem iffRelativeInequalityAtSmul {σ : K →+* ℂ} {P Q : Pt A σ} {x y : ι → ℂ} (h : c.RelativeInequalityAt P.xIdentity_2 x) (k : c.RelativeInequalityAt Q.xIdentity_2 y) :
+theorem iffRelativeInequalityAtSmul {σ : K →+* ℂ} {P Q : Pt A σ} {x y : ι → ℂ} (h : c.IsHomogeneousCoordsOf P.xIdentity_2 x) (k : c.IsHomogeneousCoordsOf Q.xIdentity_2 y) :
     P = Q ↔ ∃ a : ℂ, x = a • y := by
   refine ⟨fun e => ?_, fun ⟨a, e⟩ => ?_⟩
-  · obtain ⟨a, ha⟩ := (OverSpecOpensData.RelativeInequalityAt.smul c k).1 (e ▸ h)
+  · obtain ⟨a, ha⟩ := (OverSpecOpensData.IsHomogeneousCoordsOf.smul c k).1 (e ▸ h)
     exact ⟨a, ha⟩
   · have a0 : a ≠ 0 := fun z => xNeZero_9 h (by rw [e, z, zero_smul])
-    exact Pt.ext (congrArg (·.left) (OverSpecOpensData.RelativeInequalityAt.ext c (P := P.hom) (Q := Q.hom) h
-      ((OverSpecOpensData.RelativeInequalityAt.smul c k).2 ⟨Units.mk0 a a0, e⟩)))
+    exact Pt.ext (congrArg (·.left) (OverSpecOpensData.IsHomogeneousCoordsOf.ext c (P := P.hom) (Q := Q.hom) h
+      ((OverSpecOpensData.IsHomogeneousCoordsOf.smul c k).2 ⟨Units.mk0 a a0, e⟩)))
 
 theorem valuationEqAlgebraMap {R : Type} [CommRing R] {Y : Scheme} {U : Y.Opens} (hU : IsAffineOpen U)
     {P : Spec (.of R) ⟶ Y} (h : ⊤ ≤ P ⁻¹ᵁ U) : ∃ Z : Γ(Y, U) →+* R,
@@ -50,7 +50,7 @@ theorem differentiableAtGtTop (h : DimFinrankCondition e Λ f) (k : DepCondition
   have d : ∀ i, DifferentiableAt ℂ (fun z => f z i) 0 := differentiableAt_pi.1 (h.diff 0)
   have n : ∀ᶠ z in 𝓝 0, f z j ≠ 0 := (d j).continuousAt.eventually_ne hj
   have m : ∀ z, f z j ≠ 0 → ⊤ ≤ (u z).xIdentity_2 ⁻¹ᵁ c.U j := fun z hz =>
-    (OverSpecOpensData.RelativeInequalityAt.chartImpl c (k.co z) j).1.2 hz.isUnit
+    (OverSpecOpensData.IsHomogeneousCoordsOf.chartImpl c (k.co z) j).1.2 hz.isUnit
   choose Z z1Impl z2Impl using fun z hz => valuationEqAlgebraMap (c.existsDifferentiableOnMetric j) (m z hz)
   let Z' : E → Γ(A.X.left, c.U j) →+* ℂ := fun z => if hz : f z j ≠ 0 then Z z hz else Z 0 hj
   have e1 : ∀ᶠ z in 𝓝 0, (∀ s, Z' z s = ev (u z).xIdentity_2 (c.U j) s) ∧
@@ -70,7 +70,7 @@ theorem differentiableAtGtTop (h : DimFinrankCondition e Λ f) (k : DepCondition
     · refine (hz.2.1 s).trans ((hp ℂ _ (u z).hom (m z hz.1)).trans ?_)
       congr 1
       funext i
-      rw [(OverSpecOpensData.RelativeInequalityAt.chartImpl c (k.co z) j).2 hz.1.isUnit i, mul_div_cancel_left₀ _ hz.1]
+      rw [(OverSpecOpensData.IsHomogeneousCoordsOf.chartImpl c (k.co z) j).2 hz.1.isUnit i, mul_div_cancel_left₀ _ hz.1]
       rfl
   refine ⟨u.map_zero, fun W s hs => ?_⟩
   obtain ⟨k1Impl, k2Impl⟩ := hSubmoduleZModEqLeAddLeft.topLeAevalIdentity (c.existsDifferentiableOnMetric j).fromSpec e2 (e1.self_of_nhds.2 ▸ hs) s
@@ -131,12 +131,12 @@ theorem DepCondition_6.aMemIntermediateField (k : DepCondition_6 e A c Λ f u) (
   constructor
   · rintro ⟨P, hP⟩
     obtain ⟨y, hy⟩ := c.existsRelativeInequalityAt P.xIdentity_2
-    obtain ⟨a, ha⟩ := (iffRelativeInequalityAtSmul (k.co z) (Q := Pt.map A e rfl P) (OverSpecOpensData.RelativeInequalityAt.map c e hy)).1 hP.symm
+    obtain ⟨a, ha⟩ := (iffRelativeInequalityAtSmul (k.co z) (Q := Pt.map A e rfl P) (OverSpecOpensData.IsHomogeneousCoordsOf.map c e hy)).1 hP.symm
     exact ⟨a, y, ha⟩
   · rintro ⟨a, y, h⟩
     have a0 : a ≠ 0 := fun z0 => xNeZero_9 (k.co z) (by rw [h, z0, zero_smul])
-    obtain ⟨Q, -, h2⟩ := OverSpecOpensData.RelativeInequalityAt.sizeBound c (algebraMap K AlgebraicNumbers) e (P := (u z).hom) (x := y)
-      ((OverSpecOpensData.RelativeInequalityAt.smul c (k.co z)).2 ⟨(Units.mk0 a a0)⁻¹, by
+    obtain ⟨Q, -, h2⟩ := OverSpecOpensData.IsHomogeneousCoordsOf.sizeBound c (algebraMap K AlgebraicNumbers) e (P := (u z).hom) (x := y)
+      ((OverSpecOpensData.IsHomogeneousCoordsOf.smul c (k.co z)).2 ⟨(Units.mk0 a a0)⁻¹, by
         rw [h, eq_inv_smul_iff]; rfl⟩)
     exact ⟨Additive.ofMul Q, Pt.ext h2⟩
 
@@ -144,7 +144,7 @@ theorem DepCondition_6.overSpec (k : DepCondition_6 e A c Λ f u) {g : DualCondi
     {P : MatrixMvPolynomialMatrixZeroLocus A} {z : E} (hP : Pt.map A e rfl P = u z) (w : E) :
     Pt.map A e rfl (g • P) = u w ↔ ∃ c : ℂ, (fun i => σ (f z i)) = c • f w := by
   refine iffRelativeInequalityAtSmul ?_ (k.co w)
-  have := OverSpecOpensData.RelativeInequalityAt.map c (σ : ℂ →+* ℂ) (k.co z)
+  have := OverSpecOpensData.IsHomogeneousCoordsOf.map c (σ : ℂ →+* ℂ) (k.co z)
   rw [← hP, xIdentityEqSpecMap_2, ← Category.assoc, MvPolynomialAlgebraicNumbers.specMapIdentity_2,
     show (σ : ℂ →+* ℂ).comp e = e.comp (g.1 : AlgebraicNumbers →+* AlgebraicNumbers) from RingHom.ext hσ, ← MvPolynomialAlgebraicNumbers.specMapIdentity_2,
     Category.assoc] at this

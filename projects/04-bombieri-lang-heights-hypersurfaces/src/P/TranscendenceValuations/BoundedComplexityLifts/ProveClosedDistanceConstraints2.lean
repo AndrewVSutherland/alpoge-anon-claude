@@ -15,7 +15,7 @@ namespace GrpLeadingCoeffNeZeroTheory
 def matrixInProof_2 (g : ℕ) (a : AlgebraicNumbersImpl) : Prop := Exceptional g fun _ : Unit => a
 def intermediateFieldAlgebraicNumbers_2 (g : ℕ) : IntermediateField ℚ AlgebraicNumbersImpl := adjoin ℚ {a | matrixInProof_2 g a}
 def TotalDegreeCondition {Ω τ : Type} [Field Ω] [Fintype τ] (y : τ → Ω) (g : ℕ) (u : Ω) : Prop := card τ ≤ g ∧ AlgOfSize g y u
-def proveClosedDistanceConstraints {Ω : Type} [Field Ω] [Algebra AlgebraicNumbersImpl Ω] (s : Set Ω) : IntermediateField AlgebraicNumbersImpl Ω :=
+def relativeAlgClosureOfSet {Ω : Type} [Field Ω] [Algebra AlgebraicNumbersImpl Ω] (s : Set Ω) : IntermediateField AlgebraicNumbersImpl Ω :=
   (algebraicClosure (adjoin AlgebraicNumbersImpl s) Ω).restrictScalars AlgebraicNumbersImpl
 def ringHomEqSupport (K : Type) {Ω : Type} [Field K] [Field Ω] [Algebra K Ω] (u v : Ω) : ℕ := (minpoly K⟮u⟯ v).natDegree
 

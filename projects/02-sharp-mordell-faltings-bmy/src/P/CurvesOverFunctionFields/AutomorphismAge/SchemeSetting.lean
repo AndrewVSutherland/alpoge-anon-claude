@@ -136,13 +136,13 @@ def FrameSingleCondition : Prop := ∀ (L K : Type) [Field L] [Field K] [Algebra
 def TopRangeBoundCondition : Prop := LamDataCondition fun L _ S G e ζ _ => G.σ ^ e = 1 ∧ G.π ^ e = 1 ∧
   (∀ (k : ℕ) β, ((G.π ^ k) β).1 = (G.σ ^ k) β.1 ∧ (G.π ^ k) (S.topInProof β) = S.topInProof ((G.π ^ k) β)) ∧
   (∀ β, (G.π β ∈ S.rangeBound ↔ β ∈ S.rangeBound) ∧ (G.π β ∈ S.topIdentity ↔ β ∈ S.topIdentity)) ∧
-  (∀ β ∈ S.topIdentity, S.signIdentity (G.π β) = G.π (S.signIdentity β)) ∧ (∀ (k : ℕ) i, (G.σ ^ k) i = i → ∃ φ, G.RelativeInequalityAt k i φ) ∧
-  (∀ k i φ, G.RelativeInequalityAt k i φ → (∀ ψ, G.RelativeInequalityAt k i ψ → ψ = φ) ∧ (∀ m, G.RelativeInequalityAt (k * m) i (φ ^ m)) ∧
+  (∀ β ∈ S.topIdentity, S.signIdentity (G.π β) = G.π (S.signIdentity β)) ∧ (∀ (k : ℕ) i, (G.σ ^ k) i = i → ∃ φ, G.PowFixesComponentVia k i φ) ∧
+  (∀ k i φ, G.PowFixesComponentVia k i φ → (∀ ψ, G.PowFixesComponentVia k i ψ → ψ = φ) ∧ (∀ m, G.PowFixesComponentVia (k * m) i (φ ^ m)) ∧
     (0 < S.d i → CellData (S.X i) (S.wittVectorRangeBound i) φ e ζ (S.d i).toNat (S.val i))) ∧ ((∀ i, G.submoduleMatrix_2 i) → G.Φ = 1)
 
 def RelativeInequalityAtSingleCondition : Prop := LamDataCondition fun L _ S G e ζ _ => SubmoduleFinrankBoundCondition e ζ G.T (S.mvPowerSeries_2 2 0) ∧ G.T ^ e = 1 ∧
   (∀ i, ∀ q ∈ zMemRange S i, G.T q ∈ zMemRange S (G.σ i)) ∧
-  (∀ i φ, G.RelativeInequalityAt 1 i φ → ∀ y, G.T (Pi.single i y) = Pi.single i (pull (S.X i) φ y)) ∧
+  (∀ i φ, G.PowFixesComponentVia 1 i φ → ∀ y, G.T (Pi.single i y) = Pi.single i (pull (S.X i) φ y)) ∧
   ∀ q ∈ S.mvPowerSeries_2 2 0, ∀ β ∈ S.rangeBound,
     (G.π β).2.val (G.T q (G.π β).1 * S.gen (G.π β) ^ (2 : ℤ)) = β.2.val (q β.1 * S.gen β ^ (2 : ℤ))
 
@@ -152,13 +152,13 @@ def DepSubalgebraEndDegreeDepData : Prop := ∀ (L : Type) [Field L] (S : FintFi
   ∀ i, S.d i = 0 → zMemRange S i = ⊥
 
 def ClsPrimesCondition : Prop := LamDataCondition fun L _ S G e ζ _ => matrixEqExp e ζ G.T (S.mvPowerSeries_2 2 0) ≤ 2000 * G.A e ζ ∧
-  (∀ i φ, G.RelativeInequalityAt 1 i φ → 0 < S.d i → rangeFinInf e ζ (pull (S.X i) φ) ((S.X i).R 2 (S.wittVectorRangeBound i)) ≤ G.A e ζ) ∧
+  (∀ i φ, G.PowFixesComponentVia 1 i φ → 0 < S.d i → rangeFinInf e ζ (pull (S.X i) φ) ((S.X i).R 2 (S.wittVectorRangeBound i)) ≤ G.A e ζ) ∧
   (∀ i, ¬G.submoduleMatrix_2 i → 5000 ≤ S.d i → 2 ≤ G.A e ζ) ∧ (G.existsMatrixFull.card : ℝ) ≤ 8 * G.A e ζ
 
 def LamTopIdentityCondition_2 : Prop := LamDataCondition fun _ _ S G _ ζ lam => ∀ β ∈ S.topIdentity,
-  (∀ k φ φ', (G.π ^ k) β = β → G.RelativeInequalityAt k β.1 φ → G.RelativeInequalityAt k (S.signIdentity β).1 φ' →
+  (∀ k φ φ', (G.π ^ k) β = β → G.PowFixesComponentVia k β.1 φ → G.PowFixesComponentVia k (S.signIdentity β).1 φ' →
     aevalIdentity_12 φ β.2 * aevalIdentity_12 φ' (S.signIdentity β).2 = ζ ^ (k * (lam β + lam (S.signIdentity β)))) ∧
-  ∀ φ, G.π β = S.signIdentity β → G.RelativeInequalityAt 2 β.1 φ → aevalIdentity_12 φ β.2 = ζ ^ (lam β + lam (S.signIdentity β))
+  ∀ φ, G.π β = S.signIdentity β → G.PowFixesComponentVia 2 β.1 φ → aevalIdentity_12 φ β.2 = ζ ^ (lam β + lam (S.signIdentity β))
 
 def ElimExpCondition : Prop := LamDataCondition fun _ _ S G e _ lam => ∀ β ∈ S.topIdentity,
   (G.submoduleMatrix_2 β.1 → G.submoduleMatrix_2 (S.signIdentity β).1 → 1 ≤ normLeN S e lam β) ∧ (G.submoduleMatrix_2 (S.signIdentity β).1 → G.π β = β) ∧
@@ -195,7 +195,7 @@ def NumberFieldFinrankCondition_12 : Prop := GenusConditionEtaleCoordinates_3 fu
 
 def RangeBoundTopCondition_6 : Prop := GenusFrameCondition fun L Ω F _ _ _ _ _ _ _ b S M => ∀ (j : CommAlgebraMapNeTopData Ω F F) (G : IsUnitCondition S) (k : ℕ),
   KillingFormToSubmoduleCondition M j G k → ∀ β ∈ S.rangeBound, ∀ φ φ' (c : Ω) (η : L), (G.π ^ k) β = β → (G.π ^ k) (S.topInProof β) = S.topInProof β →
-  G.RelativeInequalityAt k β.1 φ → G.RelativeInequalityAt k (S.topInProof β).1 φ' → M.par β * M.par (S.topInProof β) = algebraMap Ω F c →
+  G.PowFixesComponentVia k β.1 φ → G.PowFixesComponentVia k (S.topInProof β).1 φ' → M.par β * M.par (S.topInProof β) = algebraMap Ω F c →
   b (j.τ c / c - algebraMap L Ω η) < 1 → aevalIdentity_12 φ β.2 * aevalIdentity_12 φ' (S.topInProof β).2 = η
 
 def AlgebraMapCondition_20 : Prop := GenusFrameCondition fun L Ω F _ _ _ _ _ _ X b S M =>

@@ -11,7 +11,7 @@ open scoped NNReal Classical
 theorem rangeBoundRelativeInequalityAt : LamConditionCondition_8 := by
   intro hC hM hA L Ω F _ _ _ _ _ _ t hb hg X b S M hm j G k hr β hβ φ φ' c η h1 h2 h3 h4 hc hη
   have hV := hm.toValuationAlgebraMapInjRedData
-  have one : ∀ β ∈ S.rangeBound, ∀ φ, (G.π ^ k) β = β → G.RelativeInequalityAt k β.1 φ → (G.σ ^ k) (S.topInProof β).1 = (S.topInProof β).1 →
+  have one : ∀ β ∈ S.rangeBound, ∀ φ, (G.π ^ k) β = β → G.PowFixesComponentVia k β.1 φ → (G.σ ^ k) (S.topInProof β).1 = (S.topInProof β).1 →
       ∀ x, M.Over x β → x.oneLeFinrank 0 (j.σ (M.par β) / M.par β) ∧
         b.1 (x.val (j.σ (M.par β) / M.par β) - algebraMap L Ω (aevalIdentity_12 φ β.2)) < 1 := by
     intro β hβ φ h1 h3 h5

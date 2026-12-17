@@ -120,7 +120,7 @@ theorem centerInvariant (valuationLtOne : FinrankValuationConditionCondition) (i
   have eg : ∀ g ∈ m.Γ, ∀ x i, T.ev (g • x) (m.z i) = T.ev x (m.z i) := fun g a x i => by rw [← T.algebraicNumbersIdentity g (m.z i) x, fMembership_2 m i g a]
   refine sub_eq_zero.1 ((valuationLtOne T).1 _ fun x' => ?_)
   obtain ⟨x', rfl⟩ := MulAction.surjective g' x'
-  obtain ⟨_, w, n, b⟩ := AdelicGaloisAction.SubmoduleSystem.totImpMem matrixEqZero_4 (T := linExpSym C) k (Nat.mul_pos M0 q) (M3Impl.mul_right _) _ (o.im.1.le ⟨x', rfl⟩)
+  obtain ⟨_, w, n, b⟩ := AdelicGaloisAction.ShimuraDatumOperations.totImpMem matrixEqZero_4 (T := linExpSym C) k (Nat.mul_pos M0 q) (M3Impl.mul_right _) _ (o.im.1.le ⟨x', rfl⟩)
   obtain ⟨x, rfl⟩ := o.im.1.ge (C.wf _ _ _ _ n).1
   obtain ⟨s, q⟩ := mv x x' w n b
   have z1Impl : ∀ i, T.ev x' (m.z i) = σ (T.ev (Units.map σ.symm.toMonoidHom s⁻¹ • x) (m.z i)) := fun i => by simp [mvPolynomialSubring, ← zzImpl q i]

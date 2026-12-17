@@ -67,7 +67,7 @@ theorem mvPolynomialInProof_2.mvPolynomialEqAeval (S : mvPolynomialInProof_2 Λ 
     exact congrArg _ (G.j.injective (((unfoldIsUnitEq φ G.j _).symm.trans (hg x)).trans (ok.2 false _).symm))
 
 theorem mvPolynomialInProof_2.ofRealIdentity_4 (S : mvPolynomialInProof_2 Λ I.c₀ p Ψ t N e M ν a i J T u V) (uniformPoints_3 : SubringSpanBoundCondition) (powDvdIdeal : ForAllDataIsLocalRingCondition) (pu : ForAllDataValuationSubringCondition) (algebraicIndependent : PureShimura.N.ValueGroupValuationSubringCondition) (aevalIff_3 : ExpSymCharZeroCondition C)
-    {x} {k : snocLast} [NumberField k] {y : Fin m' → k} {U N₀ v} {P NF j : ℕ} (loc : RelativeInequalityAt I ζ x fun i => y i) (ad : LieValuationPrimesCondition_3 D U (x false))
+    {x} {k : snocLast} [NumberField k] {y : Fin m' → k} {U N₀ v} {P NF j : ℕ} (loc : PairThetaRatioTuple I ζ x fun i => y i) (ad : LieValuationPrimesCondition_3 D U (x false))
     (pr : D.AddSubmonoidFormIsHomogeneousData U N₀ v) (lp : l.Prime) (z0 : (y I.z : ℂ) ≠ 0) {O : ValuationSubring ℂ} (derivationGtGt : ∀ i, (y i : ℂ) ∈ O)
     (primrecSucc : ∀ ψ ∈ Ψ, a ψ ≤ P ∧ O.valuation (y (s ψ)) = O.valuation (y I.z) ^ a ψ) {π : k} (hValuationLtOne_5 : O.valuation π < 1)
     (valuationBound : ∀ z ∈ k, O.valuation z < 1 → O.valuation z ≤ O.valuation π) (evalIff_4 : O.valuation (y I.z) = O.valuation π ^ j) (valuationEqMatrix : ¬ l ∣ j)

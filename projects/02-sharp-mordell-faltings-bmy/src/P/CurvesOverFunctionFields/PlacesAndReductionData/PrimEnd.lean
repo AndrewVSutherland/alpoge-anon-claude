@@ -77,10 +77,10 @@ def σ : Equiv.Perm S.ι := G.I.π
 def T : End L (∀ i, S.K i) :=
   LinearMap.mulRight L ((fun i => (S.X i).D (G.Φ (fun j => (S.X j).x) i)) ^ 2) ∘ₗ G.Φ.toLinearMap
 
-def RelativeInequalityAt (k : ℕ) (i : S.ι) (φ : S.K i ≃ₐ[L] S.K i) : Prop :=
+def PowFixesComponentVia (k : ℕ) (i : S.ι) (φ : S.K i ≃ₐ[L] S.K i) : Prop :=
   (G.σ ^ k) i = i ∧ (∀ f, (G.Φ ^ k) f i = φ (f i)) ∧ ∀ P, (G.π ^ k) ⟨i, P⟩ = ⟨i, arithmeticActionImpl φ P⟩
 
-def submoduleMatrix_2 (i : S.ι) : Prop := G.RelativeInequalityAt 1 i 1
+def submoduleMatrix_2 (i : S.ι) : Prop := G.PowFixesComponentVia 1 i 1
 
 def existsMatrixFull : Finset S.endInProof := S.topIdentity.filter fun β => G.π β ≠ β ∧ G.π β ≠ S.signIdentity β
 
@@ -100,7 +100,7 @@ structure DataImpl (S : FintFieldAlgRedData L) (G : IsUnitCondition S) (e : ℕ)
   conn : S.submonoidMatrix
   pow : G.Φ ^ e = 1
   len : ∀ β ∈ S.rangeBound, 0 < lam β ∧ lam (G.π β) = lam β
-  edge : ∀ β ∈ S.rangeBound, ∀ k φ φ', (G.π ^ k) β = β → G.RelativeInequalityAt k β.1 φ → G.RelativeInequalityAt k (S.topInProof β).1 φ' →
+  edge : ∀ β ∈ S.rangeBound, ∀ k φ φ', (G.π ^ k) β = β → G.PowFixesComponentVia k β.1 φ → G.PowFixesComponentVia k (S.topInProof β).1 φ' →
     aevalIdentity_12 φ β.2 * aevalIdentity_12 φ' (S.topInProof β).2 = ζ ^ (k * lam β)
 
 def TopIdentityGenusCondition (S : FintFieldAlgRedData L) (l : S.endInProof → ℝ) (p : ℝ) : Prop :=

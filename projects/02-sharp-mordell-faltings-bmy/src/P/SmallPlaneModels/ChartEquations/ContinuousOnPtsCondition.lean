@@ -35,7 +35,7 @@ private theorem ContinuousOnPtsCondition.subringLeToSubring_3 (h : η.Continuous
   · exact h.algebraMapMembership c hc
   · exact h.subsetAdjoinAddMemMem
 
-theorem ContinuousOnPtsCondition.uMemW (h : η.ContinuousOnPtsCondition l W y G) {u : K} (hu : u ∈ η.abc_and_logarithmicRadicalBound l) : u ∈ W := by
+theorem ContinuousOnPtsCondition.uMemW (h : η.ContinuousOnPtsCondition l W y G) {u : K} (hu : u ∈ η.integralClosureAtPlace l) : u ∈ W := by
   obtain ⟨p, hm, hp⟩ := abcAndLogarithmicRadicalBoundIffIs.1 hu
   have hW : IsIntegral W u :=
     ⟨p.map (Subring.inclusion h.subringLeToSubring_3), hm.map _, by rw [eval₂_map]; exact hp⟩
@@ -154,14 +154,14 @@ private theorem valuationEqMvPolynomial (hp : TranscendentalTranscendentalMonic 
     exact (natDegree_modByMonic_lt _ hp.monic hG1Impl).trans_eq hp.natDegree_eq
   · rw [hmodImpl, map_mul, map_mul, aevalAeval_C, aeval_C, mul_assoc, hA]
 
-private theorem aevalAevalMemAbcAndLogarithmic (hy : y ∈ η.abc_and_logarithmicRadicalBound l) {A : F[X][Y]}
-    (hA : ∀ j, ValuationCoeffCondition l (A.coeff j)) : aevalAeval η.T y A ∈ η.abc_and_logarithmicRadicalBound l := by
+private theorem aevalAevalMemAbcAndLogarithmic (hy : y ∈ η.integralClosureAtPlace l) {A : F[X][Y]}
+    (hA : ∀ j, ValuationCoeffCondition l (A.coeff j)) : aevalAeval η.T y A ∈ η.integralClosureAtPlace l := by
   rw [A.as_sum_range_C_mul_X_pow, map_sum]
   refine Subring.sum_mem _ fun j _ => ?_
   rw [map_mul, map_pow, aevalAeval_C, aevalAeval_Y]
   exact Subring.mul_mem _ (aevalMemAbcAndLogarithmicRadical (hA j)) (Subring.pow_mem _ hy _)
 
-private theorem ContinuousOnPtsCondition.yMemAbcAndLogarithmicRadicalBound_2 (h : η.ContinuousOnPtsCondition l W y G) : y ∈ η.abc_and_logarithmicRadicalBound l := by
+private theorem ContinuousOnPtsCondition.yMemAbcAndLogarithmicRadicalBound_2 (h : η.ContinuousOnPtsCondition l W y G) : y ∈ η.integralClosureAtPlace l := by
   have hG := h.finsuppEqAdd.monic
   refine abcAndLogarithmicRadicalBoundIff.2 ⟨G, hG, fun j => ?_, h.finsuppEqAdd.aeval_eq_zero⟩
   rcases eq_or_ne j G.natDegree with rfl | hj
@@ -183,17 +183,17 @@ private theorem ContinuousOnPtsCondition.yMemAbcAndLogarithmicRadicalBound_2 (h 
     rwa [eraseLead_coeff_of_ne _ hj] at this
 
 theorem ContinuousOnPtsCondition.abcAndLogarithmicRadicalBoundIffIs (h : η.ContinuousOnPtsCondition l W y G) {u : K} (hu : η.RelIndexCondition u) (hW : u ∈ W) :
-    u ∈ η.abc_and_logarithmicRadicalBound l := by
+    u ∈ η.integralClosureAtPlace l := by
   obtain ⟨D, hD, ⟨i, hi⟩, A, hAevalEqMulLeMulRight, hA⟩ := valuationEqMvPolynomial (l := l) h.finsuppEqAdd u
   have hDW : aeval η.T D ∈ W := h.uMemW (aevalMemAbcAndLogarithmicRadical hD)
   have hasCompactSupportInProof_5 := h.hAevalAevalMembership A hAevalEqMulLeMulRight (by rw [← hA]; exact mul_mem hDW hW)
-  have hvImpl : aeval η.T D * u ∈ η.abc_and_logarithmicRadicalBound l := hA ▸ aevalAevalMemAbcAndLogarithmic h.yMemAbcAndLogarithmicRadicalBound_2 hasCompactSupportInProof_5
+  have hvImpl : aeval η.T D * u ∈ η.integralClosureAtPlace l := hA ▸ aevalAevalMemAbcAndLogarithmic h.yMemAbcAndLogarithmicRadicalBound_2 hasCompactSupportInProof_5
   refine abcAndLogarithmicRadicalBoundIff.2 ⟨η.rangeMonomial u, rangeMonomialMonic u, fun j => ?_, hu.aevalAevalEqZero_2⟩
   have := rangeMonomialCoeff hvImpl j
   rw [rangeMonomialIdentity_3 hu (subringInclusion hvImpl)] at this
   exact numberFieldHeightOneSpectrum_3 hD hi _ this
 
-theorem ContinuousOnPtsCondition.yMemAbcAndLogarithmicRadicalBound (h : η.ContinuousOnPtsCondition l W y G) : y ∈ η.abc_and_logarithmicRadicalBound l :=
+theorem ContinuousOnPtsCondition.yMemAbcAndLogarithmicRadicalBound (h : η.ContinuousOnPtsCondition l W y G) : y ∈ η.integralClosureAtPlace l :=
   h.abcAndLogarithmicRadicalBoundIffIs (mvPolynomialIff_6.2 ⟨G, h.finsuppEqAdd.monic, h.finsuppEqAdd.aeval_eq_zero⟩) h.yMembership_6
 
 end Frame

@@ -26,7 +26,7 @@ def ContainsSpecialLinearImpl (D : Fin n → Derivation k E E) (μ : ValuationSu
 
 def UnivRelativeInequalityAtCondition (D : Fin n → Derivation k E E) (μ : ValuationSubring E → ℕ) (𝒜 : Set (ValuationSubring E)) : Prop :=
   (∀ O ∈ 𝒜, ∃ (u : Fin n → E) (i : Fin n), IsTranscendenceBasisValuation k O u i ∧ IooCarrierCondition O (u i)) ∧ (∀ f, {O ∈ 𝒜 | f ∉ O}.Finite) ∧
-    {O ∈ 𝒜 | ¬ ∀ j, DifferentiableOnIccCondition (D j) O univ}.Finite ∧ ∀ M g, (∀ O ∈ 𝒜, ∀ π, IooCarrierCondition O π → RelativeInequalityAt D O M (g * π ^ (M - M ⌈/⌉ μ O)) 1) → subalgebraInProof_8 D μ M (fun _ => 1) g
+    {O ∈ 𝒜 | ¬ ∀ j, DifferentiableOnIccCondition (D j) O univ}.Finite ∧ ∀ M g, (∀ O ∈ 𝒜, ∀ π, IooCarrierCondition O π → BoundedByJacobianPower D O M (g * π ^ (M - M ⌈/⌉ μ O)) 1) → subalgebraInProof_8 D μ M (fun _ => 1) g
 
 variable {L : Type} [Field L] [Algebra k L] [Algebra E L]
 
@@ -155,12 +155,12 @@ def ArithmeticCondition_14 (k : Type) {Ω R : Type} [Field k] [Field Ω] [Field 
     (D : Fin r → Derivation Ω R R) (μ : ValuationSubring R → ℕ) : Prop := ∃ m > 0, ∃ (l : ℕ) (b : Fin l → R)
   (γ : ValuationSubring R → R), (∀ O, γ O ≠ 0 ∧ ((∀ i, b i ∈ O) → γ O = 1)) ∧ ∀ s : ℕ, ∃ G ≠ 0,
     subalgebraInProof_8 D μ (m * (s + 1)) (fun _ => 1) G ∧ ∀ O (n : ℕ) (u : Fin n → R) i, IsTranscendenceBasisValuation k O u i → ¬ ValuationHeightToolkit.Over Ω O →
-      RelativeInequalityAt D O (m * (s + 1)) G (O.valuation (γ O))
+      BoundedByJacobianPower D O (m * (s + 1)) G (O.valuation (γ O))
 
 def SubringUniformBoundsCondition : Prop := AddSubmonoidProjectiveVarieties_3 fun Ω R _ _ _ _ _ _ _ _ t z _ y _ => ∀ (l r : ℕ) (b : Fin l → Ω) (ψ : Fin r → R),
   ∃ (l' : ℕ) (b' : Fin l' → R), ∀ (m s : ℕ), CharZeroCondition_3 AlgebraicClosureCarrier Ω R (Fin (s + 1)) fun L _ _ _ _ ι => ∀ (a : (Fin (s + 1) → Fin r) → Ω) D,
     subringInProof_4 (k := AlgebraicClosureCarrier) (UniformBounds.Z t z ι) D → (∀ O, KillKillData AlgebraicClosureCarrier O → (∀ i, algebraMap Ω L (b i) ∈ O) → (∀ i j, ι i (y j) ∈ O) →
-      RelativeInequalityAt D O m (∑ J, a J • ∏ i, ι i (ψ (J i))) 1) → ∀ O : ValuationSubring R, ValuationHeightToolkit.Over AlgebraicClosureCarrier O → (∀ i, b' i ∈ O) →
+      BoundedByJacobianPower D O m (∑ J, a J • ∏ i, ι i (ψ (J i))) 1) → ∀ O : ValuationSubring R, ValuationHeightToolkit.Over AlgebraicClosureCarrier O → (∀ i, b' i ∈ O) →
         ∑ J, a J • ∏ i, ψ (J i) ∈ O
 
 def DerivationIsTranscendenceBasis : Prop := CharZeroCondition_7 fun k _ => ∀ (Ω R τ κ : Type) [Field Ω] [Field R] [Algebra k Ω] [Algebra Ω R] [Algebra k R]

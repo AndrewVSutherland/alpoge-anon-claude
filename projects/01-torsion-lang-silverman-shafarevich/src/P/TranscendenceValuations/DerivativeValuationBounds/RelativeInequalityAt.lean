@@ -12,11 +12,11 @@ structure subringInProof_4 (z : σ → K) (D : σ → Derivation k K K) : Prop w
   fg : (⊤ : IntermediateField k K).FG
   tb : IsTranscendenceBasis k z
   dual : ∀ a b, D a (z b) = if a = b then 1 else 0
-def RelativeInequalityAt (D : σ → Derivation k K K) (O : ValuationSubring K) (m : ℕ) (g : K) (γ : O.ValueGroup) : Prop :=
+def BoundedByJacobianPower (D : σ → Derivation k K K) (O : ValuationSubring K) (m : ℕ) (g : K) (γ : O.ValueGroup) : Prop :=
   ∃ u : σ → K, (∀ i, u i ∈ O) ∧ O.valuation g ≤ γ * O.valuation (evalInProof D u) ^ m
 variable (k) in
 def KillKillData (O : ValuationSubring K) : Prop := IsDiscreteValuationRing O ∧ Over k O
-def TwoFamGenSymData (D : σ → Derivation k K K) (m : ℕ) (w : ∀ O : ValuationSubring K, O.ValueGroup) (g : K) : Prop := ∀ O, KillKillData k O → RelativeInequalityAt D O m g (w O)
+def TwoFamGenSymData (D : σ → Derivation k K K) (m : ℕ) (w : ∀ O : ValuationSubring K, O.ValueGroup) (g : K) : Prop := ∀ O, KillKillData k O → BoundedByJacobianPower D O m g (w O)
 def ht [Fintype ι] (b : ι → K) (O : ValuationSubring K) : O.ValueGroup := max 1 (valueGroupInProof O b)
 variable (k) in
 def IsTranscendenceBasisValuation (O : ValuationSubring K) (u : σ → K) (i : σ) : Prop := IsTranscendenceBasis k u ∧ O.valuation (u i) < 1 ∧
@@ -45,7 +45,7 @@ def UpdateSubringCondition : Prop := DerivationSubringCondition fun k K σ _ _ _
   (∀ D, subringInProof_4 (k := k) u D → ∀ z : σ → K, O.valuation (evalInProof D z * u i) ≤ ∏ j, O.valuation (z j) ∧ ((∀ j, z j ∈ O) → O.valuation (evalInProof D z * u i) < 1)) ∧
   ∀ (S : Type) [Field S] [Algebra k S] (φ : O →+* S) (w : {j // j ≠ i} → S), Function.Surjective φ → IsLocalHom φ →
     (∀ c : k, ∃ h, φ ⟨algebraMap k K c, h⟩ = algebraMap k S c) → (∀ j, ∃ h, φ ⟨u j.1, h⟩ = w j) → IntermediateFieldCharZeroCondition k S ∧ IsTranscendenceBasis k w
-def RelativeInequalityAtValuation : Prop := FrameElimCondition_2 fun k K σ _ _ _ _ _ _ D => ∀ O, KillKillData k O → (∀ a, RelativeInequalityAt D O 1 a 1) ∨ ∃ (u : σ → K) (i : σ), IsTranscendenceBasisValuation k O u i ∧ IooCarrierCondition O (u i)
+def RelativeInequalityAtValuation : Prop := FrameElimCondition_2 fun k K σ _ _ _ _ _ _ D => ∀ O, KillKillData k O → (∀ a, BoundedByJacobianPower D O 1 a 1) ∨ ∃ (u : σ → K) (i : σ), IsTranscendenceBasisValuation k O u i ∧ IooCarrierCondition O (u i)
 def ValuationSubringPolynomialCondition : Prop := CharZeroCondition_5 fun k K _ _ _ => ∀ (O : ValuationSubring K) θ (χ : Polynomial k) (δ : Derivation ℤ K K), Et O θ χ →
   DifferentiableOnIccCondition δ O (range (algebraMap k K)) → DifferentiableOnIccCondition δ O (adjoin k {θ})
 def IsIntegralComapCondition : Prop := DerivationSubringCondition fun k K σ _ _ _ _ _ => ∀ O (u : σ → K) i, IsTranscendenceBasisValuation k O u i → (∃ h, IsIntegral (O.comap (algebraMap (adjoin k (range u)) K)) h ∧ O.valuation h = 1 ∧
@@ -53,16 +53,16 @@ def IsIntegralComapCondition : Prop := DerivationSubringCondition fun k K σ _ _
   (IooCarrierCondition O (u i) → ∃ (θ : K) (χ : Polynomial (adjoin k (range u))), adjoin (adjoin k (range u)) {θ} = ⊤ ∧ Et O θ χ)
 def SubmoduleAnalyticOnNhdCondition : Prop := DerivationSubringCondition fun k K σ _ _ _ _ _ => ∀ O (u : σ → K) i (δ : Derivation ℤ K K), IsTranscendenceBasisValuation k O u i → IooCarrierCondition O (u i) →
   DifferentiableOnIccCondition δ O (range (algebraMap k K) ∪ range u) → DifferentiableOnIccCondition δ O univ
-def RelativeInequalityAtCardCondition : Prop := FrameElimCondition_2 fun k K σ _ _ _ _ _ z D => ∀ O, KillKillData k O → RelativeInequalityAt D O 1 1 (ht z O ^ (2 * Fintype.card σ)) ∧
-  (∀ (u : σ → K) i m g γ, IsTranscendenceBasisValuation k O u i → IooCarrierCondition O (u i) → (RelativeInequalityAt D O m g γ ↔ O.valuation g ≤ γ * O.valuation (evalInProof D u) ^ m)) ∧
-  ∀ m g γ, RelativeInequalityAt D O m g γ → (∀ g', RelativeInequalityAt D O m g' γ → RelativeInequalityAt D O m (g + g') γ) ∧ (∀ m' g' γ', RelativeInequalityAt D O m' g' γ' → RelativeInequalityAt D O (m + m') (g * g') (γ * γ')) ∧
-    ∀ a γ', O.valuation a * γ ≤ γ' → RelativeInequalityAt D O m (a * g) γ'
+def RelativeInequalityAtCardCondition : Prop := FrameElimCondition_2 fun k K σ _ _ _ _ _ z D => ∀ O, KillKillData k O → BoundedByJacobianPower D O 1 1 (ht z O ^ (2 * Fintype.card σ)) ∧
+  (∀ (u : σ → K) i m g γ, IsTranscendenceBasisValuation k O u i → IooCarrierCondition O (u i) → (BoundedByJacobianPower D O m g γ ↔ O.valuation g ≤ γ * O.valuation (evalInProof D u) ^ m)) ∧
+  ∀ m g γ, BoundedByJacobianPower D O m g γ → (∀ g', BoundedByJacobianPower D O m g' γ → BoundedByJacobianPower D O m (g + g') γ) ∧ (∀ m' g' γ', BoundedByJacobianPower D O m' g' γ' → BoundedByJacobianPower D O (m + m') (g * g') (γ * γ')) ∧
+    ∀ a γ', O.valuation a * γ ≤ γ' → BoundedByJacobianPower D O m (a * g) γ'
 def IdealValuationSubringCondition_3 : Prop := UniformBoundsCondition_2 fun k F L K _ _ _ _ _ _ _ _ j => ∀ (σ τ : Type) [Fintype σ] [DecidableEq σ] [Fintype τ] [DecidableEq τ] (z : σ → K) D (y : τ → L) D',
   subringInProof_4 (k := k) z D → subringInProof_4 (k := F) y D' → Algebra.IsAlgebraic (adjoin F (range j)) L →
-    ∃ φ ≠ 0, ∀ O, KillKillData F O → ∀ u, (∀ i, j (u i) ∈ O) → RelativeInequalityAt D' O 1 (φ * j (evalInProof D u)) 1
+    ∃ φ ≠ 0, ∀ O, KillKillData F O → ∀ u, (∀ i, j (u i) ∈ O) → BoundedByJacobianPower D' O 1 (φ * j (evalInProof D u)) 1
 def MvPolynomialCardCondition : Prop := BGtPrimePrimeSetoidData fun k F L _ _ _ _ _ _ => ∀ (σ τ : Type) [Fintype σ] [DecidableEq σ] [Fintype τ] [DecidableEq τ] (z : σ → L) D D' (e : τ ↪ σ),
   subringInProof_4 (k := k) z D → subringInProof_4 (k := F) (z ∘ e) D' → (∀ i ∉ range e, z i ∈ range (algebraMap F L)) →
-    (∀ i a, D (e i) a = D' i a) ∧ ∀ O, KillKillData F O → ∀ m g γ, RelativeInequalityAt D O m g γ ↔ RelativeInequalityAt D' O m g γ
+    (∀ i a, D (e i) a = D' i a) ∧ ∀ O, KillKillData F O → ∀ m g γ, BoundedByJacobianPower D O m g γ ↔ BoundedByJacobianPower D' O m g γ
 def SubringSubCondition : Prop := CharZeroCondition_5 fun k K _ _ _ => ∀ (ι κ : Type) [Fintype ι] [Fintype κ] (z : ι → K) (x : κ → K), (∀ i, IsAlgebraic (adjoin k (range z)) (x i)) →
   ∃ d ≠ 0, ∃ l, ∀ O : ValuationSubring K, Over k O → O.valuation d * ht x O ≤ ht z O ^ l
 def NumberFieldFinrankCondition_2 : Prop := FrameElimCondition_2 fun k K _ _ _ _ _ _ _ D => ∀ (ι : Type) [Fintype ι] (x : ι → K), (GeneralType k K → ∃ m > 0, ∃ g ≠ 0, TwoFamGenSymData D m (fun O => (ht x O)⁻¹) g) ∧
@@ -105,5 +105,5 @@ def SubalgebraIsTranscendenceBasis : Prop := DerivationSubringCondition fun k K 
 def IsTranscendenceBasisOverCondition : Prop := BGtPrimePrimeSetoidData fun k Ω R _ _ _ _ _ _ => IntermediateFieldCharZeroCondition k R → ∀ (τ κ : Type) [Fintype τ] [DecidableEq τ] [Fintype κ] [DecidableEq κ] (t : τ → Ω) (u : τ ⊕ κ → R) O i,
   IsTranscendenceBasis k t → IsTranscendenceBasisValuation k O u i → Over Ω O ∨ ∃ (u₀ : τ → Ω) (w : κ → R) (i₀ : τ), IsTranscendenceBasisValuation k O (Sum.elim (algebraMap Ω R ∘ u₀) w) (.inl i₀) ∧
     IsTranscendenceBasisValuation k (O.comap (algebraMap Ω R)) u₀ i₀ ∧ IooCarrierCondition (O.comap (algebraMap Ω R)) (u₀ i₀) ∧ IsTranscendenceBasis Ω w
-def OverRelativeInequalityAtCondition : Prop := FrameElimCondition_2 fun k _ _ _ _ _ _ _ _ D => ∀ m > 0, ∀ g, TwoFamGenSymData D m (fun _ => 1) g → ∀ O, Over k O → RelativeInequalityAt D O m g 1
+def OverRelativeInequalityAtCondition : Prop := FrameElimCondition_2 fun k _ _ _ _ _ _ _ _ D => ∀ m > 0, ∀ g, TwoFamGenSymData D m (fun _ => 1) g → ∀ O, Over k O → BoundedByJacobianPower D O m g 1
 end UniformBounds

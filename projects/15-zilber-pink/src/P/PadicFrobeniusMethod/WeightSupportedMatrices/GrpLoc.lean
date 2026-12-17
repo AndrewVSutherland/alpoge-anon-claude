@@ -75,7 +75,7 @@ theorem pIdentity_4 : P.existsDetNatAbs 1 = P := congrArg (Pt.mk P.y · P.E) (Ma
 theorem finrankIdentityIdentity_10 (g g') : (P.finrankIdentity g').finrankIdentity g = P.finrankIdentity (g * g') := congrArg (Pt.mk P.y P.a) (by
   rw [Matrix.map_mul, Matrix.mul_assoc]; rfl)
 theorem finrankIdentityEqP : P.finrankIdentity 1 = P := congrArg (Pt.mk P.y P.a) (by rw [Matrix.map_one _ (map_zero _) (map_one _), Matrix.one_mul])
-theorem RelativeInequalityAt.cardEqLinearMap (notBallCountable : E.SubfieldExplicitInequalities D) {c x h} (a : RelativeInequalityAt P c x h) (u : IsUnit h) {α : FlipCondition D.n ℚ} (k : P.E * matrixInProof_3.idealEqFinrank α = P.E) : α = 1 := by
+theorem PresentedInChartBy.cardEqLinearMap (notBallCountable : E.SubfieldExplicitInequalities D) {c x h} (a : PresentedInChartBy P c x h) (u : IsUnit h) {α : FlipCondition D.n ℚ} (k : P.E * matrixInProof_3.idealEqFinrank α = P.E) : α = 1 := by
   obtain ⟨-, -, Q, ⟨d, -, β, ⟨-, -, β', -, e1, -⟩, -, -, e3Impl⟩, -, E₀, on, e4⟩ := a
   have h1 : E₀ * matrixInProof_3.idealEqFinrank (β * α - β) = 0 := by
     rw [← Matrix.one_mul E₀, ← nonsing_inv_mul h ((isUnit_iff_isUnit_det _).1 u), Matrix.mul_assoc _ h, ← e4, Matrix.mul_assoc,

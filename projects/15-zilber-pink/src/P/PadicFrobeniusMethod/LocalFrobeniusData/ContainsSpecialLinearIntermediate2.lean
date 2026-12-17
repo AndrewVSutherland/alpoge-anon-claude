@@ -28,7 +28,7 @@ structure IntermediateFieldLiftCoprimeData {K : IntermediateField ℚ ℂ} {N : 
   hs : ∀ M, ∀ a ∈ 𝒜 M, ∀ φ d α x E, Lift a φ → Nat.Coprime d p → DenEqvCondition D D d α → a.subringInProof_3 x (algebraicIndependentEqZero α c) E →
     IsUnit (x (Matrix.of fun i j : {i // s.w i = 2} => Φ a φ i.1 j.1).det)
   mvPolynomialDistinct_4 : ∀ a ∈ 𝒜 3, ∀ φ d β x E, Lift a φ → AddSubgroupMonoEqZeroOfNegEqZeroOf (Φ a φ) → Nat.Coprime d p → DenEqvCondition D D d β → a.subringInProof_3 x (algebraicIndependentEqZero β c) E →
-    ∃ γ ∈ D.subMembership 3, ∃ β', DenEqvCondition D D d β' ∧ δ * isAlgebraicIff γ.1 * β = β' * δ ∧ RelativeInequalityAt a a p φ (Φ a φ) (δ * isAlgebraicIff γ.1) x (algebraicIndependentEqZero β c)
+    ∃ γ ∈ D.subMembership 3, ∃ β', DenEqvCondition D D d β' ∧ δ * isAlgebraicIff γ.1 * β = β' * δ ∧ ChartFrameTransition a a p φ (Φ a φ) (δ * isAlgebraicIff γ.1) x (algebraicIndependentEqZero β c)
   inr : NonunitsCondition v C s H 𝒜 Φ
   sg : subringMvPolynomial v C s 𝒜
   subringCondition_16 : SubringCondition_34 v C s 𝒜

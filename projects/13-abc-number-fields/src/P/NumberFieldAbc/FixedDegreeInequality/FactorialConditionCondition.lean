@@ -19,7 +19,7 @@ def FactorialRelativeInequalityAt (d : NumberFieldMatrixInfinitePlaceData F s r)
   0 < k ∧ 0 < s ∧ 0 < r ∧ s + r ≤ d.K ∧ d.D + 1 ≤ d.T ∧ d.T ≤ d.W ∧ (d.K + 1) ^ d.K ≤ d.W ∧
   r * d.T + 3 ≤ θ + d.y ∧
   20 * k * (d.K + 1) ^ 2 * (2 ^ s * (s + 2).factorial * (d.y + 12 * (d.K + 1))) ≤ d.T ∧
-  d.W ≤ g ∧ 𝓛.CardNatAbsCondition g ∧ RelativeInequalityAt 𝓛 c d.x V A ∧ (existsLogCard 0 2 g : ℝ) * (heightImpl c + cfInProof_2 F) ≤ d.J ∧
+  d.W ≤ g ∧ 𝓛.CardNatAbsCondition g ∧ EtalePointTangentFrames 𝓛 c d.x V A ∧ (existsLogCard 0 2 g : ℝ) * (heightImpl c + cfInProof_2 F) ≤ d.J ∧
   ∑ l, ht (d.x l) ≤ d.K * d.J ∧ ¬ MatrixVecMulCondition_2 d.x V (d.J / k) ∧
   (∀ a l, QuotOfSize ((g + 1) ^ 3) (Sum.elim c d.x) (V a l)) ∧
   InfinitePlaceShiftConditionCondition d.K d.D d.W d.x d.J d.u d.infinitePlaceInProof d.κ₁ S ∧

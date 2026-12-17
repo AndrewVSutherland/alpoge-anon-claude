@@ -30,8 +30,8 @@ theorem existsIsDiscreteValuationRingExists (h : IsDiscreteValuationRing O) : �
   rw [show a = π * c from congrArg Subtype.val e, map_mul]
   exact mul_le_of_le_one_right' (O.valuation_le_one c)
 
-theorem relativeInequalityAt_10 {D : σ → Derivation k K K} {m a b : ℕ} {g π : K} {γ : O.ValueGroup} (u : IooCarrierCondition O π) (h : RelativeInequalityAt D O m (g * π ^ a) γ) (l : a ≤ b) :
-    RelativeInequalityAt D O m (g * π ^ b) γ := by
+theorem relativeInequalityAt_10 {D : σ → Derivation k K K} {m a b : ℕ} {g π : K} {γ : O.ValueGroup} (u : IooCarrierCondition O π) (h : BoundedByJacobianPower D O m (g * π ^ a) γ) (l : a ≤ b) :
+    BoundedByJacobianPower D O m (g * π ^ b) γ := by
   obtain ⟨c, rfl⟩ := Nat.exists_eq_add_of_le l
   rw [pow_add, ← mul_assoc, mul_comm]
   exact h.smul (mul_le_of_le_one_left' ((map_pow _ _ _).trans_le (pow_le_one' u.2.1.le c)))

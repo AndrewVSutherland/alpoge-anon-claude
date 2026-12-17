@@ -1,7 +1,7 @@
 import P.AbcPolynomialMethod.ArtinHasseExponentials.LiftIdentity
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepWittVectorTheory_2
+namespace Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepWittVectorTheory_2
 open ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
 
 variable {p : ℕ} [Fact p.Prime] {ι : Type} [Fintype ι]
@@ -19,4 +19,4 @@ variable {dep : ι → ℕ} (c : ℕ → ℕ) {K A : Type} [CommRing K] [CommRin
 def rangeWittVector_2 (D : ℕ) (n : elimInr dep → ℕ → A) (β : elimInr dep) (ξ : WittVector p K) : A :=
   ∏ i ∈ Finset.range D, rangeCoeff_3 c (β.1.2 + 1) (WittVector.map (algebraMap K A) (-wittVector_28 p i ξ)) (n β i)
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepWittVectorTheory_2
+end Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepWittVectorTheory_2

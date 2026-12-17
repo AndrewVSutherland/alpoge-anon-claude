@@ -14,11 +14,11 @@ variable {L Ω K W σ : Type} [Field L] [Field Ω] [Field K] [Algebra L Ω] [Alg
   [IsAlgClosed K] {o : monomialOrder σ} {G : Finset W} {e : Basis σ K W} {M : σ → IsPrimeTrdegCondition K} {E E' : IsPrimeTrdegCondition K} {i : σ}
 
 variable (L Ω o G e M E i) in
-def RelativeInequalityAt : Prop := ∃ H : Finset W, (∀ h ∈ H, (∀ j, FinsuppSingleCondition o i j → e.repr h j = 0) ∧ ∀ V, Over L Ω V →
+def LeadingCoordDivisorWitness : Prop := ∃ H : Finset W, (∀ h ∈ H, (∀ j, FinsuppSingleCondition o i j → e.repr h j = 0) ∧ ∀ V, Over L Ω V →
   h ∈ zModIff V (logHeightLeFinrank_2 E V) (G : Set W)) ∧ rootsInProof (H.image (e.repr · i)) ∧ ReadCondition L Ω (isAlgClosedIsLocalRing K (H.image (e.repr · i))) (M i + E)
 
-theorem RelativeInequalityAt.mul (h : RelativeInequalityAt L Ω o G e M E i) {R : Finset K} (nR : rootsInProof R) (s : ReadCondition L Ω E' (E + isAlgClosedIsLocalRing K R)) :
-    RelativeInequalityAt L Ω o G e M E' i := by
+theorem LeadingCoordDivisorWitness.mul (h : LeadingCoordDivisorWitness L Ω o G e M E i) {R : Finset K} (nR : rootsInProof R) (s : ReadCondition L Ω E' (E + isAlgClosedIsLocalRing K R)) :
+    LeadingCoordDivisorWitness L Ω o G e M E' i := by
   obtain ⟨H, h1, h2, h3⟩ := h
   have e1 : (R • H).image (e.repr · i) = R * H.image (e.repr · i) := by
     ext a
@@ -37,7 +37,7 @@ theorem RelativeInequalityAt.mul (h : RelativeInequalityAt L Ω o G e M E i) {R 
 
 theorem relativeInequalityAtBase (hc : MvPolynomialReflMoveIntegerCases L Ω o G e M) (i : σ) {G' : Finset W} {S : Finset K} (h : ∀ V γ w, w ∈ zModIff V γ (G' : Set W) ↔
     w ∈ Submodule.span K (e '' {j | ¬FinsuppSingleCondition o i j}) ∧ w ∈ zModIff V (γ * logHeightLeFinrank_2 (isAlgClosedIsLocalRing K S) V) (G : Set W)) :
-    RelativeInequalityAt L Ω o G e M (isAlgClosedIsLocalRing K S) i := by
+    LeadingCoordDivisorWitness L Ω o G e M (isAlgClosedIsLocalRing K S) i := by
   have h1 : ∀ g ∈ G', (∀ j, FinsuppSingleCondition o i j → e.repr g j = 0) ∧ ∀ V, g ∈ zModIff V (logHeightLeFinrank_2 (isAlgClosedIsLocalRing K S) V) (G : Set W) := fun g hg =>
     ⟨fun j hj => by
       by_contra hn
@@ -79,7 +79,7 @@ theorem relativeInequalityAtBase (hc : MvPolynomialReflMoveIntegerCases L Ω o G
     exact smulIff _ (by rw [map_inv₀, hu, inv_mul_cancel₀ (valueNeZero_25 _ V)]) ((h1 g hg).2 V)
 
 omit [IsAlgClosed K] in
-theorem existsImageRepr (h : ∀ i, RelativeInequalityAt L Ω o G e M E i) : ∃ H : σ → Finset (σ →₀ K), ValuationValuationSubringIsLocalData L Ω o G e M E H := by
+theorem existsImageRepr (h : ∀ i, LeadingCoordDivisorWitness L Ω o G e M E i) : ∃ H : σ → Finset (σ →₀ K), ValuationValuationSubringIsLocalData L Ω o G e M E H := by
   choose H h1 h2 using h
   refine ⟨fun i => (H i).image e.repr, fun i => ⟨fun w hw => ?_, by rw [Finset.image_image]; exact h2 i⟩⟩
   obtain ⟨g, hg, rfl⟩ := Finset.mem_image.mp hw
@@ -111,13 +111,13 @@ theorem specCoordBlowupChartRing : LiftConeConditionCondition := by
   have := Module.Finite.of_basis e
   have hF := formHeightImpl L Ω K t x ht hx B hB
   have one : ∀ (o : monomialOrder σ) M, MvPolynomialReflMoveIntegerCases L Ω o G e M → ∀ i, ∃ q : List K, AlgebraMapCondition_6 Ω q ∧ ∀ (l : List K) (Q : Finset K), rootsInProof Q →
-      ReadCondition L Ω (sumInProof_7 K l) (sumInProof_7 K q + isAlgClosedIsLocalRing K Q) → RelativeInequalityAt L Ω o G e M (X + sumInProof_7 K (x :: l)) i ∧
+      ReadCondition L Ω (sumInProof_7 K l) (sumInProof_7 K q + isAlgClosedIsLocalRing K Q) → LeadingCoordDivisorWitness L Ω o G e M (X + sumInProof_7 K (x :: l)) i ∧
         0 < B (ringHomBound K t) (M i + (X + sumInProof_7 K (x :: l))) := fun o M hc i => by
     obtain ⟨G', S, -, h⟩ := hSub L Ω K t x ht hx W G (.span K (e '' {j | ¬FinsuppSingleCondition o i j}))
     obtain ⟨P, T, instProperSpaceMatrix, tNotMem, s⟩ := hRootInProof_3 L Ω K t x ht hx (X - isAlgClosedIsLocalRing K S)
     obtain ⟨q, R, h1, nR, s'⟩ := symplecticGroupInProof_20 L Ω K t x ht hx K x rfl T tNotMem
     refine ⟨q, h1, fun l Q hMulLeQ s'' => ?_⟩
-    have a : RelativeInequalityAt L Ω o G e M (X + sumInProof_7 K l) i := (relativeInequalityAtBase hc i h).mul ((instProperSpaceMatrix.mul nR).mul hMulLeQ) fun V hV => by
+    have a : LeadingCoordDivisorWitness L Ω o G e M (X + sumInProof_7 K l) i := (relativeInequalityAtBase hc i h).mul ((instProperSpaceMatrix.mul nR).mul hMulLeQ) fun V hV => by
       have := s V hV
       rw [subIdentity_14, subIdentity_14, div_eq_div_iff (valueNeZero_25 _ V) (valueNeZero_25 _ V)] at this
       rw [addBound_14, s'' V hV, addBound_14, s' V hV, addBound_14, addBound_14, mulIdentity_151 (instProperSpaceMatrix.mul nR) hMulLeQ, mulIdentity_151 instProperSpaceMatrix nR, ← mul_assoc,

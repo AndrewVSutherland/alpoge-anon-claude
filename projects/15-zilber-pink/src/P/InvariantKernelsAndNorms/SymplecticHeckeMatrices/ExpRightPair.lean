@@ -6,7 +6,7 @@ import P.SiegelSubdomainBounds.SymplecticEmbeddingZilberPink.MatrixMulTraceMulCy
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.FixedLocusForms.hMap_24
-open Matrix SiegelModularVarieties SubmoduleSystem NormedSpace
+open Matrix SiegelModularVarieties TraceFormEmbeddings NormedSpace
 open W (aevalIff_2 matrixInProof_6 subgroupInProof_4 subgroupRingAut Pair DenMatrixCondition)
 open InvariantKernel (traceLeMul TrdegOverCondition instValuationSubringMax submonoidInProof_4 submonoidEnd_2 rangeInclusion)
 open InvariantKernel.A

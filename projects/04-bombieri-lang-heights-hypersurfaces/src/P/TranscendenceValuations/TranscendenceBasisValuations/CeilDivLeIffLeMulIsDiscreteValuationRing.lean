@@ -68,13 +68,13 @@ theorem isIntegralDistinct {e : ℕ} (e0 : 0 < e) (m : ℕ) (n : ℤ) : (1 - e :
     nlinarith
 
 variable [Fintype σ] [DecidableEq σ]
-theorem relativeInequalityAtIff_3 {D : σ → Derivation k K K} {O : ValuationSubring K} {m : ℕ} {g b : K} (b0Impl : b ≠ 0) : RelativeInequalityAt D O m g (O.valuation b) ↔ RelativeInequalityAt D O m (b⁻¹ * g) 1 :=
+theorem relativeInequalityAtIff_3 {D : σ → Derivation k K K} {O : ValuationSubring K} {m : ℕ} {g b : K} (b0Impl : b ≠ 0) : BoundedByJacobianPower D O m g (O.valuation b) ↔ BoundedByJacobianPower D O m (b⁻¹ * g) 1 :=
   ⟨fun h => h.smul (by rw [← map_mul, inv_mul_cancel₀ b0Impl, map_one]), fun h => mul_inv_cancel_left₀ b0Impl g ▸ h.smul (mul_one _).le⟩
 
 variable [CharZero k] [Algebra.IsAlgebraic K N] {z : σ → K} {D₀ : σ → Derivation k K K} {D : σ → Derivation k N N}
 theorem detLog (vEqZero : MatrixIsHomogeneousCondition) (valuationIff : RelativeInequalityAtValuation) (uniformBounds : UpdateSubringCondition) (uniformBounds_2 : RelativeInequalityAtCardCondition) (logLeNatAbs : EncArrCondition) (f₀ : subringInProof_4 z D₀) (f : subringInProof_4 (algebraMap K N ∘ z) D) {O : ValuationSubring N} {valuationSubringRatFunc_4 : ValuationSubring K}
     (o : O.comap (algebraMap K N) = valuationSubringRatFunc_4) (d : KillKillData k O) {π : N} {π₀ : K} (u : IooCarrierCondition O π) (u₀ : IooCarrierCondition valuationSubringRatFunc_4 π₀) {e : ℕ} (e0 : 0 < e) (he : O.valuation (algebraMap K N π₀) = O.valuation π ^ e)
-    (m : ℕ) (g : K) : RelativeInequalityAt D O m (algebraMap K N g) 1 ↔ RelativeInequalityAt D₀ valuationSubringRatFunc_4 m (g * π₀ ^ (m - m ⌈/⌉ e)) 1 := by
+    (m : ℕ) (g : K) : BoundedByJacobianPower D O m (algebraMap K N g) 1 ↔ BoundedByJacobianPower D₀ valuationSubringRatFunc_4 m (g * π₀ ^ (m - m ⌈/⌉ e)) 1 := by
   have d₀ : KillKillData k valuationSubringRatFunc_4 := o ▸ comapAlgebraMap d
   have jjImpl : ∀ w, evalInProof D (algebraMap K N ∘ w) = algebraMap K N (evalInProof D₀ w) := fun w => by
     rw [evalInProof, evalInProof, RingHom.map_det]
@@ -85,7 +85,7 @@ theorem detLog (vEqZero : MatrixIsHomogeneousCondition) (valuationIff : Relative
       rw [mvPolynomialEqZero_2, mvPolynomialEqZero_2, Nat.zero_sub, pow_zero, mul_one]
       exact (comapAlgebraMap_2 o).le_one_iff_le_one
     | succ m =>
-      have a : ∀ g, RelativeInequalityAt D₀ valuationSubringRatFunc_4 (m + 1) g 1 := fun g => by simpa using ((h 1).pow m).mul (h g)
+      have a : ∀ g, BoundedByJacobianPower D₀ valuationSubringRatFunc_4 (m + 1) g 1 := fun g => by simpa using ((h 1).pow m).mul (h g)
       obtain ⟨w, w1Impl, w2Impl⟩ := a g
       refine iff_of_true ⟨algebraMap K N ∘ w, fun i => (zModIff o).2 (w1Impl i), ?_⟩ (a _)
       rw [one_mul, ← map_pow] at w2Impl
@@ -134,7 +134,7 @@ theorem rangeEqIdeal (vEqZero : MatrixIsHomogeneousCondition) (valuationIff : Re
     exact ⟨e, π, π₀, e0, u, u₀, he⟩
   refine ⟨D₀, fun valuationSubringRatFunc_4 => max 1 (sInf (E valuationSubringRatFunc_4)), f₀, fun _ => lt_max_of_lt_left one_pos, fun ι _ x c m g => ?_⟩
   have lc : ∀ {O valuationSubringRatFunc_4 π π₀ e}, O.comap (algebraMap K N) = valuationSubringRatFunc_4 → KillKillData k O → IooCarrierCondition O π → IooCarrierCondition valuationSubringRatFunc_4 π₀ → 0 < e → O.valuation (algebraMap K N π₀) = O.valuation π ^ e →
-      (RelativeInequalityAt D O m (algebraMap K N g) (ht (algebraMap K N ∘ x) O ^ c) ↔ RelativeInequalityAt D₀ valuationSubringRatFunc_4 m (g * π₀ ^ (m - m ⌈/⌉ e)) (ht x valuationSubringRatFunc_4 ^ c)) := fun {O valuationSubringRatFunc_4 π π₀ e} o d u u₀ e0 he => by
+      (BoundedByJacobianPower D O m (algebraMap K N g) (ht (algebraMap K N ∘ x) O ^ c) ↔ BoundedByJacobianPower D₀ valuationSubringRatFunc_4 m (g * π₀ ^ (m - m ⌈/⌉ e)) (ht x valuationSubringRatFunc_4 ^ c)) := fun {O valuationSubringRatFunc_4 π π₀ e} o d u u₀ e0 he => by
     obtain ⟨b, b0Impl, b1Impl, b2Impl⟩ := top N valuationSubringRatFunc_4 x
     have b3Impl : O.valuation (algebraMap K N b) = ht (algebraMap K N ∘ x) O := (b2Impl O).antisymm (heightLogHeight
       (by simpa using (comapAlgebraMap_2 o 1 b).2 ((map_one _).trans_le ((oneBound_2 x valuationSubringRatFunc_4).trans_eq b1Impl.symm))) fun i => (comapAlgebraMap_2 o (x i) b).2 ((heightBound x valuationSubringRatFunc_4 i).trans_eq b1Impl.symm))

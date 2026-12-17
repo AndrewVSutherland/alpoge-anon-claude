@@ -61,6 +61,6 @@ theorem mvPolynomialIffValuation : ValuationSubringComapCondition := fun g M E F
   have k3 : ∀ a, ValuationSubmonoidCondition ω U U' (O.comap ι) a ↔ ValuationSubmonoidCondition (ι ω) (ι ∘ U) (ι ∘ U') O a := fun a => by
     simp only [ValuationSubmonoidCondition, k1Impl, map_sub, map_mul ι, map_pow ι, Function.comp_apply]
   refine ⟨k1Impl z, by simp only [SubmonoidSubmoduleCondition, k3], ?_⟩
-  cases t <;> simp only [SubmoduleSystem, k3, submoduleInProof_25, k2Impl, Function.comp_apply]
+  cases t <;> simp only [ThetaSymplecticWitness, k3, submoduleInProof_25, k2Impl, Function.comp_apply]
 
 end SiegelModularVarieties.GaloisOrbitLemmas.I

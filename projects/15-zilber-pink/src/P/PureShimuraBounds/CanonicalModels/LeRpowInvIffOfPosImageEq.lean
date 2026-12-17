@@ -5,7 +5,7 @@ import P.IntegralShimuraModels.AutomorphicGradedModel.SpecIdentity
 set_option autoImplicit false
 noncomputable section
 namespace PureShimuraBounds.CanonicalModels.TransLeTransEqTheory
-open PureShimura PureShimura.Dt PureShimura.L PureShimura.AdelicGaloisAction.SubmoduleSystem Matrix Filter Topology MvPolynomial
+open PureShimura PureShimura.Dt PureShimura.L PureShimura.AdelicGaloisAction.ShimuraDatumOperations Matrix Filter Topology MvPolynomial
 open W (aevalIff_2 DenMatrixCondition matrixInProof_6)
 open InvariantKernel (mvPowerSeries_2 MatrixZModCondition)
 open AutomorphicForms.P (subalgebraInProof_6)

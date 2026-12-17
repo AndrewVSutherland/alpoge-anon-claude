@@ -70,7 +70,7 @@ private lemma submoduleMatrixSubmodule_4 {l a cardFactorial J M γ : ℕ} {𝓜 
     {st : X → Λ → Option (Option (submoduleInProof_23 ⊕ submoduleInProof_49 × Bool))} {op : X → C → (Λ → submoduleInProof_6 l) → submoduleInProof_3}
         {v : (submoduleInProof_23 → submoduleInProof_6 l) → submoduleInProof_3}
     (h : ParDisjointSpanSpanData.MatrixSubmoduleCondition_13 γ st op matrixSubmodule_2 J M) {cl : Option Λ ↪ (Fin J → F)} (hl : cl none = 0)
-    (hopImpl : ∀ v c, op v c = 1 ∨ 𝓜.RelativeInequalityAt Λ (op v c))
+    (hopImpl : ∀ v c, op v c = 1 ∨ 𝓜.IsShiftedBaseInstance Λ (op v c))
         (hinImpl : ∀ o, ∃! p : X × Λ, st p.1 p.2 = some (some (.inl o)))
     (eqnCutSubIff : ∀ t, (∀ b, ∃! p : X × Λ, st p.1 p.2 = some (some (.inr (t, b)))) ∨
       ∀ b v i, st v i ≠ some (some (.inr (t, b))))

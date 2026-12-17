@@ -19,29 +19,29 @@ def ArithmeticRulesCondition_3 : Prop := ∀ (T : Arithmetic.FinDecDepRulesData)
     (Arithmetic.IhCases.t T.o {f.ϖ} (f.g + r.θ) : Arithmetic.IhCases T.ι T.V).SubringLamCondition T.k
 
 def ArithmeticOrderReductionHypotheses_5 : Prop := ∀ (T : Arithmetic.FinDecDepRulesData) (s : UltrafilterTendstoAtTopRepData) (m : ℕ), OrderReductionHypotheses T s m →
-  (G.UltrafilterTendstoAtTopRepData.M T.dep s : submoduleInProof_6 (RelativeInequalityAt T)).ForAllDataInProof (fun a => RelativeInequalityAt.SubringLamCondition T m a ∧ RelativeInequalityAt.DistCondition T a) ∧
-  (G.UltrafilterTendstoAtTopRepData.idealMvPowerSeries T.dep s : submoduleInProof_6 (RelativeInequalityAt T)).ForAllDataInProof (fun a => RelativeInequalityAt.SubringLamCondition T m a ∧ RelativeInequalityAt.DistCondition T a)
+  (G.UltrafilterTendstoAtTopRepData.M T.dep s : submoduleInProof_6 (TaggedWeightedPoint T)).ForAllDataInProof (fun a => TaggedWeightedPoint.SubringLamCondition T m a ∧ TaggedWeightedPoint.DistCondition T a) ∧
+  (G.UltrafilterTendstoAtTopRepData.idealMvPowerSeries T.dep s : submoduleInProof_6 (TaggedWeightedPoint T)).ForAllDataInProof (fun a => TaggedWeightedPoint.SubringLamCondition T m a ∧ TaggedWeightedPoint.DistCondition T a)
 def ArithmeticOrderReductionHypotheses_4 : Prop := ∀ (T : Arithmetic.FinDecDepRulesData) (s : UltrafilterTendstoAtTopRepData) (m : ℕ), OrderReductionHypotheses T s m → ∀ x : submoduleInProof_6 (Arithmetic.IhCases T.ι T.V),
-  x.ForAllDataInProof (fun a => a.SubringLamCondition T.k ∧ a.subalgebraInProof T.small) → (up T s false x).ForAllDataInProof (fun a => RelativeInequalityAt.SubringLamCondition T m a ∧ RelativeInequalityAt.relativeInequalityAt_2 T none a)
+  x.ForAllDataInProof (fun a => a.SubringLamCondition T.k ∧ a.subalgebraInProof T.small) → (up T s false x).ForAllDataInProof (fun a => TaggedWeightedPoint.SubringLamCondition T m a ∧ TaggedWeightedPoint.relativeInequalityAt_2 T none a)
 def ArithmeticOrderReductionHypotheses_6 : Prop := ∀ (T : Arithmetic.FinDecDepRulesData) (s : UltrafilterTendstoAtTopRepData) (m : ℕ), OrderReductionHypotheses T s m → ∀ (z : T.V) (U : Finset T.ι) (θ : ℝ),
   (Arithmetic.IhCases.t z U θ : Arithmetic.IhCases T.ι T.V).SubringLamCondition T.k →
-  (up T s true (.atom (.t z U θ))).ForAllDataInProof (fun a => RelativeInequalityAt.SubringLamCondition T m a ∧ RelativeInequalityAt.relativeInequalityAt_2 T (some z) a)
-def ArithmeticLatticeCondition_3 : Prop := ∀ (T : Arithmetic.FinDecDepRulesData) (s : UltrafilterTendstoAtTopRepData) {𝔏 : Type} [Lattice 𝔏] (val : RelativeInequalityAt T → 𝔏) (b : Bool)
-  (x : submoduleInProof_6 (Arithmetic.IhCases T.ι T.V)), (up T s b x).eval val ≤ (G.UltrafilterTendstoAtTopRepData.M T.dep s : submoduleInProof_6 (RelativeInequalityAt T)).eval val
-def ArithmeticLatticeCondition : Prop := ∀ (T : Arithmetic.FinDecDepRulesData) (s : UltrafilterTendstoAtTopRepData) {𝔏 : Type} [Lattice 𝔏] (val : RelativeInequalityAt T → 𝔏) (β : G.FamElimInrDepNilData T.dep),
-  (G.UltrafilterTendstoAtTopRepData.M T.dep s : submoduleInProof_6 (RelativeInequalityAt T)).eval val ≤ val ⟨0, 0, Pi.single β 1, 0⟩
+  (up T s true (.atom (.t z U θ))).ForAllDataInProof (fun a => TaggedWeightedPoint.SubringLamCondition T m a ∧ TaggedWeightedPoint.relativeInequalityAt_2 T (some z) a)
+def ArithmeticLatticeCondition_3 : Prop := ∀ (T : Arithmetic.FinDecDepRulesData) (s : UltrafilterTendstoAtTopRepData) {𝔏 : Type} [Lattice 𝔏] (val : TaggedWeightedPoint T → 𝔏) (b : Bool)
+  (x : submoduleInProof_6 (Arithmetic.IhCases T.ι T.V)), (up T s b x).eval val ≤ (G.UltrafilterTendstoAtTopRepData.M T.dep s : submoduleInProof_6 (TaggedWeightedPoint T)).eval val
+def ArithmeticLatticeCondition : Prop := ∀ (T : Arithmetic.FinDecDepRulesData) (s : UltrafilterTendstoAtTopRepData) {𝔏 : Type} [Lattice 𝔏] (val : TaggedWeightedPoint T → 𝔏) (β : G.FamElimInrDepNilData T.dep),
+  (G.UltrafilterTendstoAtTopRepData.M T.dep s : submoduleInProof_6 (TaggedWeightedPoint T)).eval val ≤ val ⟨0, 0, Pi.single β 1, 0⟩
 
-def ArithmeticLatticeCondition_2 : Prop := ∀ (T : Arithmetic.FinDecDepRulesData) (s : UltrafilterTendstoAtTopRepData) {𝔏 : Type} [Lattice 𝔏] (val : RelativeInequalityAt T → 𝔏) (r : Arithmetic.SubmoduleAtomRulesData T.ι T.V),
+def ArithmeticLatticeCondition_2 : Prop := ∀ (T : Arithmetic.FinDecDepRulesData) (s : UltrafilterTendstoAtTopRepData) {𝔏 : Type} [Lattice 𝔏] (val : TaggedWeightedPoint T → 𝔏) (r : Arithmetic.SubmoduleAtomRulesData T.ι T.V),
   (up T s false (.atom (.c r.ω r.γ))).eval val ≤ (up T s false (r.K T.o)).eval val ∧
   ∀ f ∈ r.pl, (up T s false f.P).eval val ⊓ (up T s false (.atom (.t T.o {f.ϖ} (f.g + r.θ)))).eval val ≤
     (up T s false (r.K T.o)).eval val
 
 def ArithmeticRelativeInequalityAt : Prop := ∀ (T : Arithmetic.FinDecDepRulesData) (s : UltrafilterTendstoAtTopRepData) (m : ℕ) (dp : T.V → T.ι → ℝ) (w : ℕ) (ε : ℝ)
-  (L : RelativeInequalityAtArithmeticData T s m dp w ε) (v : Option T.V) (x : submoduleInProof_6 (RelativeInequalityAt T)), x.ForAllDataInProof (fun a => RelativeInequalityAt.SubringLamCondition T m a ∧ RelativeInequalityAt.relativeInequalityAt_2 T v a) → subalgebraMvPolynomial_2 x ≤ w →
+  (L : RelativeInequalityAtArithmeticData T s m dp w ε) (v : Option T.V) (x : submoduleInProof_6 (TaggedWeightedPoint T)), x.ForAllDataInProof (fun a => TaggedWeightedPoint.SubringLamCondition T m a ∧ TaggedWeightedPoint.relativeInequalityAt_2 T v a) → subalgebraMvPolynomial_2 x ≤ w →
   -((3 * (subalgebraMvPolynomial_2 x : ℝ) - 2) * ε) ≤ L.Ψ v (x.eval L.val)
 def ArithmeticRelativeInequalityAt_2 : Prop := ∀ (T : Arithmetic.FinDecDepRulesData) (s : UltrafilterTendstoAtTopRepData) (m : ℕ) (dp : T.V → T.ι → ℝ) (w : ℕ) (ε : ℝ)
-  (L : RelativeInequalityAtArithmeticData T s m dp w ε), 0 ≤ ε → ∀ (v : Option T.V) (x x' : submoduleInProof_6 (RelativeInequalityAt T)),
-  x.ForAllDataInProof (fun a => RelativeInequalityAt.SubringLamCondition T m a ∧ RelativeInequalityAt.relativeInequalityAt_2 T v a) → x'.ForAllDataInProof (fun a => RelativeInequalityAt.SubringLamCondition T m a ∧ RelativeInequalityAt.relativeInequalityAt_2 T v a) → subalgebraMvPolynomial_2 x + subalgebraMvPolynomial_2 x' ≤ w →
+  (L : RelativeInequalityAtArithmeticData T s m dp w ε), 0 ≤ ε → ∀ (v : Option T.V) (x x' : submoduleInProof_6 (TaggedWeightedPoint T)),
+  x.ForAllDataInProof (fun a => TaggedWeightedPoint.SubringLamCondition T m a ∧ TaggedWeightedPoint.relativeInequalityAt_2 T v a) → x'.ForAllDataInProof (fun a => TaggedWeightedPoint.SubringLamCondition T m a ∧ TaggedWeightedPoint.relativeInequalityAt_2 T v a) → subalgebraMvPolynomial_2 x + subalgebraMvPolynomial_2 x' ≤ w →
   L.io (x.eval L.val) (x'.eval L.val) ≤ 3 * w * ε
 def ArithmeticCondition_169 : Prop := ArithmeticRelativeInequalityAt → ArithmeticRelativeInequalityAt_2
 
@@ -71,7 +71,7 @@ def ArithmeticZModCondition : Prop := ∀ (T : Arithmetic.FinDecDepRulesData) (Q
   (p : ℕ) (y' : T.V → T.ι → ℤ), T.ArithmeticBoundConditionCondition → Arithmetic.E.AdmLogSmallRulesData T Q J q y e →
   (∀ v, Arithmetic.E.ZMODCondition q ((p : ℤ) ^ T.n) (y v) (e v) (y' v)) → ∀ l, ((y' T.o l : ℤ) : ZMod (p ^ T.n)) = 0
 def ArithmeticOrderReductionHypotheses_2 : Prop := ∀ (T : Arithmetic.FinDecDepRulesData) (s : UltrafilterTendstoAtTopRepData) (m : ℕ), OrderReductionHypotheses T s m →
-  (∀ x ∈ uniformMordellCountSharpEqRoot T s, x.ForAllDataInProof (RelativeInequalityAt.SubringLamCondition T m) ∧ subalgebraMvPolynomial_2 x ≤ 35 * m ^ 3) ∧ ((uniformMordellCountSharpEqRoot T s).map subalgebraMvPolynomial_2).sum ≤ 35 * m ^ 3 ∧
+  (∀ x ∈ uniformMordellCountSharpEqRoot T s, x.ForAllDataInProof (TaggedWeightedPoint.SubringLamCondition T m) ∧ subalgebraMvPolynomial_2 x ≤ 35 * m ^ 3) ∧ ((uniformMordellCountSharpEqRoot T s).map subalgebraMvPolynomial_2).sum ≤ 35 * m ^ 3 ∧
   ∀ r ∈ T.rules, up T s true r.S ∈ uniformMordellCountSharpEqRoot T s ∧ (up T s true r.S ⊓ up T s false (r.K T.o)) ∈ uniformMordellCountSharpEqRoot T s ∧
     ∀ f ∈ r.pl, (up T s true r.S ⊓ up T s false f.P) ∈ uniformMordellCountSharpEqRoot T s ∧
       (up T s true r.S ⊓ up T s true (.atom (.t r.z {f.ϖ} r.θ))) ∈ uniformMordellCountSharpEqRoot T s

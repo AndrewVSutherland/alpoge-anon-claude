@@ -51,7 +51,7 @@ private theorem sumIdentity_193 {α : Type} (l : List α) (u : α → ℝ) (N : 
   | nil => simp
   | cons a l ih => simp only [List.map_cons, List.sum_cons, ih, add_mul]
 
-def submoduleRelativeInequalityAt (T : FinDecDepRulesData) (maxIdentity : T.V → ℝ) (s : UltrafilterTendstoAtTopRepData) : List (submoduleInProof_6 (AtomRulesTheory.RelativeInequalityAt T)) := T.rules.flatMap fun r =>
+def submoduleRelativeInequalityAt (T : FinDecDepRulesData) (maxIdentity : T.V → ℝ) (s : UltrafilterTendstoAtTopRepData) : List (submoduleInProof_6 (AtomRulesTheory.TaggedWeightedPoint T)) := T.rules.flatMap fun r =>
   AtomRulesTheory.up T s true (srcStrictBound maxIdentity r) :: (AtomRulesTheory.up T s true (srcStrictBound maxIdentity r) ⊓ AtomRulesTheory.up T s false (r.K T.o)) :: r.pl.flatMap fun f =>
     [AtomRulesTheory.up T s true (srcStrictBound maxIdentity r) ⊓ AtomRulesTheory.up T s false f.P, AtomRulesTheory.up T s true (srcStrictBound maxIdentity r) ⊓ AtomRulesTheory.up T s true (.atom (.t r.z {f.ϖ} r.θ))]
 
@@ -62,22 +62,22 @@ theorem ruleInProof (h : AtomRulesTheory.OrderReductionHypotheses T s m) (hl : �
   ⟨(show (IhCases.t r.z r.T r.θ : IhCases T.ι T.V).SubringLamCondition T.k from (h.wf.rule r hr).1).1, hl r hr⟩
 
 theorem forAllDataLeRules (h : AtomRulesTheory.OrderReductionHypotheses T s m) (hl : ∀ r ∈ T.rules, 0 ≤ maxIdentity r.z ∧ maxIdentity r.z ≤ T.k) :
-    (∀ x ∈ submoduleRelativeInequalityAt T maxIdentity s, x.ForAllDataInProof (AtomRulesTheory.RelativeInequalityAt.SubringLamCondition T m) ∧ subalgebraMvPolynomial_2 x ≤ 35 * m ^ 3) ∧
+    (∀ x ∈ submoduleRelativeInequalityAt T maxIdentity s, x.ForAllDataInProof (AtomRulesTheory.TaggedWeightedPoint.SubringLamCondition T m) ∧ subalgebraMvPolynomial_2 x ≤ 35 * m ^ 3) ∧
     ((submoduleRelativeInequalityAt T maxIdentity s).map subalgebraMvPolynomial_2).sum ≤ 35 * m ^ 3 ∧ ∀ r ∈ T.rules, AtomRulesTheory.up T s true (srcStrictBound maxIdentity r) ∈ submoduleRelativeInequalityAt T maxIdentity s ∧
       (AtomRulesTheory.up T s true (srcStrictBound maxIdentity r) ⊓ AtomRulesTheory.up T s false (r.K T.o)) ∈ submoduleRelativeInequalityAt T maxIdentity s ∧
       ∀ f ∈ r.pl, (AtomRulesTheory.up T s true (srcStrictBound maxIdentity r) ⊓ AtomRulesTheory.up T s false f.P) ∈ submoduleRelativeInequalityAt T maxIdentity s ∧
         (AtomRulesTheory.up T s true (srcStrictBound maxIdentity r) ⊓ AtomRulesTheory.up T s true (.atom (.t r.z {f.ϖ} r.θ))) ∈ submoduleRelativeInequalityAt T maxIdentity s := by
   have hk : T.k ≤ m := h.k
-  have hMaxIdentityIdentity : ∀ r ∈ T.rules, (AtomRulesTheory.up T s true (srcStrictBound maxIdentity r)).ForAllDataInProof (AtomRulesTheory.RelativeInequalityAt.SubringLamCondition T m) := fun r hr =>
+  have hMaxIdentityIdentity : ∀ r ∈ T.rules, (AtomRulesTheory.up T s true (srcStrictBound maxIdentity r)).ForAllDataInProof (AtomRulesTheory.TaggedWeightedPoint.SubringLamCondition T m) := fun r hr =>
     (ExplicitBounds.DepSmallCondition.distConditionInr T s m (explicitBounds_69 h) r.z r.T _ (ruleInProof h hl hr)).mono fun _ ha => ha.1
-  have hForAllDataIdentity_2 : ∀ r ∈ T.rules, (AtomRulesTheory.up T s false (r.K T.o)).ForAllDataInProof (AtomRulesTheory.RelativeInequalityAt.SubringLamCondition T m) := fun r hr =>
+  have hForAllDataIdentity_2 : ∀ r ∈ T.rules, (AtomRulesTheory.up T s false (r.K T.o)).ForAllDataInProof (AtomRulesTheory.TaggedWeightedPoint.SubringLamCondition T m) := fun r hr =>
     (ExplicitBounds.DepSmallCondition.distConditionMono T s m (explicitBounds_69 h) _ (h.wf.rule r hr).2.1).mono fun _ ha => ha.1
-  have hForAllDataIdentity_3 : ∀ r ∈ T.rules, ∀ f ∈ r.pl, (AtomRulesTheory.up T s false f.P).ForAllDataInProof (AtomRulesTheory.RelativeInequalityAt.SubringLamCondition T m) := fun r hr f hf =>
+  have hForAllDataIdentity_3 : ∀ r ∈ T.rules, ∀ f ∈ r.pl, (AtomRulesTheory.up T s false f.P).ForAllDataInProof (AtomRulesTheory.TaggedWeightedPoint.SubringLamCondition T m) := fun r hr f hf =>
     (ExplicitBounds.DepSmallCondition.distConditionMono T s m (explicitBounds_69 h) _ ((ExplicitBounds.DepSmallCondition.ruleUnfold_2 T h.wf r hr).2 f hf).1).mono fun _ ha => ha.1
   have hRules_2 : ∀ r ∈ T.rules, ∀ f ∈ r.pl,
-      (AtomRulesTheory.up T s true (.atom (.t r.z {f.ϖ} r.θ))).ForAllDataInProof (AtomRulesTheory.RelativeInequalityAt.SubringLamCondition T m) := fun r hr f hf =>
+      (AtomRulesTheory.up T s true (.atom (.t r.z {f.ϖ} r.θ))).ForAllDataInProof (AtomRulesTheory.TaggedWeightedPoint.SubringLamCondition T m) := fun r hr f hf =>
     (ExplicitBounds.DepSmallCondition.distConditionInr T s m (explicitBounds_69 h) r.z {f.ϖ} r.θ ((ExplicitBounds.DepSmallCondition.ruleHsize T h.wf T.k le_rfl r hr).2.2.2.2.2.2 f hf).2.2.2.2).mono fun _ ha => ha.1
-  have hallImpl : ∀ x ∈ submoduleRelativeInequalityAt T maxIdentity s, x.ForAllDataInProof (AtomRulesTheory.RelativeInequalityAt.SubringLamCondition T m) := by
+  have hallImpl : ∀ x ∈ submoduleRelativeInequalityAt T maxIdentity s, x.ForAllDataInProof (AtomRulesTheory.TaggedWeightedPoint.SubringLamCondition T m) := by
     intro x hx
     obtain ⟨r, hr, hx⟩ := List.mem_flatMap.1 hx
     rcases List.mem_cons.1 hx with rfl | hx
@@ -198,9 +198,9 @@ theorem sumLeRel (hH : AtomRulesTheory.OrderReductionHypotheses T s m) (hl : ∀
     nlinarith [mul_nonneg h0 (sub_nonneg.2 h2)]
   have hAStrictBound : 1 ≤ m := by exact_mod_cast hm1
   have injRingHom := hH.k
-  have hForAllDataIdentity_4 : (AtomRulesTheory.up T s true (srcStrictBound maxIdentity r)).ForAllDataInProof (fun a => AtomRulesTheory.RelativeInequalityAt.SubringLamCondition T m a ∧ AtomRulesTheory.RelativeInequalityAt.relativeInequalityAt_2 T (some r.z) a) :=
+  have hForAllDataIdentity_4 : (AtomRulesTheory.up T s true (srcStrictBound maxIdentity r)).ForAllDataInProof (fun a => AtomRulesTheory.TaggedWeightedPoint.SubringLamCondition T m a ∧ AtomRulesTheory.TaggedWeightedPoint.relativeInequalityAt_2 T (some r.z) a) :=
     ExplicitBounds.DepSmallCondition.distConditionInr T s m (explicitBounds_69 hH) r.z r.T _ (ruleInProof hH hl hr)
-  have hForAllDataIdentity : (AtomRulesTheory.up T s false (r.K T.o)).ForAllDataInProof (fun a => AtomRulesTheory.RelativeInequalityAt.SubringLamCondition T m a ∧ AtomRulesTheory.RelativeInequalityAt.relativeInequalityAt_2 T none a) :=
+  have hForAllDataIdentity : (AtomRulesTheory.up T s false (r.K T.o)).ForAllDataInProof (fun a => AtomRulesTheory.TaggedWeightedPoint.SubringLamCondition T m a ∧ AtomRulesTheory.TaggedWeightedPoint.relativeInequalityAt_2 T none a) :=
     ExplicitBounds.DepSmallCondition.distConditionMono T s m (explicitBounds_69 hH) (r.K T.o) (hH.wf.rule r hr).2.1
   have hPowEqBy_10 : subalgebraMvPolynomial_2 (AtomRulesTheory.up T s true (srcStrictBound maxIdentity r)) ≤ 7 * m ^ 2 := by
     have h1 : subalgebraMvPolynomial_2 (AtomRulesTheory.up T s true (srcStrictBound maxIdentity r)) ≤ 7 * m ^ 2 * subalgebraMvPolynomial_2 (srcStrictBound maxIdentity r) :=
@@ -216,8 +216,8 @@ theorem sumLeRel (hH : AtomRulesTheory.OrderReductionHypotheses T s m) (hl : ∀
   have heightLeFinrank : subalgebraMvPolynomial_2 (AtomRulesTheory.up T s true (srcStrictBound maxIdentity r)) + subalgebraMvPolynomial_2 (AtomRulesTheory.up T s false (r.K T.o)) ≤ w := by omega
   have hCutEqMin : ((AtomRulesTheory.up T s true (srcStrictBound maxIdentity r)).eval L.val ⊔ (AtomRulesTheory.up T s false (r.K T.o)).eval L.val) ⊓
       L.val (G.UltrafilterTendstoAtTopRepData.aevalEqRange T.dep s r.ω r.γ) ≤ (AtomRulesTheory.up T s false (r.K T.o)).eval L.val := by
-    have hc : ((G.UltrafilterTendstoAtTopRepData.M T.dep s : submoduleInProof_6 (AtomRulesTheory.RelativeInequalityAt T)).eval L.val ⊓ L.val (G.UltrafilterTendstoAtTopRepData.aevalEqRange T.dep s r.ω r.γ)) ⊔
-        (G.UltrafilterTendstoAtTopRepData.idealMvPowerSeries T.dep s : submoduleInProof_6 (AtomRulesTheory.RelativeInequalityAt T)).eval L.val ≤ (AtomRulesTheory.up T s false (r.K T.o)).eval L.val :=
+    have hc : ((G.UltrafilterTendstoAtTopRepData.M T.dep s : submoduleInProof_6 (AtomRulesTheory.TaggedWeightedPoint T)).eval L.val ⊓ L.val (G.UltrafilterTendstoAtTopRepData.aevalEqRange T.dep s r.ω r.γ)) ⊔
+        (G.UltrafilterTendstoAtTopRepData.idealMvPowerSeries T.dep s : submoduleInProof_6 (AtomRulesTheory.TaggedWeightedPoint T)).eval L.val ≤ (AtomRulesTheory.up T s false (r.K T.o)).eval L.val :=
       (ExplicitBounds.DepSmallCondition.atomLeEval T s L.val r).1
     exact (inf_le_inf_right _ (sup_le (ExplicitBounds.DepSmallCondition.evalLeDep T s L.val true (srcStrictBound maxIdentity r)) (ExplicitBounds.DepSmallCondition.evalLeDep T s L.val false (r.K T.o)))).trans
       (le_sup_left.trans hc)
@@ -267,7 +267,7 @@ theorem sumLeRel (hH : AtomRulesTheory.OrderReductionHypotheses T s m) (hl : ∀
   rw [hrw]
   linarith
 
-theorem relLeAdd_2 {𝒲 : List (submoduleInProof_6 (AtomRulesTheory.RelativeInequalityAt T))} (hε : 0 ≤ ε) (hw : ∀ x ∈ 𝒲, subalgebraMvPolynomial_2 x ≤ w) {p : ℕ} [Fact p.Prime]
+theorem relLeAdd_2 {𝒲 : List (submoduleInProof_6 (AtomRulesTheory.TaggedWeightedPoint T))} (hε : 0 ≤ ε) (hw : ∀ x ∈ 𝒲, subalgebraMvPolynomial_2 x ≤ w) {p : ℕ} [Fact p.Prime]
     [NeZero p] {W : ResidueGeometry.ResidueGaussianGeometry p} (ζ : Ultralimits.BotStepLinesCases W T.n) (σ : ℝ)
     (E : G.matrixInProof_2 T.dep → ResidueGeometry.MixedSampleSpace → ZMod (p ^ T.n)) (y' : T.V → T.ι → ℤ)
     (hy : ∀ l, ((y' T.o l : ℤ) : ZMod (p ^ T.n)) = 0)

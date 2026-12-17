@@ -77,7 +77,7 @@ theorem algebraMapIdentity : AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ e.G₀ 
 variable (m : a ∈ e.𝒜 3) (l : Lift p φ)
 include m l
 theorem valuationIdentity (fl : AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ (polynomialInProof_2 a φ)) (h : a.subringInProof_3 x y E) :
-    ∃ γ ∈ D.subMembership 3, matrixInProof_3.frameInProof e.v C (e.δ * isAlgebraicIff γ.1) y ∧ matrixInProof_3.RelativeInequalityAt a a p φ (polynomialInProof_2 a φ) (e.δ * isAlgebraicIff γ.1) x y := by
+    ∃ γ ∈ D.subMembership 3, matrixInProof_3.frameInProof e.v C (e.δ * isAlgebraicIff γ.1) y ∧ matrixInProof_3.ChartFrameTransition a a p φ (polynomialInProof_2 a φ) (e.δ * isAlgebraicIff γ.1) x y := by
   have ex := existsElimAlgebraicIndependent t cr
   obtain ⟨i, f, B, _, ι, subringInProof_3, g, κ, ε, co, arithmeticActionIdentity_3, cg, algebraMapIdentity_5⟩ := cr a m
   obtain ⟨b, m', r, η, ψ, Γ, -, lc, ⟨s, ε', n, u, w, s1, s2, ⟨v, v1, v2, v3⟩, s4Impl, c1⟩, o, -, z, -⟩ := algIdentity t m co arithmeticActionIdentity_3 cg
@@ -110,7 +110,7 @@ theorem valuationIdentity (fl : AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ (pol
   have : p * ∑ k, s₀ (u k) * φ (w k i j) = p ^ ε' * polynomialInProof_2 a φ i j := ijImpl (by simpa [Matrix.sum_apply, c'] using congrFun₂ s4Impl i j)
   simpa [Matrix.sum_apply] using congrArg (e.v.V.subtype.comp x) this
 theorem mvPolynomialDistinct_4 (ofRealIdentity_13 : SubMembershipFrameCondition) (fderivEqAdd : artinLSeriesFilter D e.δ) (fl : AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ (polynomialInProof_2 a φ)) (c : d.Coprime p) (u : DenEqvCondition D D d α) (h : a.subringInProof_3 x (algebraicIndependentEqZero α e.c) E) :
-    ∃ γ ∈ D.subMembership 3, ∃ β', DenEqvCondition D D d β' ∧ e.δ * isAlgebraicIff γ.1 * α = β' * e.δ ∧ matrixInProof_3.RelativeInequalityAt a a p φ (polynomialInProof_2 a φ) (e.δ * isAlgebraicIff γ.1) x (algebraicIndependentEqZero α e.c) := by
+    ∃ γ ∈ D.subMembership 3, ∃ β', DenEqvCondition D D d β' ∧ e.δ * isAlgebraicIff γ.1 * α = β' * e.δ ∧ matrixInProof_3.ChartFrameTransition a a p φ (polynomialInProof_2 a φ) (e.δ * isAlgebraicIff γ.1) x (algebraicIndependentEqZero α e.c) := by
   obtain ⟨k, o⟩ := subalgebraConditionGt m c u h
   have o' : submoduleInProof_28 a x k := ⟨d, α, c, u, o⟩
   obtain ⟨α', β, a1, a2, a3, a4Impl, E₁, E', o₁, o₂, q⟩ := t.fixedFieldMemIcc a m x d α k c u o

@@ -3,7 +3,7 @@ import P.ArithmeticVariants.GrowthSteps.ClsPrimesCondition
 noncomputable section
 namespace Arithmetic.Variants.PointsImpl.HeightTransferCondition_4
 open MvPolynomial NumberField Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.GrowthSteps
-open Arithmetic.RelativeForm (RelativeInequalityAt heightImpl MatrixCardCondition_2 SubMatrixLowRelEqCases)
+open Arithmetic.RelativeForm (EtalePointTangentFrames heightImpl MatrixCardCondition_2 SubMatrixLowRelEqCases)
 open AbcStatement (ht)
 open Fintype (card)
 open Arithmetic.Variants.Toolkit.ParameterDependence.NumberFieldCardCondition_3 Arithmetic.Variants.Toolkit.ParameterDependence.NumberFieldCardCondition_3.UniformlyEncardCondition_2

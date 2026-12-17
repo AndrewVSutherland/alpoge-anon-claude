@@ -15,7 +15,7 @@ theorem charPInProof_4 : CharP (ValuationSubringIdealCondition_2 k) p :=
   charP_of_injective_algebraMap (algebraMap k (ValuationSubringIdealCondition_2 k)).injective p
 
 theorem xMemAbcAndLogarithmicRadicalBound (u : ValuationSubringIdealCondition_2 k) {x : ValuationSubringIdealCondition_2 k} (hx : IsAlgebraic k x) :
-    x ∈ abc_and_logarithmicRadicalBound u :=
+    x ∈ integralClosureOfAdjoin u :=
   hx.isIntegral.tower_top
 
 theorem xIdentity_137 {s : Set (ValuationSubringIdealCondition_2 k)} (σ : subgroupInProof_28 s) {x : ValuationSubringIdealCondition_2 k}
@@ -27,9 +27,9 @@ theorem xIdentity_137 {s : Set (ValuationSubringIdealCondition_2 k)} (σ : subgr
 
 theorem finrankLeNcard (coeffEqSupport : FlatIntermediateFieldCondition) (contDiffAtIdentity : CorollariesCondition_43) {s : Set (ValuationSubringIdealCondition_2 k)}
     (v : Finset (ValuationSubringIdealCondition_2 k))
-    (hvImpl : ∀ y ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k), ∀ y' ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k)⁻¹,
-      (∀ σ ∈ subgroupInProof_28 s, σ (y - y') = y - y') → ∃ i : ℕ, ∃ a ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k),
-        ∃ a' ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k)⁻¹, (∀ σ ∈ subgroupInProof_28 s, σ a = a) ∧
+    (hvImpl : ∀ y ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k), ∀ y' ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k)⁻¹,
+      (∀ σ ∈ subgroupInProof_28 s, σ (y - y') = y - y') → ∃ i : ℕ, ∃ a ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k),
+        ∃ a' ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k)⁻¹, (∀ σ ∈ subgroupInProof_28 s, σ a = a) ∧
           (y - y') ^ p ^ i - a - a' ∈
             Submodule.span (algebraicClosure k (ValuationSubringIdealCondition_2 k)) (v : Set (ValuationSubringIdealCondition_2 k)))
     {ι : Type} [Fintype ι] [DecidableEq ι]
@@ -68,10 +68,10 @@ theorem finrankLeNcard (coeffEqSupport : FlatIntermediateFieldCondition) (contDi
     rw [sub_pow_char_pow]
     ring
   have hIsAlgebraicEqMemAlgebraicClosure : ∀ j, IsAlgebraic k (g j : ValuationSubringIdealCondition_2 k) := fun j => mem_algebraicClosure_iff.mp (g j).2
-  have hCNotMemAdjoin : c ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k) :=
+  have hCNotMemAdjoin : c ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k) :=
     Subalgebra.sum_mem _ fun j _ => Subalgebra.mul_mem _ (xMemAbcAndLogarithmicRadicalBound _ (hIsAlgebraicEqMemAlgebraicClosure j))
       (Subalgebra.sub_mem _ (Subalgebra.pow_mem _ (hy j) _) (ha j))
-  have hCBound_2 : c ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k)⁻¹ := by
+  have hCBound_2 : c ∈ integralClosureOfAdjoin (existsArithmeticAbelianHeights k)⁻¹ := by
     rw [hc']
     exact Subalgebra.sum_mem _ fun j _ => Subalgebra.mul_mem _
       (xMemAbcAndLogarithmicRadicalBound _ (hIsAlgebraicEqMemAlgebraicClosure j))

@@ -143,7 +143,7 @@ structure periodPair_4 (s : EmbeddingDimAddSubgroupToOverData i c q) where
   r : PrImpl → ℝ
   evalEqSuccAbove : TotalDegreeValuationSubringCondition s.R (integralBound i.divisorsInProof_3) c i.e s.μ h x E F hw B
   pl : ∀ l ∈ 𝓛, ¬ l.1 ∣ i.p * i.p' ∧ 0 < a l ∧ l.1 ^ a l ∣ i.N ∧ 0 < r l ∧ r l * l.1 ^ (2 * a l - 2) < 1 ∧
-    r l ^ c ^ 3 * l.1 ^ a l ≤ 1 ∧ RelativeInequalityAt D.L (v l).toVal (integralBound i.𝔱) c i.e i.ψ h hw (r l)
+    r l ^ c ^ 3 * l.1 ^ a l ≤ 1 ∧ FiltrationStabilizerIndexBound D.L (v l).toVal (integralBound i.𝔱) c i.e i.ψ h hw (r l)
 def periodPair_4.N {s : EmbeddingDimAddSubgroupToOverData i c q} (τ : periodPair_4 s) : ℕ := ∏ l ∈ τ.𝓛, l.1 ^ τ.a l
 structure SubalgebraSubgroupFactorizationData {s : EmbeddingDimAddSubgroupToOverData i c q} (τ : periodPair_4 s) (c₁ C C' q₁ : ℕ) where
   D₁ : Dt

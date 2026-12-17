@@ -7,25 +7,25 @@ noncomputable section
 
 section
 variable {K V V' : Type} [Field K] [AddCommGroup V] [Module K V] [AddCommGroup V'] [Module K V'] {g : V → V} {δ : ℕ} {y : V}
-def SubmoduleSystem (K : Type) [Field K] [Module K V] (g : V → V) (y : V) : Prop := ∃ (m n : ℕ) (c : K), m < n ∧ g^[n] y = c • g^[m] y
+def PreperiodicUpToScalar (K : Type) [Field K] [Module K V] (g : V → V) (y : V) : Prop := ∃ (m n : ℕ) (c : K), m < n ∧ g^[n] y = c • g^[m] y
 variable (hg : ∀ (c : K) y, g (c • y) = c ^ δ • g y)
 include hg
 theorem powIdentity_317 (n : ℕ) (c : K) (y : V) : g^[n] (c • y) = c ^ δ ^ n • g^[n] y := by
   induction n with
   | zero => simp
   | succ n ih => rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ih, hg, ← pow_mul, pow_succ]
-theorem SubmoduleSystem.smul (h : SubmoduleSystem K g y) {c : K} (hc : c ≠ 0) : SubmoduleSystem K g (c • y) := by
+theorem PreperiodicUpToScalar.smul (h : PreperiodicUpToScalar K g y) {c : K} (hc : c ≠ 0) : PreperiodicUpToScalar K g (c • y) := by
   obtain ⟨m, n, e, h1, h2⟩ := h
   exact ⟨m, n, c ^ δ ^ n * e * (c ^ δ ^ m)⁻¹, h1, by
     rw [powIdentity_317 hg, powIdentity_317 hg, h2, smul_smul, smul_smul, inv_mul_cancel_right₀ (pow_ne_zero _ hc)]⟩
-theorem SubmoduleSystem.eNNRealIdentity (h : SubmoduleSystem K g y) : SubmoduleSystem K g (g y) := by
+theorem PreperiodicUpToScalar.eNNRealIdentity (h : PreperiodicUpToScalar K g y) : PreperiodicUpToScalar K g (g y) := by
   obtain ⟨m, n, e, h1, h2⟩ := h
   exact ⟨m, n, e ^ δ, h1, by
     rw [← Function.iterate_succ_apply, ← Function.iterate_succ_apply, Function.iterate_succ_apply', Function.iterate_succ_apply',
       h2, hg]⟩
-theorem SubmoduleSystem.lift (h : SubmoduleSystem K g y) (hδ : δ ≠ 0) {g' : V' → V'} {r : ℕ} {Z : V → V' → Prop} (step : ∀ v z, Z v z → Z (g v) (g' z))
+theorem PreperiodicUpToScalar.lift (h : PreperiodicUpToScalar K g y) (hδ : δ ≠ 0) {g' : V' → V'} {r : ℕ} {Z : V → V' → Prop} (step : ∀ v z, Z v z → Z (g v) (g' z))
     (scale : ∀ v z (c : K), c ≠ 0 → Z v z → Z (c • v) (c ^ r • z)) (fin : ∀ v, {z | Z v z}.Finite) {w : V'} (hw : Z y w) :
-    SubmoduleSystem K g' w := by
+    PreperiodicUpToScalar K g' w := by
   obtain ⟨m, p, c, hc, he⟩ : ∃ (m p : ℕ) (c : K), c ≠ 0 ∧ g^[p + 1] (g^[m] y) = c • g^[m] y := by
     obtain ⟨m, n, c, h1, h2⟩ := h
     rcases eq_or_ne c 0 with rfl | hc
@@ -128,10 +128,10 @@ theorem rangeIff_3 {a : σ.Q} : SubmoduleMatrixCondition a ↔ ∀ τ ∈ Set.ra
     exact ⟨q, e.symm.trans (eq_ratCast _ q)⟩
 
 theorem cardEqPow (D : submoduleInProof_22 σ) {y : Fin (D.M + 1) → σ.Q} (h0 : y ≠ 0) (h1 : D.I ≤ colLeSpan σ.Q y)
-    (h2 : ∀ᶠ i in σ.U, SubmoduleSystem AlgebraicClosureCarrier (eNNRealIdentity (D.f i)) (mulEqDiagonal y i)) {c : σ.Q} (hc : c ≠ 0) (h3 : ∀ j, SubmoduleMatrixCondition (c * y j)) : c • y ∈ D.P := by
+    (h2 : ∀ᶠ i in σ.U, PreperiodicUpToScalar AlgebraicClosureCarrier (eNNRealIdentity (D.f i)) (mulEqDiagonal y i)) {c : σ.Q} (hc : c ≠ 0) (h3 : ∀ j, SubmoduleMatrixCondition (c * y j)) : c • y ∈ D.P := by
   refine ⟨smul_ne_zero hc h0, aevalIdentity_33 D.hom (fun _ _ h _ => h1 h) c, h3, ?_⟩
   filter_upwards [h2, repIdentity_12 c y, σ.repIff c] with i a b d
-  show SubmoduleSystem AlgebraicClosureCarrier (eNNRealIdentity (D.f i)) (mulEqDiagonal (c • y) i)
+  show PreperiodicUpToScalar AlgebraicClosureCarrier (eNNRealIdentity (D.f i)) (mulEqDiagonal (c • y) i)
   rw [b]; exact a.smul (powIdentity_11 (D.isHomogeneousInProof_7 i)) fun e => hc (d.1 e)
 
 theorem idealEqLog : PtsTailGtCondition := fun σ D => by
@@ -190,7 +190,7 @@ theorem idealEqLog : PtsTailGtCondition := fun σ D => by
     refine ⟨_, cardEqPow E a0 (fun P hP => (aeval_bind₁ y C.G P).symm.trans (hy.2.1 (C.maps P hP))) ?_ (inv_ne_zero hl) fun j =>
       rangeIff_3.2 fun τ hτ => ?_⟩
     · filter_upwards [hy.2.2.2, filterUpwardsEventuallyAllEq E y] with i a b
-      exact b ▸ SubmoduleSystem.eNNRealIdentity (powIdentity_11 (E.isHomogeneousInProof_7 i)) a
+      exact b ▸ PreperiodicUpToScalar.eNNRealIdentity (powIdentity_11 (E.isHomogeneousInProof_7 i)) a
     · have := aevalIff_15.1 (hy.2.1 (C.twist τ hτ j l))
       have s := heightConjectureIffRoot τ τ (fun _ => rfl) fun i => rangeIff_3.1 (hy.2.2.1 i) τ hτ
       rw [map_sub, map_mul, map_mul, ← s, ← s, sub_eq_zero] at this
@@ -201,7 +201,7 @@ theorem idealEqLog : PtsTailGtCondition := fun σ D => by
     rw [map_mul, aeval_X, mul_ne_zero_iff] at a4Impl
     refine ⟨z, ⟨Function.ne_iff.2 ⟨0, a4Impl.2⟩, a2, fun j => rangeIff_3.2 fun τ hτ => a3 τ hτ j, ?_⟩, a4Impl.1⟩
     filter_upwards [hp.2.2.2, (hZImpl _ _).1 a1, z1Impl, z2Impl, powMemAddSubmonoid] with i b1Impl b2Impl b3Impl b4Impl pointSubmoduleLePow
-    exact SubmoduleSystem.lift (powIdentity_11 (D.isHomogeneousInProof_7 i)) b1Impl hδ (fun v z => b3Impl (v, z)) (fun v z c hc h => b4Impl (v, z, c) ⟨hc, h⟩)
+    exact PreperiodicUpToScalar.lift (powIdentity_11 (D.isHomogeneousInProof_7 i)) b1Impl hδ (fun v z => b3Impl (v, z)) (fun v z c hc h => b4Impl (v, z, c) ⟨hc, h⟩)
       (fun v => by_contra fun h => pointSubmoduleLePow (v, fun n => (Set.Infinite.natEmbedding _ h n).1)
         (fun n => (Set.Infinite.natEmbedding _ h n).2) (Subtype.val_injective.comp (Set.Infinite.natEmbedding _ h).injective)) b2Impl
 

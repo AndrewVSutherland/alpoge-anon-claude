@@ -21,7 +21,7 @@ private theorem MatrixLinearIndependentCondition.continuousDense (c : MatrixLine
       (g := fun w => y w j * ev (u w).xIdentity_2 (c.domain j) (c.ratio j i)) (fun w hw => ?_) (by fun_prop)
       (((continuous_apply j).comp hy).continuousOn.mul d.continuousOn) Set.inter_subset_left
       (hD.open_subset_closure_inter o) hj
-    obtain ⟨k₁, k₂⟩ := ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.chartImpl c' (h w hw.2) j
+    obtain ⟨k₁, k₂⟩ := ChartsAndUniformization.OverSpecOpensData.IsHomogeneousCoordsOf.chartImpl c' (h w hw.2) j
     exact k₂ (k₁.1 hw.1) i
   exact ⟨j, hj, Ne.isUnit fun n => y₀ z (funext fun i => by rw [key, n, zero_mul, Pi.zero_apply]), key⟩
 
@@ -120,7 +120,7 @@ private theorem AlgebraicNumbersChartOpensComplex.ChartMvPolynomialChartAtSource
   have := all (L (mapsToIdentity X.Ω a))
   rw [L.symm_apply_apply, hd, MatrixLinearIndependentCondition.comapSubmoduleIff_5] at this
   rw [hN, MatrixLinearIndependentCondition.comapSubmoduleIff_5]
-  exact (ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.smul c this).2 ⟨(Units.mk0 d d₀)⁻¹, (inv_smul_smul₀ d₀ _).symm⟩
+  exact (ChartsAndUniformization.OverSpecOpensData.IsHomogeneousCoordsOf.smul c this).2 ⟨(Units.mk0 d d₀)⁻¹, (inv_smul_smul₀ d₀ _).symm⟩
 
 theorem rightNeZeroOfMulCastNeZero : NumberFieldAlgebraicNumbersCondition_16 := by
   rintro K _ A e g F χ E k _ hχ hE k₀ inv N₀ ⟨n, rfl⟩

@@ -6,7 +6,7 @@ namespace UniformPoints.CompEquivIsTranscendenceBasisTheory_2.C
 open IntermediateField Set Submodule UniformBounds UniformBoundedness.ReductionModP.J
 variable {k K M Ω L σ : Type} [Field k] [Field K] [Field M] [Field Ω] [Field L] [Algebra k K]
 theorem relativeInequalityAtIff_5 [Fintype σ] [DecidableEq σ] {D E : σ → Derivation k K K} {c g : K} {O : ValuationSubring K} {m : ℕ} {γ : O.ValueGroup} (c0 : c ≠ 0) (h : ∀ u, evalInProof D u = c * evalInProof E u) :
-    RelativeInequalityAt D O m (g * c ^ m) γ ↔ RelativeInequalityAt E O m g γ := exists_congr fun u => and_congr_right fun _ => by
+    BoundedByJacobianPower D O m (g * c ^ m) γ ↔ BoundedByJacobianPower E O m g γ := exists_congr fun u => and_congr_right fun _ => by
   rw [h, map_mul, map_mul, map_pow, mul_pow, mul_left_comm, mul_comm, mul_le_mul_iff_right₀ (pow_pos (O.valuation.pos_iff.2 c0) m)]
 theorem den {U : ℕ → Submodule k K} (o : 1 ∈ U 0) (m : ∀ c c', U c * U c' ≤ U (c + c')) {w : ℕ} (g : adjoin k {a | ∃ g ∈ (U w : Set K), ∃ g' ∈ (U w : Set K), a = g / g'} = ⊤) {ι : Type} (x : ι → K)
     (s : Finset ι) : ∃ w q, q ≠ 0 ∧ q ∈ U w ∧ ∀ i ∈ s, q * x i ∈ U w := by
@@ -129,8 +129,8 @@ theorem mvPolynomialIff_4 (vEqZero : MatrixIsHomogeneousCondition) (pderivGt : M
     {Y : σ → K} {E : σ → Derivation k K K} (submoduleZMod : subringInProof_4 Y E) {z : τ → F} (tendstoGtAtTop_2 : IsTranscendenceBasis k z) {v : κ → K} {Dv : κ → Derivation F K K} (stepSub : subringInProof_4 v Dv) {j : K →ₐ[k] L} (fr : LeadInlCarrier Ω j)
     {t : β → Ω} (tt : IsTranscendenceBasis Q t) {ξ : τ → L} (hξ : ∀ i, ∃ c ≠ (0 : Ω), ∃ c' : Ω, ξ i = c • j (algebraMap F K (z i)) + algebraMap Ω L c')
     {IdealIsAdicCompleteCondition : β ⊕ τ ⊕ κ → Derivation Q L L} (inlInProof_2 : subringInProof_4 (Sum.elim (algebraMap Ω L ∘ t) (Sum.elim ξ (j ∘ v))) IdealIsAdicCompleteCondition) : ∃ (c : K) (E' : σ → Derivation Ω L L), c ≠ 0 ∧ subringInProof_4 (j ∘ Y) E' ∧
-      (∀ O, KillKillData F O → ∀ m g, RelativeInequalityAt E O m g 1 → RelativeInequalityAt Dv O m (g * c ^ m) 1) ∧ ∀ (U : ValuationSubring L) (y : K) (r : Ω), r ≠ 0 → KillKillData Ω U → (∀ g, RelativeInequalityAt E' U 1 g 1 → U.valuation g ≤ U.valuation (j y ^ 2)⁻¹) →
-        ∀ g, RelativeInequalityAt IdealIsAdicCompleteCondition U 1 g 1 → U.valuation g ≤ U.valuation ((algebraMap Ω L r)⁻¹ * j ((y ^ 2)⁻¹ * c)) := by
+      (∀ O, KillKillData F O → ∀ m g, BoundedByJacobianPower E O m g 1 → BoundedByJacobianPower Dv O m (g * c ^ m) 1) ∧ ∀ (U : ValuationSubring L) (y : K) (r : Ω), r ≠ 0 → KillKillData Ω U → (∀ g, BoundedByJacobianPower E' U 1 g 1 → U.valuation g ≤ U.valuation (j y ^ 2)⁻¹) →
+        ∀ g, BoundedByJacobianPower IdealIsAdicCompleteCondition U 1 g 1 → U.valuation g ≤ U.valuation ((algebraMap Ω L r)⁻¹ * j ((y ^ 2)⁻¹ * c)) := by
   have := zeroLocusGt k Ω
   have fL := IntermediateFieldCharZeroCondition.top Ω inlInProof_2.fg
   have memSupMapAddMem := isTranscendenceBasisElim tendstoGtAtTop_2 stepSub.tb

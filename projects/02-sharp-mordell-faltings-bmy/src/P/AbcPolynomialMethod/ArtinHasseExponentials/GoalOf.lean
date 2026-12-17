@@ -1,7 +1,7 @@
 import P.AbcPolynomialMethod.ArtinHasseExponentials.PrimeDepCondition2
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepWittVectorTheory_2
+namespace Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepWittVectorTheory_2
 open ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials.RestrictSupportMonomialMemRestrictTheory Arithmetic.AllDegreesForm MvPolynomial
 
 theorem goal_of (h1 : PrimeDepCondition_25) (h2 : PrimeDepCondition_19) (h3 : PrimeDepCondition_18) : PrimeDepCondition_27 := by
@@ -39,4 +39,4 @@ theorem goal_of (h1 : PrimeDepCondition_25) (h2 : PrimeDepCondition_19) (h3 : Pr
   · simp only [dite_eq_left hN]
     exact hENNRealEqBy y N hN T θ
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepWittVectorTheory_2
+end Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepWittVectorTheory_2

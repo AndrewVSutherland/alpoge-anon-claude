@@ -52,16 +52,16 @@ theorem pderivDivisibilityEqCard_2 (μ : L) (ξ : κ → L) : pderivDivisibility
     rw [← mul_assoc, div_mul_cancel_of_imp fun z => by rw [z, map_zero], mul_comm (D a μ)]
 section
 variable {m : ℕ} {g : L} {γ γ' : O.ValueGroup}
-theorem aevalEqPolynomial_2 (h : RelativeInequalityAt D O m g γ) (a : L) (l : O.valuation a * γ ≤ γ') : RelativeInequalityAt D O m (a * g) γ' := h.imp fun _ u => ⟨u.1, (map_mul _ _ _).trans_le
+theorem aevalEqPolynomial_2 (h : BoundedByJacobianPower D O m g γ) (a : L) (l : O.valuation a * γ ≤ γ') : BoundedByJacobianPower D O m (a * g) γ' := h.imp fun _ u => ⟨u.1, (map_mul _ _ _).trans_le
   ((mul_le_mul_right u.2 _).trans ((mul_assoc _ _ _).symm.trans_le (mul_le_mul_left l _)))⟩
-theorem semiconjByMatrix (h : RelativeInequalityAt D O m g γ) {a : L} (l : a ∈ O) : RelativeInequalityAt D O m (a * g) γ := aevalEqPolynomial_2 h a (mul_le_of_le_one_left' ((O.valuation_le_one_iff _).2 l))
-theorem aevalEqSpan (h : RelativeInequalityAt D O m g γ) (o : Over Ω O) : ∀ g' ∈ span Ω {g}, RelativeInequalityAt D O m g' γ := fun _ p =>
+theorem semiconjByMatrix (h : BoundedByJacobianPower D O m g γ) {a : L} (l : a ∈ O) : BoundedByJacobianPower D O m (a * g) γ := aevalEqPolynomial_2 h a (mul_le_of_le_one_left' ((O.valuation_le_one_iff _).2 l))
+theorem aevalEqSpan (h : BoundedByJacobianPower D O m g γ) (o : Over Ω O) : ∀ g' ∈ span Ω {g}, BoundedByJacobianPower D O m g' γ := fun _ p =>
   (mem_span_singleton.1 p).elim fun c e => e ▸ (Algebra.smul_def c g).symm ▸ semiconjByMatrix h (o c)
-theorem differentiableAtEqToP {D' : κ → Derivation Ω L L} {J : L} (c : ∀ v, evalInProof D' v = J * evalInProof D v) : RelativeInequalityAt D' O m g γ ↔ RelativeInequalityAt D O m g (γ * O.valuation J ^ m) :=
+theorem differentiableAtEqToP {D' : κ → Derivation Ω L L} {J : L} (c : ∀ v, evalInProof D' v = J * evalInProof D v) : BoundedByJacobianPower D' O m g γ ↔ BoundedByJacobianPower D O m g (γ * O.valuation J ^ m) :=
   exists_congr fun v => and_congr_right fun _ => by rw [c, map_mul, mul_pow, mul_assoc]
 variable [CharZero Ω] (uniformBounds_2 : RelativeInequalityAtCardCondition) {y : κ → L} (f : subringInProof_4 y D) (d : KillKillData Ω O)
 include uniformBounds_2 f d
-theorem relativeInequalityAtCard {x : Option κ → L} (h : ∀ o, RelativeInequalityAt D O m (x o) γ) : RelativeInequalityAt D O ((Fintype.card κ + 1) * m + 1) (pderivDivisibility (D ·) x) (γ ^ (Fintype.card κ + 1)) := by
+theorem relativeInequalityAtCard {x : Option κ → L} (h : ∀ o, BoundedByJacobianPower D O m (x o) γ) : BoundedByJacobianPower D O ((Fintype.card κ + 1) * m + 1) (pderivDivisibility (D ·) x) (γ ^ (Fintype.card κ + 1)) := by
   obtain ⟨o, valuationBound⟩ := Finite.exists_max fun o => O.valuation (x o)
   have e : x ∘ Equiv.swap none o = fun b => x o * b.elim 1 fun a => x (Equiv.swap none o (some a)) / x o := funext fun b => by
     cases b with
@@ -80,7 +80,7 @@ theorem finiteDimensionalAdjoin : FiniteDimensional (adjoin Ω (range y)) L ∧ 
   have := fg_top_iff.1 f.fg
   have := Algebra.EssFiniteType.of_comp Ω (adjoin Ω (range y)) L
   exact ⟨Algebra.finite_of_essFiniteType_of_isAlgebraic, inferInstance⟩
-theorem valuationEqOne_2 {i : κ} (v : IsTranscendenceBasisValuation Ω O y i) (u : IooCarrierCondition O (y i)) (h : RelativeInequalityAt D O 1 g (O.valuation (y i)⁻¹)) : y i * g ∈ O := by
+theorem valuationEqOne_2 {i : κ} (v : IsTranscendenceBasisValuation Ω O y i) (u : IooCarrierCondition O (y i)) (h : BoundedByJacobianPower D O 1 g (O.valuation (y i)⁻¹)) : y i * g ∈ O := by
   rw [(uniformBounds_2 Ω L f.fg κ y D f O d).2.1 y i _ _ _ v u, show evalInProof D y = 1 from (congrArg _ (Matrix.ext f.dual)).trans Matrix.det_one, map_inv₀,
     le_inv_mul_iff₀ ((Valuation.pos_iff _).2 u.1), map_one, one_pow, ← map_mul] at h
   exact (O.valuation_le_one_iff _).1 h
@@ -119,7 +119,7 @@ theorem evalDistinct (c : ∀ c : k, mvPowerSeries φ (algebraMap k L c) (algebr
 variable (k φ) in
 def SubringEvalCondition_2 (i : σ) : Prop := ∀ (u : σ → L) E (w : {j // j ≠ i} → S) Δ, subringInProof_4 (k := k) u E → IsTranscendenceBasisValuation k O u i → IooCarrierCondition O (u i) → (∀ j, mvPowerSeries φ (u j.1) (w j)) → subringInProof_4 (k := k) w Δ →
   ∀ g η A h r, mvPowerSeries φ g (A * ∏ j, h j) → mvPowerSeries φ (u i * η) (A ^ (r + 1) * (∏ j, h j) ^ r * evalInProof Δ h) → ∃ m, mvPowerSeries φ (u i * m) (A * evalInProof Δ h) ∧
-    ∀ U, KillKillData k U → ∀ a, ∀ β ≠ (0 : L), RelativeInequalityAt E U a g (U.valuation β) → RelativeInequalityAt E U ((r + 1) * a + 1) η (U.valuation β ^ (r + 1)) → RelativeInequalityAt E U (a + 1) m (U.valuation β)
+    ∀ U, KillKillData k U → ∀ a, ∀ β ≠ (0 : L), BoundedByJacobianPower E U a g (U.valuation β) → BoundedByJacobianPower E U ((r + 1) * a + 1) η (U.valuation β ^ (r + 1)) → BoundedByJacobianPower E U (a + 1) m (U.valuation β)
 
 theorem integralBoundEqMin [CharZero k] [Algebra k Ω] [IsScalarTower k Ω L] (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds : UpdateSubringCondition) (uniformBounds_2 : RelativeInequalityAtCardCondition) (rel : MvPolynomialCardCondition) (log : EncArrCondition) {t : τ → Ω} {y : κ → L} {i : τ}
     {s : {j // j ≠ i} → S} {y' : κ → S} {Δ : κ → Derivation (adjoin k (range s)) S S} (redPtsImage : SubringEvalCondition_2 k φ (.inl i : τ ⊕ κ)) (fg : IntermediateFieldCharZeroCondition k L)

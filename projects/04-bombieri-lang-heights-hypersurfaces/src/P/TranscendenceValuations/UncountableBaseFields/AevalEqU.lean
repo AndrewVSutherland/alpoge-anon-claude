@@ -6,7 +6,7 @@ set_option autoImplicit false
 noncomputable section
 namespace UniformPoints.ValuationLeOneIffPowLePowLeftTheory.W
 open MvPolynomial Set
-open UniformBounds (ratFuncSubmodule RelativeInequalityAt submoduleIff_5)
+open UniformBounds (ratFuncSubmodule BoundedByJacobianPower submoduleIff_5)
 open UniformPoints.AdjoinRangeEqRangeAevalValuationTheory
 
 theorem aevalEqU (fixedFieldMemIcc : UniformPoints.W.NumberFieldSubmoduleCondition) (uniformPoints_11 : UniformPoints.OverEvalCondition_2) (uniformBounds_3 : UniformBounds.SubringIsAlgebraicCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) : UniformPoints.W.CharZeroIsAlgClosedCondition := by
@@ -15,7 +15,7 @@ theorem aevalEqU (fixedFieldMemIcc : UniformPoints.W.NumberFieldSubmoduleConditi
   choose p p0 hp using fun q : Fin M × (σ → Fin M) => submoduleMatrix_2.den (k := k) (fun a => x (q.2 a) / x q.1) f
   obtain ⟨e, he⟩ : ∃ e, ∀ q, (s + 1) * (p q).totalDegree ≤ e :=
     ⟨Finset.univ.sup fun q => (s + 1) * (p q).totalDegree, fun q => Finset.le_sup (f := fun q => (s + 1) * (p q).totalDegree) (Finset.mem_univ q)⟩
-  have smImpl : ∀ O m t γ, RelativeInequalityAt D O m t γ → O.valuation f * γ ≤ 1 → RelativeInequalityAt D O m (f * t) 1 := by
+  have smImpl : ∀ O m t γ, BoundedByJacobianPower D O m t γ → O.valuation f * γ ≤ 1 → BoundedByJacobianPower D O m (f * t) 1 := by
     rintro O m t γ ⟨w, h1, h2⟩ h3
     refine ⟨w, h1, ?_⟩
     rw [map_mul]

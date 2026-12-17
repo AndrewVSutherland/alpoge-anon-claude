@@ -317,7 +317,7 @@ theorem valuationSubringIdentity_26 (hV : ArithmeticUnivCondition) (s : Finset (
     ((add_le_add (prodEqMul.trans (add_le_add le_rfl m1)) m1).trans_eq ?_))
   rw [Fintype.card_fin]; push_cast; ring
 
-structure Cone.RelativeInequalityAt (c : Cone AlgebraicClosureCarrier Ω t) {σ : UltrafilterTendstoAtTopRepData} (e : σ.Pt Ω) : Prop where
+structure Cone.ConeGoodReductionAt (c : Cone AlgebraicClosureCarrier Ω t) {σ : UltrafilterTendstoAtTopRepData} (e : σ.Pt Ω) : Prop where
   mem : ∀ a ∈ c.E, a ∈ e.O
   unit : ∀ a, e.O.valuation (c.s a) = 1
   small : ∀ a ∈ c.E, σ.MatrixDerivationCondition (e.val a)
@@ -328,16 +328,16 @@ theorem submoduleMatrix_4.mvPolynomialIdentity_17 {σ : UltrafilterTendstoAtTopR
   have h3 := (e.powIdentity_124 h h1 0).2.1
   rw [div_mul_cancel₀ _ fun e0 => by simp [e0] at hb] at h3
   exact ⟨h2, eq_div_of_mul_eq h2 h3.symm⟩
-theorem Cone.RelativeInequalityAt.zMod_193 {c : Cone AlgebraicClosureCarrier Ω t} {σ : UltrafilterTendstoAtTopRepData} {e : σ.Pt Ω} (he : c.RelativeInequalityAt e) {x : Ω} (hx : x ∈ c.E) (h0 : x ≠ 0) :
+theorem Cone.ConeGoodReductionAt.zMod_193 {c : Cone AlgebraicClosureCarrier Ω t} {σ : UltrafilterTendstoAtTopRepData} {e : σ.Pt Ω} (he : c.ConeGoodReductionAt e) {x : Ω} (hx : x ∈ c.E) (h0 : x ≠ 0) :
     e.O.valuation x = 1 := by
   have := (submoduleMatrix_4.valuationIff_20 (x := 1) e.O h0).2 (he.mem _ (div_mem (one_mem _) hx))
   rw [map_one] at this
   exact le_antisymm ((e.O.valuation_le_one_iff x).2 (he.mem x hx)) this
-theorem Cone.RelativeInequalityAt.hom {c : Cone AlgebraicClosureCarrier Ω t} {σ : UltrafilterTendstoAtTopRepData} {e : σ.Pt Ω} (he : c.RelativeInequalityAt e) {g : Ω} {m : ℤ} {a} (h : g / c.s a ^ m ∈ c.E) :
+theorem Cone.ConeGoodReductionAt.hom {c : Cone AlgebraicClosureCarrier Ω t} {σ : UltrafilterTendstoAtTopRepData} {e : σ.Pt Ω} (he : c.ConeGoodReductionAt e) {g : Ω} {m : ℤ} {a} (h : g / c.s a ^ m ∈ c.E) :
     g ∈ e.O ∧ e.val g = e.val (g / c.s a ^ m) * e.val (c.s a) ^ m := by
   have := (e.powIdentity_124 (he.mem _ h) ((e.O.valuation_le_one_iff _).1 (he.unit a).le) 0).2.2.2.2 m (he.unit a)
   rwa [div_mul_cancel₀ _ (zpow_ne_zero m (c.valueNeZero_33 a))] at this
-theorem Cone.frames (hV : ArithmeticUnivCondition) (c : Cone AlgebraicClosureCarrier Ω t) {σ : UltrafilterTendstoAtTopRepData} {e : σ.Pt Ω} (he : c.RelativeInequalityAt e) {Λ : Type} [Finite Λ] (g : Λ → Ω)
+theorem Cone.frames (hV : ArithmeticUnivCondition) (c : Cone AlgebraicClosureCarrier Ω t) {σ : UltrafilterTendstoAtTopRepData} {e : σ.Pt Ω} (he : c.ConeGoodReductionAt e) {Λ : Type} [Finite Λ] (g : Λ → Ω)
     (m : Λ → ℤ) (h : ∀ i, g i / c.s 0 ^ m i ∈ c.E) (N : ℕ) : ∃ (B : Type) (_ : Fintype B) (j : B → σ.Q) (u : B → Fin t → σ.Q),
       σ.RepMonoCondition j u 0 ∧ ∀ O : ValuationSubring σ.Q, Over AlgebraicClosureCarrier O → ∀ (μ : O.ValueGroup) (ρ : B → O.ValueGroup),
       μ = valueGroupInProof O (e.val ∘ c.s) → (∀ β, ρ β = O.valuation (j β) * (μ / O.valuation (e.val (c.s 0))) ^ (t + 1)) →
@@ -419,7 +419,7 @@ theorem Cone.frames (hV : ArithmeticUnivCondition) (c : Cone AlgebraicClosureCar
       ← zpow_natCast μ, ← zpow_add₀ hμ0, sub_add_cancel, ← mul_assoc]
     exact mul_le_mul' this le_rfl
 theorem relativeInequalityAtEqS (σ : UltrafilterTendstoAtTopRepData) (s : Fin (t + 1) → σ.Q) (h : ∀ a ∈ totalDegreeEqAeval s, σ.MatrixDerivationCondition a) (ht : algebraicIndependentEqZero AlgebraicClosureCarrier (totalDegreeEqAeval s) = t)
-    (h0 : s ≠ 0) : ∃ (Ω : Type) (_ : Field Ω) (_ : Algebra AlgebraicClosureCarrier Ω) (c : Cone AlgebraicClosureCarrier Ω t) (e : σ.Pt Ω), c.RelativeInequalityAt e ∧
+    (h0 : s ≠ 0) : ∃ (Ω : Type) (_ : Field Ω) (_ : Algebra AlgebraicClosureCarrier Ω) (c : Cone AlgebraicClosureCarrier Ω t) (e : σ.Pt Ω), c.ConeGoodReductionAt e ∧
       e.val ∘ c.s = s := by
   obtain ⟨D, hD⟩ := derivationEqAlgebraMap_4 (k := AlgebraicClosureCarrier) (Fin (t + 1))
   obtain ⟨f, hf⟩ : ∃ f, f = algebraMap (MvPolynomial (Fin (t + 1)) AlgebraicClosureCarrier) (FractionRing (MvPolynomial (Fin (t + 1)) AlgebraicClosureCarrier)) :=

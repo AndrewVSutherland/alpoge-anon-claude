@@ -16,7 +16,7 @@ theorem sMemSubmodule_2 {d p s j r J a : ℕ} (hp : p = s * j + r) (l : (d + 2) 
   nlinarith
 theorem filterLab (d e l : ℕ) : (d + 2) * ((e + l * (e + 1)) * (d + 2) + 1) ≤ (e + 1) * ((d + 2) ^ 2 * (l + 1)) := Nat.le.intro (k := (d + 2) * (d + 1)) (by ring)
 variable {k Ω R L σ τ κ I Λ : Type} [Field k] [Field Ω] [Field R] [Field L] [Algebra Ω R] [Fintype κ] [DecidableEq κ] [Fintype τ] [Fintype σ] [DecidableEq σ]
-theorem matrixInProof_60 {D : κ → Derivation Ω R R} {m : ℕ} {g : R} : g ∈ ratFuncSubmodule D m ↔ ∀ O, KillKillData Ω O → RelativeInequalityAt D O m g 1 := submoduleIff_5
+theorem matrixInProof_60 {D : κ → Derivation Ω R R} {m : ℕ} {g : R} : g ∈ ratFuncSubmodule D m ↔ ∀ O, KillKillData Ω O → BoundedByJacobianPower D O m g 1 := submoduleIff_5
 theorem chartAtEqFderiv {y : κ → R} {D : κ → Derivation Ω R R} (isHomogeneousIdentity : subringInProof_4 y D) {M e N : ℕ} {x : Fin M → R} {θ : R} (minpolyIdentity : AlgebraicNumbersMatrixIntermediate Ω y (D ·) x θ e N) (δ : τ → Derivation ℤ R R)
     (hδ : ∀ a c, δ a (algebraMap Ω R c) ∈ range (algebraMap Ω R)) {V : Submodule Ω R} (fg : V.FG) {m : ℕ} (m0 : 0 < m) (ρ w : ℕ) : ∃ (l : ℕ) (K : ℕ → Submodule Ω R),
       MvPolynomialReflMoveIntegerCases (δ ·) V K ρ ∧ ∀ i ≤ ρ, K i ≠ ⊥ ∧ (i * m + w) * (card κ + 1) ≤ m * l ∧ K i ≤ submoduleAddSubmonoid Ω (D ·) x θ (m * l) (i * m + w) := by
@@ -93,15 +93,15 @@ theorem spanIdentity_13 [Algebra Ω L] [Fintype I] (ι : I → R →ₐ[Ω] L) (
   choose g a1 a2 using q
   exact ⟨g, a1, e.symm.trans ((Finset.prod_congr rfl fun i _ => congrArg (ι i) (a2 i).symm).trans (h g a1).symm)⟩
 variable [Algebra k L] {D : σ → Derivation k L L} {O : ValuationSubring L}
-theorem integralBound {m m' : ℕ} {g : L} {γ γ' : O.ValueGroup} (a : RelativeInequalityAt D O m g γ) (e : m = m') (l : γ ≤ γ') : RelativeInequalityAt D O m' g γ' := e ▸ a.mono l
-theorem spanInsert_2 [Algebra Ω L] (t : τ → Ω) (o' : Over k O) (o : Over Ω O) (e a : ℕ) {S : Set L} {m : ℕ} (h : ∀ x ∈ S, RelativeInequalityAt D O m x 1) :
-    ∀ x ∈ span k (insert 1 (range (algebraMap Ω L ∘ t))) ^ e * span k S ^ a, RelativeInequalityAt D O (m * a) x 1 := fun x hx =>
+theorem integralBound {m m' : ℕ} {g : L} {γ γ' : O.ValueGroup} (a : BoundedByJacobianPower D O m g γ) (e : m = m') (l : γ ≤ γ') : BoundedByJacobianPower D O m' g γ' := e ▸ a.mono l
+theorem spanInsert_2 [Algebra Ω L] (t : τ → Ω) (o' : Over k O) (o : Over Ω O) (e a : ℕ) {S : Set L} {m : ℕ} (h : ∀ x ∈ S, BoundedByJacobianPower D O m x 1) :
+    ∀ x ∈ span k (insert 1 (range (algebraMap Ω L ∘ t))) ^ e * span k S ^ a, BoundedByJacobianPower D O (m * a) x 1 := fun x hx =>
   PointwiseStopTheory.IrreducibleOrFactorSubsetSdiffTheory.spanInsert t o' o e (S := (span k S ^ a : Submodule k L)) (fun _ q => integralBound (powLeSubmodule (o := o') (span_le.2 h) a q) (mul_comm _ _) (one_pow _).le) x (by rwa [span_eq])
 omit [Fintype τ] in
 theorem mNePolynomial [Fintype Λ] (o : Over k O) {t : τ → L} {b : Λ → L} (hb : range t ⊆ range b) {M 𝒦 B : Submodule k L} (hB : B = span k (insert 1 (range t))) {s r a q c : ℕ} (s0 : 0 < s)
     (elimInProof_8 : M ≤ submoduleInProof_104 D s (ht b O ^ ((q + 1) * s)) k o) (hSubmoduleBound : 𝒦 ≤ submoduleInProof_104 D ((r + 1) * a + 1) (ht b O ^ c) k o) {g : L}
-    (val : ∀ β ≠ (0 : L), (∃ γ < O.valuation β ^ s, ∀ g ∈ M ^ a * B ^ (q * s), RelativeInequalityAt D O (s * a) g γ) ∨ ((∀ g ∈ M ^ a * B ^ (q * s), RelativeInequalityAt D O (s * a) g (O.valuation β ^ s)) ∧
-      ∀ η ∈ 𝒦 * B ^ (q * r), RelativeInequalityAt D O ((r + 1) * a + 1) η (O.valuation β ^ (r + 1))) → RelativeInequalityAt D O (a + 1) g (O.valuation β)) : RelativeInequalityAt D O (a + 1) g (ht b O ^ ((q + 1) * (a + 1))) := by
+    (val : ∀ β ≠ (0 : L), (∃ γ < O.valuation β ^ s, ∀ g ∈ M ^ a * B ^ (q * s), BoundedByJacobianPower D O (s * a) g γ) ∨ ((∀ g ∈ M ^ a * B ^ (q * s), BoundedByJacobianPower D O (s * a) g (O.valuation β ^ s)) ∧
+      ∀ η ∈ 𝒦 * B ^ (q * r), BoundedByJacobianPower D O ((r + 1) * a + 1) η (O.valuation β ^ (r + 1))) → BoundedByJacobianPower D O (a + 1) g (O.valuation β)) : BoundedByJacobianPower D O (a + 1) g (ht b O ^ ((q + 1) * (a + 1))) := by
   obtain ⟨β, -, hValuePos_27, hβ⟩ := valuationDistinct b O
   have h1 := oneBound_2 b O
   have botGt : B ≤ submoduleInProof_104 D 0 (ht b O) k o := hB.le.trans (span_le.2 (by

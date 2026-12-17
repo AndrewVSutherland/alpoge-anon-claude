@@ -24,7 +24,7 @@ lemma aIdentity_187 {u : ValuationSubringIdealCondition_2 k} {g : ValuationSubri
   exact h a.2
 
 lemma tensorProductMemAdjoin {u : ValuationSubringIdealCondition_2 k} {g : ValuationSubringIdealCondition_2 k ≃ₐ[k] ValuationSubringIdealCondition_2 k} (hu : g u = u) {x : ValuationSubringIdealCondition_2 k}
-    (hx : x ∈ abc_and_logarithmicRadicalBound u) : g x ∈ abc_and_logarithmicRadicalBound u := by
+    (hx : x ∈ integralClosureOfAdjoin u) : g x ∈ integralClosureOfAdjoin u := by
   let g' : ValuationSubringIdealCondition_2 k →ₐ[Algebra.adjoin k {u}] ValuationSubringIdealCondition_2 k :=
     { (g : ValuationSubringIdealCondition_2 k →+* ValuationSubringIdealCondition_2 k) with commutes' := fun a => aIdentity_187 hu a }
   exact (show IsIntegral _ x from hx).map g'
@@ -33,13 +33,13 @@ lemma uIdentity_35 {u : ValuationSubringIdealCondition_2 k} (hu : u = existsArit
     (ht : g (existsArithmeticAbelianHeights k) = existsArithmeticAbelianHeights k) : g u = u := by
   rcases hu with rfl | rfl <;> simp [ht, map_inv₀]
 
-lemma hunitAbcAndLogarithmicRadicalBound {u : ValuationSubringIdealCondition_2 k} (P : Ideal (abc_and_logarithmicRadicalBound u)) [P.IsMaximal]
+lemma hunitAbcAndLogarithmicRadicalBound {u : ValuationSubringIdealCondition_2 k} (P : Ideal (integralClosureOfAdjoin u)) [P.IsMaximal]
     {O : ValuationSubring (ValuationSubringIdealCondition_2 k)}
-    (hO : (∀ x, x ∈ O ↔ ∃ a b : abc_and_logarithmicRadicalBound u, b ∉ P ∧ x * b = a) ∧
-      ∀ x : abc_and_logarithmicRadicalBound u, x.1 ∈ O.nonunits ↔ x ∈ P)
-    {g : ValuationSubringIdealCondition_2 k ≃ₐ[k] ValuationSubringIdealCondition_2 k} (hg : ∀ x ∈ abc_and_logarithmicRadicalBound u, g x ∈ abc_and_logarithmicRadicalBound u)
-    (hgPImpl : ∀ x : abc_and_logarithmicRadicalBound u, (⟨g x, hg x x.2⟩ : abc_and_logarithmicRadicalBound u) - x ∈ P) : ArithmeticActionToGrpCondition O g id := by
-  have hunit : ∀ c : abc_and_logarithmicRadicalBound u, c ∉ P → O.valuation c.1 = 1 := by
+    (hO : (∀ x, x ∈ O ↔ ∃ a b : integralClosureOfAdjoin u, b ∉ P ∧ x * b = a) ∧
+      ∀ x : integralClosureOfAdjoin u, x.1 ∈ O.nonunits ↔ x ∈ P)
+    {g : ValuationSubringIdealCondition_2 k ≃ₐ[k] ValuationSubringIdealCondition_2 k} (hg : ∀ x ∈ integralClosureOfAdjoin u, g x ∈ integralClosureOfAdjoin u)
+    (hgPImpl : ∀ x : integralClosureOfAdjoin u, (⟨g x, hg x x.2⟩ : integralClosureOfAdjoin u) - x ∈ P) : ArithmeticActionToGrpCondition O g id := by
+  have hunit : ∀ c : integralClosureOfAdjoin u, c ∉ P → O.valuation c.1 = 1 := by
     intro c hc
     have h1 : c.1 ∈ O := (hO.1 _).mpr
       ⟨c, 1, fun h => (Ideal.IsMaximal.ne_top ‹_›) ((Ideal.eq_top_iff_one _).mpr h), mul_one _⟩
@@ -47,8 +47,8 @@ lemma hunitAbcAndLogarithmicRadicalBound {u : ValuationSubringIdealCondition_2 k
       (not_lt.mp fun h => hc ((hO.2 c).mp ((O.mem_nonunits_iff).mpr h)))
   intro x hx
   obtain ⟨a, b, hb, hxb⟩ := (hO.1 x).mp hx
-  set ga : abc_and_logarithmicRadicalBound u := ⟨g a, hg a a.2⟩ with hga
-  set gb : abc_and_logarithmicRadicalBound u := ⟨g b, hg b b.2⟩ with hGcdDvdRightIdentity_3
+  set ga : integralClosureOfAdjoin u := ⟨g a, hg a a.2⟩ with hga
+  set gb : integralClosureOfAdjoin u := ⟨g b, hg b b.2⟩ with hGcdDvdRightIdentity_3
   have hgb : gb ∉ P := fun h => hb (by
     have := P.sub_mem h (hgPImpl b); rwa [sub_sub_cancel] at this)
   have hgx : g x * gb.1 = ga.1 := by simp only [ga, gb, ← hxb, map_mul]
@@ -57,7 +57,7 @@ lemma hunitAbcAndLogarithmicRadicalBound {u : ValuationSubringIdealCondition_2 k
     have : ga * b - a * gb = (ga - a) * b - a * (gb - b) := by ring
     rw [this]; exact P.sub_mem (P.mul_mem_right _ (hgPImpl a)) (P.mul_mem_left _ (hgPImpl b))
   have hvImpl := (O.mem_nonunits_iff).mp ((hO.2 _).mpr hw)
-  have hprodImpl : (g x - id x) * (gb * b : abc_and_logarithmicRadicalBound u).1 = (ga * b - a * gb : abc_and_logarithmicRadicalBound u).1 := by
+  have hprodImpl : (g x - id x) * (gb * b : integralClosureOfAdjoin u).1 = (ga * b - a * gb : integralClosureOfAdjoin u).1 := by
     show (g x - x) * (gb.1 * b.1) = ga.1 * b.1 - a.1 * gb.1
     linear_combination b.1 * hgx - gb.1 * hxb
   have hbbImpl : gb * b ∉ P := fun h =>
@@ -198,7 +198,7 @@ lemma multiplicativeIdentity_8 [Fact p.Prime] {χ : subgroupInProof_28 s →* Mu
   rfl
 
 def mvPowerSeries_4 {u : ValuationSubringIdealCondition_2 k} (hu : u = existsArithmeticAbelianHeights k ∨ u = (existsArithmeticAbelianHeights k)⁻¹) (τ : subgroupInProof_28 s) (a : ZMod p) :
-    abc_and_logarithmicRadicalBound u →+* abc_and_logarithmicRadicalBound u where
+    integralClosureOfAdjoin u →+* integralClosureOfAdjoin u where
   toFun x := ⟨cjImpl τ x.1 a, tensorProductMemAdjoin (uIdentity_35 hu (xIdentity_26 (τ ^ a.val).2).1) x.2⟩
   map_one' := Subtype.ext (by simp [cjImpl])
   map_mul' x y := Subtype.ext (by simp [cjImpl])
@@ -206,7 +206,7 @@ def mvPowerSeries_4 {u : ValuationSubringIdealCondition_2 k} (hu : u = existsAri
   map_add' x y := Subtype.ext (by simp [cjImpl])
 
 def fderivIdentity (s : Set (ValuationSubringIdealCondition_2 k)) {u : ValuationSubringIdealCondition_2 k} (hu : u = existsArithmeticAbelianHeights k ∨ u = (existsArithmeticAbelianHeights k)⁻¹) :
-    Subalgebra (Algebra.adjoin k {u}) (abc_and_logarithmicRadicalBound u) where
+    Subalgebra (Algebra.adjoin k {u}) (integralClosureOfAdjoin u) where
   carrier := {x | ∀ g : subgroupInProof_28 s, g.1 x.1 = x.1}
   mul_mem' {a b} ha hb g := by simp [ha g, hb g]
   add_mem' {a b} ha hb g := by simp [ha g, hb g]
@@ -215,7 +215,7 @@ def fderivIdentity (s : Set (ValuationSubringIdealCondition_2 k)) {u : Valuation
 def idealFderivIdentity [Fact p.Prime] {u : ValuationSubringIdealCondition_2 k} (hu : u = existsArithmeticAbelianHeights k ∨ u = (existsArithmeticAbelianHeights k)⁻¹)
     (χ : subgroupInProof_28 s →* Multiplicative (ZMod p))
     (τ : subgroupInProof_28 s) : Ideal (fderivIdentity s hu) where
-  carrier := {r | ∃ z : abc_and_logarithmicRadicalBound u, z.1 ∈ detIdentity_2 χ ∧ ∑ b : ZMod p, mvPowerSeries_4 hu τ b z = r.1}
+  carrier := {r | ∃ z : integralClosureOfAdjoin u, z.1 ∈ detIdentity_2 χ ∧ ∑ b : ZMod p, mvPowerSeries_4 hu τ b z = r.1}
   add_mem' := by
     rintro r r' ⟨z, hz, hr⟩ ⟨z', hz', hr'⟩
     refine ⟨z + z', add_mem hz hz', ?_⟩
@@ -234,29 +234,29 @@ def idealFderivIdentity [Fact p.Prime] {u : ValuationSubringIdealCondition_2 k} 
 lemma outPrime_42 (hconj : PermEquivPermPhaseData) (hloc : IdealAbcAndLogarithmicRadicalBound) [Fact p.Prime] [CharP k p]
     {χ : subgroupInProof_28 s →* Multiplicative (ZMod p)} {u : ValuationSubringIdealCondition_2 k} (hu : u = existsArithmeticAbelianHeights k ∨ u = (existsArithmeticAbelianHeights k)⁻¹)
     (hunr : CoeffEvalCondition_2 χ) {τ : subgroupInProof_28 s} (hτ : χ τ = Multiplicative.ofAdd 1)
-    (P : Ideal (abc_and_logarithmicRadicalBound u)) [P.IsMaximal]
-    (hP : ∀ z : abc_and_logarithmicRadicalBound u, z.1 ∈ detIdentity_2 χ → ∑ b : ZMod p, mvPowerSeries_4 hu τ b z ∈ P) : False := by
+    (P : Ideal (integralClosureOfAdjoin u)) [P.IsMaximal]
+    (hP : ∀ z : integralClosureOfAdjoin u, z.1 ∈ detIdentity_2 χ → ∑ b : ZMod p, mvPowerSeries_4 hu τ b z ∈ P) : False := by
   have hp := (Fact.out : p.Prime)
   obtain ⟨hres, O, hO⟩ := hloc k u P hu inferInstance
-  have hSubgroupAbcAndLogarithmic : ∀ g : ValuationSubringIdealCondition_2 k ≃ₐ[k] ValuationSubringIdealCondition_2 k, g ∈ subgroupInProof_28 s → ∀ x ∈ abc_and_logarithmicRadicalBound u,
-      g x ∈ abc_and_logarithmicRadicalBound u := fun g hg x hx => tensorProductMemAdjoin (uIdentity_35 hu (xIdentity_26 hg).1) hx
-  have h1P : (1 : abc_and_logarithmicRadicalBound u) ∉ P := fun h =>
+  have hSubgroupAbcAndLogarithmic : ∀ g : ValuationSubringIdealCondition_2 k ≃ₐ[k] ValuationSubringIdealCondition_2 k, g ∈ subgroupInProof_28 s → ∀ x ∈ integralClosureOfAdjoin u,
+      g x ∈ integralClosureOfAdjoin u := fun g hg x hx => tensorProductMemAdjoin (uIdentity_35 hu (xIdentity_26 hg).1) hx
+  have h1P : (1 : integralClosureOfAdjoin u) ∉ P := fun h =>
     (Ideal.IsMaximal.ne_top ‹_›) ((Ideal.eq_top_iff_one _).mpr h)
-  by_cases hA : ∃ a : ZMod p, a ≠ 0 ∧ ∀ x : abc_and_logarithmicRadicalBound u, x.1 ∈ detIdentity_2 χ → mvPowerSeries_4 hu τ a x - x ∈ P
+  by_cases hA : ∃ a : ZMod p, a ≠ 0 ∧ ∀ x : integralClosureOfAdjoin u, x.1 ∈ detIdentity_2 χ → mvPowerSeries_4 hu τ a x - x ∈ P
   · obtain ⟨a, ha0, hA⟩ := hA
     have := isGaloisInProof (s := s) χ
-    let ι : (abc_and_logarithmicRadicalBound u).toSubring →+* abc_and_logarithmicRadicalBound u :=
+    let ι : (integralClosureOfAdjoin u).toSubring →+* integralClosureOfAdjoin u :=
       { toFun := fun x => ⟨x.1, x.2⟩, map_one' := rfl, map_mul' := fun _ _ => rfl,
         map_zero' := rfl, map_add' := fun _ _ => rfl }
-    let _ : Field (abc_and_logarithmicRadicalBound u ⧸ P) := Ideal.Quotient.field P
-    let e : (abc_and_logarithmicRadicalBound u).toSubring →+* abc_and_logarithmicRadicalBound u ⧸ P := (Ideal.Quotient.mk P).comp ι
-    let e' : (abc_and_logarithmicRadicalBound u).toSubring →+* abc_and_logarithmicRadicalBound u ⧸ P :=
+    let _ : Field (integralClosureOfAdjoin u ⧸ P) := Ideal.Quotient.field P
+    let e : (integralClosureOfAdjoin u).toSubring →+* integralClosureOfAdjoin u ⧸ P := (Ideal.Quotient.mk P).comp ι
+    let e' : (integralClosureOfAdjoin u).toSubring →+* integralClosureOfAdjoin u ⧸ P :=
       (Ideal.Quotient.mk P).comp ((mvPowerSeries_4 hu τ a).comp ι)
     have hvar : existsArithmeticAbelianHeights k ∈ detIdentity_2 χ := xMemDetIdentity fun g => (xIdentity_26 g.2).1
-    have hh : ∀ σ : ValuationSubringIdealCondition_2 k ≃ₐ[detIdentity_2 χ] ValuationSubringIdealCondition_2 k, ∀ x ∈ (abc_and_logarithmicRadicalBound u).toSubring,
-        σ x ∈ (abc_and_logarithmicRadicalBound u).toSubring :=
+    have hh : ∀ σ : ValuationSubringIdealCondition_2 k ≃ₐ[detIdentity_2 χ] ValuationSubringIdealCondition_2 k, ∀ x ∈ (integralClosureOfAdjoin u).toSubring,
+        σ x ∈ (integralClosureOfAdjoin u).toSubring :=
       fun σ x hx => tensorProductMemAdjoin (g := σ.restrictScalars k) (uIdentity_35 hu (σ.commutes ⟨existsArithmeticAbelianHeights k, hvar⟩)) hx
-    obtain ⟨σ, hσ⟩ := hconj (detIdentity_2 χ) (ValuationSubringIdealCondition_2 k) (abc_and_logarithmicRadicalBound u ⧸ P) (abc_and_logarithmicRadicalBound u).toSubring hh e e' (by
+    obtain ⟨σ, hσ⟩ := hconj (detIdentity_2 χ) (ValuationSubringIdealCondition_2 k) (integralClosureOfAdjoin u ⧸ P) (integralClosureOfAdjoin u).toSubring hh e e' (by
       intro x c hxc
       have hxL : x.1 ∈ detIdentity_2 χ := by rw [hxc]; exact c.2
       refine Ideal.Quotient.eq.mpr ?_
@@ -265,9 +265,9 @@ lemma outPrime_42 (hconj : PermEquivPermPhaseData) (hloc : IdealAbcAndLogarithmi
     obtain ⟨n, hn1, hCardIdentity_20⟩ := existsSubgroup_7 hunr σ
     obtain ⟨ρ, hρ⟩ : ∃ ρ : subgroupInProof_28 s, ρ = τ ^ a.val * n⁻¹ := ⟨_, rfl⟩
     have realInProof_79 := hSubgroupAbcAndLogarithmic ρ.1 ρ.2
-    have hPowEqLeMulOfOneLeRight_2 : ∀ x : abc_and_logarithmicRadicalBound u, (⟨ρ.1 x, realInProof_79 x x.2⟩ : abc_and_logarithmicRadicalBound u) - x ∈ P := by
+    have hPowEqLeMulOfOneLeRight_2 : ∀ x : integralClosureOfAdjoin u, (⟨ρ.1 x, realInProof_79 x x.2⟩ : integralClosureOfAdjoin u) - x ∈ P := by
       intro x
-      have hx' : (n⁻¹ : subgroupInProof_28 s).1 x.1 ∈ abc_and_logarithmicRadicalBound u := hSubgroupAbcAndLogarithmic _ (n⁻¹).2 _ x.2
+      have hx' : (n⁻¹ : subgroupInProof_28 s).1 x.1 ∈ integralClosureOfAdjoin u := hSubgroupAbcAndLogarithmic _ (n⁻¹).2 _ x.2
       have h1 := Ideal.Quotient.eq.mp (hσ ⟨_, hx'⟩)
       have e1 : mvPowerSeries_4 hu τ a (ι ⟨_, hx'⟩) = ⟨ρ.1 x, realInProof_79 x x.2⟩ :=
         Subtype.ext (by simp only [mvPowerSeries_4, cjImpl, ι, hρ, Subgroup.coe_mul, AlgEquiv.mul_apply]; rfl)
@@ -277,7 +277,7 @@ lemma outPrime_42 (hconj : PermEquivPermPhaseData) (hloc : IdealAbcAndLogarithmi
       have h2 : mvPowerSeries_4 hu τ a (ι ⟨_, hx'⟩) - ι ⟨σ ((n⁻¹ : subgroupInProof_28 s).1 x.1), hh σ _ hx'⟩ ∈ P := h1
       rwa [e1, e2] at h2
     have hcong := hunitAbcAndLogarithmicRadicalBound P hO (g := ρ.1) realInProof_79 hPowEqLeMulOfOneLeRight_2
-    have mulMemToSubring : ∀ c : k, algebraMap k (ValuationSubringIdealCondition_2 k) c ∈ abc_and_logarithmicRadicalBound u := fun c =>
+    have mulMemToSubring : ∀ c : k, algebraMap k (ValuationSubringIdealCondition_2 k) c ∈ integralClosureOfAdjoin u := fun c =>
       isIntegral_algebraMap (R := Algebra.adjoin k {u})
         (x := ⟨algebraMap k _ c, (Algebra.adjoin k {u}).algebraMap_mem c⟩)
     have hc : ∀ c : k, algebraMap k (ValuationSubringIdealCondition_2 k) c ∈ O := fun c =>
@@ -287,7 +287,7 @@ lemma outPrime_42 (hconj : PermEquivPermPhaseData) (hloc : IdealAbcAndLogarithmi
     rw [hρ, map_mul, map_inv, hn1, inv_one, mul_one, map_pow, hτ, ← ofAdd_nsmul, nsmul_eq_mul,
       mul_one, ZMod.natCast_zmod_val] at h
     simpa using h
-  · have hB : ∀ a : ZMod p, ∃ x : abc_and_logarithmicRadicalBound u, x.1 ∈ detIdentity_2 χ ∧ (a ≠ 0 → mvPowerSeries_4 hu τ a x - x ∉ P) := by
+  · have hB : ∀ a : ZMod p, ∃ x : integralClosureOfAdjoin u, x.1 ∈ detIdentity_2 χ ∧ (a ≠ 0 → mvPowerSeries_4 hu τ a x - x ∉ P) := by
       intro a
       by_cases ha : a = 0
       · exact ⟨1, one_mem _, fun h => (h ha).elim⟩
@@ -295,14 +295,14 @@ lemma outPrime_42 (hconj : PermEquivPermPhaseData) (hloc : IdealAbcAndLogarithmi
         exact hA ⟨a, ha, fun x hx => by by_contra h; exact hNeInProof ⟨x, hx, fun _ => h⟩⟩
     choose x hxL hxP using hB
     choose c hIsAlgebraicIdentity_8 hcP using fun a => hres (mvPowerSeries_4 hu τ a (x a))
-    obtain ⟨z, hz⟩ : ∃ z : abc_and_logarithmicRadicalBound u, z = ∏ a ∈ Finset.univ.erase (0 : ZMod p), (x a - c a) :=
+    obtain ⟨z, hz⟩ : ∃ z : integralClosureOfAdjoin u, z = ∏ a ∈ Finset.univ.erase (0 : ZMod p), (x a - c a) :=
       ⟨_, rfl⟩
     have hZMod_5 : ∀ a b : ZMod p, mvPowerSeries_4 hu τ b (c a) = c a := fun a b =>
       Subtype.ext ((xIdentity_26 (τ ^ b.val).2).2.2 _ (hIsAlgebraicIdentity_8 a))
     have hAlgebraMapLeT : ∀ a, (c a).1 ∈ detIdentity_2 χ := fun a => xMemDetIdentity fun g => (xIdentity_26 g.2).2.2 _ (hIsAlgebraicIdentity_8 a)
     have hIntermediateFieldMembership : z.1 ∈ detIdentity_2 χ := by
       have hz1Impl : z.1 = ∏ a ∈ Finset.univ.erase (0 : ZMod p), ((x a).1 - (c a).1) := by
-        rw [hz]; exact map_prod (abc_and_logarithmicRadicalBound u).val (fun a => x a - c a) _
+        rw [hz]; exact map_prod (integralClosureOfAdjoin u).val (fun a => x a - c a) _
       rw [hz1Impl]
       exact prod_mem fun a _ => sub_mem (hxL a) (hAlgebraMapLeT a)
     have hsum := hP z hIntermediateFieldMembership
@@ -332,24 +332,24 @@ lemma outPrime_42 (hconj : PermEquivPermPhaseData) (hloc : IdealAbcAndLogarithmi
 lemma cardEqValue (hconj : PermEquivPermPhaseData) (hloc : IdealAbcAndLogarithmicRadicalBound) [Fact p.Prime] [CharP k p]
     {χ : subgroupInProof_28 s →* Multiplicative (ZMod p)} {u : ValuationSubringIdealCondition_2 k} (hu : u = existsArithmeticAbelianHeights k ∨ u = (existsArithmeticAbelianHeights k)⁻¹)
     (hunr : CoeffEvalCondition_2 χ) {τ : subgroupInProof_28 s} (hτ : χ τ = Multiplicative.ofAdd 1) :
-    ∃ z ∈ abc_and_logarithmicRadicalBound u, z ∈ detIdentity_2 χ ∧ ∑ a : ZMod p, cjImpl τ z a = 1 := by
+    ∃ z ∈ integralClosureOfAdjoin u, z ∈ detIdentity_2 χ ∧ ∑ a : ZMod p, cjImpl τ z a = 1 := by
   by_contra hNeInProof
   have h1 : (1 : fderivIdentity s hu) ∉ idealFderivIdentity hu χ τ := by
     intro h
-    obtain ⟨z, hz, h⟩ : ∃ z : abc_and_logarithmicRadicalBound u, z.1 ∈ detIdentity_2 χ ∧
+    obtain ⟨z, hz, h⟩ : ∃ z : integralClosureOfAdjoin u, z.1 ∈ detIdentity_2 χ ∧
         ∑ b : ZMod p, mvPowerSeries_4 hu τ b z = (1 : fderivIdentity s hu).1 := h
     refine hNeInProof ⟨z.1, z.2, hz, ?_⟩
     have := congrArg Subtype.val h
     simpa [mvPowerSeries_4] using this
   obtain ⟨m, hm, hIm⟩ := Ideal.exists_le_maximal _ ((Ideal.ne_top_iff_one _).mpr h1)
-  have : Algebra.IsIntegral (fderivIdentity s hu) (abc_and_logarithmicRadicalBound u) := by
+  have : Algebra.IsIntegral (fderivIdentity s hu) (integralClosureOfAdjoin u) := by
     constructor; intro x
     obtain ⟨f, hf, hfx⟩ := Algebra.IsIntegral.isIntegral (R := Algebra.adjoin k {u}) x
     refine ⟨f.map (algebraMap (Algebra.adjoin k {u}) (fderivIdentity s hu)), hf.map _, ?_⟩
     rw [Polynomial.eval₂_map]; exact hfx
   obtain ⟨P, hP, hSubringGtMvPolynomial⟩ := Ideal.exists_ideal_over_maximal_of_isIntegral m
     (fun r hr => by
-      have : (r : abc_and_logarithmicRadicalBound u) = 0 := hr
+      have : (r : integralClosureOfAdjoin u) = 0 := hr
       rw [show r = 0 from Subtype.ext this]; exact zero_mem _)
   refine outPrime_42 hconj hloc hu hunr hτ P fun z hz => ?_
   have hr : ∀ g : subgroupInProof_28 s,
@@ -368,7 +368,7 @@ lemma cardEqValue (hconj : PermEquivPermPhaseData) (hloc : IdealAbcAndLogarithmi
 lemma rangeEqIdeal (hconj : PermEquivPermPhaseData) (hloc : IdealAbcAndLogarithmicRadicalBound) [Fact p.Prime] [CharP k p]
     {χ : subgroupInProof_28 s →* Multiplicative (ZMod p)} {u : ValuationSubringIdealCondition_2 k} (hu : u = existsArithmeticAbelianHeights k ∨ u = (existsArithmeticAbelianHeights k)⁻¹)
     (hunr : CoeffEvalCondition_2 χ) :
-    ∃ y ∈ abc_and_logarithmicRadicalBound u, ∀ σ : subgroupInProof_28 s, σ.1 y - y = ((χ σ).toAdd.val : ℕ) := by
+    ∃ y ∈ integralClosureOfAdjoin u, ∀ σ : subgroupInProof_28 s, σ.1 y - y = ((χ σ).toAdd.val : ℕ) := by
   have : CharP (ValuationSubringIdealCondition_2 k) p := charP_of_injective_algebraMap (algebraMap k (ValuationSubringIdealCondition_2 k)).injective p
   have : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
   by_cases htrivImpl : ∀ g, χ g = 1

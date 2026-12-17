@@ -133,14 +133,14 @@ def Pt.existsDetNatAbs (P : Pt e) (η : FlipCondition D.n (expAevalIdentity p)) 
 def Pt.finrankIdentity (g : FlipCondition e.s.N e.K) (P : Pt e) : Pt e := ⟨P.y, P.a, g.map e.K.subtype * P.E⟩
 def SubgroupEquivSubmoduleCondition (d : ℕ) (P Q : Pt e) : Prop := ∃ α, matrixInProof_3.DenEqvCondition D D d α ∧ Q.y = matrixInProof_3.algebraicIndependentEqZero α P.y ∧ Q.a = matrixInProof_10 p α * P.a ∧ Q.E * matrixInProof_3.idealEqFinrank α = P.E
 def Eq (P Q : Pt e) : Prop := ∃ d, d.Coprime p ∧ SubgroupEquivSubmoduleCondition d P Q
-def RelativeInequalityAt (P : Pt e) (c : matrixInProof_3.EtaleCoordinates e.w C e.s 3) (x : c.R →+* e.w.V) (h : FlipCondition e.s.N ℂ) : Prop := c ∈ e.𝒜 3 ∧ P.SubringLamCondition ∧
+def PresentedInChartBy (P : Pt e) (c : matrixInProof_3.EtaleCoordinates e.w C e.s 3) (x : c.R →+* e.w.V) (h : FlipCondition e.s.N ℂ) : Prop := c ∈ e.𝒜 3 ∧ P.SubringLamCondition ∧
   ∃ Q, Eq P Q ∧ Q.a ∈ existsSingle D p 3 ∧ ∃ E₀, c.subringInProof_3 x Q.y E₀ ∧ Q.E = h * E₀
 def KillingFormToSubmoduleCondition (P Q : Pt e) : Prop := ∃ P' Q', Eq P P' ∧ Eq Q Q' ∧ P'.a ∈ existsSingle D p 3 ∧ ∀ M, 0 < M → M.Coprime p → ∃ γ ∈ D.subMembership 3,
   matrixInProof_3.submoduleAddSubmonoid e.w C (3 * M) 0 (arithmeticAction γ P'.y) Q'.y ∧ SubfieldCoprimeCondition (3 * M) (matrixInProof_10 p (algebraMapIffMul γ) * P'.a) Q'.a
-def subringInProof_13 (P Q : Pt e) : Prop := KillingFormToSubmoduleCondition P Q ∧ ∃ c x x' h φ, ∃ (π : e.w.V) (Y : FlipCondition e.s.N e.w.V), RelativeInequalityAt P c x (h * Y.map e.w.V.subtype) ∧
-  RelativeInequalityAt Q c x' h ∧ e.v.ν π.1 ^ (p - 1) < (p : ℝ)⁻¹ ∧ PrimrecPrimrecRelCondition e.H (e.subMemSubmodule c φ) (Ideal.span {π}) x x' Y
+def subringInProof_13 (P Q : Pt e) : Prop := KillingFormToSubmoduleCondition P Q ∧ ∃ c x x' h φ, ∃ (π : e.w.V) (Y : FlipCondition e.s.N e.w.V), PresentedInChartBy P c x (h * Y.map e.w.V.subtype) ∧
+  PresentedInChartBy Q c x' h ∧ e.v.ν π.1 ^ (p - 1) < (p : ℝ)⁻¹ ∧ PrimrecPrimrecRelCondition e.H (e.subMemSubmodule c φ) (Ideal.span {π}) x x' Y
 def intermediateFieldMatrix (P : Pt e) (h b : FlipCondition e.s.N e.K) : Prop := h ∈ ChevalleyGroups.G e.H ⊤ ⊤ ∧ ∃ (c : matrixInProof_3.EtaleCoordinates e.w C e.s 3) (x : c.R →+* e.W),
-  RelativeInequalityAt P c (e.ι.comp x) (h.map e.K.subtype) ∧ ∃ φ G, matrixInProof_3.Lift c φ ∧ repEqZero p e.H (e.subMemSubmodule c φ) e.toRingHomSubtype x G ∧
+  PresentedInChartBy P c (e.ι.comp x) (h.map e.K.subtype) ∧ ∃ φ G, matrixInProof_3.Lift c φ ∧ repEqZero p e.H (e.subMemSubmodule c φ) e.toRingHomSubtype x G ∧
     b * h.map e.σ * G.map e.W.subtype = (p : e.K) • h
 structure ValuationAlgebraMapNatTraceDualData (Λ : ChevalleyGroups.LtImpl e.l) (P : Pt e) where
   m : ℕ
@@ -151,12 +151,12 @@ structure ValuationAlgebraMapNatTraceDualData (Λ : ChevalleyGroups.LtImpl e.l) 
   k : FlipCondition e.s.N (MvPowerSeries (Fin m) e.W)
   iso : IsUnitCondition e.H.L k ∧ AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ k ∧ ∃ φ G, matrixInProof_3.Lift c φ ∧ repEqZero p e.H (e.subMemSubmodule c φ) a.φ F G ∧ CommuteIsHomogeneousCondition a.φ G a.G k
   h : FlipCondition e.s.N e.K
-  constantCoeffMemSubalgebra : h ∈ ChevalleyGroups.G e.H Λ ⊤ ∧ ∃ P₀, subringInProof_13 P P₀ ∧ RelativeInequalityAt P₀ c (e.ι.comp (MvPowerSeries.constantCoeff.comp F))
+  constantCoeffMemSubalgebra : h ∈ ChevalleyGroups.G e.H Λ ⊤ ∧ ∃ P₀, subringInProof_13 P P₀ ∧ PresentedInChartBy P₀ c (e.ι.comp (MvPowerSeries.constantCoeff.comp F))
     (h.map e.K.subtype * k.map fun f => ((MvPowerSeries.constantCoeff f : e.W) : e.K).1)
 def ValuationAlgebraMapNatTraceDualData.subringInProof_3 {Λ : ChevalleyGroups.LtImpl e.l} {P : Pt e} (Δ : ValuationAlgebraMapNatTraceDualData Λ P) (ρ : ℝ) (U : Pt e) (ev : MvPowerSeries (Fin Δ.m) e.W →+* e.w.V)
     (g : FlipCondition e.s.N ℂ) : Prop := KillingFormToSubmoduleCondition P U ∧ (∀ x, ev (.C x) = e.ι x) ∧ (∀ i, e.v.ν (ev (.X i)).1 ≤ ρ) ∧ ρ < 1 ∧
-  g ∈ ChevalleyGroups.G e.H Λ ⊤ ∧ RelativeInequalityAt U Δ.c (ev.comp Δ.F) (g * Δ.k.map fun f => (ev f).1)
-def numberFieldHeight (τ : ℂ ≃+* ℂ) (P Q : Pt e) : Prop := ∃ c x x' h, RelativeInequalityAt P c x h ∧ RelativeInequalityAt Q c x' (h.map τ) ∧ (∀ f, (x' f : ℂ) = τ (x f)) ∧
+  g ∈ ChevalleyGroups.G e.H Λ ⊤ ∧ PresentedInChartBy U Δ.c (ev.comp Δ.F) (g * Δ.k.map fun f => (ev f).1)
+def numberFieldHeight (τ : ℂ ≃+* ℂ) (P Q : Pt e) : Prop := ∃ c x x' h, PresentedInChartBy P c x h ∧ PresentedInChartBy Q c x' (h.map τ) ∧ (∀ f, (x' f : ℂ) = τ (x f)) ∧
   ∃ y' u u' E, C.SrcTgtCoreConditionToRData τ P.y y' u ∧ subfieldInProof_3 u u' ∧ Eq ⟨y', u' * P.a, E⟩ Q
 variable (e)
 structure submoduleInProof_94 (c : ℕ) (Y : ℕ → Pt e → FlipCondition e.s.N e.K → Pt e → Prop) : Prop where

@@ -288,13 +288,13 @@ theorem AdImpl.map (f : K →+* K') {p : matrixSymplecticGroup (g + r) K} {a : F
     show finrankLeMinpoly ρ K' (a.map f *ᵥ _) * f.mapMatrix p = f.mapMatrix p * finrankLeMinpoly ρ K' _
     rw [Pi.basisFun_apply, l, show a.map f *ᵥ (f ∘ Pi.single i 1) = f ∘ (a *ᵥ Pi.single i 1) from
       funext fun k => (RingHom.map_mulVec _ _ _ _).symm, mapMatrixIdentity_27, mapMatrixIdentity_27, ← map_mul, ← map_mul, h.2.2]
-theorem RelativeInequalityAt.valuationLtOne (modelInProof : DetMatrixCondition) (h : RelativeInequalityAt ρ T μ) : TwoFamGenSymData (finrankLeMinpoly ρ ℂ) T μ := ⟨h.1.1, smul_right_injective _ (mul_ne_zero two_ne_zero I_ne_zero) (by
+theorem ComplexStructureMatchesParam.valuationLtOne (modelInProof : DetMatrixCondition) (h : ComplexStructureMatchesParam ρ T μ) : TwoFamGenSymData (finrankLeMinpoly ρ ℂ) T μ := ⟨h.1.1, smul_right_injective _ (mul_ne_zero two_ne_zero I_ne_zero) (by
   have e : OptimalSubvarieties.grImpl T * matrixInProof_37 T = I • matrixInProof_37 T := (((modelInProof g r T h.1).2.1 _).2 rfl).1
   show (2 * I) • (finrankLeMinpoly ρ ℂ μ * matrixInProof_37 T) = (2 * I) • (2 : ℂ)⁻¹ • matrixInProof_37 T
   rw [← Matrix.smul_mul, ← h.2, e, smul_smul]
   congr 1; ring)⟩
-theorem RelativeInequalityAt.arithmeticActionImpl (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (modelInProof : DetMatrixCondition) {β : submoduleAddSubmonoid (g + r)} {a : FlipCondition n ℤ} (A : AdImpl ρ ℚ (derivationInProof β.1) (a.map Int.cast)) (h : RelativeInequalityAt ρ T μ) :
-    AdImpl ρ ℂ (β.1.map Int.cast) (a.map Int.cast) ∧ RelativeInequalityAt ρ (SiegelModularVarieties.arithmeticActionImpl β.1 T) (a.map (Int.cast : ℤ → ℂ) *ᵥ μ) := by
+theorem ComplexStructureMatchesParam.arithmeticActionImpl (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (modelInProof : DetMatrixCondition) {β : submoduleAddSubmonoid (g + r)} {a : FlipCondition n ℤ} (A : AdImpl ρ ℚ (derivationInProof β.1) (a.map Int.cast)) (h : ComplexStructureMatchesParam ρ T μ) :
+    AdImpl ρ ℂ (β.1.map Int.cast) (a.map Int.cast) ∧ ComplexStructureMatchesParam ρ (SiegelModularVarieties.arithmeticActionImpl β.1 T) (a.map (Int.cast : ℤ → ℂ) *ᵥ μ) := by
   have c : ∀ {ι : Type} (b : Matrix ι ι ℤ), (b.map (Int.cast : ℤ → ℚ)).map (Rat.castHom ℂ) = b.map Int.cast :=
     fun b => Matrix.ext fun _ _ => Rat.cast_intCast _
   have A' := A.map (Rat.castHom ℂ)
@@ -304,7 +304,7 @@ theorem RelativeInequalityAt.arithmeticActionImpl (l2Impl : SiegelModularVarieti
   rw [derivationInProof, c, c] at A'
   refine ⟨A', x, ?_⟩
   rw [y, h.2, mul_smul_comm, ← A'.2.2, smul_mul_assoc, mul_nonsing_inv_cancel_right _ _ (SymplecticGroup.symplectic_det A'.1)]
-theorem PbImpl.existsRelativeInequalityAt_3 (P : PbImpl 𝔲 D ρ) (sizeInProof : LieIntegralBoundCondition) (t : T ∈ detEqUniv g r) : ∃ μ, RelativeInequalityAt ρ T μ := by
+theorem PbImpl.existsRelativeInequalityAt_3 (P : PbImpl 𝔲 D ρ) (sizeInProof : LieIntegralBoundCondition) (t : T ∈ detEqUniv g r) : ∃ μ, ComplexStructureMatchesParam ρ T μ := by
   obtain ⟨𝔭, a, b⟩ := (sizeInProof g r).2.1
   obtain ⟨x, e⟩ := (Submodule.span_le (p := LinearMap.range (finrankLeMinpoly ρ ℂ))).2 (by
     rintro _ ⟨A, m, rfl⟩
@@ -333,7 +333,7 @@ theorem PbImpl.expBound_7 {S : OptimalSubvarieties.subalgebraInProof_3 r K} (h :
   exact ⟨s, ((toAffinePoint n g r 𝔲 D ρ P K).2.2.2.2.2 s).2 ⟨S, e⟩, e⟩
 include m1
 theorem PbImpl.arithmeticActionIdentity_3 (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition) {S : Pt r} (h : S.IsSymm) {s : MatrixMvPolynomialCondition n ℂ} (e : finrankLeMinpoly ρ ℂ s = analyticAtIdentity 0 0 0 S) :
-    AdImpl ρ ℂ (1 + analyticAtIdentity 0 0 0 S) (1 + ad D.L ℂ s) ∧ ∀ T μ, RelativeInequalityAt ρ T μ → RelativeInequalityAt ρ (T + distBound_6 g S) ((1 + ad D.L ℂ s) *ᵥ μ) := by
+    AdImpl ρ ℂ (1 + analyticAtIdentity 0 0 0 S) (1 + ad D.L ℂ s) ∧ ∀ T μ, ComplexStructureMatchesParam ρ T μ → ComplexStructureMatchesParam ρ (T + distBound_6 g S) ((1 + ad D.L ℂ s) *ᵥ μ) := by
   obtain ⟨-, b, c, -⟩ := toAffinePoint n g r 𝔲 D ρ P ℂ
   have z : ∀ S' : Pt r, analyticAtIdentity 0 0 (0 : OptimalSubvarieties.subringInProof_9 g r ℂ) S' * analyticAtIdentity 0 0 0 S = 0 := fun S' => by
     rw [subringEqFromBlocks, subringEqFromBlocks, fromBlocks_multiply]; simp

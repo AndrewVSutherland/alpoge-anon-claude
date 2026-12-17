@@ -46,7 +46,7 @@ theorem CoeIioIsClosedTopologicalClosureTheory.vanishingIdealEqIdeal (hul : AddS
     obtain ⟨b, hb⟩ := F.base.tor v k mvPolynomialInProof hk
     obtain ⟨c₀, hc⟩ := F.val v b hb
     rw [hc, smul_smul]
-    exact CoeIioIsClosedTopologicalClosureTheory.proveClosedDistanceConstraints x _ (x b) ((t v b hb).1 hvImpl) (by rintro _ ⟨m, rfl⟩; exact hp m) _
+    exact CoeIioIsClosedTopologicalClosureTheory.vanishesOnLineOfMonomialRelations x _ (x b) ((t v b hb).1 hvImpl) (by rintro _ ⟨m, rfl⟩; exact hp m) _
   obtain ⟨l', hl', hw'⟩ := (t (n • z) (n • a) (u.nsmul_mem h n)).2 (AddSubgroup.mem_zmultiples _)
   have le := valuationBound U' ⟨r, N * n, mul_ne_zero inlInr_2 n0, l', hl', by rw [mul_smul]; exact hw'⟩ fun p hp => v2 p (v1 p hp)
   exact (CoeIioIsClosedTopologicalClosureTheory.isPrimeIffEval F.aevalMemSubmodule_2.diff (le (v2 _ hpq))).imp (v1 p) (v1 q)

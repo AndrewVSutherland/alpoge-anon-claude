@@ -21,7 +21,7 @@ structure IntermediateFieldBaseSubmoduleSum (l : ℕ) where
   [i1Impl : Fintype intermediateFieldInProof_6] [i2Impl : ∀ k, Fintype (NumberFieldFinrankCondition_4 k)]
   base : ∀ k, (NumberFieldFinrankCondition_4 k → submoduleInProof_6 l) → submoduleInProof_3
 attribute [instance] IntermediateFieldBaseSubmoduleSum.i1Impl IntermediateFieldBaseSubmoduleSum.i2Impl
-def IntermediateFieldBaseSubmoduleSum.RelativeInequalityAt {l} (𝓜 : IntermediateFieldBaseSubmoduleSum l) (Λ : Type) (f : (Λ → submoduleInProof_6 l) → submoduleInProof_3) : Prop :=
+def IntermediateFieldBaseSubmoduleSum.IsShiftedBaseInstance {l} (𝓜 : IntermediateFieldBaseSubmoduleSum l) (Λ : Type) (f : (Λ → submoduleInProof_6 l) → submoduleInProof_3) : Prop :=
   ∃ (k : 𝓜.intermediateFieldInProof_6) (arg : 𝓜.NumberFieldFinrankCondition_4 k → Option Λ) (sh : 𝓜.NumberFieldFinrankCondition_4 k → zMod l),
     ∀ a, f a = 𝓜.base k fun r p => (arg r).elim 0 a (p + sh r)
 def DecCardCondition {R N : Type} (m S : ℕ) (ν : (R → F) → N) : Prop :=

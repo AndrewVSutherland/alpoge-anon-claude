@@ -15,7 +15,7 @@ attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlg
 variable {g m N : ℕ} {τ τ' : Pt g} {V : Fin m → matrixSymplecticGroup g ℤ}
 theorem addBound_425 (g : ℕ) {c : ℝ} (hc : 0 < c) : PureShimuraBounds.SizeBounds.matrixInProof_7 ((PureShimuraBounds.SizeBounds.subringInProof_5 g).depGt (PureShimuraBounds.SizeBounds.idealMvPolynomial_2 c)) (PureShimuraBounds.SizeBounds.mvPolynomialInProof_3 3) PureShimuraBounds.SizeBounds.subringInProof_5 fun (C : ℕ) => ∀ (τ : Pt g) (A : matrixSymplecticGroup g ℤ) (N : ℕ), MatrixIsSymmHermiteHermiteData c τ → derivationInProof A ∈ subringMatrix_4 τ → traceLeMul A ≤ N →
     ∀ i j, |(A i j : ℝ)| ≤ (C * (N + 1) : ℕ) := by
-  have io := PureShimuraBounds.SizeBounds.RelativeInequalityAt.differentiableOnGtEval (PureShimuraBounds.SizeBounds.AckAckLtAckMaxAddTwoAckTwoTheory.matrixInProof_73 (le_refl (g + g)))
+  have io := PureShimuraBounds.SizeBounds.IteratedSizeBoundAt.differentiableOnGtEval (PureShimuraBounds.SizeBounds.AckAckLtAckMaxAddTwoAckTwoTheory.matrixInProof_73 (le_refl (g + g)))
   obtain ⟨c', hc', s4Impl⟩ := PureShimuraBounds.SizeBounds.AckAckLtAckMaxAddTwoAckTwoTheory.s4Impl g c hc
   obtain ⟨C, cardGt⟩ := PureShimuraBounds.SizeBounds.AckAckLtAckMaxAddTwoAckTwoTheory.cardGt (idealMvPowerSeries_2 g) c' hc'
   refine ⟨⌈C⌉₊, fun τ A N r a1 a2 i j => ?_⟩
@@ -55,7 +55,7 @@ theorem powBoundInProof_798 (base : PureShimuraBounds.SizeBounds.SubringBaseCond
     (∀ k, derivationInProof (V k) ∈ subringMatrix_4 τ ∧ traceLeMul (V k) ≤ N) → (∀ k l, V k * V l = V l * V k) →
     ofRealIdentity τ ∈ Submodule.span ℝ (Set.range fun k => matrixInProof_33 (V k)) → ∃ N', EncArrTopEncData τ N' ∧ (N' : ℝ) ≤ (N + 2) ^ κ := by
   obtain ⟨C, en⟩ := addBound_425 g hc
-  have io := PureShimuraBounds.SizeBounds.RelativeInequalityAt.differentiableOnGtEval (PureShimuraBounds.SizeBounds.AckAckLtAckMaxAddTwoAckTwoTheory.matrixInProof_73 (le_refl (g + g)))
+  have io := PureShimuraBounds.SizeBounds.IteratedSizeBoundAt.differentiableOnGtEval (PureShimuraBounds.SizeBounds.AckAckLtAckMaxAddTwoAckTwoTheory.matrixInProof_73 (le_refl (g + g)))
   obtain ⟨b, Z⟩ := PureShimuraBounds.SizeBounds.AckAckLtAckMaxAddTwoAckTwoTheory.z2Impl (idealMvPowerSeries_2 g)
   obtain ⟨κ, H⟩ := PureShimuraBounds.SizeBounds.AckAckLtAckMaxAddTwoAckTwoTheory.liftExistsNatGe (liftExistsNatGe submoduleInProof_102 (minLtMin coefficientNormInProof_2 analyticAtValuationSubring submoduleInProof_102 matrixInProof_150 kroneckerMapInProof mvPolynomialInProof_101 hcMin) ThetaFunctions.Z.z1Impl) g c hc
   refine ⟨((C + 1 + b + 2) * b + 2) * κ, fun τ m V N r h1 h2 h3 => ?_⟩

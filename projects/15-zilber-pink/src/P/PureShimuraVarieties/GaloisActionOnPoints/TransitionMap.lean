@@ -154,9 +154,9 @@ theorem idealGt (v : k ∣ w) (m : CardMonoCondition D w f) (q : SubsemiringDepS
 theorem finiteSingletonSubset (i : Fin r) : CardMonoCondition D k (θ · i) := ⟨(B.2.2.1 i).1, (Set.finite_singleton fun y : D.X => θ y i).subset (by
   rintro _ ⟨γ, m, rfl⟩
   exact funext fun y => subringIdentity_5 H.cn (B.2.2.1 i) m y.2)⟩
-theorem up (evalInProof : K.idealInProof_4 c k θ θ) (t : ∀ x ∈ D.X, ∃ d, RelativeInequalityAt K k θ θ c.σ x d) {ι : Type} [Fintype ι] {w : ι → ℕ} {f : ι → DerivationMatrixCondition D}
+theorem up (evalInProof : K.idealInProof_4 c k θ θ) (t : ∀ x ∈ D.X, ∃ d, GaloisTwistMatchesAt K k θ θ c.σ x d) {ι : Type} [Fintype ι] {w : ι → ℕ} {f : ι → DerivationMatrixCondition D}
     (v : ∀ i, k ∣ w i) (m : ∀ i, CardMonoCondition D (w i) (f i)) : ∃ f' : ι → DerivationMatrixCondition D, (∀ i, CardMonoCondition D (w i) (f' i) ∧ K.J c (w i) (f i) (f' i)) ∧
-      ∀ x ∈ D.X, ∃ d, RelativeInequalityAt K k θ θ c.σ x d ∧ ∀ i, K.J d (w i) (f i) (f' i) := by
+      ∀ x ∈ D.X, ∃ d, GaloisTwistMatchesAt K k θ θ c.σ x d ∧ ∀ i, K.J d (w i) (f i) (f' i) := by
   choose j hj using v
   obtain rfl : w = fun i => k * j i := funext hj
   obtain ⟨f', p, q⟩ := H.natDegreeEqQ D K k r θ B c θ D.X ι j f submoduleInProof_117 (H.fromBlocksIdentity D _ c.ok.1).2.1 t c.ok.2.1 evalInProof m

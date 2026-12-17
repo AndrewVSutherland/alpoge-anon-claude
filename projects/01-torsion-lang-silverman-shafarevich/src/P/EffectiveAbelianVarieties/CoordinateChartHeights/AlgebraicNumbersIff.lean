@@ -30,19 +30,19 @@ theorem algebraicNumbersIff_3 (K : snocLast) [NumberField K] {e : AlgebraicNumbe
   have rep (z) : F.exp (T.symm.toLinearEquiv z) = u z := (hT _).trans (congrArg u (by simp))
   refine ⟨⟨B.X, B.grp, B.proper, B.integral⟩, F, ⟨c.U, c.t, c.existsDifferentiableOnMetric, c.cover, c.one, c.inf, c.mul, c.gen⟩,
     T.symm.toLinearEquiv, fun z => ?_, fun y z ⟨a, _, q⟩ => ?_, fun P y z hP => ⟨fun k => ?_, fun ⟨a, a₀, q⟩ => ?_⟩,
-    fun P y s (k : c.RelativeInequalityAt P.xIdentity_2 y) => ?_⟩
+    fun P y s (k : c.IsHomogeneousCoordsOf P.xIdentity_2 y) => ?_⟩
   · rw [rep]
     exact SetLike.ext_iff.1 hu.ker _
   · rw [rep]
     exact (hu.aMemIntermediateField z).2 ⟨a, y, q⟩
-  · obtain ⟨a, q⟩ := ((hP.trans (rep z)).symm ▸ hu.co z).smul.1 (ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.map c e k)
+  · obtain ⟨a, q⟩ := ((hP.trans (rep z)).symm ▸ hu.co z).smul.1 (ChartsAndUniformization.OverSpecOpensData.IsHomogeneousCoordsOf.map c e k)
     exact ⟨(a : ℂ)⁻¹, inv_ne_zero a.ne_zero, (eq_inv_smul_iff₀ a.ne_zero).2 q.symm⟩
-  · obtain ⟨Q, hQ, hQ'⟩ := ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.sizeBound c (algebraMap K AlgebraicNumbers) e (P := (u z).hom)
+  · obtain ⟨Q, hQ, hQ'⟩ := ChartsAndUniformization.OverSpecOpensData.IsHomogeneousCoordsOf.sizeBound c (algebraMap K AlgebraicNumbers) e (P := (u z).hom)
       ((hu.co z).smul.2 ⟨Units.mk0 a⁻¹ (inv_ne_zero a₀), (eq_inv_smul_iff₀ a₀).2 q.symm⟩)
     obtain rfl : Q = P := ChartsAndUniformization.injectiveTensorProduct B e ((AllData.Pt.ext hQ').trans (hP.trans (rep z)).symm)
     exact hQ
-  · have k' : c.RelativeInequalityAt (s • P).xIdentity_2 fun i => s.1 (y i) := ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.map c (s.1 : AlgebraicNumbers →+* AlgebraicNumbers) k
-    refine ⟨fun q i j => ?_, fun q => ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.ext c (P := (s • P).hom) (Q := P.hom) k' ?_⟩
+  · have k' : c.IsHomogeneousCoordsOf (s • P).xIdentity_2 fun i => s.1 (y i) := ChartsAndUniformization.OverSpecOpensData.IsHomogeneousCoordsOf.map c (s.1 : AlgebraicNumbers →+* AlgebraicNumbers) k
+    refine ⟨fun q i j => ?_, fun q => ChartsAndUniformization.OverSpecOpensData.IsHomogeneousCoordsOf.ext c (P := (s • P).hom) (Q := P.hom) k' ?_⟩
     · obtain ⟨a, ha⟩ := k.smul.1 (q ▸ k')
       rw [map_div₀, congrFun ha i, congrFun ha j]
       exact mul_div_mul_left _ _ a.ne_zero

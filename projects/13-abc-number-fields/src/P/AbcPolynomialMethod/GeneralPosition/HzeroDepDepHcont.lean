@@ -11,10 +11,10 @@ import P.AbcPolynomialMethod.GeneralPosition.DepHcont2
 import P.AbcPolynomialMethod.GeneralPosition.DepMemFilter
 import P.AbcPolynomialMethod.GeneralPosition.HzeroDep
 
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFrobeniusTheory
+namespace Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepFrobeniusTheory
 
 theorem hzeroDepDepHcont : ArithmeticCondition_53 :=
   arithmeticAllDegreesForm_50 depConstantFamily depHmarked hzeroDep depHcont_2 depKey depWeight depMemFilter
     depRep depHcont depValuationIdentity depElimInr
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFrobeniusTheory
+end Arithmetic.AllDegreesForm.MixedDepthWittComparison.DepFrobeniusTheory

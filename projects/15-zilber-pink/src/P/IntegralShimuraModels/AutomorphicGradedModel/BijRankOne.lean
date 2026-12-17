@@ -32,7 +32,7 @@ theorem submonoidInProof_6.existsDetNatAbs (h : submonoidInProof_6 D D' α β) :
     by rw [show d * β j i = B i j from (congrFun₂ e' i j).symm, Rat.den_intCast]⟩⟩
 theorem submonoidInProof_6.bkImpl (h : submonoidInProof_6 D D' α β) (y) : algebraicIndependentEqZero β (algebraicIndependentEqZero α y) = y := by rw [← mulIdentity_6, h.2.2.1, adjoinIff]
 theorem mulEqAntidiagonal {E : Dt} {β : Matrix (Fin E.n) (Fin D'.n) ℚ} (h : D.Hom D' α) (h' : D'.Hom E β) : D.Hom E (β * α) :=
-  ⟨AdelicGaloisAction.SubmoduleSystem.mulLeAdd_4 h.1 h'.1, fun y m => (mulIdentity_6 (y := y) β).symm.subst (motive := (· ∈ E.X)) (h'.2 _ (h.2 y m))⟩
+  ⟨AdelicGaloisAction.ShimuraDatumOperations.mulLeAdd_4 h.1 h'.1, fun y m => (mulIdentity_6 (y := y) β).symm.subst (motive := (· ∈ E.X)) (h'.2 _ (h.2 y m))⟩
 theorem addBoundLieClosure_4 (Y : filterInProof_5) (h : D.subsemiringDep D' α) (c : D.FiniteDimensionalStarCondition y) : D'.FiniteDimensionalStarCondition (algebraicIndependentEqZero α y) := by
   obtain ⟨-, -, a, b, -⟩ := Y.mulVecLinArithmeticAction D D' α _ y h (L.submoduleSpanInduction (Y.addBound_3 D ⊤ y ⟨c.1, fun _ _ _ _ => trivial, fun _ _ => L.yMemSubmodule⟩).2.2.2.2.1)
   exact ((Y.lieClosure D').2.1 _ (h.2.2.2 y c.1)).2 ((congrArg (D'.minpolyIdentity · _) b).trans (a.trans (((Y.lieClosure D).2.1 y c.1).1 c)))
@@ -63,7 +63,7 @@ theorem submonoidInProof_6.zModIff (h : submonoidInProof_6 D D' α β) {g} : g �
 theorem submonoidInProof_6.le (h : submonoidInProof_6 D D' α β) (d : M ∣ N) : h.subringInProof N ≤ h.subringInProof M := Subgroup.map_mono (Subgroup.comap_mono (AdelicGaloisAction.subMembershipLePow d))
 theorem submonoidInProof_18 : submonoidInProof_6 D D 1 1 := submonoidInProof_21 1
 theorem submonoidInProof_6.rNeAlgebraMap {E : Dt} {α' β'} (h : submonoidInProof_6 D D' α β) (h' : submonoidInProof_6 D E α' β') (p : 0 < M) : ∃ N, 0 < N ∧ h.subringInProof N ≤ h'.subringInProof M := by
-  obtain ⟨N, q, -, k⟩ := (AdelicGaloisAction.SubmoduleSystem.specIdentity_2 D' E (α' * β) (submonoidInProof_6.topEqAlg (β := α * β') ⟨mulEqAntidiagonal h.2.1 h'.1, mulEqAntidiagonal h'.2.1 h.1, by
+  obtain ⟨N, q, -, k⟩ := (AdelicGaloisAction.ShimuraDatumOperations.specIdentity_2 D' E (α' * β) (submonoidInProof_6.topEqAlg (β := α * β') ⟨mulEqAntidiagonal h.2.1 h'.1, mulEqAntidiagonal h'.2.1 h.1, by
     rw [Matrix.mul_assoc, ← Matrix.mul_assoc β', h'.2.2.1, Matrix.one_mul, h.2.2.2], by
     rw [Matrix.mul_assoc, ← Matrix.mul_assoc β, h.2.2.1, Matrix.one_mul, h'.2.2.2]⟩)).2 M p
   refine ⟨N, q, ?_⟩

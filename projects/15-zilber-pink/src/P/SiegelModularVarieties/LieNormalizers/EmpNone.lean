@@ -136,7 +136,7 @@ theorem uniformPointsAevalIff (SubringSubtypeCondition : DomIntegralIdentityFinF
     have z0 : u c₁ - u' c₁ ≠ 0 := sub_ne_zero.2 ne
     obtain ⟨ξ, yz, hOrd_3, hOrd_4, hOrd_9, hLogBound_4, hOrd_7, hOrd_5, -, hallImpl⟩ := hI k (u c₁ - u' c₁) ⟨_, hy.2.1⟩ (∏ x ∈ U, u x)⁻¹
       (∏ x ∈ U, u' x)⁻¹ u u' (fun x => (u x - u' x) / (u c₁ - u' c₁)) fun _ => 0
-    have hat : RelativeInequalityAt I c₀ T T' fun i => ξ i :=
+    have hat : PairThetaRatioTuple I c₀ T T' fun i => ξ i :=
       ⟨hy.1, hy'.1, d, d', by simp only [hOrd_3], fun x => ⟨by simp only [hLogBound_4, euImpl], by simp only [hOrd_7, hHyIdentity]⟩⟩
     have his : Is I C P ξ (.inl (U, c₁)) := by
       refine ⟨tr, ?_, ?_, by rw [yz, hLogBound_4, hOrd_7], fun x => by rw [yz, hLogBound_4, hOrd_7, hOrd_5, mul_div_cancel₀ _ z0]⟩

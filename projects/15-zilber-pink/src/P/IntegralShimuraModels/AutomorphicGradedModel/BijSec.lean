@@ -29,7 +29,7 @@ theorem matrixMembership_59 (Y : filterInProof_5) {f : MatrixMvPolynomialConditi
   · obtain ⟨G, e, -⟩ := finrankIdentity c' Y.hc Y.ce (m v h)
     have a1 : (matrixInProof_4 α).map ofReal * D₁.ofRealIdentity_2 (c.pt v) = D.ofRealIdentity_2 (matrixInProof_4 α *ᵥ c.pt v + z) * (matrixInProof_4 α).map ofReal := by
       rw [Dt.ofRealIdentity_2, Dt.ofRealIdentity_2, L.comapIdentityEqOfRealHom, L.comapIdentityEqOfRealHom]
-      exact (Matrix.map_mul (f := ofRealHom)).symm.trans ((congrArg (·.map ofReal) ((AdelicGaloisAction.SubmoduleSystem.matrixIdentity_623 l.lie _).trans (by
+      exact (Matrix.map_mul (f := ofRealHom)).symm.trans ((congrArg (·.map ofReal) ((AdelicGaloisAction.ShimuraDatumOperations.matrixIdentity_623 l.lie _).trans (by
         rw [L.addIdentity_2, Matrix.add_mul, l.cenImpl.1, add_zero]))).trans (Matrix.map_mul (f := ofRealHom)))
     have a2 : (matrixInProof_4 α).map ofReal * D₁.pm (c.pt v) = D.pm (matrixInProof_4 α *ᵥ c.pt v + z) * (matrixInProof_4 α).map ofReal := by
       simp only [Dt.pm, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_sub, Matrix.sub_mul, sq, Matrix.mul_assoc]

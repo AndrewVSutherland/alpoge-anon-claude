@@ -12,21 +12,21 @@ attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlg
 variable {g r : ℕ}
 open SiegelModularVarieties.GaloisOrbitLemmas.G
 
-def SubmoduleSystem (γ : submoduleAddSubmonoid (g + r)) (γ₀ : submoduleAddSubmonoid g) : Prop := baseVarInProof γ ∧ γ₀.1 = coeffMembership γ.1
+def BoundaryStabilizerBlock (γ : submoduleAddSubmonoid (g + r)) (γ₀ : submoduleAddSubmonoid g) : Prop := baseVarInProof γ ∧ γ₀.1 = coeffMembership γ.1
 section
 variable (l2Impl : TendstoFilterCondition) (prodEqMul : CharZeroSymplecticGroupCondition) {γ δ : submoduleAddSubmonoid (g + r)} {γ₀ δ₀ : submoduleAddSubmonoid g}
 include prodEqMul
-theorem SubmoduleSystem.mulEqSubring (h : SubmoduleSystem γ γ₀) : ∃ b c, c.IsSymm ∧ derivationInProof γ.1 = mulMembership (derivationInProof γ₀.1) b c := by
+theorem BoundaryStabilizerBlock.mulEqSubring (h : BoundaryStabilizerBlock γ γ₀) : ∃ b c, c.IsSymm ∧ derivationInProof γ.1 = mulMembership (derivationInProof γ₀.1) b c := by
   obtain ⟨γ', h1, b, c, hc, e⟩ := (((prodEqMul g r).1 ℚ).1 _).1 ((prodEqMul g r).2.2.1 γ h.1).1
   have e1 : derivationInProof γ₀.1 = γ' := by
     rw [h.2, ← (((prodEqMul g r).1 ℚ).2.2 γ' h1 b c).1, ← e]
     rfl
   exact ⟨b, c, hc, e1 ▸ e⟩
-theorem existsSubmoduleSystem_3 (h : baseVarInProof γ) : ∃ γ₀, SubmoduleSystem γ γ₀ :=
+theorem existsSubmoduleSystem_3 (h : baseVarInProof γ) : ∃ γ₀, BoundaryStabilizerBlock γ γ₀ :=
   let ⟨_, γ₀, _, _, e, _⟩ := (prodEqMul g r).2.2.1 γ h
   ⟨γ₀, h, e⟩
 include l2Impl
-theorem SubmoduleSystem.mul (h : SubmoduleSystem γ γ₀) (h' : SubmoduleSystem δ δ₀) : SubmoduleSystem (γ * δ) (γ₀ * δ₀) := by
+theorem BoundaryStabilizerBlock.mul (h : BoundaryStabilizerBlock γ γ₀) (h' : BoundaryStabilizerBlock δ δ₀) : BoundaryStabilizerBlock (γ * δ) (γ₀ * δ₀) := by
   obtain ⟨P, hP⟩ := (prodEqMul g r).2.1
   refine ⟨(hP _).1 (P.mul_mem ((hP _).2 h.1) ((hP _).2 h'.1)), Matrix.map_injective (Int.cast_injective (α := ℚ)) ?_⟩
   obtain ⟨b, c, -, e⟩ := h.mulEqSubring prodEqMul
@@ -34,7 +34,7 @@ theorem SubmoduleSystem.mul (h : SubmoduleSystem γ γ₀) (h' : SubmoduleSystem
   change derivationInProof (γ₀ * δ₀).1 = coeffMembership (derivationInProof (γ * δ).1)
   rw [OptimalSubvarieties.mulIdentity_12, OptimalSubvarieties.mulIdentity_12, e, e', (((prodEqMul g r).1 ℚ).2.2 _ ((l2Impl g).2.1 γ₀).1 b c).2.1,
     (((prodEqMul g r).1 ℚ).2.2 _ (mul_mem ((l2Impl g).2.1 γ₀).1 ((l2Impl g).2.1 δ₀).1) _ _).1]
-theorem SubmoduleSystem.fderivIdentity (h : SubmoduleSystem γ γ₀) : SubmoduleSystem γ⁻¹ γ₀⁻¹ := by
+theorem BoundaryStabilizerBlock.fderivIdentity (h : BoundaryStabilizerBlock γ γ₀) : BoundaryStabilizerBlock γ⁻¹ γ₀⁻¹ := by
   obtain ⟨P, hP⟩ := (prodEqMul g r).2.1
   obtain ⟨γ', h'⟩ := existsSubmoduleSystem_3 prodEqMul ((hP _).1 (P.inv_mem ((hP _).2 h.1)))
   have e := (h'.mul l2Impl prodEqMul h).2
@@ -42,7 +42,7 @@ theorem SubmoduleSystem.fderivIdentity (h : SubmoduleSystem γ γ₀) : Submodul
   have e1 : γ' * γ₀ = 1 := Subtype.ext (e.trans
     (Matrix.submatrix_one _ ((Fin.castAdd_injective g r).sumMap (Fin.castAdd_injective g r))))
   rwa [← eq_inv_of_mul_eq_one_left e1]
-theorem SubmoduleSystem.rankLeMinpoly (maxLeMaxRightMap : MorGtIsSymmCondition) (h : SubmoduleSystem γ γ₀) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) :
+theorem BoundaryStabilizerBlock.rankLeMinpoly (maxLeMaxRightMap : MorGtIsSymmCondition) (h : BoundaryStabilizerBlock γ γ₀) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) :
     OptimalSubvarieties.rankLeMinpoly (arithmeticActionImpl γ.1 T) = arithmeticActionImpl γ₀.1 (OptimalSubvarieties.rankLeMinpoly T) := by
   obtain ⟨b, c, hc, e⟩ := h.mulEqSubring prodEqMul
   obtain ⟨z0, logDetEqMax, -⟩ := (maxLeMaxRightMap g r).1 T hT
@@ -150,7 +150,7 @@ theorem hEExpBound (l2Impl : TendstoFilterCondition) (j2Impl : SequenceOfBlowups
   rw [← (arithmeticActionIdentity_52 l2Impl prodEqMul modelInProof hγ hδ (D.mem hT₀)).2] at hG
   generalize γ * δ = κ at pp hJImpl z0 hG
   generalize γ₀ * δ₀ = infinitePlaceInProof at pp
-  have pc : ∀ ω, SubmoduleSystem (mulAutConj κ ρ ω) (mulAutConj infinitePlaceInProof π ω) := fun ω => (pp.mul l2Impl prodEqMul (D.baseVarInProof_4 ω)).mul l2Impl prodEqMul (pp.fderivIdentity l2Impl prodEqMul)
+  have pc : ∀ ω, BoundaryStabilizerBlock (mulAutConj κ ρ ω) (mulAutConj infinitePlaceInProof π ω) := fun ω => (pp.mul l2Impl prodEqMul (D.baseVarInProof_4 ω)).mul l2Impl prodEqMul (pp.fderivIdentity l2Impl prodEqMul)
   have singleIdentity : ∀ ω, arithmeticActionImpl (mulAutConj κ ρ ω).1 (arithmeticActionImpl κ.1 (tLeNatAbs lam (a.β t₀))) = arithmeticActionImpl κ.1 (arithmeticActionImpl (ρ ω).1 (tLeNatAbs lam (a.β t₀))) := fun ω => by
     rw [← (arithmeticActionIdentity_52 l2Impl prodEqMul modelInProof (pc ω).1 pp.1 (D.mem hT₀)).2, ← (arithmeticActionIdentity_52 l2Impl prodEqMul modelInProof pp.1 (D.baseVarInProof_4 ω).1 (D.mem hT₀)).2,
       GaloisOrbitLemmas.mulIdentity_386, inv_mul_cancel_right]

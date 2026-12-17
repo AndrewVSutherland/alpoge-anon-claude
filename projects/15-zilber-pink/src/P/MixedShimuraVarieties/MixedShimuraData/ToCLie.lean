@@ -37,8 +37,8 @@ theorem submoduleEqIntegralBound {U : Set (MatrixMvPolynomialCondition n ℚ)} {
 theorem i2Impl : (2 * I : ℂ) ≠ 0 := by simp
 variable (a : SubmoduleFrameSubalgebraEmbGraphData)
 include a
-theorem relativeInequalityAtArithmetic {β : submoduleAddSubmonoid (g + r)} (i : OptimalSubvarieties.baseVarInProof β) {γ : FlipCondition n ℤ} (h : AdImpl ρ ℚ (derivationInProof β.1) (γ.map Int.cast)) (u : RelativeInequalityAt ρ T μ) :
-    RelativeInequalityAt ρ (SiegelModularVarieties.arithmeticActionImpl β.1 T) (γ.map Int.cast *ᵥ μ) := by
+theorem relativeInequalityAtArithmetic {β : submoduleAddSubmonoid (g + r)} (i : OptimalSubvarieties.baseVarInProof β) {γ : FlipCondition n ℤ} (h : AdImpl ρ ℚ (derivationInProof β.1) (γ.map Int.cast)) (u : ComplexStructureMatchesParam ρ T μ) :
+    ComplexStructureMatchesParam ρ (SiegelModularVarieties.arithmeticActionImpl β.1 T) (γ.map Int.cast *ᵥ μ) := by
   have d : IsUnit (toC (derivationInProof β.1)).det := isUnit_det_of_right_inverse (B := toC (derivationInProof β⁻¹.1)) (by
     rw [← toCIdentity, ← OptimalSubvarieties.mulIdentity_12, mul_inv_cancel]; simp [toC, derivationInProof])
   refine ⟨OptimalSubvarieties.arithmeticActionMembership a.G a.l i u.1, ?_⟩
@@ -81,17 +81,17 @@ theorem aevalNeEval (toAffinePoint : PrimeMatrixCondition) (pt : FamIsAlgClosedC
   have starEqSub : ∀ 𝔥 : SiegelModularVarieties.Lie (g + r), (∀ A ∈ 𝔥, OptimalSubvarieties.LowLieCondition A) → ∀ U : CoeffConstantZeroCondition n, (∀ x, x ∈ U ↔ ρ x ∈ 𝔥) → (𝔥 : Set (matrixSymplecticGroup (g + r) ℚ)) = ρ '' U :=
     fun 𝔥 p U e => Set.ext fun A => ⟨fun m => let ⟨x, u⟩ := (P.mulMemLinearMap A).1 (p A m); ⟨x, (e x).2 (u ▸ m), u⟩, fun ⟨x, u, v⟩ => v ▸ (e x).1 u⟩
   have u0 := starEqSub _ (((a.l.extInProof_3 g r).2.2 _ h₀.1).2.2.2.2.2 𝔲 P.u.1).2.1.2.1 _ P.u.2
-  have submoduleInProof_54 := fun T μ (h : RelativeInequalityAt ρ T μ) Y => mulEqAdd_87 (Y := Y) a P.u.1 h.1 (by
+  have submoduleInProof_54 := fun T μ (h : ComplexStructureMatchesParam ρ T μ) Y => mulEqAdd_87 (Y := Y) a P.u.1 h.1 (by
     obtain ⟨c, b, v, S, u, -, e⟩ := (coeffIffRange _).1 ⟨_, (map_smul _ _ _).trans h.2.symm⟩
     rw [(a.l.extInProof_9 g r T h.1).2.2.1] at e
     rwa [((((a.l.extInProof_7 g r).1 ℂ _ _ 0 _ _ _ _ _ _).2.1).1 e).2.1])
-  have st : ∀ T μ, RelativeInequalityAt ρ T μ → ∀ s ∈ OptimalSubvarieties.submoduleInProof_88 ℂ (D.u : Set (MatrixMvPolynomialCondition n ℚ)), ∀ γ : FlipCondition n ℂ, (γ * (1 + ad D.L ℂ s)) *ᵥ μ = γ *ᵥ (μ + s) :=
+  have st : ∀ T μ, ComplexStructureMatchesParam ρ T μ → ∀ s ∈ OptimalSubvarieties.submoduleInProof_88 ℂ (D.u : Set (MatrixMvPolynomialCondition n ℚ)), ∀ γ : FlipCondition n ℂ, (γ * (1 + ad D.L ℂ s)) *ᵥ μ = γ *ᵥ (μ + s) :=
     fun T μ h s m γ => by
       rw [← mulVec_mulVec, add_mulVec, one_mulVec, show ad D.L ℂ s *ᵥ μ = s from inj (smul_right_injective _ i2Impl (by
         show (2 * I) • _ = (2 * I) • _
         rw [colIdentity, smul_sub, ← Matrix.mul_smul, ← Matrix.smul_mul, ← h.2]
         exact (submoduleInProof_54 T μ h _ ((submoduleEqIntegralBound u0).ge ⟨s, m, rfl⟩)).1))]
-  have e1 : ∀ T μ μ', RelativeInequalityAt ρ T μ → (Eqv D Γ μ μ' ↔ ∃ T' ∈ SiegelModularVarieties.fixedFieldMemIcc (OptimalSubvarieties.subgroupInProof_5 g r M) (OptimalSubvarieties.submoduleSubmodule (OptimalSubvarieties.detNeAlgebraMap g 𝔲) T), RelativeInequalityAt ρ T' μ') := fun T μ μ' h => by
+  have e1 : ∀ T μ μ', ComplexStructureMatchesParam ρ T μ → (Eqv D Γ μ μ' ↔ ∃ T' ∈ SiegelModularVarieties.fixedFieldMemIcc (OptimalSubvarieties.subgroupInProof_5 g r M) (OptimalSubvarieties.submoduleSubmodule (OptimalSubvarieties.detNeAlgebraMap g 𝔲) T), ComplexStructureMatchesParam ρ T' μ') := fun T μ μ' h => by
     constructor
     · rintro ⟨γ, m, s, m', rfl⟩
       obtain ⟨β, b1Impl, b2Impl⟩ := im.1 γ m
@@ -107,15 +107,15 @@ theorem aevalNeEval (toAffinePoint : PrimeMatrixCondition) (pt : FamIsAlgClosedC
       rw [st T μ h s m']
       exact inj (smul_right_injective _ i2Impl (h'.2.symm.trans (relativeInequalityAtArithmetic a (OptimalSubvarieties.baseVarInProof_2 a.l m) b2Impl
         ⟨w.1, by rw [map_add, smul_add, ← h.2, e, smul_inv_smul₀ i2Impl, add_sub_cancel]⟩).2))
-  have zilberPinkConjectureEqToL : ∀ (𝔥 : SiegelModularVarieties.Lie (g + r)) (U : CoeffConstantZeroCondition n), (𝔥 : Set (matrixSymplecticGroup (g + r) ℚ)) = ρ '' U → (∀ μ ∈ existsSurjectiveMapRingHom D μ₀ U, ∃ T, RelativeInequalityAt ρ T μ ∧ OptimalSubvarieties.IntegralIdentityLogCondition 𝔥 T) ∧
-      ∀ T, OptimalSubvarieties.IntegralIdentityLogCondition 𝔥 T → ∃ μ ∈ existsSurjectiveMapRingHom D μ₀ U, RelativeInequalityAt ρ T μ := fun 𝔥 U e => ⟨fun μ m =>
+  have zilberPinkConjectureEqToL : ∀ (𝔥 : SiegelModularVarieties.Lie (g + r)) (U : CoeffConstantZeroCondition n), (𝔥 : Set (matrixSymplecticGroup (g + r) ℚ)) = ρ '' U → (∀ μ ∈ existsSurjectiveMapRingHom D μ₀ U, ∃ T, ComplexStructureMatchesParam ρ T μ ∧ OptimalSubvarieties.IntegralIdentityLogCondition 𝔥 T) ∧
+      ∀ T, OptimalSubvarieties.IntegralIdentityLogCondition 𝔥 T → ∃ μ ∈ existsSurjectiveMapRingHom D μ₀ U, ComplexStructureMatchesParam ρ T μ := fun 𝔥 U e => ⟨fun μ m =>
     (((pt n g r 𝔲 D ρ T₀ μ₀ P h₀).2 μ).1 m.1).imp fun T h => ⟨h, h.1, fun A u => (P.mulMemLinearMap A).2 ((e.le u).imp fun _ v => v.2),
       h.2 ▸ Submodule.smul_mem _ _ ((submoduleEqIntegralBound e).ge ⟨μ, m.2, rfl⟩)⟩, fun T h => by
     obtain ⟨μ, m, v⟩ := (submoduleEqIntegralBound e).le (Submodule.smul_mem _ (2 * I)⁻¹ h.2.2)
-    have : RelativeInequalityAt ρ T μ := ⟨h.1, by rw [v, smul_inv_smul₀ i2Impl]⟩
+    have : ComplexStructureMatchesParam ρ T μ := ⟨h.1, by rw [v, smul_inv_smul₀ i2Impl]⟩
     exact ⟨μ, ⟨((pt n g r 𝔲 D ρ T₀ μ₀ P h₀).2 μ).2 ⟨T, this⟩, m⟩, this⟩⟩
   have e2 : ∀ (𝔥 : SiegelModularVarieties.Lie (g + r)) (U : CoeffConstantZeroCondition n), (𝔥 : Set (matrixSymplecticGroup (g + r) ℚ)) = ρ '' U → ∀ T, OptimalSubvarieties.IntegralIdentityLogCondition 𝔥 T → detNeAlgebraMap g 𝔲 ≤ 𝔥 →
-      OptimalSubvarieties.isGaloisLeFinrank (Eqv D Γ) (existsSurjectiveMapRingHom D μ₀ U) = {μ | ∃ T' ∈ SiegelModularVarieties.fixedFieldMemIcc (OptimalSubvarieties.subgroupInProof_5 g r M) (OptimalSubvarieties.submoduleSubmodule 𝔥 T), RelativeInequalityAt ρ T' μ} := fun 𝔥 U e T h u =>
+      OptimalSubvarieties.isGaloisLeFinrank (Eqv D Γ) (existsSurjectiveMapRingHom D μ₀ U) = {μ | ∃ T' ∈ SiegelModularVarieties.fixedFieldMemIcc (OptimalSubvarieties.subgroupInProof_5 g r M) (OptimalSubvarieties.submoduleSubmodule 𝔥 T), ComplexStructureMatchesParam ρ T' μ} := fun 𝔥 U e T h u =>
     Set.ext fun μ' => ⟨fun ⟨μ, m, v⟩ => let ⟨T₁, t1, t2⟩ := (zilberPinkConjectureEqToL 𝔥 U e).1 μ m
       ((e1 T₁ μ μ' t1).1 v).imp fun _ w => ⟨OptimalSubvarieties.lieSubset _ ((OptimalSubvarieties.submoduleSubmoduleInclusion u _).trans (h.matrixIdentity_28 t2).le) w.1, w.2⟩,
       fun ⟨T', ⟨β, m, T₁, w, v⟩, h'⟩ => let ⟨μ, t1, t2⟩ := (zilberPinkConjectureEqToL 𝔥 U e).2 T₁ (h.submoduleSubmoduleIff.1 w)

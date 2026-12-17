@@ -3,7 +3,7 @@ import P.IntegralShimuraModels.AutomorphicGradedModel.SMemEval
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 noncomputable section
-namespace PureShimura.AdelicGaloisAction.SubmoduleSystem
+namespace PureShimura.AdelicGaloisAction.ShimuraDatumOperations
 open Matrix Module PureShimura.L PureShimura.Dt
 
 theorem traceDivisibilityY : ModelSubmoduleCondition_5 := by
@@ -44,4 +44,4 @@ theorem traceDivisibilityY : ModelSubmoduleCondition_5 := by
     exact (sub_eq_zero.2 (((sp D').2 _ b).2.2 _ (mulVecLinIdentity_2 varLocalHeight d) _ (im β y' a') _ zc).symm).ge))
   exact ⟨β, (r e).1, li, e⟩
 
-end PureShimura.AdelicGaloisAction.SubmoduleSystem
+end PureShimura.AdelicGaloisAction.ShimuraDatumOperations
