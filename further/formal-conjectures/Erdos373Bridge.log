@@ -1,0 +1,4 @@
+'Erdos373Bridge.fc_lt_constant_mul_of_abcInequalityRationals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos373Bridge.fc_abc_of_abcInequalityRationals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos373Bridge.fc_quality_of_abcInequalityRationals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos373Bridge.fc_erdos373_of_abcInequalityRationals' depends on axioms: [propext, Classical.choice, Quot.sound]
