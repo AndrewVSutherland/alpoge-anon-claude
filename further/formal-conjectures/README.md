@@ -28,6 +28,8 @@ pins; where a copied declaration needed an adjustment for that, the file's heade
 | `FactorialBridge.lean` | `ExplicitAbcConsequences` (parts 6 and 9) | `Erdos393.erdos_393`; the negation of `erdos_393.variants.infinitely_often_one`; `Erdos977.erdos_977.variants.factorial` |
 | `PowerFreeBridge.lean` | `PowerFreeValuesDyadic` | `Erdos978.erdos_978.parts.ii`, `.parts.iii` and `.variants.sub_two` |
 | `ManyTermAbcBridge.lean` | `ManyTermAbc` (used for three terms over ℚ) | `ABC.abc`, `abc.variants.lt_constant_mul`, `abc.variants.quality` |
+| `FermatCatalanFullBridge.lean` | `AbcInequalityRationals` | `FermatCatalanConjecture.fermat_catalan`; `darmon_granville` (closing the exponents ≤ 6 gap via Hurwitz 1/m + 1/n + 1/k ≤ 41/42) |
+| `ExtendedRiemannAndArtinBridge.lean` | `ExtendedRiemannHypothesis` | `ERH.extended_riemann_hypothesis`; `ArtinPrimitiveRootsConjecture.HooleyHypothesis` (and all four open statements of `ArtinPrimitiveRootsConjecture.lean` when composed with `PALOMAR-2026-12-09-000042`) |
 
 **Partial results: a bound or a restricted range, not the Formal Conjectures statement**
 
@@ -38,5 +40,6 @@ pins; where a copied declaration needed an adjustment for that, the file's heade
 | `PowerfulPartsBridge.lean` | `ExplicitAbcConsequences` (part 5) | `Erdos366.erdos_366` and its weaker variant: every solution lies below an explicit bound |
 | `PerfectPowerProgressionBridge.lean` | `PerfectPowerProgressions` | `Erdos672.erdos_672`: every counterexample with (k, l) ≠ (4, 2) has all its parameters below an explicit bound |
 | `FermatCatalanBridge.lean` | `FourTermMixedExponents` | Fermat–Catalan with all exponents at least 7: every term is at most 12^(ack 13 29), so finitely many solutions; the Darmon–Granville variant for exponents at least 7; Beal's conjecture for exponents at least 7 and C^z beyond that bound |
+| `FermatCatalanFullBridge.lean` | `AbcInequalityRationals` | every term in `FermatCatalanSet` (all hyperbolic exponent triples) is at most `(tower 3 594)^903`; Beal's conjecture for all exponents at least 3 and `C^z` beyond `(tower 3 594)^903` |
 
 To reproduce: in a Mathlib checkout at the proofs' commit, with its cache, `lake env lean BuchiBridge.lean`.
