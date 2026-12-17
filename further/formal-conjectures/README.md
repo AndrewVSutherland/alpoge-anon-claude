@@ -28,6 +28,8 @@ pins; where a copied declaration needed an adjustment for that, the file's heade
 | `FactorialBridge.lean` | `ExplicitAbcConsequences` (parts 6 and 9) | `Erdos393.erdos_393`; the negation of `erdos_393.variants.infinitely_often_one`; `Erdos977.erdos_977.variants.factorial` |
 | `PowerFreeBridge.lean` | `PowerFreeValuesDyadic` | `Erdos978.erdos_978.parts.ii`, `.parts.iii` and `.variants.sub_two` |
 | `ManyTermAbcBridge.lean` | `ManyTermAbc` (used for three terms over ℚ) | `ABC.abc`, `abc.variants.lt_constant_mul`, `abc.variants.quality` |
+| `ErdosSzemerediBridge.lean` | `ErdosSzemeredi` | `Erdos52.erdos_52` |
+| `Erdos936Bridge.lean` | `AbcInequalityRationals` | `Erdos936.erdos_936.variants.two_pow_add_one`, `.two_pow_sub_one`, `.factorial_add_one`, `.factorial_sub_one` |
 
 **Partial results: a bound or a restricted range, not the Formal Conjectures statement**
 
@@ -38,5 +40,7 @@ pins; where a copied declaration needed an adjustment for that, the file's heade
 | `PowerfulPartsBridge.lean` | `ExplicitAbcConsequences` (part 5) | `Erdos366.erdos_366` and its weaker variant: every solution lies below an explicit bound |
 | `PerfectPowerProgressionBridge.lean` | `PerfectPowerProgressions` | `Erdos672.erdos_672`: every counterexample with (k, l) ≠ (4, 2) has all its parameters below an explicit bound |
 | `FermatCatalanBridge.lean` | `FourTermMixedExponents` | Fermat–Catalan with all exponents at least 7: every term is at most 12^(ack 13 29), so finitely many solutions; the Darmon–Granville variant for exponents at least 7; Beal's conjecture for exponents at least 7 and C^z beyond that bound |
+| `SerreUniformityBridge.lean` | `SerreUniformityQuestion` | `GaloisImages.Full E p` implies `SerreUniformity.HasFullTorsionAction E p`; `SerreUniformity.serre_uniformity` holds with C = 2^2^161 for all E/ℚ satisfying `WithoutComplexMultiplication E`, and in full modulo `RationalCMJInvariantClassification` |
+| `EllipticDivisibilityBridge.lean` | `EllipticPrimitiveDivisors` | primitive prime divisors beyond an explicit uniform threshold for scaling-minimal denominator sequences `xDen (|n| • P)`, finite-bad-prime rank-of-apparition elimination, and `silverman_eds_primitive_prime_divisors` modulo local good-reduction division-polynomial comparison (`DivisionPolynomialGoodReductionSupport`) |
 
 To reproduce: in a Mathlib checkout at the proofs' commit, with its cache, `lake env lean BuchiBridge.lean`.
