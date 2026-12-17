@@ -21,6 +21,7 @@ pins; where a copied declaration needed an adjustment for that, the file's heade
 | --- | --- | --- |
 | `BuchiBridge.lean` | `BuchiProblem` | `Buchi.buchi_problem` |
 | `ErdosUlamBridge.lean` | each of the six `RationalDistanceSets…` statements | the negation of `ErdosUlamProblem.erdos_ulam_problem` (no dense subset of the plane has all distances rational) |
+| `ErdosUlamBridge.lean` | `RationalDistanceSetsGeneralPosition` and its variant | the negations of `Erdos212.erdos_212` and `Erdos213.erdos_213`, with the same size bound for integer distances |
 | `ErdosUlamBridge.lean` | the four `…LineOrCircle…` and `…NearLineOrCircle…` statements | `erdos_ulam_problem.variants.solymosi_de_zeeuw` |
 | `SquarefreeGapsBridge.lean` | `ExplicitAbcConsequences` (part 1) | `Erdos208.erdos_208.parts.i`; `Erdos145.erdos_145` |
 | `SquarefreeShortIntervalsBridge.lean` | `SquarefreeInShortIntervals` | `Erdos208.erdos_208.parts.i` |

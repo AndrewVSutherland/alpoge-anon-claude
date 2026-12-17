@@ -8,6 +8,9 @@ import Mathlib
   from FormalConjectures/Wikipedia/ErdosUlamProblem.lean (Formal Conjectures commit dafc97c4), each sorry'd
   theorem turned into a `def … : Prop` (`erdos_ulam_problem_statement`, `solymosi_de_zeeuw_statement`; the
   named hypotheses of the second become `∀`/`→`). No other change.
+* The questions in FormalConjectures/ErdosProblems/{212,213}.lean at the same commit (Copyright 2025
+  The Formal Conjectures Authors, Apache 2.0), as propositions under FC. For 213, the notation ℝ² is local,
+  NonTrilinear is specialized to ℝ² and Set.Triplewise is copied as FC.Erdos213.Triplewise.
 * Copies (without the `import` line; sha256 of each file recorded at its copy) of the standalone statements
   further/statements/<Name>.lean of the repository for
   `RationalDistanceSetsLineOrCircle` (project 03, bound `ack 12 5`),
@@ -26,6 +29,11 @@ with empty interior).
 
 Formal Conjectures states the Erdős–Ulam problem positively (`∃ S, Dense S ∧ PairwiseRationalDistances S`) and
 conjectures the answer no; the theorems `fc_not_erdos_ulam_*` below prove its negation.
+
+The final section identifies the complex-plane formulation (Erdős 212) with this question. It also shows
+that a bound N in general position is equivalent to the nonexistence of an integer-distance configuration
+of size N + 1 (Erdős 213), by clearing denominators. In particular a positive answer to 212 would imply a
+positive answer to 213, independently of the statements of projects 03 and 08.
 -/
 
 namespace FC.ErdosUlamProblem
@@ -66,6 +74,35 @@ def solymosi_de_zeeuw_statement : Prop :=
         {x ∈ S | dist x c ≠ ρ}.Finite)
 
 end FC.ErdosUlamProblem
+
+namespace FC.Erdos212
+
+def erdos_212_statement : Prop :=
+    ∃ u : Set ℂ, Dense u ∧ u.Pairwise fun c₁ c₂ => dist c₁ c₂ ∈ Set.range Rat.cast
+
+end FC.Erdos212
+
+namespace FC.Erdos213
+
+local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
+
+/-- The body of Set.Triplewise from FormalConjecturesForMathlib/Data/Set/Triplewise.lean. -/
+def Triplewise {α : Type*} (s : Set α) (r : α → α → α → Prop) : Prop :=
+  ∀ ⦃x⦄, x ∈ s → ∀ ⦃y⦄, y ∈ s → ∀ ⦃z⦄, z ∈ s → x ≠ y → y ≠ z → x ≠ z → r x y z
+
+/-- EuclideanGeometry.NonTrilinear from FormalConjecturesForMathlib/Geometry/2d.lean,
+specialized to the plane. -/
+def NonTrilinear (A : Set ℝ²) : Prop :=
+  Triplewise A (fun x y z ↦ ¬ Collinear ℝ {x, y, z})
+
+def Erdos213For (n : ℕ) : Prop := ∃ S : Set ℝ², S.Finite ∧ S.ncard = n ∧
+    NonTrilinear S ∧
+    (∀ Q : Set ℝ², Q ⊆ S ∧ Q.ncard = 4 → ¬ EuclideanGeometry.Cospherical Q) ∧
+    (S.Pairwise fun p₁ p₂ => dist p₁ p₂ ∈ Set.range Int.cast)
+
+def erdos_213_statement : Prop := ∀ n : ℕ, n ≥ 4 → Erdos213For n
+
+end FC.Erdos213
 
 section StatementCopy
 
@@ -685,6 +722,172 @@ theorem fc_not_erdos_ulam_of_alpoge_generalPosition_variant
     ¬ FC.ErdosUlamProblem.erdos_ulam_problem_statement :=
   not_erdos_ulam_of_generalPosition h
 
+/-! ### Erdős 212 and 213 in Formal Conjectures -/
+
+/-- The complex formulation and the Euclidean-plane formulation of Erdős–Ulam agree. -/
+theorem erdos212_iff_erdos_ulam :
+    FC.Erdos212.erdos_212_statement ↔ FC.ErdosUlamProblem.erdos_ulam_problem_statement := by
+  let e := Complex.orthonormalBasisOneI.repr
+  constructor
+  · rintro ⟨S, hd, hp⟩
+    refine ⟨e '' S, e.surjective.denseRange.dense_image e.continuous hd, ?_⟩
+    rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩
+    rw [e.isometry.dist_eq]
+    by_cases h : x = y
+    · exact ⟨0, by simp [h]⟩
+    obtain ⟨q, hq⟩ := hp hx hy h
+    exact ⟨q, hq.symm⟩
+  · rintro ⟨S, hd, hp⟩
+    refine ⟨e.symm '' S, e.symm.surjective.denseRange.dense_image e.symm.continuous hd, ?_⟩
+    rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩ _
+    obtain ⟨q, hq⟩ := hp x hx y hy
+    exact ⟨q, by rw [e.symm.isometry.dist_eq, hq]⟩
+
+/-- Convert the triplewise and four-point conditions to the cardinal formulation. -/
+theorem inGeneralPosition_iff {S : Set ℝ²} (hf : S.Finite) :
+    InGeneralPosition S ↔ FC.Erdos213.NonTrilinear S ∧
+      ∀ Q : Set ℝ², Q ⊆ S ∧ Q.ncard = 4 → ¬ EuclideanGeometry.Cospherical Q := by
+  constructor
+  · rintro ⟨h₃, h₄⟩
+    constructor
+    · intro x hx y hy z hz hxy hyz hxz
+      exact h₃ {x, y, z} (by simp [Set.insert_subset_iff, hx, hy, hz])
+        (Set.encard_eq_three.mpr ⟨x, y, z, hxy, hxz, hyz, rfl⟩)
+    · rintro Q ⟨hQ, hn⟩
+      exact h₄ Q hQ (by rw [← (hf.subset hQ).cast_ncard_eq, hn]; norm_num)
+  · rintro ⟨h₃, h₄⟩
+    constructor
+    · intro T hT hn
+      obtain ⟨x, y, z, hxy, hxz, hyz, rfl⟩ := Set.encard_eq_three.mp hn
+      simp only [Set.insert_subset_iff, Set.singleton_subset_iff] at hT
+      exact h₃ hT.1 hT.2.1 hT.2.2 hxy hyz hxz
+    · intro T hT hn
+      exact h₄ T ⟨hT, by simp [Set.ncard_def, hn]⟩
+
+/-- An integer-distance configuration also satisfies the rational-distance bound at the same size. -/
+theorem erdos213_le {N n : ℕ}
+    (h : RationalDistanceSetsGeneralPosition.RationalDistanceGeneralPosition N)
+    (hn : FC.Erdos213.Erdos213For n) : n ≤ N := by
+  obtain ⟨S, hf, rfl, h₃, h₄, hp⟩ := hn
+  have hr : FC.ErdosUlamProblem.PairwiseRationalDistances S := by
+    intro x hx y hy
+    by_cases he : x = y
+    · exact ⟨0, by simp [he]⟩
+    obtain ⟨z, hz⟩ := hp hx hy he
+    exact ⟨z, by simpa using hz.symm⟩
+  obtain ⟨ht, hq⟩ := (inGeneralPosition_iff hf).mpr ⟨h₃, h₄⟩
+  have hle := h S hr ht hq
+  rw [← hf.cast_ncard_eq] at hle
+  exact_mod_cast hle
+
+/-- Clear all distance denominators using a single positive integral scale. -/
+theorem clear_distance_denominators {S : Set ℝ²} (hf : S.Finite)
+    (hr : FC.ErdosUlamProblem.PairwiseRationalDistances S) :
+    ∃ d : ℕ, 0 < d ∧ ((fun x : ℝ² => (d : ℝ) • x) '' S).Pairwise
+      (fun x y => dist x y ∈ Set.range Int.cast) := by
+  let := hf.fintype
+  choose q hq using fun p : S × S => hr _ p.1.property _ p.2.property
+  let d := ∏ p, (q p).den
+  have hd : 0 < d := Finset.prod_pos (fun p _ => (q p).den_pos)
+  refine ⟨d, hd, ?_⟩
+  rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩ _
+  let p : S × S := (⟨x, hx⟩, ⟨y, hy⟩)
+  have hdist : dist x y = (q p : ℝ) := hq p
+  have hdvd : (q p).den ∣ d :=
+    Finset.dvd_prod_of_mem (fun a => (q a).den) (Finset.mem_univ p)
+  obtain ⟨k, hk⟩ := hdvd
+  refine ⟨(k : ℤ) * (q p).num, ?_⟩
+  rw [dist_smul₀, Real.norm_of_nonneg (by positivity), hdist, Rat.cast_def, hk]
+  push_cast
+  have hne : ((q p).den : ℝ) ≠ 0 := by exact_mod_cast (q p).den_pos.ne'
+  field_simp
+
+/-- General position survives a nonzero dilation. Pull each test set back by the inverse
+dilation, which takes lines to lines and spheres to spheres. -/
+theorem InGeneralPosition.smul {S : Set ℝ²} (hg : InGeneralPosition S) {d : ℝ} (hd : d ≠ 0) :
+    InGeneralPosition ((fun x : ℝ² => d • x) '' S) := by
+  let g := fun x : ℝ² => d⁻¹ • x
+  have hinj : Function.Injective g := smul_right_injective ℝ² (inv_ne_zero hd)
+  have hsub : ∀ T ⊆ (fun x : ℝ² => d • x) '' S, g '' T ⊆ S := by
+    rintro T ht _ ⟨x, hx, rfl⟩
+    obtain ⟨y, hy, rfl⟩ := ht hx
+    simpa only [g, inv_smul_smul₀ hd] using hy
+  constructor
+  · intro T ht hn hc
+    apply hg.1 _ (hsub T ht) ((hinj.encard_image T).trans hn)
+    rw [collinear_iff_exists_forall_eq_smul_vadd] at hc ⊢
+    obtain ⟨p, v, hv⟩ := hc
+    refine ⟨g p, g v, ?_⟩
+    rintro _ ⟨x, hx, rfl⟩
+    obtain ⟨r, rfl⟩ := hv x hx
+    exact ⟨r, by simp only [g, vadd_eq_add, smul_add, smul_comm d⁻¹ r]⟩
+  · rintro T ht hn ⟨c, r, hc⟩
+    apply hg.2 _ (hsub T ht) ((hinj.encard_image T).trans hn)
+    refine ⟨g c, ‖d⁻¹‖ * r, ?_⟩
+    rintro _ ⟨x, hx, rfl⟩
+    exact (dist_smul₀ d⁻¹ x c).trans (by rw [hc x hx])
+
+/-- The same threshold works in both formulations, even though the rational-distance
+statement quantifies over arbitrary sets and the integer-distance question over finite ones. -/
+theorem generalPosition_iff_not_erdos213For (N : ℕ) :
+    RationalDistanceSetsGeneralPosition.RationalDistanceGeneralPosition N ↔
+      ¬ FC.Erdos213.Erdos213For (N + 1) := by
+  constructor
+  · exact fun h he => (Nat.not_succ_le_self N) (erdos213_le h he)
+  intro h S hr h₃ h₄
+  by_contra! hlt
+  have hle : ((N + 1 : ℕ) : ℕ∞) ≤ S.encard := by
+    rw [Nat.cast_add, Nat.cast_one]
+    exact ENat.natCast_add_one_le_iff.mpr hlt
+  obtain ⟨T, ht, hn⟩ := Set.exists_subset_encard_eq hle
+  have hf := Set.finite_of_encard_eq_coe hn
+  have hg : InGeneralPosition T :=
+    ⟨fun U hu => h₃ U (hu.trans ht), fun U hu => h₄ U (hu.trans ht)⟩
+  obtain ⟨d, hd, hp⟩ := clear_distance_denominators hf
+    (fun x hx y hy => hr x (ht hx) y (ht hy))
+  have hd' : (d : ℝ) ≠ 0 := by positivity
+  let f := fun x : ℝ² => (d : ℝ) • x
+  obtain ⟨ht₃, ht₄⟩ := (inGeneralPosition_iff (hf.image f)).mp (hg.smul hd')
+  apply h
+  refine ⟨f '' T, hf.image f, ?_, ht₃, ht₄, hp⟩
+  rw [Set.ncard_image_of_injective T (show Function.Injective f from smul_right_injective ℝ² hd'),
+    Set.ncard_def, hn, ENat.toNat_natCast]
+
+theorem not_erdos213_of_generalPosition {N : ℕ}
+    (h : RationalDistanceSetsGeneralPosition.RationalDistanceGeneralPosition N) :
+    ¬ FC.Erdos213.erdos_213_statement := by
+  intro he
+  have := erdos213_le h (he (N + 4) (by omega))
+  omega
+
+theorem fc_not_erdos213_of_alpoge (h : RationalDistanceSetsGeneralPosition.Statement) :
+    ¬ FC.Erdos213.erdos_213_statement :=
+  not_erdos213_of_generalPosition h
+
+theorem fc_not_erdos213_of_alpoge_variant
+    (h : RationalDistanceSetsGeneralPositionVariant.Statement) :
+    ¬ FC.Erdos213.erdos_213_statement :=
+  not_erdos213_of_generalPosition h
+
+/-- A dense rational-distance set would supply integer-distance configurations in general
+position of every requested size. This implication needs no arithmetic hypothesis. -/
+theorem erdos213_of_erdos212 (h : FC.Erdos212.erdos_212_statement) :
+    FC.Erdos213.erdos_213_statement := by
+  intro n hn
+  by_contra hmiss
+  have hgp := (generalPosition_iff_not_erdos213For (n - 1)).mpr
+    (by rwa [Nat.sub_add_cancel (show 1 ≤ n by omega)])
+  exact not_erdos_ulam_of_generalPosition hgp (erdos212_iff_erdos_ulam.mp h)
+
+theorem fc_not_erdos212_of_alpoge (h : RationalDistanceSetsGeneralPosition.Statement) :
+    ¬ FC.Erdos212.erdos_212_statement :=
+  mt erdos213_of_erdos212 (fc_not_erdos213_of_alpoge h)
+
+theorem fc_not_erdos212_of_alpoge_variant
+    (h : RationalDistanceSetsGeneralPositionVariant.Statement) :
+    ¬ FC.Erdos212.erdos_212_statement :=
+  mt erdos213_of_erdos212 (fc_not_erdos213_of_alpoge_variant h)
+
 end ErdosUlamBridge
 
 #print FC.ErdosUlamProblem.erdos_ulam_problem_statement
@@ -699,3 +902,13 @@ end ErdosUlamBridge
 #print axioms ErdosUlamBridge.fc_solymosi_de_zeeuw_of_alpoge_near_variant
 #print axioms ErdosUlamBridge.fc_not_erdos_ulam_of_alpoge_generalPosition
 #print axioms ErdosUlamBridge.fc_not_erdos_ulam_of_alpoge_generalPosition_variant
+#print FC.Erdos212.erdos_212_statement
+#print FC.Erdos213.erdos_213_statement
+#print axioms ErdosUlamBridge.erdos212_iff_erdos_ulam
+#print axioms ErdosUlamBridge.erdos213_of_erdos212
+#print axioms ErdosUlamBridge.fc_not_erdos212_of_alpoge
+#print axioms ErdosUlamBridge.fc_not_erdos212_of_alpoge_variant
+#print axioms ErdosUlamBridge.erdos213_le
+#print axioms ErdosUlamBridge.generalPosition_iff_not_erdos213For
+#print axioms ErdosUlamBridge.fc_not_erdos213_of_alpoge
+#print axioms ErdosUlamBridge.fc_not_erdos213_of_alpoge_variant
