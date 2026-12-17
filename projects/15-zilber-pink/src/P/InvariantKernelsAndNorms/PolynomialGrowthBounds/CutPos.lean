@@ -15,7 +15,7 @@ open Matrix Finset PureShimura.L
 open W (aevalIff_2 matrixInProof_6 TrdegOverCondition_2 IsStarProjectionCondition subgroupInProof_4 Pair DenMatrixCondition PrimeMatrixCondition matrixInProof_7)
 open InvariantKernel (isAlgebraicIff submonoidInProof_4 CardSubMembershipCondition MatrixRankEvalDistinctSpanData matrixInProof_8 matrixZModIdentity CommuteIsHomogeneousCondition submonoidInProof_5)
 open InvariantKernel.A FixedLocusForms FixedLocusForms.Bc
-open FixedLocusForms.SubmoduleSystem hiding M
+open FixedLocusForms.TraceFormEmbeddings hiding M
 set_option maxHeartbeats 1000000 in
 theorem cutPos (pos : MatrixPosDefCondition_3) (ld : SubsemiringDepMatrixCondition_6) : CutOutInWeightMatrixCondition_2 := fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ d σ₀ cut σ₁ eeImpl hc U n => .up (.langSilvermanConjectureArithmetic (j := 23) (cutPair pos (SubsemiringDepMatrixCondition_6.toLexIdentity ld) _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ d σ₀ cut σ₁ eeImpl hc U n)
   fun R b ⟨⟨⟨⟨s1, _⟩, _⟩, s4Impl, cardGt, _, valuationSubringMembership, _⟩, _, p1, _, p2, ⟨u1, _, l, Ψ, primrecGtUnpair, wittVector⟩, isUnitEqMul⟩ => matrixLogMulBound PureShimuraBounds.B.TopHidingTheory.Q.natDegreeNeEval pos (SubsemiringDepMatrixCondition_6.toLexIdentity ld) _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ n R b isUnitEqMul s4Impl

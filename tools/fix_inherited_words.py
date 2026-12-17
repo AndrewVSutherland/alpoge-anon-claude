@@ -20,14 +20,17 @@ There is no build here, so occurrences are resolved from the explorer's dependen
 (explorer/data/views/*/graph.json.gz): an occurrence of the word inside a declaration's lines refers to the constant
 with that word that the declaration depends on, is, or lies under; when there are several, the written qualification and
 the enclosing namespaces decide, as Lean's name resolution would. `namespace`, `end` and `open` lines are resolved from
-the enclosing namespaces. Comments and strings are left alone. Every occurrence of an affected word in a file that is
+the enclosing namespaces. The graphs do not record what lines outside declarations name (`open A (b)`, `export`,
+`attribute`, `example`), and Lean checks those names too, so every other file is read for such lines.
+Comments and strings are left alone. Every occurrence of an affected word in a file that is
 changed or that no proof imports (names/unimported-files.tsv) must be resolved, or nothing is written.
 
 The layout rule of tools/final/rename.py is kept: when a name before `by` or `calc` on a line gets longer, the later
 lines that continue that block and start at or right of its first tactic are moved right by as much.
 
 usage: fix_inherited_words.py <repository root> [--files] [--write] [--review] [--fixes TABLE]
-  --files  print the files of projects/ that the run reads (for a sparse checkout) and stop
+  --files  print the files of projects/ that the run reads (for a sparse checkout) and stop; the files with a word on
+           a line outside declarations are found by reading every file, so a sparse checkout lists only those it has
   --review also list every renamed occurrence that no dependency of its declaration backs (namespace, end, open,
            variable lines, and uses the graphs do not record)
   --write  write projects/ and names/occurrences/ (default: resolve, check and report only)
@@ -161,10 +164,6 @@ unimported = collections.defaultdict(set)
 for r in tsv(os.path.join(NAMES, 'unimported-files.tsv')):
     f = r['file']
     if f.startswith('src/') and f.endswith('.lean'): unimported[DIR2P[r['project']]].add(f[4:-5])
-if FILES_ONLY:
-    for p in sorted(set(need) | set(unimported)):
-        for path in sorted(need[p] | unimported[p] | type_files[p]): print(f'projects/{PMAP[p]}/src/{path}.lean')
-    sys.exit(0)
 
 # ---- lexing: comments and strings are masked; identifiers are dotted chains of names
 NAMECH = r"[^\W\d][\w'!?]*|«[^»]*»"
@@ -233,6 +232,36 @@ def binder_kind(ml, a, b):
 OPEN_CMD = re.compile(r'^\s*open\b')
 OPEN_LIST = re.compile(r'^\s*open\s+([^\s(]+)\s*\(')
 FIELD_LINE = re.compile(r"^\s*(?:\|\s*|[(\[{⦃]\s*)?((?:[^\W\d][\w'!?]*\s+)*)([^\W\d][\w'!?]*)(?=\s|:|$)")
+
+# ---- lines outside every declaration, in the other files: the graphs record what declarations use, not what an
+# `open A (b)`, `export`, `attribute` or `example` line names, and Lean checks those names too. Every file on disk is
+# read for them; in these files only such lines are resolved.
+spans_of = collections.defaultdict(lambda: collections.defaultdict(list))   # project -> path -> [(l0, l1)]
+for p, dd in decls.items():
+    for n, (path, l0, l1, orig, deps) in dd.items():
+        if path: spans_of[p][path].append((l0, l1))
+outside = collections.defaultdict(dict)    # project -> path -> lines (0-based) outside every declaration, with a word
+for p in sorted(decls):
+    src = os.path.join(PROJ, PMAP[p], 'src')
+    for root, dirs, fs in os.walk(src):
+        dirs.sort()
+        for f in sorted(fs):
+            if not f.endswith('.lean'): continue
+            path = os.path.relpath(os.path.join(root, f), src)[:-5].replace(os.sep, '/')
+            if path in need[p] or path in unimported[p]: continue
+            text = open(os.path.join(root, f), encoding='utf-8', newline='').read()
+            if not any(w in text for w in words): continue
+            sp = spans_of[p].get(path, [])
+            lns = set()
+            for ln, ml in enumerate(mask(text).split('\n')):
+                if any(l0 - 1 <= ln <= l1 - 1 for l0, l1 in sp): continue
+                if any(c in words for m in CHAIN.finditer(ml) for c in split_chain(m.group(0).lstrip('@'))): lns.add(ln)
+            if lns: outside[p][path] = lns
+if FILES_ONLY:
+    for p in sorted(set(need) | set(unimported) | set(outside)):
+        for path in sorted(need[p] | unimported[p] | type_files[p] | set(outside[p])):
+            print(f'projects/{PMAP[p]}/src/{path}.lean')
+    sys.exit(0)
 
 def type_fields(p, t, _cache={}):
     """names declared on the lines of a structure, class or inductive type (fields, constructors), from its source"""
@@ -388,17 +417,25 @@ DECISIONS = {
     ('P/PadicFrobeniusMethod/FrobeniusDeformations/ExsTriv',
      'obtain ⟨α, y, h, c, E, E\', o, o\', w⟩ := κ.psImpl.proveClosedDistanceConstraints L cp a₁ h₁ a₂ h₂ _ _ _ _ _ ((R.ev t ev v).2.1 ▸ this)',
      'κ.psImpl.proveClosedDistanceConstraints'): 'keep',
+    # fields named on lines outside declarations: T : MvPolynomialGroupMapIdDualNumberData ρ in a `variable` line, and
+    # the instance field of the structure AlgebraicNumbersMatrixIntermediate in an `attribute` line
+    ('P/EffectiveFaltingsCosets/GroupSchemeLogForms/ChartAlgebraMapCondition',
+     'T.RelativeInequalityAt (E.proj (σ b R x)) b x.1)',
+     'T.RelativeInequalityAt'): 'keep',
+    ('P/TranscendenceValuations/ProjectiveEndomorphisms/ValueGroupValuation',
+     'attribute [instance] AlgebraicNumbersMatrixIntermediate.detIdentity_2 AlgebraicNumbersMatrixIntermediate.charPIsLocalRing AlgebraicNumbersMatrixIntermediate.proveClosedDistanceConstraints',
+     'AlgebraicNumbersMatrixIntermediate.proveClosedDistanceConstraints'): 'keep',
 }
 used_decisions = set()
 
 # ---- per project
 report = collections.Counter(); unresolved = []; changed_files = {}; new_records = {}
 for p in sorted(decls):
-    files = sorted(need[p] | unimported[p])
+    files = sorted(need[p] | unimported[p] | set(outside[p]))
     if not files: continue
     by_file = collections.defaultdict(list)
     for n, (path, l0, l1, orig, deps) in decls[p].items():
-        if path in need[p] or path in unimported[p]:
+        if path in need[p] or path in unimported[p] or path in outside[p]:
             ents = set(entities(n))
             for x in deps: ents.update(entities(x))
             by_file[path].append((l0, l1, ents, n))
@@ -443,8 +480,10 @@ for p in sorted(decls):
             out = set()
             for t in types_of(p, cov): out |= type_fields(p, t)
             return out
+        only = outside[p].get(path)                    # a file read only for its lines outside declarations
         for ln, ml in enumerate(mlines):
             if not any(w in ml for w in words): continue
+            if only is not None and ln not in only: continue
             if IMPORT.match(ml): continue              # module names are not renamed here
             ns, opens, sec = sc[ln]
             if sec: continue                           # section labels are not names
@@ -474,7 +513,10 @@ for p in sorted(decls):
                         res = [full] if full in all_ents else []
                     elif OPEN_CMD.match(ml) and not (ol and a > ol.end(1)) and not lead_dot:
                         kind = 'open'                  # a namespace being opened
-                        tg = open_targets(written, ns, opens, prefixes[p])
+                        # `open A B.c`: B is looked up with A already open (Lean opens them one by one)
+                        same = [t for t in re.findall(r"[^\s()\[\]]+", re.sub(r'\([^)]*\)', ' ', ml[OPEN_CMD.match(ml).end():a]))
+                                if t not in ('scoped', 'hiding', 'renaming', 'private') and not t.startswith('→')]
+                        tg = open_targets(written, ns, opens + same, prefixes[p])
                         news = {ren[(p, x)][0] if (p, x) in ren else x for x in tg}
                         res = tg if len(tg) == 1 else []
                         if len(tg) > 1 and any((p, x) in ren for x in tg): why = 'opens ' + ' and '.join(tg)

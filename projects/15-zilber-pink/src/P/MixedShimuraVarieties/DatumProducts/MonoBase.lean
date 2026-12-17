@@ -6,7 +6,7 @@ set_option linter.unusedVariables false
 set_option maxSynthPendingDepth 3
 noncomputable section
 namespace MixedShimura.MatrixSpanBoundCondition
-open PureShimura PureShimura.AdelicGaloisAction PureShimura.AdelicGaloisAction.SubmoduleSystem PureShimura.L PureShimura.Dt Matrix Module
+open PureShimura PureShimura.AdelicGaloisAction PureShimura.AdelicGaloisAction.ShimuraDatumOperations PureShimura.L PureShimura.Dt Matrix Module
 open SiegelModularVarieties (IdealIndRenameBindData Pt)
 open SiegelModularVarieties.F (ClosedConditionDimCondition_2)
 variable {D D' E : Dt} {σ : ℂ ≃+* ℂ} {T : ExpSymYData D} {T' : ExpSymYData D'} {P : ExpSymYData E}

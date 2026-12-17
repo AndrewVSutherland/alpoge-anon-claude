@@ -79,7 +79,7 @@ section
 variable (cn : AutomorphicForms.BasisAevalIdentityCondition) (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialCondition) (K) (h : D.subsemiringDep D β) (h' : D.subsemiringDep D β') (i : β * β' = 1) (a₁ : ∀ i j, (β i j).den ∣ d)
   (a₂ : ∀ i j, (β' i j).den ∣ d)
 include cn hc ce K h h' i a₁ a₂
-open PureShimura.L PureShimura.AdelicGaloisAction.SubmoduleSystem in
+open PureShimura.L PureShimura.AdelicGaloisAction.ShimuraDatumOperations in
 theorem subringIdeal {f} (m : D.subringInProof_4 M k f) : D.subringInProof_4 (M * (d * d)) k (GaloisActionOnPoints.idealInProof D (matrixInProof_4 β) k f) := by
   refine ⟨GaloisActionOnPoints.K.idealMembership_4 cn hc ce K.toMatrixIsOpenConvexIsConnectedData (comapIdentity_6 h) m.1, fun γ g y hy => ?_⟩
   obtain ⟨δ, g', e⟩ := TransLeTransEqTheory.cjImpl h.2.2.1 ((Set.image_subset_iff.2 h.2.2.2).antisymm fun y m => ⟨_, h'.2.2.2 y m,
@@ -88,7 +88,7 @@ theorem subringIdeal {f} (m : D.subringInProof_4 M k f) : D.subringInProof_4 (M 
     rw [subringEqIdeal, idealIdentity_13 cn _ (idealIdentity_7 cn g) hy, ← e, ← idealIdentity_13 cn _ (comapIdentity_6 h) hy, ← subringEqIdeal]
     exact congrArg (· / _) (existsSubringIdeal cn m g' (h.2.2.2 y hy))
   exact ((div_eq_iff (pow_ne_zero k (AutomorphicForms.P.valuationSubringValuation cn (MonodromyFramework.AlgImpl.canonicalHeightsMulNonneg g) hy).1)).1 this).trans (mul_comm _ _)
-open PureShimura.L PureShimura.AdelicGaloisAction.SubmoduleSystem in
+open PureShimura.L PureShimura.AdelicGaloisAction.ShimuraDatumOperations in
 theorem mulEqOneCommMaxIdentity (lv : PureShimura.F.CanonicalHeightsImpl) (dg : IsHomogeneousCondition_3) (p : 0 < d) (m : TrdegOverCondition D k θ) : TrdegOverCondition D k (idealMatrix D β k θ) := ⟨m.1, fun j f isHomogeneousIdentity => by
   have i' := mul_eq_one_comm.1 i
   refine ((dg D k _ θ m).2 _ _ j _ (InvariantKernel.J.maxIdentity lv (by positivity)) (InvariantKernel.J.subMembership_6 (subringIdeal K cn hc ce h' h i' a₂ a₁ isHomogeneousIdentity))).imp fun C e y hy => ?_

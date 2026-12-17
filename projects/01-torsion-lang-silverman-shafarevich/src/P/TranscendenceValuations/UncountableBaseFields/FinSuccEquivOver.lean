@@ -4,7 +4,7 @@ set_option autoImplicit false
 noncomputable section
 namespace UniformPoints.PowLePowRightPowLePowLeftTheory
 open MvPolynomial Set
-open UniformBounds (RelativeInequalityAt TwoFamGenSymData ht)
+open UniformBounds (BoundedByJacobianPower TwoFamGenSymData ht)
 open ValuationHeightToolkit (colLeSpan Over)
 variable {k K ι σ : Type} [Field k] [Field K] [Algebra k K]
 theorem gen [CharZero k] (uniformPoints_13 : UniformPoints.IsAlgClosedMvPolynomialCondition_3) {n : ℕ} {z : Fin (n + 1) → K} (i : AlgebraicIndependent k (z ∘ Fin.succ)) {P : MvPolynomial (Fin (n + 1)) k} (p : P ≠ 0) (h : aeval z P = 0) :
