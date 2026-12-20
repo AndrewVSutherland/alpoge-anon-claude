@@ -34,6 +34,8 @@ development is a code such as `w911996` or `P.M00010`; those archives are kept u
 Every project was built, and every proof checked by several independent checkers, from this repository's files;
 all checks pass (see [Verification](#verification)).
 
+**About the names (18 December 2026)**. The machine-made names of this edition are labels and not descriptions. The dictionary gives each of the release's 282,317 codes one word, inferred from one place where the code is used, and the same code often names different things in different namespaces. Of the 323,458 declarations that carry the dictionary's word in the files the proofs import, 111,528 share it with a declaration in another namespace whose statement differs from theirs in more than the names that occur in it. The Lean text is the authority, and no check depends on a name. In light of recent events, we do not plan to address this issue: [lsernau/abc-lean](https://github.com/lsernau/abc-lean), a shorter rewriting of these proofs with names of its own, supersedes this edition as a place to read the proofs and to work from them.  There is also an [explorer](https://math.mit.edu/~drew/abc-lean/explorer/index.html) available for the new proof.
+
 ## Contents
 
 | Directory | |
